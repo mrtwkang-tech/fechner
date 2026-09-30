@@ -1139,6 +1139,39 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--line2);color:var(--ink2);--dot:var(--ink3)}
 .tag.warm{background:var(--attn-tint);color:var(--ink);--dot:var(--attn)}.tag.ok{background:var(--primary-tint);color:var(--ink);--dot:var(--primary)}.tag.brand{background:var(--doc-tint);color:var(--ink);--dot:var(--doc)}
 .tag i{width:6px;height:6px;border-radius:50%;background:var(--dot)}
+.tag.risk{background:var(--danger-tint);color:var(--ink);--dot:var(--danger)}
+.list .filters button b{font-weight:600;margin-left:5px;opacity:.6}
+/* 워크리스트 구역 제목 — 색은 문제 칸에만(위험 Cardinal · 달라짐 Fox) */
+.list .lsec{display:flex;align-items:center;gap:7px;padding:14px 12px 6px;font-size:12px;font-weight:700;color:var(--ink2);--dot:var(--ink3)}
+.list .lsec.risk{--dot:var(--danger)}.list .lsec.warm{--dot:var(--attn)}
+.list .lsec i{width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.list .lsec b{font-weight:600;color:var(--ink3)}
+.list .lsec span{margin-left:auto;font-weight:500;color:var(--ink3)}
+/* 버튼 — 환자 앱의 턱(4px)을 절반(2px)으로. 누르면 내려앉는 동작은 같다 */
+.dbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 0 var(--line);white-space:nowrap;transition:transform .08s,box-shadow .08s}
+.dbtn:active{transform:translateY(2px);box-shadow:0 0 0 var(--line)}
+.dbtn.pri{background:var(--doc);color:var(--on);border-color:var(--doc);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.dbtn.pri:active{box-shadow:0 0 0 rgba(0,0,0,.22)}
+.dbtn svg{width:15px;height:15px}
+.lnk{font-size:13px;font-weight:600;color:var(--doc);white-space:nowrap}
+/* 위험 신호 — 확인 전에는 요약 맨 위 고정. 글자는 Eel, 색은 아이콘과 테두리에만 */
+.alert{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;border-radius:12px;padding:14px 16px;color:var(--ink)}
+.alert.risk{background:var(--danger-tint);box-shadow:inset 0 0 0 1px var(--danger)}
+.alert.done{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.alert .ai{width:28px;height:28px;border-radius:50%;background:var(--danger);color:var(--on);display:grid;place-items:center}
+.alert.done .ai{background:var(--ink3)}
+.alert .ai svg{width:15px;height:15px}
+.alert b{font-size:14.5px;font-weight:700}
+.alert ul{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.alert li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.alert li i{width:7px;height:7px;border-radius:50%;background:var(--fetch)}
+.alert p{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.alert .aa{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media (max-width:640px){.alert{grid-template-columns:28px minmax(0,1fr)}.alert .aa{grid-column:1/-1;flex-direction:row;align-items:center}}
+.ackline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);background:var(--paper);border-radius:10px;padding:9px 12px;flex-wrap:wrap}
+.ackline svg{width:14px;height:14px;color:var(--ink3)}
+.ackline b{font-weight:600;color:var(--ink)}
+.ackline .lnk{margin-left:auto}
 
 .doc .detail{min-width:0;display:flex;flex-direction:column;min-height:0}
 .dh{display:flex;align-items:center;gap:18px;padding:16px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -1243,7 +1276,7 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .phq div b{display:block;font-size:20px;font-weight:300;color:var(--ink)}
 
 @media print{
-  body{background:var(--card);padding:0}.top,.app-col,.nudge-col,.doc .list,.subnav,.dh .acts,.caption{display:none!important}.stage .doc-col{display:flex!important}
+  body{background:var(--card);padding:0}.top,.app-col,.nudge-col,.doc .list,.subnav,.dh .acts,.caption,.alert .aa,.ackline .lnk{display:none!important}.stage .doc-col{display:flex!important}
   .doc{grid-template-columns:1fr;border:0;box-shadow:none;min-height:0}.dbody{overflow:visible}
 }
 </style>
@@ -1523,7 +1556,7 @@ const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 
   wallet: { coins: { haenam: 3, ieum: 2, seuseuro: 1 }, bonus: 0, free: 3, used: 0, earned: {}, log: [] },
   carry: {}, letOpen: false, callHistOpen: false,
   group: { msgs: [], flags: [], soft: 0, redirect: 0, draft: null, cheer: null }, riskShare: true,
-  notes: {}, reminders: {}, toPatient: {} });
+  notes: {}, reminders: {}, toPatient: {}, ack: {} });
 let S = FRESH();
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(FRESH(), s); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -2409,6 +2442,7 @@ const I = {
   thumbU: sv('<path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2l-1.5 7a2 2 0 0 1-2 1H7"/>'), thumbD: sv('<path d="M17 13V4h3v9zM17 13l-4 7a2 2 0 0 1-2-2v-4H6a2 2 0 0 1-2-2l1.5-7a2 2 0 0 1 2-1H17"/>'),
   eq: sv('<path d="M6 10h12M6 14h12"/>', 'stroke-width="2.8"'), triUp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 6l7 12H5z"/></svg>', triDown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 18L5 6h14z"/></svg>',
   smile: sv('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.8"/>'), pen: sv('<path d="M4 20h4l10-10-4-4L4 16z"/><path d="M12.5 7.5l4 4"/>', 'width="14" height="14"'),
+  alert: sv('<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17h.01"/>', 'stroke-width="2.2"'),
   /* 탭바 — 검은 채움. StressWatch 그대로 */
   tToday: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><rect x="10.8" y="6" width="2.4" height="8" rx="1.2" fill="var(--on)"/><circle cx="12" cy="17" r="1.4" fill="var(--on)"/></svg>',
   tRhythm: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="9" width="7" height="12" rx="2"/><rect x="13.5" y="3" width="7" height="18" rx="2"/></svg>',
@@ -3692,7 +3726,6 @@ function summaryRowsKeyed(m) { const rows = [], add = (k, r) => rows.push({ k, r
   if (m.share.med && m.med.fx.length) { const c = {}; m.med.fx.forEach(x => c[x.f] = (c[x.f] || 0) + 1); add('med:fx', { src: '복약', w: false, tx: '불편 보고', sm: '환자가 적은 것만', a: '', b: Object.entries(c).map(([f, n]) => `${f} ${n}회`).join(' · ') }); }
   if (m.share.call) { const nw = (m.kw.issue || []).filter(x => x.isNew); if (nw.length) add('call:kw', { src: '통화', w: true, tx: `${nw.map(x => `‘${x.w}’`).join(', ')} 최근 반복 언급`, sm: '반복 횟수만 · 원문 없음', a: '', b: `${nw.reduce((a, x) => a + x.n, 0)}회` });
     if (m.mood.lo != null && (m.mood.last7 < m.mood.lo || m.mood.last7 > m.mood.hi)) add('call:mood', { src: '통화', w: true, tx: '통화 속 기분 점수', sm: `평소 ${Math.max(0, Math.round(m.mood.lo))}–${Math.min(10, Math.round(m.mood.hi))}점`, a: `${m.mood.m}`, b: m.mood.last7.toFixed(1) }); }
-  { const gf = groupFlags(m); if (gf.length) add('group:flag', { src: '모임', w: true, tx: `위험 표현 감지 ${gf.length}회`, sm: `${gf.map(f => `${md(f.t)} ${f.at}`).join(', ')} · 페치가 1:1 연결 · 원문 없음`, a: '', b: `${gf.length}회` }); }
   if (m.share.step) add('step', { src: '한 걸음', w: false, tx: '제안한 걸음 실행', sm: '최근 7일 · 했는지만', a: '', b: `${m.steps.week}/7일` });
   return rows; }
 function summaryRows(m) { const hide = m.P.id === 'sua' ? new Set(S.visitHide || []) : null;
@@ -4205,18 +4238,37 @@ function bindGroup(m, on, all) {
 /* ═════════════════════════════════════════════════════════════════════
    의사 도구 — 환자 목록 + 환자 상세
    ═════════════════════════════════════════════════════════════════════ */
-const STATUS = { changed: ['warm', '달라진 것 있음'], usual: ['ok', '평소 범위'], gated: ['', '기록 부족'], baseline: ['brand', '기준선 수집 중'] };
+/* 워크리스트 칸 — 위에서부터. TIDE(npj Digit Med 2024)처럼 기록이 충분한 환자는 심각도순으로 두고,
+   기록이 모자란 환자는 따로 모은다. 확인하지 않은 위험 신호는 모든 칸보다 위다(Tidepool+의 mark as reviewed) */
+const BUCKETS = [['risk', '위험 신호', 'risk'], ['changed', '달라짐', 'warm'], ['gated', '기록 부족', ''], ['usual', '평소', ''], ['baseline', '기준선 수집 중', '']];
+const openFlags = m => groupFlags(m).slice((S.ack[m.P.id] || { n: 0 }).n);
+const bucketOf = m => openFlags(m).length ? 'risk' : m.status;
+function listTags(m) {
+  const f = openFlags(m), t = [];
+  if (f.length) t.push(`<span class="tag risk"><i></i>모임 위험 신호 ${f.length}회 · ${md(f[f.length - 1].t)}</span>`);
+  else if (groupFlags(m).length) t.push('<span class="tag">위험 신호 확인함</span>');
+  if (m.status === 'changed') t.push(`<span class="tag warm"><i></i>달라진 항목 ${m.changed.length}개</span>`);
+  if (m.recovering) t.push('<span class="tag ok"><i></i>회복 방향</span>');
+  if (m.status === 'gated') { const g = m.sig.filter(s => s.gated === 'cover').sort((a, b) => a.cover - b.cover);
+    if (g.length) t.push(`<span class="tag"><i></i>${g[0].short} 기록 ${Math.round(g[0].cover * 100)}%${g.length > 1 ? ` 외 ${g.length - 1}개` : ''}</span>`); }
+  if (m.status === 'baseline') t.push(`<span class="tag"><i></i>기준선 ${m.weeksHave}/8주</span>`);
+  return t.join('');
+}
 function renderList() {
-  const q = S.q.trim(), items = PATIENTS.map(P => model(P.id)).filter(m => (S.filter === 'all' || m.status === S.filter) && (!q || m.P.name.includes(q) || m.P.med.includes(q)))
-    .sort((a, b) => a.P.next - b.P.next);
-  const F = [['all', '전체'], ['changed', '달라진 것'], ['usual', '평소 범위'], ['gated', '기록 부족'], ['baseline', '기준선 수집 중']];
+  const q = S.q.trim(), all = PATIENTS.map(P => model(P.id)), rank = m => BUCKETS.findIndex(b => b[0] === bucketOf(m));
+  const items = all.filter(m => (S.filter === 'all' || bucketOf(m) === S.filter) && (!q || m.P.name.includes(q) || m.P.med.includes(q)))
+    .sort((a, b) => rank(a) - rank(b) || a.P.next - b.P.next);
+  const F = [['all', '전체', all.length], ...BUCKETS.map(([k, l]) => [k, l, all.filter(m => bucketOf(m) === k).length])];
+  let prev = null;
+  const head = k => { if (S.filter !== 'all' || k === prev) return ''; prev = k; const [, l, c] = BUCKETS.find(b => b[0] === k);
+    return `<li class="lsec ${c}"><i></i>${l}<b class="num">${items.filter(x => bucketOf(x) === k).length}</b>${k === 'gated' ? '<span>따로 확인</span>' : ''}</li>`; };
   $('#plist').innerHTML = `<div class="lh"><div class="who">정신건강의학과 외래 · 김서연 선생님</div><b>담당 환자 ${PATIENTS.length}</b></div>
   <label class="search">${I.search}<input id="q" type="search" placeholder="이름, 약" value="${esc(S.q)}" aria-label="환자 검색"></label>
-  <div class="filters">${F.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${S.filter === k}">${l}</button>`).join('')}</div>
-  <ul>${items.map(m => { const [c, l] = STATUS[m.status], s = m.lead;
-    return `<li><button type="button" data-p="${m.P.id}" aria-current="${S.dpat === m.P.id}"><div><div class="n">${m.P.name}<small>${m.P.age}세 ${m.P.sex}</small></div><div class="m">${m.P.med} ${m.P.dose} · 다음 진료 ${md(m.P.next)} (D-${m.dNext})</div></div>
+  <div class="filters">${F.map(([k, l, n]) => `<button type="button" data-f="${k}" aria-pressed="${S.filter === k}">${l}<b class="num">${n}</b></button>`).join('')}</div>
+  <ul>${items.map(m => { const s = m.lead, tags = listTags(m);
+    return head(bucketOf(m)) + `<li><button type="button" data-p="${m.P.id}" aria-current="${S.dpat === m.P.id}"><div><div class="n">${m.P.name}<small>${m.P.age}세 ${m.P.sex}</small></div><div class="m">${m.P.med} ${m.P.dose} · 다음 진료 ${md(m.P.next)} (D-${m.dNext})</div></div>
       <div class="sp">${m.ready && !s.gated ? lineChart(s.series, s.lo, s.hi, { w: 84, h: 30, pad: 2, sw: 1.3, r: 1.8, floor: 0 }) : ''}</div>
-      <div class="st"><span class="tag ${c}"><i></i>${l}${m.status === 'baseline' ? ` ${m.weeksHave}/8주` : m.recovering ? ' · 회복 방향' : ''}</span>${m.status === 'changed' ? `<span class="tag">${m.changed.length}개 항목</span>` : ''}${groupFlags(m).length ? '<span class="tag warm"><i></i>모임 플래그</span>' : ''}</div></button></li>`; }).join('') || '<li class="empty">해당 환자가 없습니다</li>'}</ul>`;
+      ${tags ? `<div class="st">${tags}</div>` : ''}</button></li>`; }).join('') || '<li class="empty">해당 환자가 없습니다</li>'}</ul>`;
   $('#q').oninput = e => { S.q = e.target.value; save(); renderList(); };
   document.querySelectorAll('#plist [data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; save(); renderList(); });
   document.querySelectorAll('#plist [data-p]').forEach(b => b.onclick = () => { S.dpat = b.dataset.p; save(); renderList(); renderDetail(); $('#doc').classList.remove('showlist'); });
@@ -4236,10 +4288,25 @@ function renderDetail() {
   bindDoc(m);
 }
 const gateMsg = s => s.gated === 'off' ? '환자가 이 항목의 수집을 껐습니다' : s.gated === 'baseline' ? '기준선(8주)을 채우는 중입니다. 원값만 표시합니다' : `최근 ${Math.round(s.cover * 100)}%만 기록되어 기준 70%에 못 미칩니다. 수치를 내지 않습니다`;
+/* 위험 신호 — 확인하기 전에는 요약 맨 위에 고정, 확인하면 기록 한 줄로 접는다. 새 플래그가 오면 다시 연다.
+   원문은 없다: 날짜, 수준, 페치가 한 일만 */
+function riskAlert(m, where) {
+  const all = groupFlags(m), open = openFlags(m), ack = S.ack[m.P.id], inSum = where === 'sum';
+  if (!all.length) return '';
+  const link = inSum ? '<button type="button" class="lnk" data-go-group>모임 탭에서 보기</button>' : '';
+  const list = fl => `<ul>${fl.map(f => `<li><span class="num">${md(f.t)} (${dow(f.t)}) ${f.at}</span><i title="페치가 한 일"></i>${esc(f.action)}</li>`).join('')}</ul>`;
+  const done = ack ? `<b class="num">${md(ack.t)} ${ack.at}</b> 확인함 · 김서연` : '';
+  if (!open.length) return inSum ? `<div class="ackline">${I.check}<span>모임 위험 신호 ${all.length}회 · ${done}</span>${link}</div>`
+    : `<section class="alert done" aria-label="확인한 위험 신호"><span class="ai">${I.check}</span><div class="ab"><b>모임 위험 신호 ${all.length}회</b><p style="margin-top:2px">${done}</p>${list(all)}</div></section>`;
+  return `<section class="alert risk" aria-label="위험 신호"><span class="ai">${I.alert}</span>
+    <div class="ab"><b>모임 위험 신호 ${open.length}회${ack ? ' · 확인 뒤 새로 들어옴' : ''} · 환자 동의로 전달</b>${list(open)}
+      <p>메시지는 방에 올라가지 않았고 원문은 저장하지 않습니다. 다음 진료 전에 연락이 필요한지 판단해 주세요.</p></div>
+    <div class="aa"><button type="button" class="dbtn pri" data-ack>${I.check}확인함</button>${link}</div></section>`;
+}
 function dSum(m) {
   const rows = summaryRows(m), inR = m.share.life ? m.sig.filter(s => !s.gated && !s.out).map(s => s.name) : [], off = m.sig.filter(s => s.gated);
   const rem = S.reminders[m.P.id] || [], note = S.notes[m.P.id] || '', tp = S.toPatient[m.P.id] || '';
-  return `<div class="blk"><div class="blk-h"><div><h2>진료 전 30초 요약</h2><p>${md(m.P.last)} 진료 이후, 환자 본인의 평소 범위와 달라진 것만</p></div>
+  return `<div class="blk">${riskAlert(m, 'sum')}<div class="blk-h"><div><h2>진료 전 30초 요약</h2><p>${md(m.P.last)} 진료 이후, 환자 본인의 평소 범위와 달라진 것만</p></div>
     ${!m.ready ? `<span class="tag brand"><i></i>기준선 ${m.weeksHave}/8주 — 아직 비교하지 않습니다</span>` : m.status === 'gated' ? '<span class="tag"><i></i>기록 부족</span>' : ''}</div>
   <div class="sumgrid"><div>
     ${!m.share.life ? '<p class="fine" style="background:var(--paper);padding:10px 12px;border-radius:9px;margin-bottom:8px">환자가 이번 요약에 생활 데이터를 포함하지 않았습니다.</p>' : ''}
@@ -4307,7 +4374,7 @@ function dGroup(m) {
   const g = groupOf(m.P), flags = groupFlags(m), max = Math.max(1, ...g.sdt);
   const bar = (k, n) => `<div style="display:grid;grid-template-columns:120px minmax(0,1fr) 30px;gap:10px;align-items:center;padding:6px 0"><span style="display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600">${coin(k, 18)}${COIN[k][0]} · ${COIN[k][1]}</span><span style="height:12px;border-radius:6px;background:var(--line2);overflow:hidden"><i style="display:block;height:100%;width:${Math.max(3, n / max * 100)}%;background:var(${COIN[k][2]});border-radius:6px"></i></span><b class="num" style="text-align:right">${n}</b></div>`;
   return `<div class="blk"><div class="blk-h"><div><h2>모임 · 그룹 채팅</h2><p>참여 기록과 모임지기 조치만 보입니다. 대화 원문과 다른 참여자 정보는 보이지 않습니다</p></div><span class="tag brand"><i></i>원문 비공개</span></div>
-  ${flags.length ? `<div class="box" style="border:2px solid var(--attn);background:var(--attn-tint)"><b class="h">위험 표현 감지 ${flags.length}회 · 환자 동의로 전달</b><ul>${flags.map(f => `<li>${md(f.t)} ${dow(f.t)} ${f.at} · ${esc(f.action)}</li>`).join('')}</ul><p class="fine" style="margin-top:8px">메시지는 방에 올라가지 않았고, 페치가 1:1로 109·1577-0199를 안내했습니다. 표현 원문은 저장하지 않습니다. 다음 진료 전 연락이 필요한지 판단해 주세요.</p></div>` : m.P.id === 'sua' && !S.riskShare ? '<p class="fine" style="background:var(--paper);padding:10px 12px;border-radius:9px">환자가 모임 위험 신호 공유를 껐습니다.</p>' : ''}
+  ${flags.length ? riskAlert(m, 'group') : m.P.id === 'sua' && !S.riskShare ? '<p class="fine" style="background:var(--paper);padding:10px 12px;border-radius:9px">환자가 모임 위험 신호 공유를 껐습니다.</p>' : ''}
   <div class="kpi"><div><small>방</small><b>${esc(g.room)}</b></div><div class="grow"><small>최근 14일 참여</small><b><span class="big num">${g.days}</span>일</b></div><div><small>다듬어 보낸 말</small><span class="big num">${g.soft}</span></div><div><small>페치 사용</small><span class="big num">${g.used}</span></div></div>
   <div><b style="font-size:15px">이번 주 매일 활동</b><p class="fine" style="margin:2px 0 6px">자기결정성 이론의 세 욕구에 맞춘 활동과 평소 기록으로 쌓인 횟수</p>${['haenam', 'ieum', 'seuseuro'].map((k, i) => bar(k, g.sdt[i])).join('')}</div>
   <p class="fine">활동 참여가 줄면 행동 활성 저하의 보조 신호일 수 있지만 판정에는 쓰지 않습니다. 모임지기는 규칙 기반 AI로, 자기비난 표현은 보내기 전 다듬기를 제안하고 무거운 대화가 이어지면 흐름을 바꿉니다.</p></div>`;
@@ -4325,6 +4392,8 @@ function bindDoc(m) {
   const ri = $('#rm-in'); if (ri) ri.onkeydown = e => { if (e.key === 'Enter') add.click(); };
   document.querySelectorAll('#pdetail [data-rm]').forEach(c => c.onchange = () => { S.reminders[id][+c.dataset.rm].done = c.checked; save(); renderDetail(); });
   document.querySelectorAll('#pdetail [data-r]').forEach(b => b.onclick = () => { S.range = +b.dataset.r; save(); renderDetail(); });
+  document.querySelectorAll('#pdetail [data-ack]').forEach(b => b.onclick = () => { S.ack[id] = { n: groupFlags(m).length, t: TODAY, at: hhmm(NOW_MIN) }; save(); renderList(); renderDetail(); });
+  document.querySelectorAll('#pdetail [data-go-group]').forEach(b => b.onclick = () => { S.dtab = 'group'; save(); renderDetail(); });
   document.querySelectorAll('#pdetail .cwrap').forEach(w => { const svg = w.querySelector('svg'), s = m.sig.find(x => x.id === w.dataset.sig);
     w.onmousemove = e => { const r = svg.getBoundingClientRect(), t0 = +svg.dataset.t0, t1 = +svg.dataset.t1, L = +svg.dataset.l * r.width / 560;
       const t = t0 + Math.round((clamp((e.clientX - r.left - L) / (r.width - 2 * L), 0, 1) * (t1 - t0)) / DAY) * DAY, p = s.all.find(q => q.t === t);
