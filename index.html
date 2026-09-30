@@ -1239,6 +1239,14 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .lrow .val span{font-size:12px;color:var(--ink3)}
 .lrow .off{font-size:12.5px;color:var(--ink3);background:var(--paper);border-radius:9px;padding:10px 12px}
 .scroll-x{overflow-x:auto}
+/* 범례 — 차트 아래·옆의 색 칸. 칸 크기는 쓰는 곳에서 준다 */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;flex:0 0 auto}
+.legend i.hatch{width:16px;height:8px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--line) 0 2px,var(--card) 2px 5px);box-shadow:inset 0 0 0 1px var(--line)}
+/* 수면 액토그램 */
+.acto svg{display:block;width:100%;height:auto}
+.acto .off{font-size:12.5px;color:var(--ink3);background:var(--paper);border-radius:9px;padding:10px 12px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--on);font-size:11.5px;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-130%);z-index:5;font-family:var(--mono)}
 
 /* 복약 */
@@ -4323,11 +4331,43 @@ function dSum(m) {
       <div class="add"><input type="text" id="rm-in" placeholder="예: 증량 후 오심 지속 여부"><button type="button" id="rm-add">추가</button></div></div></div>
   </div></div></div>`;
 }
+/* 수면 액토그램 — 수면의학의 표준 그림. 최근 28일, 한 줄이 하룻밤(날짜는 깬 날), 가로는 18:00 → 다음 날 18:00.
+   잠드는 시각의 평소 범위는 세로 띠로 깐다: 선 그래프의 평소 범위 띠와 같은 문법. 기록 없는 밤은 0이 아니라 빗금 */
+function sleepActogram(m) {
+  const s = m.sig.find(x => x.id === 'onset');
+  const legend = `<div class="legend"><span><i style="width:16px;height:8px;border-radius:2px;background:var(--doc)"></i>잠든 시각–깬 시각</span><span><i style="width:16px;height:8px;border-radius:2px;background:var(--attn)"></i>잠든 시각이 사흘 이상 평소 밖</span>${s.ref ? '<span><i style="width:16px;height:8px;background:var(--doc-tint)"></i>평소 잠드는 시각</span>' : ''}<span><i class="hatch"></i>기록 없음</span></div>`;
+  const head = lg => `<div class="blk-h"><div><h2>잠 · 최근 4주</h2><p>한 줄이 하룻밤이에요 · 날짜는 깬 날 기준 · 가로는 18:00부터 다음 날 18:00까지</p></div>${lg}</div>`;
+  if (!s.on) return `<div class="blk acto">${head('')}<p class="off">${gateMsg(s)}</p></div>`;
+  const days = m.days.slice(-28), N = days.length, W = 920, L = 100, Rr = 14, T = 26, RH = 10, G = 3, PH = N * (RH + G) - G, H = T + PH + 10;
+  const x = min => (L + (clamp(min, -360, 1080) + 360) / 1440 * (W - L - Rr)).toFixed(1), rowY = i => T + i * (RH + G);
+  const out = new Set(s.series.filter(p => p.out).map(p => p.t)), id = `acto-${m.P.id}`;
+  let g = `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--card)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--line)" stroke-width="2.4"/></pattern></defs>`;
+  days.forEach((d, i) => { if (d.we) g += `<rect x="${L}" y="${rowY(i) - 1.5}" width="${W - L - Rr}" height="${RH + G}" fill="var(--paper)"/>`; });
+  if (s.ref) g += `<rect x="${x(s.lo)}" y="${T - 4}" width="${(x(s.hi) - x(s.lo)).toFixed(1)}" height="${PH + 8}" fill="var(--doc-tint)"/>`;
+  for (let h = 0; h <= 24; h += 3) { const mm = h * 60 - 360;
+    g += `<line x1="${x(mm)}" x2="${x(mm)}" y1="${T - 4}" y2="${T + PH + 4}" stroke="${mm === 0 ? 'var(--ink3)' : 'var(--line)'}" stroke-width="1"/>`
+      + `<text x="${x(mm)}" y="${T - 10}" font-size="10.5" fill="var(--ink3)" text-anchor="${h === 0 ? 'start' : h === 24 ? 'end' : 'middle'}" font-family="IBM Plex Mono,monospace">${hhmm(mm)}</text>`; }
+  days.forEach((d, i) => {
+    const y = rowY(i), lastV = d.t === m.P.last, onsetV = s.onset && d.t === s.onset;
+    const lbl = `${md(d.t)} ${dow(d.t)}${lastV ? ' · 진료' : onsetV ? ' · 변화' : ''}`;
+    g += `<text x="${L - 8}" y="${y + RH - 1.5}" font-size="9.5" text-anchor="end" font-family="IBM Plex Mono,monospace" fill="${lastV ? 'var(--doc)' : onsetV ? 'var(--attn)' : d.we ? 'var(--ink2)' : 'var(--ink3)'}" font-weight="${lastV || onsetV ? 700 : 400}">${lbl}</text>`;
+    if (lastV || onsetV) g += `<line x1="${L}" x2="${W - Rr}" y1="${y - 1.5}" y2="${y - 1.5}" stroke="${lastV ? 'var(--doc)' : 'var(--attn)'}" stroke-width="1" stroke-dasharray="3 3"/>`;
+    if (d.onset == null || d.dur == null) {
+      const why = REASONS[d.gap.onset]?.short || '사유 기록 없음';
+      g += `<g><title>${md(d.t)} (${dow(d.t)}) 기록 없음 · ${why}</title><rect x="${L}" y="${y}" width="${W - L - Rr}" height="${RH}" rx="2" fill="url(#${id})"/></g>`;
+      return; }
+    const end = d.onset + d.dur * 60, o = out.has(d.t);
+    g += `<g><title>${md(d.t)} (${dow(d.t)}) ${hhmm(d.onset)}–${hhmm(end)} · ${durKo(d.dur * 60)}${o ? ' · 잠든 시각 평소 밖' : ''}</title><rect x="${x(d.onset)}" y="${y}" width="${(x(end) - x(d.onset)).toFixed(1)}" height="${RH}" rx="3" fill="${o ? 'var(--attn)' : 'var(--doc)'}"/></g>`;
+  });
+  const note = !s.ref ? '기준선(8주)을 채우는 중이라 평소 범위 띠는 그리지 않습니다.'
+    : s.gated === 'cover' ? `최근 기록이 ${Math.round(s.cover * 100)}%로 기준 70%에 못 미쳐 요약 수치는 내지 않습니다. 관측된 밤만 그렸습니다.` : '';
+  return `<div class="blk acto">${head(legend)}<div class="scroll-x"><div style="min-width:640px"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 4주 수면 액토그램">${g}</svg></div></div>${note ? `<p class="fine">${note}</p>` : ''}</div>`;
+}
 function dLife(m) {
   const R = S.range, sl = s => { const cut = TODAY - (R - 1) * DAY; return (R === 28 ? s.series : s.all.map(p => ({ ...p, out: s.series.find(q => q.t === p.t)?.out }))).filter(p => p.t >= cut); };
   const onsetAll = m.changed.map(s => s.onset).filter(Boolean), onset = onsetAll.length ? Math.min(...onsetAll) : null;
   if (!m.share.life) return `<div class="blk"><div class="blk-h"><h2>생활 데이터</h2></div><p class="fine" style="background:var(--paper);padding:12px;border-radius:9px">환자가 생활 데이터 공유를 껐습니다. 환자 앱의 「진료」에서 다시 켤 수 있습니다.</p></div>`;
-  return `<div class="blk"><div class="blk-h"><div><h2>${m.changed.length ? `평소와 달라진 생활 패턴 ${m.changed.length}개 항목` : '생활 데이터'}</h2><p>개인 기준선(${md(m.P.last - 56 * DAY)}–${md(m.P.last - DAY)}, 평일·주말 따로)과 견준 값${onset ? ` · ${md(onset)} 무렵부터 변화` : ''}</p></div>
+  return sleepActogram(m) + `<div class="blk"><div class="blk-h"><div><h2>${m.changed.length ? `평소와 달라진 생활 패턴 ${m.changed.length}개 항목` : '생활 데이터'}</h2><p>개인 기준선(${md(m.P.last - 56 * DAY)}–${md(m.P.last - DAY)}, 평일·주말 따로)과 견준 값${onset ? ` · ${md(onset)} 무렵부터 변화` : ''}</p></div>
     <div style="display:flex;gap:12px;align-items:center"><div class="legend"><span><i style="width:18px;height:10px;background:var(--doc-tint);border:1px solid var(--doc-tint2)"></i>평소 범위</span><span><i style="width:9px;height:9px;border-radius:50%;background:var(--attn)"></i>사흘 이상 벗어남</span></div>
     <div class="rng">${[28, 56, 84].map(r => `<button type="button" data-r="${r}" aria-pressed="${R === r}">${r === 28 ? '4주' : r === 56 ? '8주' : '12주'}</button>`).join('')}</div></div></div>
   <div class="scroll-x"><div style="min-width:660px">
