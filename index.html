@@ -1128,7 +1128,8 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .dbar .when{white-space:nowrap}
 .dbar .me{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);white-space:nowrap}
 @media (max-width:900px){.dbar .org,.dbar .when{display:none}}
-.av{display:grid;place-items:center;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--doc-tint);color:var(--ink);font-size:11px;font-weight:700}
+/* 이니셜 아바타 — 의사 도구 안에서만. 환자 앱 모임 카드의 .av(겹친 얼굴 묶음)와 이름이 같으니 범위를 좁힌다 */
+.doc .av{display:grid;place-items:center;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--doc-tint);color:var(--ink);font-size:11px;font-weight:700}
 .doc .list{background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 /* 좁은 화면 — 목록과 상세 중 하나만. 기본 규칙 뒤에 둬야 display가 이긴다 */
 @media (max-width:900px){.doc{grid-template-columns:1fr}.doc .list{display:none}.doc.showlist .list{display:flex}.doc.showlist .detail{display:none}}
@@ -1186,6 +1187,12 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .ackline svg{width:14px;height:14px;color:var(--ink3)}
 .ackline b{font-weight:600;color:var(--ink)}
 .ackline .lnk{margin-left:auto}
+/* 같은 방 명단 — 담당 환자 칩. 점 색은 워크리스트 칸과 같고, 지금 보는 환자는 선택 테두리 */
+.mates{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mate{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;color:var(--ink);--dot:var(--ink3)}
+.mate.risk{--dot:var(--danger)}.mate.warm{--dot:var(--attn)}
+.mate i{width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.mate[aria-current="true"]{background:var(--doc-tint);border-color:var(--doc)}
 
 .doc .detail{min-width:0;display:flex;flex-direction:column;min-height:0}
 /* 환자 배너 — EMR의 환자 정보 줄처럼: 아바타 · 이름 · 처방 · 키-값 메타 */
@@ -4105,7 +4112,8 @@ function bindP(m) {
 </script>
 <script>
 /* ═════════════════════════════════════════════════════════════════════
-   모임 — 카카오톡 오픈채팅의 우울증 방에서 얻은 영감. 비슷한 리듬의 5–6명이 한 방.
+   모임 — 카카오톡 오픈채팅의 우울증 방에서 얻은 영감. 담당의가 같고 같은 진단으로 진료받는 5–6명을 익명으로 한 방에 묶는다
+   (모자라면 같은 병원의 같은 진단으로 넓힌다). 환자끼리는 닉네임만, 담당의는 방 구성과 참여 기록만 본다.
    매일 같은 틀의 활동 셋(해냄 = 유능성 · 이음 = 관계성 · 스스로 = 자율성)을 하면 코인이 쌓이고 코인은 페치 사용권이 된다.
    AI 모임지기(페치)가 부정적 대화와 위험 수위를 조정한다 — 데모는 규칙 분류기:
      L1 자기비난 → 보내기 전에 감정은 두고 자기공격만 뺀 문장을 제안(그대로 보내도 된다)
@@ -4170,9 +4178,9 @@ function pGroup(m) {
   const active = new Set(msgs.filter(x => MLAB[x.kind]).map(x => x.who)), members = Object.keys(MEMBERS).filter(k => k !== 'fetch');
   const mod = { soft: SEED_MOD.soft + G().soft, redirect: SEED_MOD.redirect + G().redirect, hidden: SEED_MOD.hidden, oneToOne: SEED_MOD.oneToOne + G().flags.length };
   const mis = k => { const d = DAILY[k], at = w.earned['g-' + k]; return `<div class="mis"><span class="ic" style="background:var(--${k === 'haenam' ? 'haenam' : k === 'ieum' ? 'ieum' : 'seuseuro'}-tint)">${coin(k, 26)}</span><div><b>${d.t}</b><small>${d.s}</small></div>${at ? `<span class="ok"><i>${I.check}</i>${at}</span>` : `<button type="button" class="soft" data-mission="${k}">${d.btn}</button>`}</div>`; };
-  return `<div class="ph"><div><h1>모임</h1><p class="sub">비슷한 리듬의 여섯 명이 한 방에서 매일 작은 걸 나눠요.</p></div><div class="ph-r">${walletChip()}</div></div>
+  return `<div class="ph"><div><h1>모임</h1><p class="sub">같은 선생님께 같은 이유로 진료받는 여섯 명이 익명으로 모였어요. 매일 작은 걸 나눠요.</p></div><div class="ph-r">${walletChip()}</div></div>
   <div class="sec">
-    <button type="button" class="card tap gr-room" id="go-room" style="width:100%;text-align:left"><span class="av">${members.slice(0, 5).map(k => `<span>${avatar(k, 34)}</span>`).join('')}</span><div style="flex:1;min-width:0"><b>${ROOM.name}</b><small>${members.length}명 · 오늘 ${msgs.length}마디 · <span class="clim">${mascot(face, 16)}방 분위기 ${cl}</span></small></div><span class="chev">${I.chev}</span></button>
+    <button type="button" class="card tap gr-room" id="go-room" style="width:100%;text-align:left"><span class="av">${members.slice(0, 5).map(k => `<span>${avatar(k, 34)}</span>`).join('')}</span><div style="flex:1;min-width:0"><b>${ROOM.name}</b><small>같은 선생님 환자 ${members.length}명 · 익명</small><small>오늘 ${msgs.length}마디 · <span class="clim">${mascot(face, 16)}${cl}</span></small></div><span class="chev">${I.chev}</span></button>
     <div class="card"><div class="ct" style="margin-bottom:2px"><h2>오늘의 활동 셋</h2><span class="fine">매일 같은 틀 · 하나마다 코인</span></div>
       ${['haenam', 'ieum', 'seuseuro'].map(mis).join('')}
       <div class="chest ${w.earned.bonus ? 'got' : ''}">${coin('ticket', 30)}<div>${w.earned.bonus ? `<b>세 가지를 다 모았어요.</b> 페치 사용권 +1을 받았어요.` : `세 가지를 다 모으면 <b>페치 사용권 +1</b> · 지금 ${doneN}/3`}<div class="prog"><i style="width:${Math.max(6, doneN / 3 * 100)}%"></i></div></div></div></div>
@@ -4183,14 +4191,14 @@ function pGroup(m) {
       <div class="who" style="display:flex;gap:10px;align-items:center">${mascot('calm', 40)}<p class="p" style="margin:0">자기를 몰아세우는 말은 보내기 전에 한 번 같이 다듬고, 무거운 말이 이어지면 흐름을 바꿔요. 위험한 말은 방에 올리지 않고 그분께 따로 연락해요.</p></div>
       <div class="kv" style="grid-template-columns:repeat(4,1fr)"><div><small>다듬은 말</small><b class="num">${mod.soft}</b></div><div><small>흐름 바꾸기</small><b class="num">${mod.redirect}</b></div><div><small>가린 말</small><b class="num">${mod.hidden}</b></div><div><small>1:1 연결</small><b class="num">${mod.oneToOne}</b></div></div>
       <div class="act two" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button type="button" class="soft gray" id="gr-rules">방 규칙</button><button type="button" class="soft gray" id="gr-find">다른 방 찾기</button></div></div>
-    <p class="fine" style="padding:6px 4px 0">모임의 대화 원문은 선생님께 가지 않아요. 위험 신호가 있던 날만 날짜와 페치가 한 일이 전해져요${S.riskShare ? '' : ' — 지금은 꺼 두었어요'}.</p></div>`;
+    <p class="fine" style="padding:6px 4px 0">이 방은 담당 선생님이 같은 분들끼리만 묶여요. 선생님은 누가 이 방에 있는지와 참여 기록만 보고, 대화 원문은 보지 않아요. 위험 신호가 있던 날만 날짜와 페치가 한 일이 전해져요${S.riskShare ? '' : ' — 지금은 꺼 두었어요'}.</p></div>`;
 }
 function pRoom(m) {
   const all = roomMsgs(), [cl, face] = climate(), g = G(), d = new Date(TODAY);
   const draft = g.draft ? `<div class="rewrite" role="dialog" aria-label="보내기 전에"><span class="mn" style="font-size:12px;font-weight:800;color:var(--ink2)">모임지기 페치 · 보내기 전에 한 번만</span><div>이렇게 바꿔 보낼까요? 마음은 그대로 두고, 나를 탓하는 말만 뺐어요.</div><div class="q">${esc(g.draft.soft)}</div><div class="o">${esc(g.draft.text)}</div>
     <div class="a"><button type="button" class="soft" id="rw-soft">바꿔서 보내기</button><button type="button" class="soft gray" id="rw-asis">그대로 보내기</button><button type="button" class="link" id="rw-drop" style="width:auto;padding:0 4px">지우기</button></div></div>` : '';
   const quick = ['haenam', 'ieum', 'seuseuro'].map(k => `<button type="button" class="${missionDone(k) ? 'done' : ''}" data-mission="${k}">${coin(k, 18)}${MLAB[k]}</button>`).join('');
-  return `<div class="room"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><div class="nm"><b>${ROOM.name}</b><small>6명 · 모임지기 페치가 함께해요</small></div><button type="button" class="clim" id="rm-clim">${mascot(face, 18)}${cl}</button></div>
+  return `<div class="room"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><div class="nm"><b>${ROOM.name}</b><small>같은 선생님 환자 6명 · 익명 · 모임지기 페치</small></div><button type="button" class="clim" id="rm-clim">${mascot(face, 18)}${cl}</button></div>
     <div class="room-scroll" id="room-scroll"><span class="room-day">${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${dow(TODAY)}요일</span>${all.map((x, i) => msgHTML(x, i, all)).join('')}</div>
     <div class="room-in">${draft}<div class="room-quick">${quick}</div><div class="room-bar"><input id="room-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="메시지 보내기" aria-label="모임에 메시지 보내기"><button type="button" class="send" id="room-send" aria-label="보내기">${I.arrowUp}</button></div></div></div>`;
 }
@@ -4242,29 +4250,34 @@ function missionSheet(k) {
   }
 }
 function roomRules() {
-  sheet(`<h2>${ROOM.name} 규칙</h2><ul class="agenda" style="margin-top:10px">${['닉네임만 써요. 실명, 연락처, 사는 곳은 나누지 않아요.', '조언보다 응원. 「해 봐」보다 「그럴 수 있어요」.', '약 이름과 용량은 이야기하지 않아요. 약은 선생님과 정해요.', '위험한 방법이나 자해 이야기는 올라가지 않아요. 페치가 따로 연락해요.', '하루 활동은 안 해도 괜찮아요. 누구도 재촉하지 않아요.'].map((r, i) => `<li><i>${i + 1}</i><span>${r}</span></li>`).join('')}</ul><p class="fine" style="margin-top:10px">모임지기 페치는 AI예요. 판단이 틀릴 수 있어서, 가린 말은 본인에게 먼저 알리고 다시 보낼 수 있게 해요.</p>`);
+  sheet(`<h2>${ROOM.name} 규칙</h2><ul class="agenda" style="margin-top:10px">${['담당 선생님이 같고, 같은 이유로 진료받는 분들만 모인 방이에요. 선생님은 누가 있는지와 참여 기록만 알고, 대화는 보지 않아요.', '닉네임만 써요. 실명, 연락처, 사진, 진료 날짜와 시간은 나누지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요.', '조언보다 응원. 「해 봐」보다 「그럴 수 있어요」.', '약 이름과 용량은 이야기하지 않아요. 약은 선생님과 정해요.', '위험한 방법이나 자해 이야기는 올라가지 않아요. 페치가 따로 연락해요.', '하루 활동은 안 해도 괜찮아요. 누구도 재촉하지 않아요.'].map((r, i) => `<li><i>${i + 1}</i><span>${r}</span></li>`).join('')}</ul><p class="fine" style="margin-top:10px">모임지기 페치는 AI예요. 판단이 틀릴 수 있어서, 가린 말은 본인에게 먼저 알리고 다시 보낼 수 있게 해요.</p>`);
 }
 function findRoom() {
   const Q = [['언제 주로 깨어 있어요?', ['아침형', '낮', '밤이 편해요']], ['어떤 방이 편해요?', ['조용히 보기만', '가끔 말하기', '수다도 좋아요']], ['요즘 되찾고 싶은 것', ['잠', '움직임', '사람']]];
   const pick = [];
   const step = () => { const i = pick.length;
-    if (i === Q.length) { sheet(`<div style="text-align:center">${mascot('cheer', 72)}<h2 style="margin-top:8px">비슷한 다섯 명을 찾았어요</h2><p class="p">${pick.join(' · ')} · 모두 익명 닉네임이에요. <span class="demo">시연</span></p><button type="button" class="btn" id="fr-ok" style="margin-top:14px">지금 방에 있을게요</button></div>`, bg => { $('#fr-ok', bg).onclick = () => bg.remove(); }); return; }
+    if (i === Q.length) { sheet(`<div style="text-align:center">${mascot('cheer', 72)}<h2 style="margin-top:8px">같은 선생님 환자 중 비슷한 다섯 명을 찾았어요</h2><p class="p">${pick.join(' · ')} · 모두 익명 닉네임이에요. <span class="demo">시연</span></p><button type="button" class="btn" id="fr-ok" style="margin-top:14px">지금 방에 있을게요</button></div>`, bg => { $('#fr-ok', bg).onclick = () => bg.remove(); }); return; }
     sheet(`<p class="fine">${i + 1} / ${Q.length}</p><h2>${Q[i][0]}</h2><div class="pick">${Q[i][1].map(o => `<button type="button" data-o="${o}">${o}</button>`).join('')}</div>`, bg => bg.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { bg.remove(); pick.push(b.dataset.o); step(); })); };
-  step();
+  /* 묶는 순서 — 같은 담당의 · 같은 진단이 먼저, 다섯 명이 안 되면 같은 병원의 같은 진단. 질문 셋은 그 안에서 고른다 */
+  sheet(`<h2>방은 이렇게 찾아요</h2><ul class="agenda" style="margin-top:10px">${['담당 선생님이 같고, 같은 이유로 진료받는 분', '다섯 명이 안 되면 같은 병원에서 같은 이유로 진료받는 분까지', '그 안에서 깨어 있는 시간과 이야기 방식이 비슷한 분'].map((r, i) => `<li><i>${i + 1}</i><span>${r}</span></li>`).join('')}</ul><p class="fine" style="margin-top:10px">어느 쪽이든 서로는 닉네임만 알아요. 질문 세 개로 비슷한 분을 골라요.</p><button type="button" class="btn" id="fr-go" style="margin-top:12px">시작하기</button>`,
+    bg => { $('#fr-go', bg).onclick = () => { bg.remove(); step(); }; });
 }
 function modSheet() {
   const [cl, face] = climate(), g = G();
   sheet(`<div class="lead" style="display:flex;gap:10px;align-items:center">${mascot(face, 48)}<div><h2>방 분위기 · ${cl}</h2><p class="p">최근 여섯 마디 중 무거운 말이 몇 개인지 봐요. 흐름이 가라앉으면 모임지기가 바꿔요.</p></div></div>
     <div class="prev" style="margin-top:12px">${[...ROOM_SEED, ...g.msgs].filter(x => x.who === 'fetch' && x.kind !== 'mission').map(x => `<div class="r"><b>${x.kind === 'redirect' ? '흐름 바꾸기' : '응원 부탁'}</b><span>${x.at}</span></div>`).join('')}<div class="r"><b>가린 말 · 1:1 연결</b><span>15:02</span></div>${g.flags.map(f => `<div class="r"><b>내 말 · 1:1 연결</b><span>${f.at}</span></div>`).join('')}${g.soft ? `<div class="r"><b>다듬어 보낸 말</b><span>${g.soft}번</span></div>` : ''}</div>`);
 }
-/* 의사 대시보드용 모임 기록 — 수아는 실시간, 나머지 다섯 명은 생성한 예시 */
+/* 의사 대시보드용 모임 기록 — 수아는 실시간, 나머지 다섯 명은 생성한 예시.
+   담당의(김서연)와 진단(우울증)이 같은 여섯 명이라 모두 한 방(새벽 산책방)이다.
+   오늘 15:02 방에서 가려진 말(ROOM_SEED)이 오세훈 님의 위험 신호다 — 환자 앱과 의사 화면이 같은 사건을 본다 */
 const GROUP_DEMO = {
   jh: { room: '새벽 산책방', days: 11, sdt: [5, 4, 3], soft: 0, used: 14, flags: [] },
-  mj: { room: '밤 열두 시 방', days: 6, sdt: [2, 3, 1], soft: 2, used: 9, flags: [] },
-  wj: { room: '출근 전 오 분', days: 3, sdt: [1, 0, 1], soft: 0, used: 2, flags: [] },
+  mj: { room: '새벽 산책방', days: 6, sdt: [2, 3, 1], soft: 2, used: 9, flags: [] },
+  wj: { room: '새벽 산책방', days: 3, sdt: [1, 0, 1], soft: 0, used: 2, flags: [] },
   jw: { room: '새벽 산책방', days: 12, sdt: [6, 5, 4], soft: 1, used: 17, flags: [] },
-  sh: { room: '밤 열두 시 방', days: 5, sdt: [1, 2, 0], soft: 3, used: 6, flags: [{ t: U(9, 12), at: '01:40', level: 3, action: '방에 올리지 않음 · 페치 1:1 연결 · 109 안내', shared: true }] }
+  sh: { room: '새벽 산책방', days: 5, sdt: [1, 2, 0], soft: 3, used: 6, flags: [{ t: TODAY, at: '15:02', level: 3, action: '방에 올리지 않음 · 페치 1:1 연결 · 109 안내', shared: true }] }
 };
+const ROOM_DX = '우울증';
 function groupOf(P) {
   if (P.id !== 'sua') return GROUP_DEMO[P.id];
   const w = W(), g = G(), today = k => Object.keys(w.earned).filter(src => EARN[src] && EARN[src][0] === k).length;
@@ -4478,13 +4491,19 @@ function dCall(m) {
     <div class="legend" style="margin-top:6px"><span><i style="width:10px;height:10px;border-radius:3px;background:var(--doc)"></i>음성 ${cnt('voice')}</span><span><i style="width:10px;height:10px;border-radius:3px;border:2px solid var(--doc)"></i>채팅 ${cnt('chat')}</span><span><i style="width:10px;height:10px;border-radius:3px;background:var(--line)"></i>미참여 ${cnt('none')}</span></div></div></div>
   <p class="fine">개별 발화와 녹음은 의사에게 공유되지 않습니다. 반복해서 언급된 단어와 횟수, 환자가 직접 답한 점수만 표시합니다.</p></div>`;
 }
-/* 모임 — 참여와 모임지기 조치만. 대화 원문과 다른 참여자는 보이지 않는다 */
+/* 모임 — 참여와 모임지기 조치, 그리고 같은 방의 담당 환자. 대화 원문은 보이지 않는다.
+   방은 담당의 · 진단이 같은 환자끼리 묶으니, 같은 방 명단은 이 선생님의 환자다(환자끼리는 닉네임만) */
 function dGroup(m) {
   const g = groupOf(m.P), flags = groupFlags(m), max = Math.max(1, ...g.sdt);
+  const mates = PATIENTS.filter(P => (groupOf(P) || {}).room === g.room).map(P => model(P.id));
+  const roster = `<div class="box"><b class="h">같은 방 · 선생님 담당 환자 ${mates.length}명</b>
+    <p class="fine" style="margin-top:4px">담당의와 진단(${ROOM_DX})이 같은 분끼리 먼저 묶고, 다섯 명이 안 되면 같은 병원의 같은 진단으로 넓힙니다. 환자끼리는 닉네임만 보이고, 이 명단은 선생님만 봅니다.</p>
+    <div class="mates">${mates.map(x => { const b = bucketOf(x); return `<button type="button" class="mate ${b === 'risk' ? 'risk' : b === 'changed' ? 'warm' : ''}" data-mate="${x.P.id}" aria-current="${x.P.id === m.P.id}"><i></i>${x.P.name}</button>`; }).join('')}</div></div>`;
   const bar = (k, n) => `<div style="display:grid;grid-template-columns:120px minmax(0,1fr) 30px;gap:10px;align-items:center;padding:6px 0"><span style="display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600">${coin(k, 18)}${COIN[k][0]} · ${COIN[k][1]}</span><span style="height:12px;border-radius:6px;background:var(--line2);overflow:hidden"><i style="display:block;height:100%;width:${Math.max(3, n / max * 100)}%;background:var(${COIN[k][2]});border-radius:6px"></i></span><b class="num" style="text-align:right">${n}</b></div>`;
-  return `<div class="blk"><div class="blk-h"><div><h2>모임 · 그룹 채팅</h2><p>참여 기록과 모임지기 조치만 보입니다. 대화 원문과 다른 참여자 정보는 보이지 않습니다</p></div><span class="tag brand"><i></i>원문 비공개</span></div>
+  return `<div class="blk"><div class="blk-h"><div><h2>모임 · 그룹 채팅</h2><p>참여 기록과 모임지기 조치만 보입니다. 대화 원문은 보이지 않습니다</p></div><span class="tag brand"><i></i>원문 비공개</span></div>
   ${flags.length ? riskAlert(m, 'group') : m.P.id === 'sua' && !S.riskShare ? '<p class="fine" style="background:var(--paper);padding:10px 12px;border-radius:9px">환자가 모임 위험 신호 공유를 껐습니다.</p>' : ''}
   <div class="kpi"><div><small>방</small><b>${esc(g.room)}</b></div><div class="grow"><small>최근 14일 참여</small><b><span class="big num">${g.days}</span>일</b></div><div><small>다듬어 보낸 말</small><span class="big num">${g.soft}</span></div><div><small>페치 사용</small><span class="big num">${g.used}</span></div></div>
+  ${roster}
   <div><b style="font-size:15px">이번 주 매일 활동</b><p class="fine" style="margin:2px 0 6px">자기결정성 이론의 세 욕구에 맞춘 활동과 평소 기록으로 쌓인 횟수</p>${['haenam', 'ieum', 'seuseuro'].map((k, i) => bar(k, g.sdt[i])).join('')}</div>
   <p class="fine">활동 참여가 줄면 행동 활성 저하의 보조 신호일 수 있지만 판정에는 쓰지 않습니다. 모임지기는 규칙 기반 AI로, 자기비난 표현은 보내기 전 다듬기를 제안하고 무거운 대화가 이어지면 흐름을 바꿉니다.</p></div>`;
 }
@@ -4503,6 +4522,7 @@ function bindDoc(m) {
   document.querySelectorAll('#pdetail [data-r]').forEach(b => b.onclick = () => { S.range = +b.dataset.r; save(); renderDetail(); });
   document.querySelectorAll('#pdetail [data-ack]').forEach(b => b.onclick = () => { S.ack[id] = { n: groupFlags(m).length, t: TODAY, at: hhmm(NOW_MIN) }; save(); renderList(); renderDetail(); });
   document.querySelectorAll('#pdetail [data-go-group]').forEach(b => b.onclick = () => { S.dtab = 'group'; save(); renderDetail(); });
+  document.querySelectorAll('#pdetail [data-mate]').forEach(b => b.onclick = () => { S.dpat = b.dataset.mate; save(); renderList(); renderDetail(); });
   document.querySelectorAll('#pdetail .cwrap').forEach(w => { const svg = w.querySelector('svg'), s = m.sig.find(x => x.id === w.dataset.sig);
     w.onmousemove = e => { const r = svg.getBoundingClientRect(), t0 = +svg.dataset.t0, t1 = +svg.dataset.t1, L = +svg.dataset.l * r.width / 560;
       const t = t0 + Math.round((clamp((e.clientX - r.left - L) / (r.width - 2 * L), 0, 1) * (t1 - t0)) / DAY) * DAY, p = s.all.find(q => q.t === t);
