@@ -1215,7 +1215,18 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .sumgrid{display:grid;grid-template-columns:1fr 320px;gap:20px}
 @media (max-width:1240px){.sumgrid{grid-template-columns:1fr}}
 /* 요약 행 — 환자 앱과 같은 아이콘을 타일에. 글자는 Eel, 주의는 값의 색(Fox)으로만 */
-.srow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}
+.srow{display:grid;grid-template-columns:32px minmax(0,1fr) auto 57px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}
+/* 최근 4주 칸 — 한 칸이 한 주. 맞으면 행 아이콘과 같은 색, 아니면 옅은 칸, 기록이 모자라면 점선(복약 칸의 '기록 없음'과 같다) */
+.wk{display:inline-flex;gap:3px;justify-content:flex-end;vertical-align:-1px}
+.wk i{width:12px;height:12px;border-radius:3px;background:var(--line)}
+.wk i.y{background:var(--doc)}.wk.w i.y{background:var(--attn)}
+.wk i.na{background:var(--card);border:1px dashed var(--ink3)}
+.wk i.pre{opacity:.4}
+.wk-leg{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.wk-leg>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.wk-leg>span.t{white-space:normal}
+.wk-leg .wk{gap:2px}
+.wk-leg .wk i{width:10px;height:10px}
 .srow:last-child{border-bottom:0}
 .srow .ico{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--doc-tint);color:var(--ink)}
 .srow .ico.w{background:var(--attn-tint)}
@@ -1225,6 +1236,14 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .srow .fig{font-size:15px;font-weight:700;text-align:right;white-space:nowrap;line-height:1.35}
 .srow .fig em{font-style:normal;color:var(--ink3);font-weight:400;margin:0 5px}
 .srow .fig b{color:var(--attn)}
+/* 좁은 화면 — 숫자와 4주 칸을 둘째 줄로 내려 글자 칸을 지킨다. 기본 규칙 뒤에 둬야 이긴다 */
+@media (max-width:640px){
+  .srow{grid-template-columns:32px minmax(0,1fr) auto;row-gap:4px;align-items:start}
+  .srow .ico{grid-row:1/3}
+  .srow .tx{grid-column:2/4}
+  .srow .fig{grid-column:2;grid-row:2;white-space:normal}
+  .srow .wk{grid-column:3;grid-row:2;align-self:center}
+}
 .inr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink3);margin-top:12px}
 .inr i{font-style:normal;background:var(--line2);color:var(--ink2);padding:4px 9px;border-radius:999px}
 .aside{display:flex;flex-direction:column;gap:12px}
@@ -4337,6 +4356,29 @@ function riskAlert(m, where) {
 }
 /* 요약 행 아이콘 — 환자 앱의 신호 아이콘(SIG_ICO)과 같은 것 */
 const rowIco = k => k.startsWith('life:') ? I[SIG_ICO[k.slice(5)][0]] : k.startsWith('med') ? I.pill : k.startsWith('call') ? I.call : I.foot;
+/* 요약 행의 최근 4주 — 한 칸이 한 주(왼쪽이 오래된 주). Mirah의 회차별 칸처럼, 그 주에도 이 줄의 말이 맞았는지를 칠한다.
+   맞으면 행 아이콘과 같은 색(주의 Fox · 참고 Humpback), 아니면 옅은 칸, 판단할 기록이 모자라면 점선. 지난 진료 전의 주는 흐리게 */
+function weekCells(m, r) {
+  const k = r.k, s = k.startsWith('life:') ? m.sig.find(x => x.id === k.slice(5)) : null;
+  if (k.startsWith('life:') && !(s && s.ref)) return '<span></span>';
+  const nw = (m.kw.issue || []).filter(x => x.isNew).map(x => x.w), cells = [];
+  for (let w = 3; w >= 0; w--) {
+    const t1 = TODAY - w * 7 * DAY, t0 = t1 - 6 * DAY, wk = m.days.filter(d => d.t >= t0 && d.t <= t1);
+    const rec = wk.filter(d => d.med != null), calls = wk.filter(d => d.mode && d.mode !== 'none');
+    let st = 'na', tip = '판단할 기록이 모자라요';
+    if (s) { const vs = wk.filter(d => d[s.id] != null);
+      if (vs.length >= 3) { const z = mean(vs.map(d => { const b = d.we ? s.ref.we : s.ref.wd; return (d[s.id] - b.m) / (b.s || 1); }));
+        const yes = Math.sign(z) === Math.sign(s.z7) && Math.abs(z) > BAND; st = yes ? 'y' : 'n'; tip = `평균 ${s.fmt(mean(vs.map(d => d[s.id])))} · ${yes ? '평소 밖' : '평소 범위'}`; } }
+    else if (k === 'med:miss') { if (rec.length >= 3) { const n = rec.filter(d => d.med === false).length; st = n >= 2 ? 'y' : 'n'; tip = `${rec.length}일 중 ${n}일 거름`; } }
+    else if (k === 'med:fx') { if (rec.length >= 3) { const n = wk.reduce((a, d) => a + d.fx.length, 0); st = n ? 'y' : 'n'; tip = n ? `불편 보고 ${n}건` : '보고 없음'; } }
+    else if (k === 'call:kw') { if (calls.length >= 2) { const n = wk.reduce((a, d) => a + (d.kw ? d.kw.filter(x => nw.includes(x)).length : 0), 0); st = n >= 2 ? 'y' : 'n'; tip = `${nw.map(x => `‘${x}’`).join(', ')} ${n}회`; } }
+    else if (k === 'call:mood') { const a = wk.filter(d => d.mood != null); if (a.length >= 2) { const v = mean(a.map(d => d.mood)), yes = v < m.mood.lo || v > m.mood.hi; st = yes ? 'y' : 'n'; tip = `평균 ${v.toFixed(1)}점 · ${yes ? '평소 밖' : '평소 범위'}`; } }
+    else if (k === 'step') { const a = wk.filter(d => d.step); if (a.length >= 3) { const n = a.filter(d => d.step === 'done').length; st = n >= 3 ? 'y' : 'n'; tip = `${a.length}일 중 ${n}일 실행`; } }
+    const pre = t1 < m.P.last;
+    cells.push(`<i class="${st}${pre ? ' pre' : ''}" title="${md(t0)}–${md(t1)} · ${esc(tip)}${pre ? ' · 지난 진료 전' : ''}"></i>`);
+  }
+  return `<span class="wk ${r.w ? 'w' : ''}" role="img" aria-label="최근 4주">${cells.join('')}</span>`;
+}
 function dSum(m) {
   const rows = summaryRows(m), inR = m.share.life ? m.sig.filter(s => !s.gated && !s.out).map(s => s.name) : [], off = m.sig.filter(s => s.gated);
   const rem = S.reminders[m.P.id] || [], note = S.notes[m.P.id] || '', tp = S.toPatient[m.P.id] || '';
@@ -4344,7 +4386,8 @@ function dSum(m) {
     ${!m.ready ? `<span class="tag brand"><i></i>기준선 ${m.weeksHave}/8주 — 아직 비교하지 않습니다</span>` : m.status === 'gated' ? '<span class="tag"><i></i>기록 부족</span>' : ''}</div>
   <div class="sumgrid"><div>
     ${!m.share.life ? '<p class="fine" style="background:var(--paper);padding:10px 12px;border-radius:9px;margin-bottom:8px">환자가 이번 요약에 생활 데이터를 포함하지 않았습니다.</p>' : ''}
-    ${rows.length ? rows.map(r => `<div class="srow"><span class="ico ${r.w ? 'w' : ''}" aria-hidden="true">${rowIco(r.k)}</span><div class="tx">${r.tx}<small>${r.src} · ${r.sm}</small></div><div class="fig num">${r.a ? `${r.a}<em>→</em>` : ''}<b style="${r.w ? '' : 'color:inherit'}">${r.b}</b></div></div>`).join('') : '<div class="empty">표시할 항목이 없습니다</div>'}
+    ${rows.length ? rows.map(r => `<div class="srow"><span class="ico ${r.w ? 'w' : ''}" aria-hidden="true">${rowIco(r.k)}</span><div class="tx">${r.tx}<small>${r.src} · ${r.sm}</small></div><div class="fig num">${r.a ? `${r.a}<em>→</em>` : ''}<b style="${r.w ? '' : 'color:inherit'}">${r.b}</b></div>${weekCells(m, r)}</div>`).join('') : '<div class="empty">표시할 항목이 없습니다</div>'}
+    ${rows.length ? '<p class="fine wk-leg"><span class="t">오른쪽 네 칸은 최근 4주, 왼쪽이 오래된 주예요</span><span><span class="wk w"><i class="y"></i></span><span class="wk"><i class="y"></i></span>그 주에도 해당 · 주황은 주의, 파랑은 참고</span><span><span class="wk"><i class="n"></i></span>해당 없음</span><span><span class="wk"><i class="na"></i></span>기록 부족</span><span><span class="wk w"><i class="y pre"></i></span>지난 진료 전</span></p>' : ''}
     ${inR.length ? `<div class="inr">평소 범위 안 ${inR.map(n => `<i>${n}</i>`).join('')}</div>` : ''}
     ${off.length ? `<div class="inr">표시하지 않음 ${off.map(s => `<i>${s.name} — ${s.gated === 'off' ? '환자가 끔' : s.gated === 'baseline' ? '기준선 수집 중' : '기록 부족'}</i>`).join('')}</div>` : ''}
     ${m.P.id === 'sua' && S.agenda.length ? `<div class="box" style="margin-top:16px"><b class="h">환자가 준비한 질문 ${S.agenda.length}</b><ul class="qs">${S.agenda.map((a, i) => `<li><i>${i + 1}</i>${esc(a)}</li>`).join('')}</ul></div>` : ''}
