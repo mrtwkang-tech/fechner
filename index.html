@@ -13,19 +13,34 @@
   --sans:"Inter","Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --display:"Fraunces","Noto Serif KR",ui-serif,Georgia,serif;
-  /* Role tokens. Step 1: every hue removed, hierarchy carried by value alone.
-     Step 2 fills the same roles with the Duolingo brand colours. */
-  --paper:#F5F5F5; --card:#FFFFFF; --line:#E5E5E5; --line2:#F5F5F5; --track:#EBEBEB;
-  --ink:#262626; --ink2:#6B6B6B; --ink3:#A3A3A3; --on:#FFFFFF;
-  --primary:#595959; --primary-lip:#3D3D3D; --primary-tint:#EDEDED; --primary-ink:#262626; --hi:#8C8C8C;
-  --link:#6E6E6E; --link-tint:#EDEDED; --link-ink:#262626;
-  --haenam:#BFBFBF; --haenam-tint:#F2F2F2; --ieum:#8F8F8F; --ieum-tint:#EFEFEF; --seuseuro:#767676; --seuseuro-tint:#EDEDED;
-  --fetch:#B0B0B0; --fetch-tint:#F0F0F0; --streak:#9A9A9A; --streak-tint:#F0F0F0;
-  --better:#595959; --better-tint:#EDEDED; --usual:#B5B5B5; --worse:#262626; --worse-tint:#E5E5E5;
-  --danger:#595959; --danger-tint:#EDEDED;
-  --doc:#3D3D3D; --doc-tint:#EDEDED; --doc-tint2:#D6D6D6; --attn:#595959; --attn-tint:#EFEFEF;
-  --sh-bg:#F2F2F2; --sh-ink:#1F1F1F; --sh-sub:#6B6B6B; --sh-line:#DCDCDC; --sh-card:#FFFFFF;
-  --bezel:#0D0D0D;
+  /* Palette = Duolingo brand colours, used as-is (design.duolingo.com/identity/color).
+       core       Feather Green #58CC02 · Mask Green #89E219 · Eel #4B4B4B · Snow #FFFFFF
+       secondary  Macaw #1CB0F6 · Cardinal #FF4B4B · Bee #FFC800 · Fox #FF9600 · Beetle #CE82FF · Humpback #2B70C9
+       neutrals   Wolf #777777 · Hare #AFAFAF · Swan #E5E5E5 · Polar #F7F7F7
+       button lip Tree Frog #58A700 (Duolingo web primary button)
+     No new hues: a tint is the same colour at 15% (30% for one chart band) over Snow. */
+  --snow:#FFFFFF; --polar:#F7F7F7; --swan:#E5E5E5; --hare:#AFAFAF; --wolf:#777777; --eel:#4B4B4B;
+  --feather:#58CC02; --tree-frog:#58A700; --mask:#89E219;
+  --macaw:#1CB0F6; --cardinal:#FF4B4B; --bee:#FFC800; --fox:#FF9600; --beetle:#CE82FF; --humpback:#2B70C9;
+  --feather-15:#E6F7D9; --macaw-15:#DDF3FE; --bee-15:#FFF7D9; --cardinal-15:#FFE4E4; --fox-15:#FFEFD9;
+  --beetle-15:#F8ECFF; --humpback-15:#DFEAF7; --humpback-30:#BFD4EF;
+  /* Roles. Text on a tint is always Eel; the hue sits in the dot or icon next to it. */
+  --paper:var(--polar); --card:var(--snow); --line:var(--swan); --line2:var(--polar); --track:var(--swan);
+  --ink:var(--eel); --ink2:var(--wolf); --ink3:var(--hare); --on:var(--snow);
+  --primary:var(--feather); --primary-lip:var(--tree-frog); --primary-tint:var(--feather-15); --primary-ink:var(--eel); --hi:var(--mask);
+  --link:var(--macaw); --link-tint:var(--macaw-15); --link-ink:var(--eel);
+  /* 해냄 = competence (XP gold) · 이음 = relatedness (hearts) · 스스로 = autonomy · 페치 = the AI (Super purple) */
+  --haenam:var(--bee); --haenam-tint:var(--bee-15); --ieum:var(--cardinal); --ieum-tint:var(--cardinal-15);
+  --seuseuro:var(--macaw); --seuseuro-tint:var(--macaw-15); --fetch:var(--beetle); --fetch-tint:var(--beetle-15);
+  --streak:var(--fox); --streak-tint:var(--fox-15);
+  /* deviation: better = Feather, usual = Hare, worse = Eel (a cloudy gray, never red) */
+  --better:var(--feather); --better-tint:var(--feather-15); --usual:var(--hare); --worse:var(--eel); --worse-tint:var(--swan);
+  --danger:var(--cardinal); --danger-tint:var(--cardinal-15);
+  --doc:var(--humpback); --doc-tint:var(--humpback-15); --doc-tint2:var(--humpback-30); --attn:var(--fox); --attn-tint:var(--fox-15);
+  --sh-bg:var(--polar); --sh-ink:var(--eel); --sh-sub:var(--wolf); --sh-line:var(--swan); --sh-card:var(--snow);
+  /* iOS system chrome and the device itself: Apple's colours, not the app palette */
+  --ios-green:#34C759; --ios-red:#FF3B30; --ios-kbd:#D1D4DA; --ios-key:#FFFFFF; --ios-fn:#ABB0BA; --ios-ink:#000000;
+  --device-rim:#D5D7DB; --bezel:#000000;
   --spring:cubic-bezier(.2,1.2,.3,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -142,8 +157,8 @@ svg{display:block}
 .cmp .b.z{background:var(--track);color:var(--ink)}
 .cmp .k{font-size:13px;color:var(--ink2);line-height:1.3}
 .cmp .k small{display:block;font-size:13px;color:var(--ink3)}
-.chip.worse{background:var(--worse-tint);color:var(--worse);border-color:transparent}
-.chip.better{background:var(--better-tint);color:var(--better);border-color:transparent}
+.chip.worse{background:var(--worse-tint);color:var(--ink);border-color:var(--line)}
+.chip.better{background:var(--better-tint);color:var(--ink);border-color:var(--hi)}
 .chip.lock{background:transparent;color:var(--ink3);border:1.5px dashed var(--line)}
 .plus{width:28px;height:28px;border-radius:50%;background:var(--link);color:var(--on);display:grid;place-items:center;flex:0 0 auto;transition:transform .1s}
 .plus:active{transform:scale(.9)}
@@ -166,36 +181,41 @@ svg{display:block}
 .row .s{font-size:13px;color:var(--ink3);margin-top:2px}
 .card.row{padding:14px 16px;border-bottom:0}
 .chev{color:var(--ink3);flex:0 0 auto}
-/* 버튼 — 납작한 민트 알약 */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:999px;background:var(--primary);color:var(--on);font-weight:600;font-size:14.5px;transition:transform .08s,background .1s}
-.btn:active{transform:scale(.97);background:var(--primary-lip)}
+/* 버튼 — 듀오링고식: 초록(Feather) 바탕에 Tree Frog 턱. 누르면 턱 높이만큼 내려앉는다 */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;margin-bottom:4px;border-radius:16px;background:var(--primary);color:var(--on);font-weight:700;font-size:15px;letter-spacing:.01em;box-shadow:0 4px 0 var(--primary-lip);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--primary-lip)}
 .btn.pop{animation:pop .28s var(--spring)}
 @keyframes pop{40%{transform:scale(1.03)}}
-.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.btn.ghost:active{background:var(--paper)}
+/* 보조 버튼 — 흰 바탕 + Swan 테두리와 턱 */
+.btn.ghost{background:var(--card);color:var(--ink2);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 var(--line)}
+.btn.ghost:active{box-shadow:inset 0 0 0 2px var(--line),0 0 0 var(--line)}
 .btn.sm{padding:9px 14px;font-size:13px;width:auto}
 .btn svg{width:17px;height:17px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .link{color:var(--ink3);font-weight:500;font-size:13px;padding:10px;width:100%;text-align:center}
-.soft{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--primary-tint);color:var(--primary-ink);transition:transform .08s;white-space:nowrap}
-.soft:active{transform:scale(.95)}
-.soft.gray{background:var(--track);color:var(--ink2)}
+.soft{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;margin-bottom:3px;border-radius:12px;font-size:13px;font-weight:700;background:var(--primary);color:var(--on);box-shadow:0 3px 0 var(--primary-lip);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.soft:active{transform:translateY(3px);box-shadow:0 0 0 var(--primary-lip)}
+.soft.gray{background:var(--card);color:var(--ink2);box-shadow:inset 0 0 0 2px var(--line),0 3px 0 var(--line)}
+.soft.gray:active{box-shadow:inset 0 0 0 2px var(--line),0 0 0 var(--line)}
 .soft.lg{font-size:14.5px;padding:11px 16px}
 .soft[disabled]{opacity:.45;pointer-events:none}
 .soft svg{width:14px;height:14px}
 .switch{position:relative;width:42px;height:26px;border-radius:999px;background:var(--line);flex:0 0 auto;transition:background .15s}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .18s var(--spring)}
-.switch[aria-checked="true"]{background:var(--primary)}
+.switch[aria-checked="true"]{background:var(--link)}
 .switch[aria-checked="true"]::after{left:19px}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--link-tint);color:var(--link-ink);white-space:nowrap}
-.pill.good{background:var(--primary-tint);color:var(--primary-ink)}.pill.mute{background:var(--track);color:var(--ink2)}.pill.sleep{background:var(--track);color:var(--ink2)}.pill.worse{background:var(--worse-tint);color:var(--worse)}.pill.better{background:var(--better-tint);color:var(--better)}
+.pill svg{color:var(--link)}
+.pill.good{background:var(--primary-tint);color:var(--primary-ink)}.pill.good svg{color:var(--primary)}.pill.mute{background:var(--track);color:var(--ink2)}.pill.mute svg{color:inherit}.pill.worse{background:var(--worse-tint);color:var(--worse)}.pill.better{background:var(--better-tint);color:var(--ink)}.pill.better svg{color:var(--better)}
 .pill svg{width:12px;height:12px}
 /* state words are not deviations: ink lightness only, never blue/amber/green */
 .tone-good{color:var(--ink2)}.tone-watch{color:var(--ink)}.tone-alert{color:var(--ink)}.tone-plain{color:var(--ink3)}.tone-off{color:var(--ink3)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:13px;font-weight:500;padding:6px 10px;border-radius:999px;background:var(--track);color:var(--ink2);border:1.5px solid transparent;transition:transform .08s}
-.chip:active{transform:scale(.95)}
-.chip.on{background:var(--primary-tint);color:var(--primary-ink);border-color:var(--hi)}
+/* 칩 — 듀오링고 낱말 타일: 흰 바탕 + Swan 테두리, 누를 수 있는 것만 턱. 고른 것은 Macaw */
+.chip{font-size:13px;font-weight:600;padding:5px 10px;border-radius:12px;background:var(--card);color:var(--ink2);border:2px solid var(--line);transition:transform .08s}
+button.chip{border-bottom-width:4px}
+button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+.chip.on{background:var(--link-tint);color:var(--ink);border-color:var(--link)}
 .toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--on);font-size:13px;font-weight:600;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px -8px rgba(0,0,0,.4);z-index:20;white-space:nowrap;animation:toastin .24s var(--spring)}
 @keyframes toastin{from{opacity:0;transform:translate(-50%,10px)}}
 .empty{color:var(--ink3);font-size:13px;text-align:center;padding:16px 0}
@@ -211,7 +231,7 @@ svg{display:block}
 .wk7{display:grid;grid-template-columns:repeat(7,1fr) 1px 36px;gap:2px;align-items:center;padding:8px 16px 0}
 .wk7 button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 0;border-radius:20px;font-size:13px;color:var(--ink3);transition:transform .1s,background .15s}
 .wk7 button b{font-size:15px;font-weight:500;color:var(--ink2)}
-.wk7 button.on{background:var(--primary-tint);color:var(--ink)}
+.wk7 button.on{background:var(--link-tint);color:var(--ink);box-shadow:inset 0 0 0 2px var(--link)}
 .wk7 button.on b{color:var(--ink);font-weight:600}
 .wk7 button.fut{opacity:.4}
 .wk7 button:active{transform:scale(.94)}
@@ -226,7 +246,7 @@ svg{display:block}
 .hero .quiet{font-size:13px;color:var(--ink3);margin-top:6px;line-height:1.5}
 .hero .act.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hero .act.two .soft{justify-content:center}
-.why .ins .link.sug{display:block;width:auto;text-align:left;padding:8px 0 0;color:var(--primary-ink);font-weight:600}
+.why .ins .link.sug{display:block;width:auto;text-align:left;padding:8px 0 0;color:var(--link);font-weight:700}
 .why .r{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);text-align:left;width:100%}
 .why .r:last-of-type{border-bottom:0}
 .why .r b{display:block;font-size:13.5px;font-weight:600}
@@ -349,12 +369,12 @@ svg{display:block}
 .gw-ctx button{white-space:nowrap;font-size:13px;padding:6px 10px;border-radius:999px;background:var(--track);color:var(--ink);font-weight:600;flex:0 0 auto}
 .gw-in .send{width:38px;height:38px;border-radius:50%;background:var(--ink3);color:var(--on)!important;transition:background .15s,transform .1s}
 .gw-in .send svg{width:19px;height:19px}
-.gw-in .send.on{background:var(--ink)}
+.gw-in .send.on{background:var(--fetch)}
 .gw-ex{display:flex;flex-direction:column;gap:6px;padding:0 4px 8px}
 .gw-ex[hidden]{display:none}
 .gw-ex button{text-align:left;font-size:13px;color:var(--ink);padding:8px 10px;background:var(--track);border-radius:12px}
 .gw-chat{display:flex;flex-direction:column;gap:12px;padding:4px 6px}
-.gw-me{align-self:flex-end;background:var(--primary);color:var(--on);font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;max-width:88%;animation:msgin .2s var(--spring)}
+.gw-me{align-self:flex-end;background:var(--primary-tint);color:var(--ink);font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;max-width:88%;animation:msgin .2s var(--spring)}
 .gw-me img{width:20px;height:20px;border-radius:6px}
 .gw-a{font-size:14px;line-height:1.6;color:var(--ink);animation:msgin .25s var(--spring)}
 .gw-a b{font-weight:700}
@@ -378,12 +398,12 @@ svg{display:block}
 .ask .q{font-size:15px;font-weight:600;margin-top:6px}
 .ask .opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .rcpt{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;animation:rcpt .45s var(--spring)}
-.rcpt .okc{width:22px;height:22px;border-radius:50%;background:var(--primary-tint);color:var(--primary-ink);display:grid;place-items:center;flex:0 0 auto;animation:tick .5s .1s var(--spring)}
+.rcpt .okc{width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--on);display:grid;place-items:center;flex:0 0 auto;animation:tick .5s .1s var(--spring)}
 .rcpt .okc svg{width:13px;height:13px}
 @keyframes rcpt{0%{opacity:0;transform:translateY(6px) scale(.98)}60%{transform:scale(1.01)}}
 @keyframes tick{30%{transform:translateY(-2px)}60%{transform:translateY(1px)}}
 .rcpt-bar{position:absolute;left:14px;right:14px;bottom:88px;background:var(--card);border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,.18);z-index:30;animation:up .35s var(--spring)}
-.rcpt-bar .okc{width:26px;height:26px;border-radius:50%;background:var(--primary-tint);color:var(--primary-ink);display:grid;place-items:center;flex:0 0 auto}
+.rcpt-bar .okc{width:26px;height:26px;border-radius:50%;background:var(--primary);color:var(--on);display:grid;place-items:center;flex:0 0 auto}
 .rcpt-bar .okc svg{width:15px;height:15px}
 .rcpt-bar b{display:block;font-size:14px;font-weight:600}
 .rcpt-bar span{display:block;font-size:13px;color:var(--ink2);margin-top:1px}
@@ -415,7 +435,7 @@ svg{display:block}
 .tl li.done .st{color:var(--primary)}
 
 .tl li.next{background:var(--primary-tint);border-radius:12px;padding:6px 8px;margin:0 -8px}
-.tl li.next .st{color:var(--primary-ink)}
+.tl li.next .st{color:var(--ink)}
 .tl li.just{animation:rowflash 1.2s}
 @keyframes rowflash{0%{background:var(--primary-tint)}100%{background:transparent}}
 .tl .ic{width:20px;height:20px;display:grid;place-items:center;color:var(--ink2)}.tl .ic svg{width:17px;height:17px}
@@ -435,14 +455,14 @@ svg{display:block}
 .opt{display:flex;flex-direction:column;gap:6px}
 .opt button{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;text-align:left;transition:transform .08s,border-color .1s}
 .opt button:active{transform:scale(.98)}
-.opt button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-tint)}
+.opt button[aria-pressed="true"]{border-color:var(--link);background:var(--link-tint)}
 .opt b{display:block;font-size:13.5px;font-weight:600}
 .opt span{font-size:13px;color:var(--ink3)}
 .opt .r{margin-left:auto;font-weight:600;color:var(--ink2);font-size:13px;white-space:nowrap}
 .habit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .habit:last-child{border-bottom:0}
 .habit .tx{flex:1;min-width:0}.habit .tx b{display:block;font-size:13.5px;font-weight:600}.habit .tx span{font-size:13px;color:var(--ink3)}
-.habit .go{font-size:13px;font-weight:600;color:var(--link-ink);background:var(--link-tint);padding:7px 10px;border-radius:999px;white-space:nowrap}
+.habit .go{font-size:13px;font-weight:700;color:var(--link);background:var(--card);box-shadow:inset 0 0 0 2px var(--line);padding:7px 10px;border-radius:999px;white-space:nowrap}
 
 /* 통화 — 앱 팔레트로 */
 .call{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;color:var(--ink);background:var(--paper);animation:fadeUp .3s cubic-bezier(.23,1,.32,1)}
@@ -454,7 +474,7 @@ svg{display:block}
 .call .tm{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink3)}
 .call .tm .tr{width:110px;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
 .call .tm .tr i{display:block;height:100%;background:var(--primary);width:0}
-.pulse{width:56px;height:56px;border-radius:50%;margin:14px 0 0;background:var(--primary-tint);display:grid;place-items:center;color:var(--primary-ink)}
+.pulse{width:56px;height:56px;border-radius:50%;margin:14px 0 0;background:var(--fetch-tint);display:grid;place-items:center;color:var(--fetch)}
 .pulse svg{width:24px;height:24px}
 .call.live .pulse{animation:orb 2.2s ease-in-out infinite}
 @keyframes orb{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--primary) 14%,transparent)}}
@@ -467,7 +487,7 @@ svg{display:block}
 .msg{max-width:84%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.5;animation:msgin .2s var(--spring)}
 @keyframes msgin{from{opacity:0;transform:translateY(8px) scale(.97)}}
 .msg.ai{background:var(--card);border-top-left-radius:5px;align-self:flex-start;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.msg.me{background:var(--track);color:var(--ink);border-top-right-radius:5px;align-self:flex-end;margin:0;max-width:84%}
+.msg.me{background:var(--primary-tint);color:var(--ink);border-top-right-radius:5px;align-self:flex-end;margin:0;max-width:84%}
 .qr{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:10px}
 .qr button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;transition:transform .08s}
 .qr button:active{transform:scale(.94)}
@@ -486,7 +506,7 @@ svg{display:block}
 .cbt div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--ink2);font-weight:600}
 .cbt button{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;transition:transform .1s;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08);color:var(--ink)}
 .cbt button:active{transform:scale(.9)}
-.cbt .end{color:var(--danger);box-shadow:inset 0 0 0 1.5px var(--danger-tint)}
+.cbt .end{color:var(--on);background:var(--danger)}
 .call .lk{text-align:center;font-size:13px;color:var(--ink3);margin-top:10px;display:flex;justify-content:center;align-items:center;gap:5px}
 .strip{display:flex;gap:3px}
 .strip i{flex:1;height:22px;border-radius:5px;background:var(--track)}
@@ -501,16 +521,16 @@ svg{display:block}
 .alts::-webkit-scrollbar{display:none}
 .alts button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:9px 11px;text-align:left;min-width:140px;transition:transform .08s}
 .alts button:active{transform:scale(.96)}
-.alts button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-tint)}
+.alts button[aria-pressed="true"]{border-color:var(--link);background:var(--link-tint)}
 .alts b{display:block;font-size:13px;font-weight:600}
 .alts span{font-size:13px;color:var(--ink3)}
 .feel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .feel button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 4px;font-size:13px;font-weight:600;color:var(--ink2);transition:transform .08s}
 .feel button:active{transform:scale(.93)}
-.feel button.on{border-color:var(--primary);background:var(--primary-tint);color:var(--primary-ink)}
+.feel button.on{border-color:var(--link);background:var(--link-tint);color:var(--ink)}
 .stepcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .stepcal div{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:13px;color:var(--ink3);background:var(--track);font-weight:500}
-.stepcal div.d{background:var(--primary-tint);color:var(--primary-ink);font-weight:600}
+.stepcal div.d{background:var(--primary);color:var(--on);font-weight:700}
 .stepcal div.r{background:var(--paper)}
 .stepcal div.t{outline:2px solid var(--primary);outline-offset:-2px;color:var(--primary)}
 .screen .heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;max-width:none}
@@ -546,9 +566,9 @@ svg{display:block}
 .vsub{font-size:14px;font-weight:600;margin-top:16px}
 .chip[disabled]{opacity:.45}
 .onecard .og{padding:10px 0;border-bottom:1px solid var(--line)}.onecard .og small{display:block;font-size:13px;color:var(--ink3);margin-bottom:4px}.onecard .og div{font-size:14px;line-height:1.5}.onecard .og .mute{color:var(--ink3)}
-.vdone{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:var(--primary-tint);color:var(--primary-ink);font-weight:600;border-radius:999px;padding:8px 12px}
+.vdone{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:var(--primary);color:var(--on);font-weight:600;border-radius:999px;padding:8px 12px}
 .note-doc{background:var(--link-tint);border-radius:18px;padding:12px 14px;font-size:13.5px;line-height:1.55}
-.note-doc small{display:block;font-size:13px;color:var(--link-ink);font-weight:600;margin-bottom:4px}
+.note-doc small{display:block;font-size:13px;color:var(--ink2);font-weight:700;margin-bottom:4px}
 select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;background:var(--card);font-weight:600;font-size:13px}
 
 /* 시트 */
@@ -816,9 +836,9 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .list li .m{font-size:12px;color:var(--ink3);margin-top:2px}
 .list li .st{grid-column:1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .list li .sp{grid-column:2;grid-row:1/3;align-self:center}
-.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--line2);color:var(--ink2)}
-.tag.warm{background:var(--attn-tint);color:var(--attn)}.tag.ok{background:var(--primary-tint);color:var(--primary)}.tag.brand{background:var(--doc-tint);color:var(--doc)}
-.tag i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--line2);color:var(--ink2);--dot:var(--ink3)}
+.tag.warm{background:var(--attn-tint);color:var(--ink);--dot:var(--attn)}.tag.ok{background:var(--primary-tint);color:var(--ink);--dot:var(--primary)}.tag.brand{background:var(--doc-tint);color:var(--ink);--dot:var(--doc)}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--dot)}
 
 .doc .detail{min-width:0;display:flex;flex-direction:column;min-height:0}
 .dh{display:flex;align-items:center;gap:18px;padding:16px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -1765,7 +1785,7 @@ const LIB_CSS = `
 
 const TAB_EASE = 'cubic-bezier(.23,1,.32,1)';        // de
 const TAB_SLIDE_EASE = 'cubic-bezier(.34,1.32,.5,1)'; // $v
-const TAB_INK = 'var(--ink)';                            // g.ink
+const TAB_INK = 'var(--link)';                           // selected tab: Macaw, Duolingo's selection colour
 const TAB_MUTED = 'var(--ink2)';
 
 /* Outline icons, 24 x 24, stroke 1.7, round caps/joins (Pedia style).
@@ -2071,8 +2091,8 @@ function mascot(state = 'calm', size = 84) {
     : state === 'sleepy' ? '<circle cx="48" cy="58" r="3.5" fill="var(--ink)"/>' : '<path d="M40 56q8 7 16 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>';
   const arms = state === 'cheer' ? '<path d="M14 40L4 26M82 40l10-14" stroke="var(--fetch)" stroke-width="7" stroke-linecap="round"/>' : '<path d="M14 54L6 62M82 54l8 8" stroke="var(--fetch)" stroke-width="7" stroke-linecap="round"/>';
   const zz = state === 'sleepy' ? '<text x="70" y="26" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="var(--fetch)">z</text><text x="80" y="16" font-family="Nunito,sans-serif" font-weight="900" font-size="10" fill="var(--fetch)">z</text>' : '';
-  return `<svg width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true">${arms}<path d="M48 10c22 0 38 14 38 36s-14 40-38 40S10 68 10 46 26 10 48 10z" fill="var(--fetch)" stroke="var(--fetch)" stroke-width="3"/>
-    <circle cx="27" cy="54" r="5" fill="var(--ieum)" opacity=".7"/><circle cx="69" cy="54" r="5" fill="var(--ieum)" opacity=".7"/>${brow}${eyes}${mouth}${zz}</svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true">${arms}<path d="M48 10c22 0 38 14 38 36s-14 40-38 40S10 68 10 46 26 10 48 10z" fill="var(--fetch)"/><ellipse cx="34" cy="24" rx="9" ry="5" fill="var(--on)" opacity=".35" transform="rotate(-24 34 24)"/>
+    <circle cx="27" cy="54" r="5" fill="var(--ieum)" opacity=".28"/><circle cx="69" cy="54" r="5" fill="var(--ieum)" opacity=".28"/>${brow}${eyes}${mouth}${zz}</svg>`;
 }
 /* 레일 · 선 차트 · 눈금 — 의사 도구도 같은 함수를 쓴다 */
 function rail(lo, hi, v, o = {}) {
