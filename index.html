@@ -84,7 +84,8 @@ html.gray .stage{filter:grayscale(1)}
 .device .b-vdn{left:-6px;top:338px;width:4px;height:62px}
 .device .b-pwr{right:-6px;top:290px;width:4px;height:96px}
 .device .b-cam{right:-6px;top:560px;width:4px;height:52px;border-radius:3px}
-.screen{position:relative;width:402px;height:874px;border-radius:62px;overflow:hidden;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;font-size:13px;isolation:isolate}
+/* overflow:clip, not just hidden: focus() and scrollIntoView must not scroll the display and reveal the parked keyboard */
+.screen{position:relative;width:402px;height:874px;border-radius:62px;overflow:hidden;overflow:clip;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;font-size:13px;isolation:isolate}
 /* 상태바 — 시각과 아이콘이 아일랜드 중심(y 29.5)에 맞춰 선다. iOS 시스템 글꼴 */
 .sbar{position:relative;flex:0 0 62px;height:62px;display:grid;grid-template-columns:138px 1fr 138px;align-items:start;padding-top:18px;
   font:600 17px/22px -apple-system,"SF Pro Text",system-ui,var(--sans);letter-spacing:-.02em;color:var(--ios-ink);z-index:4}
@@ -529,9 +530,6 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .gw-in .send{width:38px;height:38px;border-radius:50%;background:var(--ink3);color:var(--on)!important;transition:background .15s,transform .1s}
 .gw-in .send svg{width:19px;height:19px}
 .gw-in .send.on{background:var(--fetch)}
-.gw-ex{display:flex;flex-direction:column;gap:6px;padding:0 4px 8px}
-.gw-ex[hidden]{display:none}
-.gw-ex button{text-align:left;font-size:13px;color:var(--ink);padding:8px 10px;background:var(--track);border-radius:12px}
 .gw-chat{display:flex;flex-direction:column;gap:12px;padding:4px 6px}
 .gw-me{align-self:flex-end;background:var(--primary-tint);color:var(--ink);font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;max-width:88%;animation:msgin .2s var(--spring)}
 .gw-me img{width:20px;height:20px;border-radius:6px}
@@ -568,11 +566,6 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .rcpt-bar span{display:block;font-size:13px;color:var(--ink2);margin-top:1px}
 .rcpt-bar.out{animation:cbout .4s forwards}
 @keyframes cbout{to{opacity:0;transform:translateY(12px)}}
-/* 오늘의 정렬 */
-.plan{background:var(--card);border-radius:24px;padding:14px 14px 10px;box-shadow:0 4px 18px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.03)}
-.plan .ph2{display:flex;align-items:center;gap:8px}
-.plan .ph2 b{font-size:15px;font-weight:600;flex:1}
-.plan .say{font-size:13px;color:var(--ink2);line-height:1.5;margin-top:6px}
 /* 다음 한 가지 */
 .nx1{background:var(--card);border-radius:24px;padding:16px;box-shadow:0 4px 18px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.03)}
 .nx1 .k{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink3)}
@@ -582,24 +575,8 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .nx1 .act2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .nx1 .act2 .soft{justify-content:center}
 .nx1 .link{padding:12px 0 2px}
-.nx1+.plan{margin-top:12px}
-.tl{list-style:none;margin-top:8px}
-.tl li{display:grid;grid-template-columns:40px 20px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0}
-.tl li .t{font-size:13px;color:var(--ink2);font-weight:500;font-variant-numeric:tabular-nums}
-.tl li .n{min-width:0}
-.tl li .n button{display:block;max-width:100%;text-align:left;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
-.tl li .n small{display:block;font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl li .st{font-size:13px;font-weight:600;color:var(--ink3);white-space:nowrap}
-.tl li.past{opacity:.5}
-.tl li.done .st{color:var(--primary)}
-
-.tl li.next{background:var(--primary-tint);border-radius:12px;padding:6px 8px;margin:0 -8px}
-.tl li.next .st{color:var(--ink)}
-.tl li.just{animation:rowflash 1.2s}
-@keyframes rowflash{0%{background:var(--primary-tint)}100%{background:transparent}}
-.tl .ic{width:20px;height:20px;display:grid;place-items:center;color:var(--ink2)}.tl .ic svg{width:17px;height:17px}
-.plan .act{display:flex;gap:8px;margin-top:8px;align-items:center}
-.plan .act .sp{flex:1}
+.nx1+.plan3{margin-top:12px}
+.pl-rest .ic{width:20px;height:20px;display:grid;place-items:center;color:var(--ink2)}.pl-rest .ic svg{width:17px;height:17px}
 .calv .h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .calv .ev{display:grid;grid-template-columns:44px 4px minmax(0,1fr);gap:10px;padding:6px 0;font-size:13px;align-items:center}
 .calv .ev .t{font-variant-numeric:tabular-nums;color:var(--ink2)}
@@ -845,6 +822,8 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .gw-in{transition:box-shadow .15s}
 .gw-in:focus-within{box-shadow:inset 0 0 0 2px var(--link),0 6px 28px rgba(0,0,0,.11)}
 .gw-ctx{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+.gw-in input:focus{outline:0}
+.gw-in .r>.gw-tk{display:inline-flex}
 .gw-tk{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:var(--ink);padding:5px 8px 5px 5px;border-radius:999px;background:var(--fetch-tint);flex:0 0 auto}
 .screen .tabbar{transition:transform .3s cubic-bezier(.2,.9,.25,1),opacity .2s}
 .screen.typing .tabbar,.screen.notab .tabbar{transform:translateY(140%);opacity:0;pointer-events:none}
@@ -1264,7 +1243,7 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .phq div b{display:block;font-size:20px;font-weight:300;color:var(--ink)}
 
 @media print{
-  body{background:var(--card);padding:0}.top,.ph-col,.doc .list,.subnav,.dh .acts,.caption{display:none!important}
+  body{background:var(--card);padding:0}.top,.app-col,.nudge-col,.doc .list,.subnav,.dh .acts,.caption{display:none!important}.stage .doc-col{display:flex!important}
   .doc{grid-template-columns:1fr;border:0;box-shadow:none;min-height:0}.dbody{overflow:visible}
 }
 </style>
@@ -3688,7 +3667,8 @@ function pSettings(m) {
   <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>알림</h2><span class="fine">부담 없이</span></div>
     <div class="row"><div><div class="t">하루에 한 번만</div><div class="s">앱이 먼저 부르는 건 하루 한 번이에요</div></div></div>
     <div class="row"><div><div class="t">밤 10시부터 아침 8시는 조용히</div><div class="s">이 시간에는 알림을 보내지 않아요</div></div></div>
-    <div class="row"><div><div class="t">숫자 숨기기</div><div class="s">평소 대비 수치 대신 말로만 보여 줘요</div></div><button type="button" class="switch" role="switch" id="st-hidenums" aria-checked="${!!S.hideNums}" aria-label="숫자 숨기기"></button></div></div>
+    <div class="row"><div><div class="t">숫자 숨기기</div><div class="s">평소 대비 수치 대신 말로만 보여 줘요</div></div><button type="button" class="switch" role="switch" id="st-hidenums" aria-checked="${!!S.hideNums}" aria-label="숫자 숨기기"></button></div>
+    <div class="row"><div><div class="t">모임 · 위험 신호를 선생님께 알림</div><div class="s">자해·자살 표현이 있던 날, 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요</div></div><button type="button" class="switch" role="switch" id="st-risk" aria-checked="${!!S.riskShare}" aria-label="모임 위험 신호 알림"></button></div></div>
   <div class="card"><div class="row"><div><div class="t">통화 시각</div><div class="s">매일 밤, 이 시각에 전화가 와요</div></div><select id="st-call" class="sel" aria-label="통화 시각">${[...new Set(['20:00', '20:30', '21:00', '21:30', S.callTime])].map(t => `<option ${t === S.callTime ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
   <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>모으는 것</h2><span class="fine">끄면 신뢰도가 내려가요</span></div>${axRows}
     <div class="row"><div><div class="t">심박·HRV <span class="fine">연구용</span></div><div class="s">모으지만 판단에는 쓰지 않아요</div></div><button type="button" class="switch" role="switch" id="pm-heart" aria-checked="${S.perms.heart}" aria-label="심박"></button></div>
@@ -3712,6 +3692,7 @@ function summaryRowsKeyed(m) { const rows = [], add = (k, r) => rows.push({ k, r
   if (m.share.med && m.med.fx.length) { const c = {}; m.med.fx.forEach(x => c[x.f] = (c[x.f] || 0) + 1); add('med:fx', { src: '복약', w: false, tx: '불편 보고', sm: '환자가 적은 것만', a: '', b: Object.entries(c).map(([f, n]) => `${f} ${n}회`).join(' · ') }); }
   if (m.share.call) { const nw = (m.kw.issue || []).filter(x => x.isNew); if (nw.length) add('call:kw', { src: '통화', w: true, tx: `${nw.map(x => `‘${x.w}’`).join(', ')} 최근 반복 언급`, sm: '반복 횟수만 · 원문 없음', a: '', b: `${nw.reduce((a, x) => a + x.n, 0)}회` });
     if (m.mood.lo != null && (m.mood.last7 < m.mood.lo || m.mood.last7 > m.mood.hi)) add('call:mood', { src: '통화', w: true, tx: '통화 속 기분 점수', sm: `평소 ${Math.max(0, Math.round(m.mood.lo))}–${Math.min(10, Math.round(m.mood.hi))}점`, a: `${m.mood.m}`, b: m.mood.last7.toFixed(1) }); }
+  { const gf = groupFlags(m); if (gf.length) add('group:flag', { src: '모임', w: true, tx: `위험 표현 감지 ${gf.length}회`, sm: `${gf.map(f => `${md(f.t)} ${f.at}`).join(', ')} · 페치가 1:1 연결 · 원문 없음`, a: '', b: `${gf.length}회` }); }
   if (m.share.step) add('step', { src: '한 걸음', w: false, tx: '제안한 걸음 실행', sm: '최근 7일 · 했는지만', a: '', b: `${m.steps.week}/7일` });
   return rows; }
 function summaryRows(m) { const hide = m.P.id === 'sua' ? new Set(S.visitHide || []) : null;
@@ -3811,8 +3792,6 @@ function planOf(m, t) {
   L.forEach(x => { x.past = !tom && x.kind === 'cal' && x.end <= NOW_MIN; x.left = !tom && x.kind !== 'cal' && !x.done && mn(x.h) <= NOW_MIN && x !== nx; x.next = x === nx; });
   return L;
 }
-/* no 남음/지남 labels: an undone past row is just a row */
-const rowStatus = (x, tom) => x.done ? '완료' : x.next ? (tom ? '먼저' : '다음') : '';
 const rowIcon = x => x.app ? appIcon(x.app, 's22') : KIND_ICO[x.kind] ? `<span class="ic" style="color:${KIND_ICO[x.kind][1]}">${I[KIND_ICO[x.kind][0]]}</span>` : appIcon('fetch', 's22');
 /* ── 페치 「일」 — 다음 한 가지. 하루 전체는 접어 둔다 (우울증: 선택지를 줄이고 쉬기를 같은 무게로) ── */
 const WORK_MINS = { out: 10, mail: 5, lms: 10, friend: 2, alba: 5, job: 5, alarm: 1, phone: 1, med: 1, agenda: 5 };
@@ -3990,8 +3969,9 @@ function bindP(m) {
   on('c-hist', () => { S.callHistOpen = !S.callHistOpen; save(); renderP(); });
   on('c-preview', () => { setView('nudge'); playNudge('lockcall'); });
   on('go-wallet', walletSheet); on('gw-tk', walletSheet);
-  ['go-help', 'go-help2', 'c-help', 'gw-help'].forEach(id => on(id, helpSheet));
+  ['go-help', 'go-help2', 'gw-help'].forEach(id => on(id, helpSheet));
   on('st-hidenums', () => { S.hideNums = !S.hideNums; save(); renderP(); });
+  on('st-risk', () => { S.riskShare = !S.riskShare; save(); rebuild(); renderAll(); });
   /* 진료 준비 — every tap saves, so leaving midway keeps the step */
   const tog = (arr, k) => arr.includes(k) ? arr.filter(x => x !== k) : [...arr, k];
   on('vp-next', () => { const P = prepOf(); P.step = Math.min(4, (P.step || 1) + 1); save(); renderP(); $('#view').scrollTop = 0; });
@@ -4194,6 +4174,20 @@ function modSheet() {
   sheet(`<div class="lead" style="display:flex;gap:10px;align-items:center">${mascot(face, 48)}<div><h2>방 분위기 · ${cl}</h2><p class="p">최근 여섯 마디 중 무거운 말이 몇 개인지 봐요. 흐름이 가라앉으면 모임지기가 바꿔요.</p></div></div>
     <div class="prev" style="margin-top:12px">${[...ROOM_SEED, ...g.msgs].filter(x => x.who === 'fetch' && x.kind !== 'mission').map(x => `<div class="r"><b>${x.kind === 'redirect' ? '흐름 바꾸기' : '응원 부탁'}</b><span>${x.at}</span></div>`).join('')}<div class="r"><b>가린 말 · 1:1 연결</b><span>15:02</span></div>${g.flags.map(f => `<div class="r"><b>내 말 · 1:1 연결</b><span>${f.at}</span></div>`).join('')}${g.soft ? `<div class="r"><b>다듬어 보낸 말</b><span>${g.soft}번</span></div>` : ''}</div>`);
 }
+/* 의사 대시보드용 모임 기록 — 수아는 실시간, 나머지 다섯 명은 생성한 예시 */
+const GROUP_DEMO = {
+  jh: { room: '새벽 산책방', days: 11, sdt: [5, 4, 3], soft: 0, used: 14, flags: [] },
+  mj: { room: '밤 열두 시 방', days: 6, sdt: [2, 3, 1], soft: 2, used: 9, flags: [] },
+  wj: { room: '출근 전 오 분', days: 3, sdt: [1, 0, 1], soft: 0, used: 2, flags: [] },
+  jw: { room: '새벽 산책방', days: 12, sdt: [6, 5, 4], soft: 1, used: 17, flags: [] },
+  sh: { room: '밤 열두 시 방', days: 5, sdt: [1, 2, 0], soft: 3, used: 6, flags: [{ t: U(9, 12), at: '01:40', level: 3, action: '방에 올리지 않음 · 페치 1:1 연결 · 109 안내', shared: true }] }
+};
+function groupOf(P) {
+  if (P.id !== 'sua') return GROUP_DEMO[P.id];
+  const w = W(), g = G(), today = k => Object.keys(w.earned).filter(src => EARN[src] && EARN[src][0] === k).length;
+  return { room: ROOM.name, days: 8 + (Object.keys(w.earned).length || g.msgs.length ? 1 : 0), sdt: [3 + today('haenam'), 2 + today('ieum'), 1 + today('seuseuro')], soft: g.soft, used: 12 + w.used, flags: g.flags };
+}
+const groupFlags = m => m.P.id === 'sua' ? (S.riskShare ? G().flags.filter(f => f.shared) : []) : (GROUP_DEMO[m.P.id] || { flags: [] }).flags;
 function bindGroup(m, on, all) {
   on('go-room', () => push('room'));
   all('[data-mission]', b => { if (missionDone(b.dataset.mission)) { toast('오늘은 이미 했어요'); return; } missionSheet(b.dataset.mission); });
@@ -4222,12 +4216,12 @@ function renderList() {
   <ul>${items.map(m => { const [c, l] = STATUS[m.status], s = m.lead;
     return `<li><button type="button" data-p="${m.P.id}" aria-current="${S.dpat === m.P.id}"><div><div class="n">${m.P.name}<small>${m.P.age}세 ${m.P.sex}</small></div><div class="m">${m.P.med} ${m.P.dose} · 다음 진료 ${md(m.P.next)} (D-${m.dNext})</div></div>
       <div class="sp">${m.ready && !s.gated ? lineChart(s.series, s.lo, s.hi, { w: 84, h: 30, pad: 2, sw: 1.3, r: 1.8, floor: 0 }) : ''}</div>
-      <div class="st"><span class="tag ${c}"><i></i>${l}${m.status === 'baseline' ? ` ${m.weeksHave}/8주` : m.recovering ? ' · 회복 방향' : ''}</span>${m.status === 'changed' ? `<span class="tag">${m.changed.length}개 항목</span>` : ''}</div></button></li>`; }).join('') || '<li class="empty">해당 환자가 없습니다</li>'}</ul>`;
+      <div class="st"><span class="tag ${c}"><i></i>${l}${m.status === 'baseline' ? ` ${m.weeksHave}/8주` : m.recovering ? ' · 회복 방향' : ''}</span>${m.status === 'changed' ? `<span class="tag">${m.changed.length}개 항목</span>` : ''}${groupFlags(m).length ? '<span class="tag warm"><i></i>모임 플래그</span>' : ''}</div></button></li>`; }).join('') || '<li class="empty">해당 환자가 없습니다</li>'}</ul>`;
   $('#q').oninput = e => { S.q = e.target.value; save(); renderList(); };
   document.querySelectorAll('#plist [data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; save(); renderList(); });
   document.querySelectorAll('#plist [data-p]').forEach(b => b.onclick = () => { S.dpat = b.dataset.p; save(); renderList(); renderDetail(); $('#doc').classList.remove('showlist'); });
 }
-const DTABS = [['sum', '요약'], ['life', '생활 데이터'], ['med', '복약'], ['call', '통화'], ['rec', '진료 기록']];
+const DTABS = [['sum', '요약'], ['life', '생활 데이터'], ['med', '복약'], ['call', '통화'], ['group', '모임'], ['rec', '진료 기록']];
 function renderDetail() {
   const m = model(S.dpat), P = m.P;
   $('#pdetail').innerHTML = `<div class="dh"><button type="button" class="back icon" id="d-back" aria-label="목록" style="width:34px;height:34px;border-radius:10px;border:1px solid var(--line);place-items:center">${I.back}</button>
@@ -4235,7 +4229,7 @@ function renderDetail() {
     <div class="meta"><span>지난 진료<b>${md(P.last)} · ${m.dLast}일 전</b></span><span>다음 진료<b>${md(P.next)} ${dow(P.next)} · D-${m.dNext}</b></span><span>수집률<b class="num">${Math.round(m.coverage * 100)}%</b></span><span>통화 참여<b class="num">${m.calls.length}/${m.modes.length}일</b></span></div>
     <div class="acts"><button type="button" id="d-print">${I.print}요약 인쇄</button></div></div>
   <div class="subnav">${DTABS.map(([k, l]) => `<button type="button" data-d="${k}" aria-pressed="${S.dtab === k}">${l}</button>`).join('')}</div>
-  <div class="dbody" id="dbody">${{ sum: dSum, life: dLife, med: dMed, call: dCall, rec: dRec }[S.dtab](m)}</div>`;
+  <div class="dbody" id="dbody">${{ sum: dSum, life: dLife, med: dMed, call: dCall, group: dGroup, rec: dRec }[S.dtab](m)}</div>`;
   $('#d-back').onclick = () => $('#doc').classList.add('showlist');
   $('#d-print').onclick = () => { S.dtab = 'sum'; save(); renderDetail(); setTimeout(() => window.print(), 50); };
   document.querySelectorAll('#pdetail [data-d]').forEach(b => b.onclick = () => { S.dtab = b.dataset.d; save(); renderDetail(); });
@@ -4307,6 +4301,16 @@ function dCall(m) {
     <b style="font-size:15px;font-weight:600;display:block;margin-top:14px">참여 방식</b><div class="strip" style="margin-top:8px">${m.modes.map(x => `<i class="${x.mode === 'voice' ? 'v' : x.mode === 'chat' ? 'c' : x.mode === 'none' ? 'n' : ''}" title="${md(x.t)}"></i>`).join('')}</div>
     <div class="legend" style="margin-top:6px"><span><i style="width:10px;height:10px;border-radius:3px;background:var(--doc)"></i>음성 ${cnt('voice')}</span><span><i style="width:10px;height:10px;border-radius:3px;border:2px solid var(--doc)"></i>채팅 ${cnt('chat')}</span><span><i style="width:10px;height:10px;border-radius:3px;background:var(--line)"></i>미참여 ${cnt('none')}</span></div></div></div>
   <p class="fine">개별 발화와 녹음은 의사에게 공유되지 않습니다. 반복해서 언급된 단어와 횟수, 환자가 직접 답한 점수만 표시합니다.</p></div>`;
+}
+/* 모임 — 참여와 모임지기 조치만. 대화 원문과 다른 참여자는 보이지 않는다 */
+function dGroup(m) {
+  const g = groupOf(m.P), flags = groupFlags(m), max = Math.max(1, ...g.sdt);
+  const bar = (k, n) => `<div style="display:grid;grid-template-columns:120px minmax(0,1fr) 30px;gap:10px;align-items:center;padding:6px 0"><span style="display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600">${coin(k, 18)}${COIN[k][0]} · ${COIN[k][1]}</span><span style="height:12px;border-radius:6px;background:var(--line2);overflow:hidden"><i style="display:block;height:100%;width:${Math.max(3, n / max * 100)}%;background:var(${COIN[k][2]});border-radius:6px"></i></span><b class="num" style="text-align:right">${n}</b></div>`;
+  return `<div class="blk"><div class="blk-h"><div><h2>모임 · 그룹 채팅</h2><p>참여 기록과 모임지기 조치만 보입니다. 대화 원문과 다른 참여자 정보는 보이지 않습니다</p></div><span class="tag brand"><i></i>원문 비공개</span></div>
+  ${flags.length ? `<div class="box" style="border:2px solid var(--attn);background:var(--attn-tint)"><b class="h">위험 표현 감지 ${flags.length}회 · 환자 동의로 전달</b><ul>${flags.map(f => `<li>${md(f.t)} ${dow(f.t)} ${f.at} · ${esc(f.action)}</li>`).join('')}</ul><p class="fine" style="margin-top:8px">메시지는 방에 올라가지 않았고, 페치가 1:1로 109·1577-0199를 안내했습니다. 표현 원문은 저장하지 않습니다. 다음 진료 전 연락이 필요한지 판단해 주세요.</p></div>` : m.P.id === 'sua' && !S.riskShare ? '<p class="fine" style="background:var(--paper);padding:10px 12px;border-radius:9px">환자가 모임 위험 신호 공유를 껐습니다.</p>' : ''}
+  <div class="kpi"><div><small>방</small><b>${esc(g.room)}</b></div><div class="grow"><small>최근 14일 참여</small><b><span class="big num">${g.days}</span>일</b></div><div><small>다듬어 보낸 말</small><span class="big num">${g.soft}</span></div><div><small>페치 사용</small><span class="big num">${g.used}</span></div></div>
+  <div><b style="font-size:15px">이번 주 매일 활동</b><p class="fine" style="margin:2px 0 6px">자기결정성 이론의 세 욕구에 맞춘 활동과 평소 기록으로 쌓인 횟수</p>${['haenam', 'ieum', 'seuseuro'].map((k, i) => bar(k, g.sdt[i])).join('')}</div>
+  <p class="fine">활동 참여가 줄면 행동 활성 저하의 보조 신호일 수 있지만 판정에는 쓰지 않습니다. 모임지기는 규칙 기반 AI로, 자기비난 표현은 보내기 전 다듬기를 제안하고 무거운 대화가 이어지면 흐름을 바꿉니다.</p></div>`;
 }
 function dRec(m) {
   return `<div class="blk"><div class="blk-h"><div><h2>진료 기록</h2><p>처방 변경과 자가보고 척도</p></div></div>
