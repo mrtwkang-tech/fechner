@@ -1114,29 +1114,43 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 /* ─────────────────────────────────────────────────────────────────────
    의사 도구
    ───────────────────────────────────────────────────────────────────── */
-.doc{background:var(--card);border:1px solid var(--sh-line);border-radius:18px;overflow:hidden;color:var(--ink);
-  display:grid;grid-template-columns:292px 1fr;min-height:min(846px,calc(100vh - 118px));box-shadow:0 40px 70px -50px rgba(0,0,0,.4)}
-@media (max-width:900px){.doc{grid-template-columns:1fr}.doc .list{display:none}.doc.showlist .list{display:flex}.doc.showlist .detail{display:none}}
+/* 환자 앱과 같은 토큰·아이콘·마스코트를 쓰되, 서명(버튼 턱, 선택 테두리, 모서리)은 절반 강도로.
+   뼈대는 의료 SaaS에 익숙한 것: 앱 바 · 왼쪽 워크리스트 · 환자 배너 · 밑줄 탭 */
+.doc{background:var(--card);border:1px solid var(--sh-line);border-radius:16px;overflow:hidden;color:var(--ink);
+  display:grid;grid-template-columns:292px 1fr;grid-template-rows:auto minmax(0,1fr);min-height:min(846px,calc(100vh - 118px));box-shadow:0 40px 70px -50px rgba(0,0,0,.4)}
+.doc>.list,.doc>.detail{grid-row:2}
+.doc :focus-visible{outline-color:var(--doc)}
+.dbar{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2);min-width:0}
+.dbar .brand{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:var(--ink)}
+.dbar .brand em{font-style:normal;font-size:11px;font-weight:700;background:var(--doc-tint);border-radius:999px;padding:2px 8px;margin-left:2px;white-space:nowrap}
+.dbar .org{padding-left:14px;border-left:1px solid var(--line);font-weight:600;white-space:nowrap}
+.dbar .sp{flex:1}
+.dbar .when{white-space:nowrap}
+.dbar .me{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);white-space:nowrap}
+@media (max-width:900px){.dbar .org,.dbar .when{display:none}}
+.av{display:grid;place-items:center;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--doc-tint);color:var(--ink);font-size:11px;font-weight:700}
 .doc .list{background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.list .lh{padding:18px 18px 10px}
-.list .lh .who{font-size:12px;color:var(--ink3)}
-.list .lh b{font-size:17px;font-weight:600;display:block;margin-top:2px}
+/* 좁은 화면 — 목록과 상세 중 하나만. 기본 규칙 뒤에 둬야 display가 이긴다 */
+@media (max-width:900px){.doc{grid-template-columns:1fr}.doc .list{display:none}.doc.showlist .list{display:flex}.doc.showlist .detail{display:none}}
+.list .lh{padding:16px 18px 8px}
+.list .lh b{font-size:16px;font-weight:700;display:block}
 .list .search{margin:8px 14px 6px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink3)}
 .list .search input{border:0;background:transparent;flex:1;font-size:13.5px;color:var(--ink)}
 .list .search input::placeholder{color:var(--ink3)}
 .list .filters{display:flex;gap:6px;padding:6px 14px 10px;flex-wrap:wrap}
-.list .filters button{font-size:11.5px;font-weight:500;padding:5px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
-.list .filters button[aria-pressed="true"]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.list .filters button{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;color:var(--ink2)}
+.list .filters button[aria-pressed="true"]{background:var(--doc-tint);color:var(--ink);border-color:var(--doc)}
 .list ul{list-style:none;overflow-y:auto;flex:1;padding:0 8px 12px}
 .list li button{width:100%;text-align:left;display:grid;grid-template-columns:1fr 84px;gap:8px 10px;padding:12px 12px;border-radius:12px;align-items:center}
 .list li button:hover{background:var(--card)}
-.list li button[aria-current="true"]{background:var(--card);box-shadow:0 0 0 1px var(--line)}
-.list li .n{font-size:14.5px;font-weight:600}
+.list li button[aria-current="true"]{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--doc)}
+.list li .n{font-size:14.5px;font-weight:700}
 .list li .n small{font-weight:400;color:var(--ink3);margin-left:6px;font-size:12px}
 .list li .m{font-size:12px;color:var(--ink3);margin-top:2px}
 .list li .st{grid-column:1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .list li .sp{grid-column:2;grid-row:1/3;align-self:center}
-.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--line2);color:var(--ink2);--dot:var(--ink3)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2);--dot:var(--ink3)}
+.tag.warm,.tag.ok,.tag.brand,.tag.risk{box-shadow:none}
 .tag.warm{background:var(--attn-tint);color:var(--ink);--dot:var(--attn)}.tag.ok{background:var(--primary-tint);color:var(--ink);--dot:var(--primary)}.tag.brand{background:var(--doc-tint);color:var(--ink);--dot:var(--doc)}
 .tag i{width:6px;height:6px;border-radius:50%;background:var(--dot)}
 .tag.risk{background:var(--danger-tint);color:var(--ink);--dot:var(--danger)}
@@ -1174,43 +1188,48 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .ackline .lnk{margin-left:auto}
 
 .doc .detail{min-width:0;display:flex;flex-direction:column;min-height:0}
-.dh{display:flex;align-items:center;gap:18px;padding:16px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+/* 환자 배너 — EMR의 환자 정보 줄처럼: 아바타 · 이름 · 처방 · 키-값 메타 */
+.dh{display:flex;align-items:center;gap:12px 14px;padding:14px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .dh .back{display:none}
 @media (max-width:900px){.dh .back{display:grid}}
-.dh .nm{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.dh .nm small{font-size:13px;font-weight:400;color:var(--ink3);margin-left:8px}
-.dh .meta{display:flex;gap:18px;font-size:12.5px;color:var(--ink3);flex-wrap:wrap}
-.dh .meta b{display:block;color:var(--ink);font-weight:500;font-size:13.5px;margin-top:1px}
+.dh .av{width:40px;height:40px;font-size:13px}
+.dh .nm{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.dh .nm small{font-size:13px;font-weight:500;color:var(--ink3);margin-left:8px}
+.dh .rx{font-size:12.5px;color:var(--ink2);margin-top:1px}
+.dh .meta{display:flex;flex-wrap:wrap;row-gap:8px;margin-left:10px}
+.dh .meta>div{padding:0 16px;border-left:1px solid var(--line)}
+.dh .meta dt{font-size:11.5px;color:var(--ink3)}
+.dh .meta dd{font-size:13.5px;font-weight:600;margin-top:2px;white-space:nowrap}
 .dh .acts{margin-left:auto;display:flex;gap:8px}
-.dh .acts button{font-size:13px;font-weight:500;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:flex;align-items:center;gap:6px}
-.dh .acts button svg{width:15px;height:15px}
 .subnav{display:flex;gap:2px;padding:0 24px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;background:var(--card);position:sticky;top:0;z-index:2}
-.subnav button{padding:12px 12px 11px;font-size:13.5px;font-weight:500;color:var(--ink3);border-bottom:2px solid transparent;white-space:nowrap}
-.subnav button[aria-pressed="true"]{color:var(--doc);border-bottom-color:var(--doc);font-weight:600}
+.subnav button{padding:12px 12px 11px;font-size:13.5px;font-weight:600;color:var(--ink3);border-bottom:2px solid transparent;white-space:nowrap}
+.subnav button[aria-pressed="true"]{color:var(--doc);border-bottom-color:var(--doc);font-weight:700}
 .dbody{padding:22px 24px 26px;overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:22px}
 .blk{display:flex;flex-direction:column;gap:12px}
 .blk-h{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
-.blk-h h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.blk-h h2{font-size:16px;font-weight:700;letter-spacing:-.01em}
 .blk-h p{font-size:12.5px;color:var(--ink3);margin-top:3px}
 .fine{font-size:12px;color:var(--ink3);line-height:1.5}
 
 /* 요약 */
 .sumgrid{display:grid;grid-template-columns:1fr 320px;gap:20px}
 @media (max-width:1240px){.sumgrid{grid-template-columns:1fr}}
-.srow{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2)}
+/* 요약 행 — 환자 앱과 같은 아이콘을 타일에. 글자는 Eel, 주의는 값의 색(Fox)으로만 */
+.srow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}
 .srow:last-child{border-bottom:0}
-.srow .src{font-size:11.5px;font-weight:600;color:var(--doc);background:var(--doc-tint);border-radius:7px;padding:4px 0;text-align:center}
-.srow .src.w{color:var(--attn);background:var(--attn-tint)}
+.srow .ico{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--doc-tint);color:var(--ink)}
+.srow .ico.w{background:var(--attn-tint)}
+.srow .ico svg{width:17px;height:17px}
 .srow .tx{font-size:14px;font-weight:700;min-width:0}
 .srow .tx small{display:block;font-size:12px;color:var(--ink3);font-weight:400;margin-top:2px}
-.srow .fig{font-size:15px;font-weight:700;text-align:right;max-width:170px;line-height:1.35}
+.srow .fig{font-size:15px;font-weight:700;text-align:right;white-space:nowrap;line-height:1.35}
 .srow .fig em{font-style:normal;color:var(--ink3);font-weight:400;margin:0 5px}
 .srow .fig b{color:var(--attn)}
 .inr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink3);margin-top:12px}
 .inr i{font-style:normal;background:var(--line2);color:var(--ink2);padding:4px 9px;border-radius:999px}
 .aside{display:flex;flex-direction:column;gap:12px}
-.box{border:1px solid var(--line);border-radius:14px;padding:14px 15px}
-.box b.h{font-size:13.5px;font-weight:600;display:block}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box b.h{font-size:14px;font-weight:700;display:block}
 .box ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--ink2)}
 .box li{display:flex;gap:8px;align-items:center}
 .box textarea{width:100%;min-height:96px;margin-top:8px;border:0;border-bottom:1px solid var(--line);background:transparent;resize:vertical;font-size:13.5px;line-height:1.6;color:var(--ink)}
@@ -1225,17 +1244,18 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .qs li i{font-style:normal;flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:var(--doc-tint);color:var(--doc);font-size:11px;font-weight:600;display:grid;place-items:center;margin-top:1px}
 
 /* 생활 데이터 */
-.rng{display:flex;gap:4px;background:var(--line2);padding:3px;border-radius:9px}
-.rng button{padding:6px 11px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--ink2)}
-.rng button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.rng{display:flex;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:8px;overflow:hidden}
+.rng button{padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink2);border-left:1px solid var(--line)}
+.rng button:first-child{border-left:0}
+.rng button[aria-pressed="true"]{background:var(--doc-tint);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--doc)}
 .lrow{display:grid;grid-template-columns:168px minmax(280px,1fr) 156px;gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2)}
 .lrow:last-child{border-bottom:0}
 .lrow .nm b{display:block;font-size:14.5px;font-weight:600}
 .lrow .nm span{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
 .lrow .cov{display:inline-block;margin-top:6px;font-size:11px;color:var(--ink3);font-family:var(--mono)}
 .lrow .val{text-align:right}
-.lrow .val b{display:block;font-size:22px;font-weight:300;letter-spacing:-.01em}
-.lrow .val b.out{color:var(--attn);font-weight:500}
+.lrow .val b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.lrow .val b.out{color:var(--attn);font-weight:700}
 .lrow .val span{font-size:12px;color:var(--ink3)}
 .lrow .off{font-size:12.5px;color:var(--ink3);background:var(--paper);border-radius:9px;padding:10px 12px}
 .scroll-x{overflow-x:auto}
@@ -1250,14 +1270,16 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--on);font-size:11.5px;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-130%);z-index:5;font-family:var(--mono)}
 
 /* 복약 */
-.kpi{display:flex;gap:26px;align-items:flex-end;background:var(--paper);border-radius:14px;padding:13px 18px;flex-wrap:wrap}
+.kpi{display:flex;gap:26px;align-items:flex-end;background:var(--paper);border-radius:12px;padding:13px 18px;flex-wrap:wrap}
 .kpi small{display:block;font-size:11.5px;color:var(--ink3)}
 .kpi b{font-size:14.5px;font-weight:600}
-.kpi .big{font-size:26px;font-weight:300}
+.kpi .big{font-size:24px;font-weight:600}
 .kpi .grow{flex:1}
 .heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;max-width:520px}
 .heat i{aspect-ratio:1;border-radius:4px;background:var(--line2)}
 .heat i.y{background:var(--doc)}.heat i.n{background:var(--attn)}.heat i.u{background:var(--card);border:1px dashed var(--line)}
+/* 통화 참여 칸 — 의사 화면에서는 범례와 같은 Humpback */
+.dbody .strip i.v{background:var(--doc)}.dbody .strip i.c{border-color:var(--doc)}
 .evt{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
 .evt:last-child{border-bottom:0}
 .evt .d{font-family:var(--mono);font-size:12px;color:var(--ink3);width:52px;flex:0 0 auto;padding-top:2px}
@@ -1281,10 +1303,10 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .visit .chg{display:inline-block;font-size:12px;font-weight:600;color:var(--doc);background:var(--doc-tint);padding:3px 8px;border-radius:7px;margin-bottom:6px}
 .phq{display:flex;gap:10px;align-items:flex-end}
 .phq div{text-align:center;font-size:11.5px;color:var(--ink3)}
-.phq div b{display:block;font-size:20px;font-weight:300;color:var(--ink)}
+.phq div b{display:block;font-size:20px;font-weight:600;color:var(--ink)}
 
 @media print{
-  body{background:var(--card);padding:0}.top,.app-col,.nudge-col,.doc .list,.subnav,.dh .acts,.caption,.alert .aa,.ackline .lnk{display:none!important}.stage .doc-col{display:flex!important}
+  body{background:var(--card);padding:0}.top,.app-col,.nudge-col,.doc .list,.subnav,.dh .acts,.caption,.dbar,.alert .aa,.ackline .lnk{display:none!important}.stage .doc-col{display:flex!important}
   .doc{grid-template-columns:1fr;border:0;box-shadow:none;min-height:0}.dbody{overflow:visible}
 }
 </style>
@@ -1325,6 +1347,7 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
     </section>
     <section class="doc-col" aria-label="의사 대시보드">
       <div class="doc" id="doc">
+        <header class="dbar" id="dbar"></header>
         <aside class="list" id="plist"></aside>
         <div class="detail" id="pdetail"></div>
       </div>
@@ -3737,7 +3760,7 @@ function summaryRowsKeyed(m) { const rows = [], add = (k, r) => rows.push({ k, r
   if (m.share.step) add('step', { src: '한 걸음', w: false, tx: '제안한 걸음 실행', sm: '최근 7일 · 했는지만', a: '', b: `${m.steps.week}/7일` });
   return rows; }
 function summaryRows(m) { const hide = m.P.id === 'sua' ? new Set(S.visitHide || []) : null;
-  return summaryRowsKeyed(m).filter(x => !hide || !hide.has(x.k)).map(x => x.r); }
+  return summaryRowsKeyed(m).filter(x => !hide || !hide.has(x.k)).map(x => ({ ...x.r, k: x.k })); }
 
 /* ── 진료 — 3단계 준비 + 진료실에서 보여줄 한 장 ── */
 const VISIT_WORDS = { onset: ['늦어졌어요', '빨라졌어요'], dur: ['길어졌어요', '짧아졌어요'], steps: ['늘었어요', '줄었어요'], out: ['늘었어요', '줄었어요'], night: ['늘었어요', '줄었어요'], hrv: ['높아졌어요', '낮아졌어요'] };
@@ -4270,7 +4293,7 @@ function renderList() {
   let prev = null;
   const head = k => { if (S.filter !== 'all' || k === prev) return ''; prev = k; const [, l, c] = BUCKETS.find(b => b[0] === k);
     return `<li class="lsec ${c}"><i></i>${l}<b class="num">${items.filter(x => bucketOf(x) === k).length}</b>${k === 'gated' ? '<span>따로 확인</span>' : ''}</li>`; };
-  $('#plist').innerHTML = `<div class="lh"><div class="who">정신건강의학과 외래 · 김서연 선생님</div><b>담당 환자 ${PATIENTS.length}</b></div>
+  $('#plist').innerHTML = `<div class="lh"><b>담당 환자 ${PATIENTS.length}</b></div>
   <label class="search">${I.search}<input id="q" type="search" placeholder="이름, 약" value="${esc(S.q)}" aria-label="환자 검색"></label>
   <div class="filters">${F.map(([k, l, n]) => `<button type="button" data-f="${k}" aria-pressed="${S.filter === k}">${l}<b class="num">${n}</b></button>`).join('')}</div>
   <ul>${items.map(m => { const s = m.lead, tags = listTags(m);
@@ -4285,9 +4308,10 @@ const DTABS = [['sum', '요약'], ['life', '생활 데이터'], ['med', '복약'
 function renderDetail() {
   const m = model(S.dpat), P = m.P;
   $('#pdetail').innerHTML = `<div class="dh"><button type="button" class="back icon" id="d-back" aria-label="목록" style="width:34px;height:34px;border-radius:10px;border:1px solid var(--line);place-items:center">${I.back}</button>
-    <div><div class="nm">${P.name}<small>${P.age}세 ${P.sex} · ${P.med} ${P.dose}</small></div></div>
-    <div class="meta"><span>지난 진료<b>${md(P.last)} · ${m.dLast}일 전</b></span><span>다음 진료<b>${md(P.next)} ${dow(P.next)} · D-${m.dNext}</b></span><span>수집률<b class="num">${Math.round(m.coverage * 100)}%</b></span><span>통화 참여<b class="num">${m.calls.length}/${m.modes.length}일</b></span></div>
-    <div class="acts"><button type="button" id="d-print">${I.print}요약 인쇄</button></div></div>
+    <span class="av" aria-hidden="true">${P.name.slice(1)}</span>
+    <div><div class="nm">${P.name}<small>${P.age}세 ${P.sex}</small></div><div class="rx">${P.med} ${P.dose} · 1일 1회 저녁</div></div>
+    <dl class="meta"><div><dt>지난 진료</dt><dd>${md(P.last)} · ${m.dLast}일 전</dd></div><div><dt>다음 진료</dt><dd>${md(P.next)} ${dow(P.next)} · D-${m.dNext}</dd></div><div><dt>수집률</dt><dd class="num">${Math.round(m.coverage * 100)}%</dd></div><div><dt>통화 참여</dt><dd class="num">${m.calls.length}/${m.modes.length}일</dd></div></dl>
+    <div class="acts"><button type="button" class="dbtn" id="d-print">${I.print}요약 인쇄</button></div></div>
   <div class="subnav">${DTABS.map(([k, l]) => `<button type="button" data-d="${k}" aria-pressed="${S.dtab === k}">${l}</button>`).join('')}</div>
   <div class="dbody" id="dbody">${{ sum: dSum, life: dLife, med: dMed, call: dCall, group: dGroup, rec: dRec }[S.dtab](m)}</div>`;
   $('#d-back').onclick = () => $('#doc').classList.add('showlist');
@@ -4311,6 +4335,8 @@ function riskAlert(m, where) {
       <p>메시지는 방에 올라가지 않았고 원문은 저장하지 않습니다. 다음 진료 전에 연락이 필요한지 판단해 주세요.</p></div>
     <div class="aa"><button type="button" class="dbtn pri" data-ack>${I.check}확인함</button>${link}</div></section>`;
 }
+/* 요약 행 아이콘 — 환자 앱의 신호 아이콘(SIG_ICO)과 같은 것 */
+const rowIco = k => k.startsWith('life:') ? I[SIG_ICO[k.slice(5)][0]] : k.startsWith('med') ? I.pill : k.startsWith('call') ? I.call : I.foot;
 function dSum(m) {
   const rows = summaryRows(m), inR = m.share.life ? m.sig.filter(s => !s.gated && !s.out).map(s => s.name) : [], off = m.sig.filter(s => s.gated);
   const rem = S.reminders[m.P.id] || [], note = S.notes[m.P.id] || '', tp = S.toPatient[m.P.id] || '';
@@ -4318,7 +4344,7 @@ function dSum(m) {
     ${!m.ready ? `<span class="tag brand"><i></i>기준선 ${m.weeksHave}/8주 — 아직 비교하지 않습니다</span>` : m.status === 'gated' ? '<span class="tag"><i></i>기록 부족</span>' : ''}</div>
   <div class="sumgrid"><div>
     ${!m.share.life ? '<p class="fine" style="background:var(--paper);padding:10px 12px;border-radius:9px;margin-bottom:8px">환자가 이번 요약에 생활 데이터를 포함하지 않았습니다.</p>' : ''}
-    ${rows.length ? rows.map(r => `<div class="srow"><span class="src ${r.w ? 'w' : ''}">${r.src}</span><div class="tx">${r.tx}<small>${r.sm}</small></div><div class="fig num">${r.a ? `${r.a}<em>→</em>` : ''}<b style="${r.w ? '' : 'color:inherit'}">${r.b}</b></div></div>`).join('') : '<div class="empty">표시할 항목이 없습니다</div>'}
+    ${rows.length ? rows.map(r => `<div class="srow"><span class="ico ${r.w ? 'w' : ''}" aria-hidden="true">${rowIco(r.k)}</span><div class="tx">${r.tx}<small>${r.src} · ${r.sm}</small></div><div class="fig num">${r.a ? `${r.a}<em>→</em>` : ''}<b style="${r.w ? '' : 'color:inherit'}">${r.b}</b></div></div>`).join('') : '<div class="empty">표시할 항목이 없습니다</div>'}
     ${inR.length ? `<div class="inr">평소 범위 안 ${inR.map(n => `<i>${n}</i>`).join('')}</div>` : ''}
     ${off.length ? `<div class="inr">표시하지 않음 ${off.map(s => `<i>${s.name} — ${s.gated === 'off' ? '환자가 끔' : s.gated === 'baseline' ? '기준선 수집 중' : '기록 부족'}</i>`).join('')}</div>` : ''}
     ${m.P.id === 'sua' && S.agenda.length ? `<div class="box" style="margin-top:16px"><b class="h">환자가 준비한 질문 ${S.agenda.length}</b><ul class="qs">${S.agenda.map((a, i) => `<li><i>${i + 1}</i>${esc(a)}</li>`).join('')}</ul></div>` : ''}
@@ -4390,7 +4416,7 @@ function dMed(m) {
     <div><small>${md(m.P.last)} 이후 복용률</small><span class="big num">${mm.total ? Math.round(mm.taken / mm.total * 100) : '—'}%</span></div><div><small>거른 날</small><span class="big num" style="color:${mm.misses.length >= 3 ? 'var(--attn)' : 'inherit'}">${mm.misses.length}</span></div></div>
   <div><div class="heat" style="grid-template-columns:repeat(${Math.min(28, rec.length)},1fr);max-width:640px">${heat}</div>
     <div class="legend" style="margin-top:8px"><span><i style="width:10px;height:10px;border-radius:3px;background:var(--doc)"></i>복용</span><span><i style="width:10px;height:10px;border-radius:3px;background:var(--attn)"></i>거름 ${mm.misses.length ? '· ' + mm.misses.map(md).join(', ') : ''}</span><span><i style="width:10px;height:10px;border-radius:3px;border:1px dashed var(--line)"></i>기록 없음</span></div></div>
-  ${on && !on.gated && mm.misses.length && !isNaN(mm.onMiss) ? `<div class="kpi" style="background:var(--doc-tint)"><b class="grow" style="color:var(--doc)">거른 날과 잠든 시각</b><span style="font-size:12.5px;color:var(--ink2)">거른 날 평균 <span class="num" style="font-size:22px;font-weight:300;color:var(--attn)">${hhmm(mm.onMiss)}</span></span><span style="font-size:12.5px;color:var(--ink2)">복용한 날 평균 <span class="num" style="font-size:22px;font-weight:300">${hhmm(mm.onTake)}</span></span></div><p class="fine">같은 기간 안의 단순 평균입니다. 어느 쪽이 원인인지는 뜻하지 않습니다.</p>` : ''}
+  ${on && !on.gated && mm.misses.length && !isNaN(mm.onMiss) ? `<div class="kpi" style="background:var(--doc-tint)"><b class="grow" style="color:var(--doc)">거른 날과 잠든 시각</b><span style="font-size:12.5px;color:var(--ink2)">거른 날 평균 <span class="num" style="font-size:22px;font-weight:600;color:var(--attn)">${hhmm(mm.onMiss)}</span></span><span style="font-size:12.5px;color:var(--ink2)">복용한 날 평균 <span class="num" style="font-size:22px;font-weight:600">${hhmm(mm.onTake)}</span></span></div><p class="fine">같은 기간 안의 단순 평균입니다. 어느 쪽이 원인인지는 뜻하지 않습니다.</p>` : ''}
   <div class="blk-h"><h2 style="font-size:15px">불편 보고</h2><p>${mm.fx.length ? `${Object.entries(c).map(([f, n]) => `${f} ${n}회`).join(' · ')} · 마지막 ${md(lastFx)}` : '보고 없음'}</p></div>
   <div>${mm.fx.slice(-6).reverse().map(x => `<div class="evt"><span class="d">${md(x.t)}</span><span><b>${x.f}</b> — 환자 보고</span></div>`).join('') || '<div class="fine">기간 내 보고된 불편이 없습니다</div>'}</div></div>`;
 }
@@ -4403,7 +4429,7 @@ function dCall(m) {
   return `<div class="blk"><div class="blk-h"><div><h2>데일리콜에서 남은 것</h2><p>통화 ${m.calls.length}회 · 반복 횟수와 환자가 직접 답한 점수만</p></div><span class="tag brand">${I.lock} 대화 원문 비공개</span></div>
   <div class="kwgrid"><div><div class="legend" style="margin-bottom:6px"><span><i style="width:12px;height:9px;background:var(--doc-tint2)"></i>${md(m.P1[0])}–${md(m.P1[1])}</span><span><i style="width:12px;height:9px;background:var(--doc)"></i>${md(m.P2[0])}–${md(m.P2[1])}</span></div><div class="kw">${bars || '<div class="fine">반복된 단어가 없습니다</div>'}</div></div>
   <div style="border-left:1px solid var(--line);padding-left:22px"><b style="font-size:15px;font-weight:600">통화 속 기분 점수</b><p class="fine">“오늘 기분은 몇 점쯤이었어요?”에 환자가 답한 0–10점</p>
-    <div style="display:flex;align-items:flex-end;gap:12px;margin:10px 0"><span class="num" style="font-size:38px;font-weight:300;line-height:1;color:${out7 ? 'var(--attn)' : 'inherit'}">${isNaN(mo.last7) ? '—' : mo.last7.toFixed(1)}</span><span class="fine">최근 7일 평균<br>${mo.lo != null ? `평소 ${Math.max(0, Math.round(mo.lo))}–${Math.min(10, Math.round(mo.hi))}점` : '기준선 없음'}</span></div>
+    <div style="display:flex;align-items:flex-end;gap:12px;margin:10px 0"><span class="num" style="font-size:34px;font-weight:600;line-height:1;color:${out7 ? 'var(--attn)' : 'inherit'}">${isNaN(mo.last7) ? '—' : mo.last7.toFixed(1)}</span><span class="fine">최근 7일 평균<br>${mo.lo != null ? `평소 ${Math.max(0, Math.round(mo.lo))}–${Math.min(10, Math.round(mo.hi))}점` : '기준선 없음'}</span></div>
     ${lineChart(ser, mo.lo, mo.hi, { w: 560, h: 110, floor: 0 })}${ticks(ser, 560, 8, 4)}
     <b style="font-size:15px;font-weight:600;display:block;margin-top:14px">참여 방식</b><div class="strip" style="margin-top:8px">${m.modes.map(x => `<i class="${x.mode === 'voice' ? 'v' : x.mode === 'chat' ? 'c' : x.mode === 'none' ? 'n' : ''}" title="${md(x.t)}"></i>`).join('')}</div>
     <div class="legend" style="margin-top:6px"><span><i style="width:10px;height:10px;border-radius:3px;background:var(--doc)"></i>음성 ${cnt('voice')}</span><span><i style="width:10px;height:10px;border-radius:3px;border:2px solid var(--doc)"></i>채팅 ${cnt('chat')}</span><span><i style="width:10px;height:10px;border-radius:3px;background:var(--line)"></i>미참여 ${cnt('none')}</span></div></div></div>
@@ -4441,7 +4467,12 @@ function bindDoc(m) {
       tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = '8px'; tip.textContent = `${md(t)} ${p && p.v != null ? s.fmt(p.v) : '기록 없음'}`; };
     w.onmouseleave = () => w.querySelector('.tip')?.remove(); });
 }
-function renderDoc() { renderList(); renderDetail(); }
+/* 앱 바 — 제품 · 진료과 · 오늘 · 담당의. 마스코트는 브랜드 마크로만 쓴다 */
+function renderBar() {
+  $('#dbar').innerHTML = `<span class="brand">${mascot('calm', 22)}Fechner<em>의료진</em></span><span class="org">정신건강의학과 외래</span><span class="sp"></span>
+    <span class="when num">${md(TODAY).replace('/', '월 ')}일 (${dow(TODAY)}) ${hhmm(NOW_MIN)}</span><span class="me"><span class="av" aria-hidden="true">서연</span>김서연 선생님</span>`;
+}
+function renderDoc() { renderBar(); renderList(); renderDetail(); }
 function renderAll() { renderP(); renderDoc(); }
 
 </script>
@@ -4696,9 +4727,9 @@ function fitDevices() {
 
 /* 팔레트 시트 — 듀오링고 공식 색 그대로. 코드는 :root 토큰에서 읽어 표시한다(한 곳에서만 정의) */
 const PALETTE = [
-  ['Feather Green', '--feather', '주요 버튼 · 좋아짐'], ['Tree Frog', '--tree-frog', '주요 버튼 아래 턱'], ['Mask Green', '--mask', '하이라이트 · 완료 칩'],
-  ['Macaw', '--macaw', '링크 · 선택 · 스스로(자율성)'], ['Bee', '--bee', '해냄(유능성) · XP 금색'], ['Cardinal', '--cardinal', '이음(관계성) · 하트 · 지우기'],
-  ['Fox', '--fox', '연속 기록 · 의사 대시보드 주의'], ['Beetle', '--beetle', '페치(AI) · 마스코트 · 사용권'], ['Humpback', '--humpback', '의사 대시보드 강조'],
+  ['Feather Green', '--feather', '주요 버튼 · 좋아짐 · 회복 방향(의사)'], ['Tree Frog', '--tree-frog', '주요 버튼 아래 턱'], ['Mask Green', '--mask', '하이라이트 · 완료 칩'],
+  ['Macaw', '--macaw', '링크 · 선택 · 스스로(자율성)'], ['Bee', '--bee', '해냄(유능성) · XP 금색'], ['Cardinal', '--cardinal', '이음(관계성) · 하트 · 지우기 · 위험 신호(의사)'],
+  ['Fox', '--fox', '연속 기록 · 의사 대시보드 주의'], ['Beetle', '--beetle', '페치(AI) · 마스코트 · 사용권 · 페치가 한 일(의사)'], ['Humpback', '--humpback', '진료 · 의사 대시보드가 앞장서는 색'],
   ['Eel', '--eel', '본문 · 흐림(달라짐)'], ['Wolf', '--wolf', '보조 텍스트'], ['Hare', '--hare', '캡션 · 평소'], ['Swan', '--swan', '선 · 보조 버튼 테두리'],
   ['Polar', '--polar', '앱 배경'], ['Snow', '--snow', '카드']];
 const PAL_TINT = [['Feather 15%', '--feather-15'], ['Macaw 15%', '--macaw-15'], ['Bee 15%', '--bee-15'], ['Cardinal 15%', '--cardinal-15'], ['Fox 15%', '--fox-15'], ['Beetle 15%', '--beetle-15'], ['Humpback 15%', '--humpback-15'], ['Humpback 30%', '--humpback-30']];
@@ -4708,7 +4739,7 @@ function openPalette() {
   const sw = ([n, v, r]) => `<div class="sw"><i style="background:var(${v})"></i><div><b>${n}</b><code>${hex(v)}</code>${r ? `<small>${r}</small>` : ''}</div></div>`;
   const d = $('#pal');
   d.innerHTML = `<button type="button" class="x" id="pal-x">닫기</button><h2>팔레트 · 듀오링고 색 그대로</h2>
-    <p class="sub">듀오링고 브랜드 가이드(design.duolingo.com/identity/color)의 코어·보조·중립 색을 새 색 없이 그대로 씁니다. 색이 뜻을 가질 때만 칠하고, 색 바탕 위 글자는 Eel로 둡니다. 좋아짐은 Feather, 평소는 Hare, 달라짐은 흐린 Eel이에요. 빨강으로 나빠짐을 표시하지 않아요.</p>
+    <p class="sub">듀오링고 브랜드 가이드(design.duolingo.com/identity/color)의 코어·보조·중립 색을 새 색 없이 그대로 씁니다. 색이 뜻을 가질 때만 칠하고, 색 바탕 위 글자는 Eel로 둡니다. 좋아짐은 Feather, 평소는 Hare, 달라짐은 흐린 Eel이에요. 빨강으로 나빠짐을 표시하지 않아요. 의사 대시보드도 같은 색을 같은 뜻으로 쓰고, 앞장서는 색만 다릅니다 — 환자 앱은 Feather, 의사 대시보드는 Humpback. 의사 쪽의 달라짐은 주의(Fox)로, 빨강은 위험 신호에만 씁니다.</p>
     <div class="grid">${PALETTE.map(sw).join('')}</div>
     <h3>연한 바탕 — 같은 색을 Snow 위에 15%로</h3><div class="grid">${PAL_TINT.map(sw).join('')}</div>
     <h3>앱 팔레트가 아닌 것 — iOS 시스템 화면과 기기</h3><div class="grid">${PAL_SYS.map(sw).join('')}</div>
