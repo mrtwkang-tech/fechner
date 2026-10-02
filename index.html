@@ -975,7 +975,8 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .rcap-h{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--ink3);flex-wrap:wrap}
 .rcap-h b{color:var(--ink);font-weight:600}
 .rcap-h .link{width:auto;padding:0;margin-left:auto;font-size:13px}
-.rcap-v{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.rcap-v{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px;margin-top:8px}
+html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 이름 — 영어 보기에선 겹친다 */
 .rcap-v span{display:flex;flex-direction:column;min-width:0}
 .rcap-v small{font-size:13px;color:var(--ink3)}
 .rcap-v b{font-size:15px;font-weight:600;white-space:nowrap}
@@ -1172,6 +1173,19 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .room-bar .send{width:38px;height:38px;border-radius:50%;background:var(--ink3);color:var(--on);display:grid;place-items:center;flex:0 0 auto}
 .room-bar .send.on{background:var(--primary)}
 .room-bar .send svg{width:18px;height:18px}
+/* 털어놓기 — 모임 방과 같은 대화 틀. 페치 말풍선은 연보라, 위기 카드 아래에는 바로 걸리는 번호 */
+.gw-vent{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--fetch-tint);border-radius:16px;padding:10px 12px;color:var(--ink);margin:0 0 4px}
+.gw-vent .ic{display:grid;place-items:center;flex:0 0 auto}
+.gw-vent .tx{flex:1;min-width:0}.gw-vent .tx b{display:block;font-size:14.5px;font-weight:800}.gw-vent .tx small{display:block;font-size:12.5px;color:var(--ink2);margin-top:1px}
+.gw-vent>svg{width:16px;height:16px;color:var(--ink3);flex:0 0 auto}
+.vent .room-top .vent-x{font-size:13px;font-weight:700;color:var(--ink2);padding:6px 2px}
+.vent .vent-note{align-self:center;max-width:92%;font-size:12px;color:var(--ink2);text-align:center;line-height:1.55}
+.vent .bub .tx{white-space:pre-wrap}
+.vent .bub:not(.me) .tx{background:var(--fetch-tint)}
+.vent .vent-help{background:var(--card);border-radius:14px;padding:0 12px;margin-top:6px}
+.vent .vent-help a{padding:10px 0;font-size:13px}.vent .vent-help a b{font-size:15px}
+.vent .room-quick button{padding:6px 10px}
+.room-bar .send.stop i{width:12px;height:12px;border-radius:3px;background:var(--on);display:block}
 .rewrite{border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 2px var(--fetch);padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.5}
 .rewrite .q{margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--fetch-tint);font-weight:700}
 .rewrite .o{margin-top:6px;color:var(--ink2);text-decoration:line-through;font-size:12.5px}
@@ -1616,6 +1630,7 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
       <button type="button" id="vw-nudge" aria-pressed="false">개입 · 알림과 전화</button>
       <button type="button" id="vw-doctor" aria-pressed="false">의사 대시보드</button>
     </div>
+    <button type="button" class="tbtn" id="lang" data-i18n-skip>English</button>
     <button type="button" class="tbtn" id="gray" aria-pressed="false" title="1단계: 색을 모두 뺀 상태">무채색</button>
     <button type="button" class="tbtn" id="fetch-open">페치</button>
     <button type="button" class="tbtn" id="pal-open">팔레트</button>
@@ -1946,7 +1961,7 @@ const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 
   wallet: { coins: { haenam: 3, ieum: 2, seuseuro: 1 }, bonus: 0, free: 3, used: 0, earned: {}, log: [] },
   carry: {}, letOpen: false, callHistOpen: false,
   group: { msgs: [], flags: [], soft: 0, redirect: 0, draft: null, cheer: null }, riskShare: true,
-  notes: {}, reminders: {}, toPatient: {}, ack: {}, rel: [] });
+  notes: {}, reminders: {}, toPatient: {}, ack: {}, rel: [], lang: 'ko' });
 let S = FRESH();
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(FRESH(), s); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -2036,6 +2051,1985 @@ function build(P) {
 }
 const MODELS = {}; const model = id => MODELS[id] || (MODELS[id] = enrich(build(PATIENTS.find(p => p.id === id))));
 const rebuild = () => { for (const k in MODELS) delete MODELS[k]; };
+</script>
+<script>
+/* 영어 사전 — I18N 번역층이 읽는다. 열쇠는 화면에 그려진 한국어 문장(숫자는 #), 값은 영어 */
+const I18N_EN = {
+"#,#보": "#,# steps",
+"#. 약을 늘린 뒤 오심이 있었는데, 계속 지켜봐도 될까요?": "#. My nausea started after the dose went up. Is it okay to keep watching it?",
+"#. 잠드는 시각이 늦어졌는데 약 시간과 관계가 있을까요?": "#. I've been falling asleep later. Could it be related to when I take my medicine?",
+"#.#점": "#.# pts",
+"#/# (금) #:#–#:#": "#/# (Fri) #:#–#:#",
+"#/# (금) #:#–#:# · #시간 #분": "#/# (Fri) #:#–#:# · #h #m",
+"#/# (금) #:#–#:# · #시간 #분 · 잠든 시각 평소 밖": "#/# (Fri) #:#–#:# · #h #m · sleep onset outside usual",
+"#/# (금) 기록 없음": "#/# (Fri) no record",
+"#/# (금) 기록 없음 · 워치 미착용": "#/# (Fri) no record · watch not worn",
+"#/# (목) #:#": "#/# (Thu) #:#",
+"#/# (목) #:#–#:#": "#/# (Thu) #:#–#:#",
+"#/# (목) #:#–#:# · #시간": "#/# (Thu) #:#–#:# · # h",
+"#/# (목) #:#–#:# · #시간 #분": "#/# (Thu) #:#–#:# · #h #m",
+"#/# (목) #:#–#:# · #시간 #분 · 잠든 시각 평소 밖": "#/# (Thu) #:#–#:# · #h #m · sleep onset outside usual",
+"#/# (목) 기록 없음": "#/# (Thu) no record",
+"#/# (목) 기록 없음 · Health Connect 동기화 꺼짐": "#/# (Thu) no record · Health Connect sync off",
+"#/# (목) 기록 없음 · 워치 미착용": "#/# (Thu) no record · watch not worn",
+"#/# (수) #:#–#:#": "#/# (Wed) #:#–#:#",
+"#/# (수) #:#–#:# · #시간 #분": "#/# (Wed) #:#–#:# · #h #m",
+"#/# (수) #:#–#:# · #시간 #분 · 잠든 시각 평소 밖": "#/# (Wed) #:#–#:# · #h #m · sleep onset outside usual",
+"#/# (수) 기록 없음": "#/# (Wed) no record",
+"#/# (수) 기록 없음 · 기상 시 잠금 상태": "#/# (Wed) no record · phone locked at wake-up",
+"#/# (수) 기록 없음 · 워치 미착용": "#/# (Wed) no record · watch not worn",
+"#/# (월) #:#–#:#": "#/# (Mon) #:#–#:#",
+"#/# (월) #:#–#:# · #시간 #분": "#/# (Mon) #:#–#:# · #h #m",
+"#/# (월) #:#–#:# · #시간 #분 · 잠든 시각 평소 밖": "#/# (Mon) #:#–#:# · #h #m · sleep onset outside usual",
+"#/# (월) 기록 없음": "#/# (Mon) no record",
+"#/# (월) 기록 없음 · 워치 미착용": "#/# (Mon) no record · watch not worn",
+"#/# (일) #:#–#:#": "#/# (Sun) #:#–#:#",
+"#/# (일) #:#–#:# · #시간 #분": "#/# (Sun) #:#–#:# · #h #m",
+"#/# (일) #:#–#:# · #시간 #분 · 잠든 시각 평소 밖": "#/# (Sun) #:#–#:# · #h #m · sleep onset outside usual",
+"#/# (일) 기록 없음": "#/# (Sun) no record",
+"#/# (일) 기록 없음 · Health Connect 동기화 꺼짐": "#/# (Sun) no record · Health Connect sync off",
+"#/# (일) 기록 없음 · 기상 시 잠금 상태": "#/# (Sun) no record · phone locked at wake-up",
+"#/# (일) 기록 없음 · 워치 미착용": "#/# (Sun) no record · watch not worn",
+"#/# (토) #:#–#:#": "#/# (Sat) #:#–#:#",
+"#/# (토) #:#–#:# · #시간 #분": "#/# (Sat) #:#–#:# · #h #m",
+"#/# (토) #:#–#:# · #시간 #분 · 잠든 시각 평소 밖": "#/# (Sat) #:#–#:# · #h #m · sleep onset outside usual",
+"#/# (토) 기록 없음": "#/# (Sat) no record",
+"#/# (토) 기록 없음 · 기상 시 잠금 상태": "#/# (Sat) no record · phone locked at wake-up",
+"#/# (토) 기록 없음 · 워치 미착용": "#/# (Sat) no record · watch not worn",
+"#/# (화) #:#–#:#": "#/# (Tue) #:#–#:#",
+"#/# (화) #:#–#:# · #시간 #분": "#/# (Tue) #:#–#:# · #h #m",
+"#/# (화) #:#–#:# · #시간 #분 · 잠든 시각 평소 밖": "#/# (Tue) #:#–#:# · #h #m · sleep onset outside usual",
+"#/# (화) 기록 없음": "#/# (Tue) no record",
+"#/# (화) 기록 없음 · Health Connect 동기화 꺼짐": "#/# (Tue) no record · Health Connect sync off",
+"#/# (화) 기록 없음 · 워치 미착용": "#/# (Tue) no record · watch not worn",
+"#/# · #일 전": "#/# · # days ago",
+"#/# → 오늘": "#/# → today",
+"#/# 거름": "#/# missed",
+"#/# 금": "#/# Fri",
+"#/# 금 #:# · 남은 일 #": "#/# Fri #:# · # left",
+"#/# 금 · 변화": "#/# Fri · change",
+"#/# 기록 없음": "#/# no record",
+"#/# 목": "#/# Thu",
+"#/# 목 · D-#": "#/# Thu · D-#",
+"#/# 무렵부터 걸음 수가 평소보다 줄었어요": "Since about #/#, your steps are lower than usual",
+"#/# 무렵부터 수면 시간이 평소보다 짧아졌어요": "Since about #/#, your sleep is shorter than usual",
+"#/# 무렵부터 잠드는 시각이 평소보다 늦어졌어요": "Since about #/#, you fall asleep later than usual",
+"#/# 무렵부터 집 밖 시간이 평소보다 줄었어요": "Since about #/#, your time out of home is lower than usual",
+"#/# 복용": "#/# taken",
+"#/# 수": "#/# Wed",
+"#/# 수 · D-#": "#/# Wed · D-#",
+"#/# 월": "#/# Mon",
+"#/# 월 · 아직 여유": "#/# Mon · plenty of time",
+"#/# 유효일": "#/# valid days",
+"#/# 이후 복용률": "Doses taken since #/#",
+"#/# 일": "#/# Sun",
+"#/# 진료 기준": "from the #/# visit",
+"#/# 진료 이후 먹은 날은": "Since the #/# visit, days you took it:",
+"#/# 진료 이후, 환자 본인의 평소 범위와 달라진 것만": "Since the #/# visit, only what changed from the patient's own usual range",
+"#/# 토": "#/# Sat",
+"#/# 토 · D-#": "#/# Sat · D-#",
+"#/# 화": "#/# Tue",
+"#/# 화 · D-#": "#/# Tue · D-#",
+"#/# 화 · 변화": "#/# Tue · change",
+"#/#–#/# · #일 중 #일 거름": "{1}/{2}–{3}/{4} · missed {6} of {5} days",
+"#/#–#/# · #일 중 #일 거름 · 지난 진료 전": "{1}/{2}–{3}/{4} · missed {6} of {5} days · before the last visit",
+"#/#–#/# · #일 중 #일 실행": "{1}/{2}–{3}/{4} · done on {6} of {5} days",
+"#/#–#/# · #일 중 #일 실행 · 지난 진료 전": "{1}/{2}–{3}/{4} · did it {6} of {5} days · before the last visit",
+"#/#–#/# · ‘논문’ #회": "#/#–#/# · ‘thesis’ # times",
+"#/#–#/# · ‘이사’ #회": "#/#–#/# · ‘moving’ # times",
+"#/#–#/# · ‘재수’ #회": "#/#–#/# · ‘retaking the exam’ # times",
+"#/#–#/# · ‘재수’ #회 · 지난 진료 전": "#/#–#/# · ‘retaking the exam’ # times · before the last visit",
+"#/#–#/# · 관찰하지 않은 주예요": "#/#–#/# · a week without the observation",
+"#/#–#/# · 보고 없음": "#/#–#/# · no reports",
+"#/#–#/# · 불편 보고 #건": "#/#–#/# · # side-effect reports",
+"#/#–#/# · 중앙값 #분 · 지난 관찰 #시간 이상": "#/#–#/# · median # min · previous observation # h or more",
+"#/#–#/# · 중앙값 #시간 #분 · 지난 관찰 #분": "#/#–#/# · median #h #m · previous observation # min",
+"#/#–#/# · 중앙값 #시간 이상 · 지난 관찰 #분": "#/#–#/# · median # h or more · previous observation # min",
+"#/#–#/# · 중앙값 #시간 이상 · 지난 관찰 #시간 이상": "#/#–#/# · median # h or more · previous observation # h or more",
+"#/#–#/# · 평균 #,#보 · 평소 밖": "#/#–#/# · average #,# steps · outside usual",
+"#/#–#/# · 평균 #,#보 · 평소 범위": "#/#–#/# · average #,# steps · usual range",
+"#/#–#/# · 평균 #,#보 · 평소 범위 · 지난 진료 전": "#/#–#/# · average #,# steps · usual range · before the last visit",
+"#/#–#/# · 평균 #:# · 평소 밖": "#/#–#/# · average #:# · outside usual",
+"#/#–#/# · 평균 #:# · 평소 범위": "#/#–#/# · average #:# · usual range",
+"#/#–#/# · 평균 #:# · 평소 범위 · 지난 진료 전": "#/#–#/# · average #:# · usual range · before the last visit",
+"#/#–#/# · 평균 #분 · 평소 밖": "#/#–#/# · average # min · outside usual",
+"#/#–#/# · 평균 #분 · 평소 범위": "#/#–#/# · average # min · usual range",
+"#/#–#/# · 평균 #분 · 평소 범위 · 지난 진료 전": "#/#–#/# · average # min · usual range · before the last visit",
+"#/#–#/# · 평균 #시간 #분 · 평소 밖": "#/#–#/# · average #h #m · outside usual",
+"#/#–#/# · 평균 #시간 #분 · 평소 범위": "#/#–#/# · average #h #m · usual range",
+"#/#–#/# · 평균 #시간 #분 · 평소 범위 · 지난 진료 전": "#/#–#/# · average #h #m · usual range · before the last visit",
+"#/#–#/# · 평균 #시간 · 평소 밖": "#/#–#/# · average # h · outside usual",
+"#/#–#/# 관찰 · #일 중 #일 · 환자가 직접 누른 #단계 점수(#·#·#·#)와 통화 점수(#–#)": "{1}/{2}–{3}/{4} observation · {6} of {5} days · scores the patient tapped on a {7}-step scale ({8}·{9}·{10}·{11}) and call scores ({12}–{13})",
+"#/#부터": "since #/#",
+"#/#부터 · 오늘이 마지막 날": "since #/# · today is the last day",
+"#/#에 적은 PHQ-#": "PHQ-# taken on #/#",
+"#/#일": "#/# days",
+"#:# · #:# 알람을 맞췄어요": "#:# · alarm set for #:#",
+"#:# · #:# 알림을 걸었어요": "#:# · reminder set for #:#",
+"#:# · 「신경과학특론 과제 # #분」 루틴을 만들었어요": "#:# · made a routine “Neuroscience topics assignment # · # min”",
+"#:# · 「카페 주말 오전」을 관심 목록에 넣었어요": "#:# · added “Café, weekend morning” to your list",
+"#:# · 「헬스케어 데이터 분석 인턴」을 저장했어요": "#:# · saved “Healthcare data analytics intern”",
+"#:# · 메일을 보냈어요": "#:# · email sent",
+"#:# · 민서에게 보냈어요": "#:# · sent to Minseo",
+"#:# · 복약 알림을 #:#으로 옮겼어요": "#:# · moved the medicine reminder to #:#",
+"#:# · 조용한 시간(#:#–#:#) 밖": "#:# · outside quiet hours (#:#–#:#)",
+"#:# · 조용한 시간(#:#–#:#)이에요": "#:# · it's quiet hours (#:#–#:#)",
+"#:# · 질문 #개를 담았어요": "#:# · added # questions",
+"#:# · 카페 라운드 길찾기를 열었어요": "#:# · opened directions to Café Round",
+"#:# 걷는 중에 전화가 오면": "#:# A call while you're walking",
+"#:# 다른 앱을 쓰는 중에 온 전화": "#:# A call while you're in another app",
+"#:# 데일리콜 · 잠금 화면 전화": "#:# Daily call · lock-screen call",
+"#:# 모임 · 응원이 왔어요": "#:# Group · someone cheered you on",
+"#:# 밤 #시 이후 · 조용한 시간": "#:# After # pm · quiet hours",
+"#:# 알람을 맞췄어요 · #:#": "#:# alarm set · #:#",
+"#:# 알림을 걸었어요 · #:#": "#:# reminder set · #:#",
+"#:# 연결": "#:# connection",
+"#:# 인스타그램을 열 때": "#:# When you open Instagram",
+"#:# 잠금 화면 알림 · 말투": "#:# Lock-screen notifications · tone",
+"#:# 저녁 약 · Live Activity": "#:# Evening medicine · Live Activity",
+"#:# 점심 전 #분 걷기": "#:# A #-minute walk before lunch",
+"#:#에 이렇게 걸려와요 · 잠금 화면 미리 보기": "At #:# it rings like this · lock-screen preview",
+"#:#에 저녁 약을 챙겨요.": "Take your evening medicine at #:#.",
+"#:#에 저녁 약을 챙겨요. 남은 것: 한 걸음 · 점심 전 #분 걷기, 데일리콜. 「일」에서 이대로 정렬을 누르면 캘린더에 들어가요.": "Take your evening medicine at #:#. Still to do: One step · a #-minute walk before lunch, daily call. Tap “Line up as is” in Tasks to add them to your calendar.",
+"#D 아이콘 — 같은 걱정돌": "#D icon — the same worry stone",
+"#D는 부드러운 셀 셰이딩이에요. 그늘은 같은 Beetle의 밝고 어두운 단계라 새 색이 없어요.": "#D uses soft cel shading. The shadows are lighter and darker steps of the same Beetle, so no new colors.",
+"#mg → #mg 증량": "#mg → #mg increase",
+"#mg 유지. 수면 어려움 호소": "#mg kept. Reports trouble sleeping",
+"#–#개만": "just #–#",
+"#단계: 색을 모두 뺀 상태": "Step #: all color removed",
+"#명 중 #명이 하나 이상": "{2} of {1} did at least one",
+"#번": "# times",
+"#분": "# min",
+"#분 · 연결": "# min · connection",
+"#분 · 집에서": "# min · at home",
+"#분 · 혼자서 · 밖으로": "# min · alone · outside",
+"#분 뒤에": "in # min",
+"#분 뒤에 다시 걸게요": "I'll call again in 30 minutes",
+"#분 뒤에 다시 걸어 줘요": "Call me again in # min",
+"#분 뒤에 한 번 부를게요": "I'll call you once in 10 minutes",
+"#분 산책": "#-minute walk",
+"#분 여유": "# min of slack",
+"#분 전": "# min ago",
+"#분 전에는 #점이었어요.": "# minutes ago it was #.",
+"#분 확인 미루기": "Check after # min",
+"#분만이에요. 다 못 해도 시작한 것으로 완료예요.": "It's only # minutes. Even if you don't finish, starting counts as done.",
+"#분이면 돼요": "Takes # minute",
+"#세 남": "#, M",
+"#세 여": "#, F",
+"#시 전에 휴대폰 내려놓기": "Put the phone down before # pm",
+"#시간": "# h",
+"#시간 #분": "#h #m",
+"#시간 이상": "# h or more",
+"#시간 전": "# h ago",
+"#시에 한 번만 부를게요.": "I'll call you just once at #.",
+"#월 #일 (목)": "#/# (Thu)",
+"#월 #일 (목) #:#": "#/# (Thu) #:#",
+"#월 #일 (수)": "#/# (Wed)",
+"#월 #일 (월)": "#/# (Mon)",
+"#월 #일 (일)": "#/# (Sun)",
+"#월 #일 (화)": "#/# (Tue)",
+"#월 #일 목요일": "Thursday, #/#",
+"#이 없음, #이 가장 큼. 불안의 크기가 관계가 위험한 정도는 아니에요.": "# is none, # is the most. How big the worry feels is not how dangerous the relationship is.",
+"#일": "# days",
+"#일 #회 저녁 · #/# 진료에서 조정 · #일째": "once a day, evening · adjusted at the {3}/{4} visit · day {5}",
+"#일 중 #일 거름": "missed {2} of {1} days",
+"#일 중 #일 기록 · 지난 관찰(#/#–#/#)에는 #분": "recorded {2} of {1} days · {7} min in the previous observation ({3}/{4}–{5}/{6})",
+"#일 중 #일 실행": "did it {2} of {1} days",
+"#일 중 #일 정도인 날": "a day that comes about {2} in {1} days",
+"#일 중 #일 정도인 날 · 신뢰도 #%": "a day that comes about {2} in {1} days · confidence {3}%",
+"#일 중 하루 정도인 날": "a day that comes about once in # days",
+"#일에 한 번 있을까 한 날": "a day that comes once in # days",
+"#일에 한 번 있을까 한 날 · 신뢰도 #%": "a day that comes once in # days · confidence #%",
+"#일에 한 번 있을까 한 날 · 평일 #일 기준": "a day that comes once in # days · based on # weekdays",
+"#일째 · 잔존 #%": "day # · # % still active",
+"#자 · 「+# 이음 · 민트초코 …」": "# chars · “+# Connect · MintChoco …”",
+"#자 · 「오늘의 단어 대신 오늘의…」": "# chars · “One step instead of today's word…”",
+"#자 · 「점심 전 #분만 걸어 …」": "# chars · “Just a #-minute walk before lunch …”",
+"#점": "# pts",
+"#주": "# wks",
+"#주 · #/#–#/#": "# wks · #/#–#/#",
+"#주 관찰": "#-week observation",
+"#초 들숨 · #초 날숨으로 천천히 부풀어요. 가끔 눈을 깜빡여요": "Swells slowly with a #-second in-breath and a #-second out-breath. Blinks now and then",
+"#회": "# times",
+"+# 사용권 · 세 가지를 다 모았어요": "+# Fetch pass · you collected all three",
+"+# 스스로 · 모임 · 스스로 선언": "+# My choice · Group · my own pledge",
+"+# 스스로 · 스스로 쉬기로 고름": "+# My choice · chose to rest",
+"+# 이음 · 데일리콜": "+# Connect · daily call",
+"+# 이음 · 모임 · 응원 한 줄": "+# Connect · Group · a line of cheer",
+"+# 이음 · 민트초코 님이 응원을 보냈어요.": "+# Connect · MintChoco cheered you on.",
+"+# 이음 · 친구에게 안부": "+# Connect · said hi to a friend",
+"+# 해냄 · 루틴 지키기": "+# Did it · kept a routine",
+"+# 해냄 · 모임 · 해낸 일 인증": "+# Did it · Group · shared a small win",
+"+# 해냄 · 복약 기록": "+# Did it · logged medicine",
+"+# 해냄 · 페치와 끝낸 일": "+# Did it · finished a task with Fetch",
+"+# 해냄 · 한 걸음": "+# Did it · One step",
+", 건너뛴 날": ", on days you skipped",
+", 평소 #,#보 (범위 #,#–#,#보). #/#부터 적어요. 신뢰도 #%. 집 밖 시간은 이번 주": ", usual #,# steps (range #,#–#,#). Lower since #/#. Confidence #%. Time out of home this week",
+", 평소 #:# (범위 #:#–#:#). #/#부터 늦어요. 신뢰도 #%. 수면 시간은 이번 주": ", usual #:# (range #:#–#:#). Later since #/#. Confidence #%. Sleep this week",
+", 평소 #–#점이에요. 평소 범위 안이에요.": ", usual #–# pts. That's within your usual range.",
+", 평소 #분 (범위 #분–#분). #/#부터 많아요. 신뢰도 #%. 원하면 밤 #시에 한 번 내려놓기 알림을 걸 수 있어요. 새벽 휴대폰은 보조 지표라 판단은 잠드는 시각을 먼저 봐요.": ", usual # min (range # min–# min). Higher since #/#. Confidence #%. If you like, I can set a reminder at # pm to put the phone down. Late-night phone use is a secondary measure, so sleep onset comes first.",
+", 평소 #시간 #분 (범위 #.#–#.#시간). #/#부터 짧아요. 신뢰도 #%. 내일 아침 알람을 오늘과 같은 시각에 맞춰 둘 수 있어요.": ", usual #h #m (range #.#–#.# h). Shorter since #/#. Confidence #%. I can set tomorrow's alarm for the same time as today.",
+", 평소 #시간 #분 (범위 #시간 #분–#시간 #분). #/#부터 적어요. 신뢰도 #%. 걸어서 #분 거리에 나갈 곳을 골라 둘게요.": ", usual #h #m (range #h #m–#h #m). Lower since #/#. Confidence #%. I'll pick a place within a #-minute walk.",
+". 답이 없던 날은 먹은 날로 세지 않아요. 못 챙긴 날이 있어도 괜찮아요. 불편 보고 #건은 선생님께 가요.": ". Days without an answer don't count as taken. It's okay to miss some. # side-effect reports go to your clinician.",
+"@작은창문": "@LittleWindow",
+"A · V# 필수": "A · V# required",
+"A · 연구용": "A · research only",
+"B · 보조 · Android만": "B · secondary · Android only",
+"CU 편의점": "CU convenience store",
+"Claude 연결을 확인하는 중": "Checking the Claude connection",
+"Claude와 이야기하는 중 · 보는 분의 Claude 계정으로": "Talking with Claude · on the viewer's Claude account",
+"Core Location (CLVisit · 집 영역 #m) ◎": "Core Location (CLVisit · home zone # m) ◎",
+"DeviceActivity (반출 제한) ×": "DeviceActivity (export restricted) ×",
+"Fechner · 하루 곡선": "Fechner · daily curve",
+"Fechner 데일리콜": "Fechner daily call",
+"Fechner 오디오 · 데일리콜": "Fechner audio · daily call",
+"Fechner: +# 이음 · 민트초코 님이 응원을 보냈어요.": "Fechner: +# Connect · MintChoco cheered you on.",
+"Fechner가 만들지 않는 것": "What Fechner does not make",
+"Fechner는 복약 여부를 추정하지 않아요. 여기 적은 것만 기록돼요.": "Fechner doesn't guess whether you took your medicine. Only what you log here is recorded.",
+"FusedLocationProvider (집 지오펜스) ◎": "FusedLocationProvider (home geofence) ◎",
+"Google 캘린더": "Google Calendar",
+"Google 캘린더로 갈게요 (시연)": "Going to Google Calendar (demo)",
+"HRV가 떨어졌으니 스트레스가 높아요.": "HRV dropped, so your stress is high.",
+"HRV는 운동·감기·음주·수면으로도 떨어져요. 지표 하나를 마음 상태로 번역하지 않아요.": "HRV also drops with exercise, a cold, alcohol or sleep. We don't turn one measure into a state of mind.",
+"Health Connect 동기화 꺼짐": "Health Connect sync off",
+"HealthKit heartRateVariability (정의가 달라 같은 열에 두지 않음) ◎": "HealthKit heartRateVariability (defined differently, kept in a separate column) ◎",
+"LMS와 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with your LMS. You always see it before anything is sent.",
+"PHQ-# · 자기보고": "PHQ-# · self-report",
+"Phone rhythm · 보조": "Phone rhythm · secondary",
+"first sleep stage start (#:# 기준 분)": "first sleep stage start (minutes from #:#)",
+"iOS 거절": "iOS decline",
+"iOS 글자": "iOS text",
+"iOS 기능 키": "iOS function keys",
+"iOS 수락": "iOS accept",
+"iOS 시트 버튼": "iOS sheet button",
+"iOS 키보드": "iOS keyboard",
+"iOS에서는 받을 수 없음": "Not available on iOS",
+"iPhone은 휴대폰 사용 시간대를 앱에 내주지 않아요": "iPhone doesn't share phone-use times with apps",
+"r = +#.# · n = #일": "r = +#.# · n = # days",
+"r = −#.# · n = #일": "r = −#.# · n = # days",
+"sqrt(mean(ΔRR²)) — 야간 구간": "sqrt(mean(ΔRR²)) — overnight window",
+"x = #,#보 median = #,#보 (평일 #일) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# 편차 = (x − median) / s = −#.# 평소 범위 = median ± #·s 이탈 = 범위 밖이 같은 방향으로 사흘 이상": "x = #,# steps median = #,# steps (# weekdays) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# deviation = (x − median) / s = −#.# usual range = median ± #·s out of range = outside the range in the same direction for 3+ days",
+"x = #:# (# · 자정 기준 분) median = #:# (평일 #일) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# 편차 = (x − median) / s = +#.# 평소 범위 = median ± #·s 이탈 = 범위 밖이 같은 방향으로 사흘 이상": "x = #:# (# · minutes from midnight) median = #:# (# weekdays) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# deviation = (x − median) / s = +#.# usual range = median ± #·s out of range = outside the range in the same direction for 3+ days",
+"x = #ms median = #ms (평일 #일) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# 편차 = (x − median) / s = −#.# 평소 범위 = median ± #·s 이탈 = 범위 밖이 같은 방향으로 사흘 이상": "x = #ms median = #ms (# weekdays) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# deviation = (x − median) / s = −#.# usual range = median ± #·s out of range = outside the range in the same direction for 3+ days",
+"x = #분 median = #시간 #분 (평일 #일) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# 편차 = (x − median) / s = −#.# 평소 범위 = median ± #·s 이탈 = 범위 밖이 같은 방향으로 사흘 이상": "x = # min median = #h #m (# weekdays) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# deviation = (x − median) / s = −#.# usual range = median ± #·s out of range = outside the range in the same direction for 3+ days",
+"x = #시간 #분 median = #분 (평일 #일) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# 편차 = (x − median) / s = +#.# 평소 범위 = median ± #·s 이탈 = 범위 밖이 같은 방향으로 사흘 이상": "x = #h #m median = # min (# weekdays) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# deviation = (x − median) / s = +#.# usual range = median ± #·s out of range = outside the range in the same direction for 3+ days",
+"x = #시간 #분 median = #시간 #분 (평일 #일) Qn = #.# · c_n = #.# · s_min = #.# s = max(#.#·Qn·c_n, s_min) = #.# 편차 = (x − median) / s = −#.# 평소 범위 = median ± #·s 이탈 = 범위 밖이 같은 방향으로 사흘 이상": "x = #h #m median = #h #m (# weekdays) Qn = #.# · c_n = #.# · s_min = #.# s = max(#.#·Qn·c_n, s_min) = #.# deviation = (x − median) / s = −#.# usual range = median ± #·s out of range = outside the range in the same direction for 3+ days",
+"· #점": "· # pts",
+"· 건너뜀": "· skipped",
+"· 남은 것": "· still to do",
+"· 먹음": "· taken",
+"· 수아 님은 앱을 보는 중": "· Sua is looking at the app",
+"· 잔존 #%": "· # % still active",
+"· 지금 #/#": "· now #/#",
+"· 평소 #,#보 · #/#부터 · 신뢰도 #% → 활동": "· usual #,# steps · since #/# · confidence #% → activity",
+"· 평소 #:# · #/#부터": "· usual #:# · since #/#",
+"· 평소 #:# · #/#부터 · 신뢰도 #% → 수면 리듬": "· usual #:# · since #/# · confidence #% → sleep rhythm",
+"· 평소 #시간 #분 · #/#부터": "· usual #h #m · since #/#",
+"· 평소 #시간 #분 · #/#부터 · 신뢰도 #% → 수면 리듬": "· usual #h #m · since #/# · confidence #% → sleep rhythm",
+"— 걱정은 가져가고, 할 일은 가져다줘요.": "— takes your worries away and brings you what needs doing.",
+"— 오늘 해낸 작은 일 하나 인증 · 방 친구 한 명에게 응원 한 줄 · 오늘 내가 고른 한 가지 선언. 하나씩 할 때마다 코인이 쌓여요.": "— share one small thing you did today · send one line of cheer to someone in the room · make one pledge you chose yourself. Each one earns a coin.",
+"— 환자 보고": "— reported by the patient",
+"‘게임’ #회": "‘games’ # times",
+"‘게임’ 최근 반복 언급": "‘games’ mentioned again and again lately",
+"‘고맙다’ #회": "‘grateful’ # times",
+"‘고맙다’ 최근 반복 언급": "‘grateful’ mentioned again and again lately",
+"‘괜찮다’ #회": "‘okay’ # times",
+"‘괜찮다’ 최근 반복 언급": "‘okay’ mentioned again and again lately",
+"‘귀찮다’ #회": "‘can't be bothered’ # times",
+"‘귀찮다’ 최근 반복 언급": "‘can't be bothered’ mentioned again and again lately",
+"‘그림’ #회": "‘drawing’ # times",
+"‘그림’ 최근 반복 언급": "‘drawing’ mentioned again and again lately",
+"‘낚시’ #회": "‘fishing’ # times",
+"‘낚시’ 최근 반복 언급": "‘fishing’ mentioned again and again lately",
+"‘남자친구’ #회": "‘boyfriend’ # times",
+"‘남자친구’ 최근 반복 언급": "‘boyfriend’ mentioned again and again lately",
+"‘남자친구’, ‘이사’ 최근 반복 언급": "‘boyfriend’, ‘moving’ mentioned again and again lately",
+"‘남자친구’, ‘프로젝트’ 최근 반복 언급": "‘boyfriend’, ‘project’ mentioned again and again lately",
+"‘논문’ #회": "‘thesis’ # times",
+"‘논문’ 최근 반복 언급": "‘thesis’ mentioned again and again lately",
+"‘논문’, ‘실험’ 최근 반복 언급": "‘thesis’, ‘experiments’ mentioned again and again lately",
+"‘논문’, ‘지도교수’ 최근 반복 언급": "‘thesis’, ‘advisor’ mentioned again and again lately",
+"‘논문’, ‘지도교수’, ‘실험’ 최근 반복 언급": "‘thesis’, ‘advisor’, ‘experiments’ mentioned again and again lately",
+"‘달리기’ #회": "‘running’ # times",
+"‘달리기’ 최근 반복 언급": "‘running’ mentioned again and again lately",
+"‘답답하다’ #회": "‘frustrated’ # times",
+"‘답답하다’ 최근 반복 언급": "‘frustrated’ mentioned again and again lately",
+"‘동아리’ #회": "‘club’ # times",
+"‘동아리’ 최근 반복 언급": "‘club’ mentioned again and again lately",
+"‘동아리’, ‘시험’ 최근 반복 언급": "‘club’, ‘exams’ mentioned again and again lately",
+"‘동아리’, ‘엄마’ 최근 반복 언급": "‘club’, ‘mom’ mentioned again and again lately",
+"‘드라마’ #회": "‘TV dramas’ # times",
+"‘드라마’ 최근 반복 언급": "‘TV dramas’ mentioned again and again lately",
+"‘등산’ #회": "‘hiking’ # times",
+"‘등산’ 최근 반복 언급": "‘hiking’ mentioned again and again lately",
+"‘룸메이트’ #회": "‘roommate’ # times",
+"‘룸메이트’ 최근 반복 언급": "‘roommate’ mentioned again and again lately",
+"‘막막하다’ #회": "‘overwhelmed’ # times",
+"‘막막하다’ 최근 반복 언급": "‘overwhelmed’ mentioned again and again lately",
+"‘매출’ #회": "‘sales’ # times",
+"‘매출’ 최근 반복 언급": "‘sales’ mentioned again and again lately",
+"‘매출’, ‘부모님’ 최근 반복 언급": "‘sales’, ‘parents’ mentioned again and again lately",
+"‘매출’, ‘회의’ 최근 반복 언급": "‘sales’, ‘meetings’ mentioned again and again lately",
+"‘무기력하다’ #회": "‘listless’ # times",
+"‘무기력하다’ 최근 반복 언급": "‘listless’ mentioned again and again lately",
+"‘벅차다’ #회": "‘stretched thin’ # times",
+"‘벅차다’ 최근 반복 언급": "‘stretched thin’ mentioned again and again lately",
+"‘부모님’ #회": "‘parents’ # times",
+"‘부모님’ 최근 반복 언급": "‘parents’ mentioned again and again lately",
+"‘부모님’, ‘매출’ 최근 반복 언급": "‘parents’, ‘sales’ mentioned again and again lately",
+"‘부모님’, ‘회의’ 최근 반복 언급": "‘parents’, ‘meetings’ mentioned again and again lately",
+"‘불안하다’ #회": "‘anxious’ # times",
+"‘불안하다’ 최근 반복 언급": "‘anxious’ mentioned again and again lately",
+"‘설렌다’ #회": "‘excited’ # times",
+"‘설렌다’ 최근 반복 언급": "‘excited’ mentioned again and again lately",
+"‘수영’ #회": "‘swimming’ # times",
+"‘수영’ 최근 반복 언급": "‘swimming’ mentioned again and again lately",
+"‘시험’ #회": "‘exams’ # times",
+"‘시험’ 최근 반복 언급": "‘exams’ mentioned again and again lately",
+"‘시험’, ‘동아리’ 최근 반복 언급": "‘exams’, ‘club’ mentioned again and again lately",
+"‘시험’, ‘동아리’, ‘엄마’ 최근 반복 언급": "‘exams’, ‘club’, ‘mom’ mentioned again and again lately",
+"‘시험’, ‘엄마’ 최근 반복 언급": "‘exams’, ‘mom’ mentioned again and again lately",
+"‘식물’ #회": "‘plants’ # times",
+"‘식물’ 최근 반복 언급": "‘plants’ mentioned again and again lately",
+"‘실험’ #회": "‘experiments’ # times",
+"‘실험’ 최근 반복 언급": "‘experiments’ mentioned again and again lately",
+"‘실험’, ‘논문’ 최근 반복 언급": "‘experiments’, ‘thesis’ mentioned again and again lately",
+"‘실험’, ‘지도교수’ 최근 반복 언급": "‘experiments’, ‘advisor’ mentioned again and again lately",
+"‘아이’ #회": "‘my kid’ # times",
+"‘아이’ 최근 반복 언급": "‘my kid’ mentioned again and again lately",
+"‘아이’, ‘야근’ 최근 반복 언급": "‘my kid’, ‘overtime’ mentioned again and again lately",
+"‘아이’, ‘이직’ 최근 반복 언급": "‘my kid’, ‘job change’ mentioned again and again lately",
+"‘아침마다 우울하다’보다 ‘깬 뒤 #시간 #분쯤 낮다’에 가까워요. #일 중 #일이 이런 모양이었어요.": "It's closer to “low for about {1}h {2}m after waking” than “depressed every morning.” {4} of {3} days looked like this.",
+"‘야근’ #회": "‘overtime’ # times",
+"‘야근’ 최근 반복 언급": "‘overtime’ mentioned again and again lately",
+"‘야근’, ‘아이’ 최근 반복 언급": "‘overtime’, ‘my kid’ mentioned again and again lately",
+"‘야근’, ‘이직’ 최근 반복 언급": "‘overtime’, ‘job change’ mentioned again and again lately",
+"‘야근’, ‘이직’, ‘아이’ 최근 반복 언급": "‘overtime’, ‘job change’, ‘my kid’ mentioned again and again lately",
+"‘엄마’ #회": "‘mom’ # times",
+"‘엄마’ 최근 반복 언급": "‘mom’ mentioned again and again lately",
+"‘엄마’, ‘동아리’ 최근 반복 언급": "‘mom’, ‘club’ mentioned again and again lately",
+"‘엄마’, ‘시험’ 최근 반복 언급": "‘mom’, ‘exams’ mentioned again and again lately",
+"‘요리’ #회": "‘cooking’ # times",
+"‘요리’ 최근 반복 언급": "‘cooking’ mentioned again and again lately",
+"‘유튜브’ #회": "‘YouTube’ # times",
+"‘유튜브’ 최근 반복 언급": "‘YouTube’ mentioned again and again lately",
+"‘이사’ #회": "‘moving’ # times",
+"‘이사’ 최근 반복 언급": "‘moving’ mentioned again and again lately",
+"‘이사’, ‘남자친구’ 최근 반복 언급": "‘moving’, ‘boyfriend’ mentioned again and again lately",
+"‘이사’, ‘프로젝트’ 최근 반복 언급": "‘moving’, ‘project’ mentioned again and again lately",
+"‘이직’ #회": "‘job change’ # times",
+"‘이직’ 최근 반복 언급": "‘job change’ mentioned again and again lately",
+"‘이직’, ‘아이’ 최근 반복 언급": "‘job change’, ‘my kid’ mentioned again and again lately",
+"‘이직’, ‘야근’ 최근 반복 언급": "‘job change’, ‘overtime’ mentioned again and again lately",
+"‘재밌다’ #회": "‘fun’ # times",
+"‘재밌다’ 최근 반복 언급": "‘fun’ mentioned again and again lately",
+"‘재수’ #회": "‘retaking the exam’ # times",
+"‘재수’ 최근 반복 언급": "‘retaking the exam’ mentioned again and again lately",
+"‘재수’, ‘친구’ 최근 반복 언급": "‘retaking the exam’, ‘friends’ mentioned again and again lately",
+"‘재수’, ‘학원’ 최근 반복 언급": "‘retaking the exam’, ‘cram school’ mentioned again and again lately",
+"‘재수’, ‘학원’, ‘친구’ 최근 반복 언급": "‘retaking the exam’, ‘cram school’, ‘friends’ mentioned again and again lately",
+"‘지도교수’ #회": "‘advisor’ # times",
+"‘지도교수’ 최근 반복 언급": "‘advisor’ mentioned again and again lately",
+"‘지도교수’, ‘논문’ 최근 반복 언급": "‘advisor’, ‘thesis’ mentioned again and again lately",
+"‘지도교수’, ‘실험’ 최근 반복 언급": "‘advisor’, ‘experiments’ mentioned again and again lately",
+"‘지친다’ #회": "‘worn out’ # times",
+"‘지친다’ 최근 반복 언급": "‘worn out’ mentioned again and again lately",
+"‘짜증난다’ #회": "‘irritated’ # times",
+"‘짜증난다’ 최근 반복 언급": "‘irritated’ mentioned again and again lately",
+"‘초조하다’ #회": "‘on edge’ # times",
+"‘초조하다’ 최근 반복 언급": "‘on edge’ mentioned again and again lately",
+"‘축구’ #회": "‘soccer’ # times",
+"‘축구’ 최근 반복 언급": "‘soccer’ mentioned again and again lately",
+"‘친구’ #회": "‘friends’ # times",
+"‘친구’ 최근 반복 언급": "‘friends’ mentioned again and again lately",
+"‘친구’, ‘재수’ 최근 반복 언급": "‘friends’, ‘retaking the exam’ mentioned again and again lately",
+"‘친구’, ‘학원’ 최근 반복 언급": "‘friends’, ‘cram school’ mentioned again and again lately",
+"‘카페’ #회": "‘cafés’ # times",
+"‘카페’ 최근 반복 언급": "‘cafés’ mentioned again and again lately",
+"‘편안하다’ #회": "‘at ease’ # times",
+"‘편안하다’ 최근 반복 언급": "‘at ease’ mentioned again and again lately",
+"‘프로젝트’ #회": "‘project’ # times",
+"‘프로젝트’ 최근 반복 언급": "‘project’ mentioned again and again lately",
+"‘프로젝트’, ‘남자친구’ 최근 반복 언급": "‘project’, ‘boyfriend’ mentioned again and again lately",
+"‘프로젝트’, ‘이사’ 최근 반복 언급": "‘project’, ‘moving’ mentioned again and again lately",
+"‘프로젝트’, ‘이사’, ‘남자친구’ 최근 반복 언급": "‘project’, ‘moving’, ‘boyfriend’ mentioned again and again lately",
+"‘피곤하다’ #회": "‘tired’ # times",
+"‘피곤하다’ 최근 반복 언급": "‘tired’ mentioned again and again lately",
+"‘학원’ #회": "‘cram school’ # times",
+"‘학원’ 최근 반복 언급": "‘cram school’ mentioned again and again lately",
+"‘학원’, ‘재수’ 최근 반복 언급": "‘cram school’, ‘retaking the exam’ mentioned again and again lately",
+"‘학원’, ‘친구’ 최근 반복 언급": "‘cram school’, ‘friends’ mentioned again and again lately",
+"‘회의’ #회": "‘meetings’ # times",
+"‘회의’ 최근 반복 언급": "‘meetings’ mentioned again and again lately",
+"‘회의’, ‘매출’ 최근 반복 언급": "‘meetings’, ‘sales’ mentioned again and again lately",
+"‘회의’, ‘매출’, ‘부모님’ 최근 반복 언급": "‘meetings’, ‘sales’, ‘parents’ mentioned again and again lately",
+"‘회의’, ‘부모님’ 최근 반복 언급": "‘meetings’, ‘parents’ mentioned again and again lately",
+"‘후련하다’ #회": "‘relieved’ # times",
+"‘후련하다’ 최근 반복 언급": "‘relieved’ mentioned again and again lately",
+"“오늘 기분은 몇 점쯤이었어요?”에 환자가 답한 #–#점": "The patient's #–# answer to “How was your mood today, out of 10?”",
+"↑ = 디지털 조절 저하 · 리듬 침식": "↑ = weaker digital self-regulation · rhythm wearing down",
+"↑(늦어짐) = 리듬 불안정": "↑ (later) = unstable rhythm",
+"↓ = 행동 활성 감소 가능성": "↓ = possibly less behavioral activation",
+"↓ = 회복 저하": "↓ = slower recovery",
+"↓ = 회복 저하 (단독 해석 금지)": "↓ = slower recovery (never read it alone)",
+"▲ 평소보다 늘었어요": "▲ more than usual",
+"▲ 평소보다 늦어졌어요": "▲ later than usual",
+"▼ 평소보다 줄었어요": "▼ less than usual",
+"▼ 평소보다 짧아졌어요": "▼ shorter than usual",
+"「#분 뒤에」는 한 번만 · 못 챙긴 날도 괜찮다고 말해요": "“In # min” only once · says it's okay to miss a day",
+"「계속 볼게요」를 누르면 #분 동안 다시 묻지 않아요": "Tap “Keep watching” and I won't ask again for # minutes",
+"「신경과학특론 과제 # #분」 루틴을 만들었어요 · #:#": "Made a routine “Neuroscience topics assignment # · # min” · #:#",
+"「연락 안 한 친구에게 안부 한 줄」이 있어요. 이름만 고르면 문장은 제가 써요.": "There's “a line to a friend you haven't talked to.” Just pick a name and I'll write the message.",
+"「오늘은 쉬어요」 고르지 않음": "didn't pick “I'll rest today”",
+"「지금 힘들어요」와 위기 연결은 사용권 없이 언제나 무료예요.": "“I'm struggling” and crisis help are always free, no pass needed.",
+"「집 근처 단기 알바 #개」와 「이직 공고 #개 요약」을 할 수 있어요. 보기만 해도 완료예요.": "I can find “# short-term jobs nearby” or “summarize # job postings.” Just looking counts as done.",
+"「카페 주말 오전」을 관심 목록에 넣었어요 · #:#": "Added “Café, weekend morning” to your list · #:#",
+"「헬스케어 데이터 분석 인턴」을 저장했어요 · #:#": "Saved “Healthcare data analytics intern” · #:#",
+"ㄱ": "r",
+"ㄴ": "s",
+"ㄷ": "e",
+"ㄹ": "f",
+"ㅁ": "a",
+"ㅂ": "q",
+"ㅅ": "t",
+"ㅇ": "d",
+"ㅈ": "w",
+"ㅊ": "c",
+"ㅋ": "z",
+"ㅌ": "x",
+"ㅍ": "v",
+"ㅎ": "g",
+"ㅏ": "k",
+"ㅐ": "o",
+"ㅑ": "i",
+"ㅓ": "j",
+"ㅔ": "p",
+"ㅕ": "u",
+"ㅗ": "h",
+"ㅛ": "y",
+"ㅜ": "n",
+"ㅠ": "b",
+"ㅡ": "m",
+"ㅣ": "l",
+"가끔 말하기": "Talk sometimes",
+"가린 말": "Hidden messages",
+"가린 말 · #:# 연결": "Hidden message · #:# connection",
+"가벼워요": "Lighter",
+"가속도계 / 만보계": "Accelerometer / pedometer",
+"가장 말하고 싶은 것": "What you most want to talk about",
+"가장 안정적으로 얻어지는 활동 지표예요. 절대량이 아니라 개인 기준선 대비 편차만 봐요.": "The most reliable activity measure. We look only at the change from your own baseline, not the absolute amount.",
+"가져오기": "Fetching",
+"감염": "Infection",
+"감정 기록": "Mood note",
+"감정 기록 · 스스로 쉬기로 고름 · 진료 준비 · 모임 · 스스로 선언": "Mood note · chose to rest · visit prep · Group · my own pledge",
+"감정 표현": "Feelings mentioned",
+"같은 기간 안의 단순 평균입니다. 어느 쪽이 원인인지는 뜻하지 않습니다.": "A simple average over the same period. It doesn't say which one causes the other.",
+"같은 방 · 선생님 담당 환자 #명": "Same room · # of your patients",
+"같은 사람 안에서 날들을 나눈 비교예요. 원인은 아니에요.": "A comparison of days within the same person. Not a cause.",
+"같은 사람 안에서 날을 나눠 본 것이고, 원인은 아니에요. 다음 한 걸음을 고를 때 참고할게요.": "We split your own days and compared them. Not a cause. I'll use it when picking your next step.",
+"같은 사람의 평소와 비교한 것이고, 원인은 아니에요.": "Compared with the same person's usual. Not a cause.",
+"같은 선생님 환자 #명 · 익명": "# patients of the same clinician · anonymous",
+"같은 선생님 환자 #명 · 익명 · 모임지기 페치": "# patients of the same clinician · anonymous · host: Fetch",
+"같은 선생님 환자 중 비슷한 다섯 명을 찾았어요": "Found five people like you among the same clinician's patients",
+"같은 선생님께 같은 이유로 진료받는 여섯 명이 익명으로 모였어요. 매일 작은 걸 나눠요.": "Six people seeing the same clinician for the same reason, gathered anonymously. Share small things every day.",
+"같은 항목은 하루 한 번만 적립돼요. 쉬기를 스스로 고른 날도 「스스로」가 쌓여요.": "Each item earns once a day. Choosing to rest also earns “My choice.”",
+"같이 수영 다녔어요": "We used to swim together",
+"같이 숨쉬기": "Breathe together",
+"같이 움직였다는 뜻이지 하나가 다른 하나를 만들었다는 뜻은 아니에요.": "It means they moved together, not that one caused the other.",
+"개별 발화와 녹음은 의사에게 공유되지 않습니다. 반복해서 언급된 단어와 횟수, 환자가 직접 답한 점수만 표시합니다.": "Individual sentences and recordings are not shared with the clinician. Only repeated words, their counts, and scores the patient gave are shown.",
+"개인 기준선(#/#–#/#, 평일·주말 따로)과 견준 값": "Compared with the personal baseline (#/#–#/#, weekdays and weekends separately)",
+"개인 기준선(#/#–#/#, 평일·주말 따로)과 견준 값 · #/# 무렵부터 변화": "Compared with the personal baseline (#/#–#/#, weekdays and weekends separately) · changing since about #/#",
+"개입 · 알림과 전화": "Interventions · notifications & calls",
+"개입 · 이수아 님의 iPhone # Pro": "Interventions · Sua Lee's iPhone # Pro",
+"개입 원칙 — 먼저 부르는 건 하루 한 번 · 밤 #시부터 아침 #시는 조용히 · 언제든 「오늘은 쉬어요」 · 위기 연결은 사용권 없이 무료. 기기 오른쪽 옆 버튼은 진짜처럼 잠그고, 울릴 때 누르면 소리를 꺼요. 다이내믹 아일랜드 크기는 Apple HIG(Live Activities) 기준이에요.": "Intervention rules — reach out first only once a day · quiet from # pm to # am · “I'll rest today” any time · crisis help is free, no pass needed. The side button really locks the phone, and pressing it while ringing silences it. Dynamic Island sizes follow Apple HIG (Live Activities).",
+"개입은 기기 안에서만 일어나요. 어떤 앱을 얼마나 썼는지는 서버로 가지 않아요.": "Interventions happen only on the device. Which apps you used, and for how long, never goes to a server.",
+"거른 날": "Days missed",
+"거른 날 평균": "Average on missed days",
+"거른 날과 잠든 시각": "Missed days and sleep onset",
+"거름": "Missed",
+"거름 · #/#": "missed · #/#",
+"거름 · #/#, #/#": "Missed · #/#, #/#",
+"거름 · #/#, #/#, #/#": "Missed · #/#, #/#, #/#",
+"거름 · #/#, #/#, #/#, #/#, #/#, #/#": "missed · #/#, #/#, #/#, #/#, #/#, #/#",
+"거름 · #/#, #/#, #/#, #/#, #/#, #/#, #/#, #/#, #/#, #/#": "Missed · #/#, #/#, #/#, #/#, #/#, #/#, #/#, #/#, #/#, #/#",
+"거의 못 잤어요": "Barely slept",
+"거의 없어요": "Almost none",
+"거절": "Decline",
+"걱정": "Worried",
+"건너뛰기": "Skip",
+"건너뛰었어요": "I skipped it",
+"건너뛸게요": "I'll skip",
+"건너뜀으로 적어 뒀어요": "Logged as skipped",
+"걷기는 작은 원(minimal)으로 비켜서고, 통화가 끝나면 다시 돌아와요.": "The walk steps aside into a small circle (minimal) and comes back when the call ends.",
+"걷는 동안 남은 시간이 아일랜드에 남아요. 옆 버튼을 누르면 잠금 화면에서도 보여요. 끝내면 해냄 +#.": "The time left stays on the Island while you walk. Press the side button and it shows on the lock screen too. Finish to earn Did it +#.",
+"걷는 중에 전화가 오면": "A call while you're walking",
+"걸어 두기": "Set it",
+"걸어갈 수 있는 곳만": "Only places within walking distance",
+"걸어서 #분, 나갈 곳 하나 고르기": "A #-minute walk: pick one place to go",
+"걸어서 갈 곳 찾기": "Find a place to walk to",
+"걸음": "Steps",
+"걸음 수": "Steps",
+"걸음 수 · 지난 진료 이후": "Steps · since the last visit",
+"걸음 수 — 기준선 수집 중": "Steps — collecting baseline",
+"걸음 수 — 환자가 끔": "Steps — turned off by the patient",
+"걸음 수 줄어듦": "Steps down",
+"걸음 수가 #일째 평소보다 적어요": "Steps have been below usual for # days",
+"걸음 수가 평소보다 줄었어요": "Your steps went down from usual",
+"걸음 수는 이번 주": "Steps this week",
+"걸음(t) → 다음 날 기분(t+#)": "Steps(t) → next-day mood(t+#)",
+"걸음은?": "Steps?",
+"게임": "Games",
+"계산식": "Formula",
+"계속 볼게요": "Keep watching",
+"고강도 운동": "Hard exercise",
+"고르기만 하면 돼요. 하나 골라 봐요.": "Just pick one. Choose one.",
+"고르지 않아도 괜찮아요.": "It's okay not to pick one.",
+"고마워요 ㅎㅎ 덕분에 좀 가벼워졌어요": "Thank you haha, I feel a bit lighter now",
+"고마워요 보내기": "Send thanks",
+"고마워요, 덕분에 힘나요!": "Thank you, that gives me a boost!",
+"고마워요. 오늘 이야기는 여기까지 정리해 둘게요. 내일 한 걸음은 오늘 들은 것에 맞춰 골라 둘게요.": "Thank you. I'll wrap up today's talk here. I'll pick tomorrow's step based on what I heard today.",
+"고마워요. 오늘 하루 곡선에 남겨 둘게요.": "Thank you. I'll add it to today's curve.",
+"고맙다": "Grateful",
+"고치기": "Edit",
+"공고를 저장했어요": "Saved the posting",
+"과정: ① 색을 모두 뺀 무채색 단계(상단 「무채색」으로 다시 볼 수 있어요) → ② 역할마다 듀오링고 색을 채움. 실제 타사 앱 아이콘은 그 회사의 로고라 원래 색을 둡니다.": "Process: ① a gray stage with all color removed (see it again with “Grayscale” at the top) → ② each role filled with a Duolingo color. Real third-party app icons are those companies' logos, so they keep their own colors.",
+"과제 마감 확인": "Check assignment deadlines",
+"과제 마감 확인하고 오늘 할 일 하나 만들기": "Check assignment deadlines and make one task for today",
+"과제 마감 확인하기": "Check assignment deadlines",
+"관계가 나빠질까 봐": "I'm scared the relationship will get worse",
+"관계가 흔들리는 것 같으면 많이 불안하죠. 불안이 큰 건 관계가 망가졌다는 뜻이라기보다, 이 사람이 중요하다는 신호일 때가 많아요. 지금 일어난 일과 내가 붙인 해석을 나눠 보면 조금 가벼워져요. 아침엔 관계를 판단하지 않기로 해요. #:# 이후에 다시 봐요.": "When a relationship feels shaky, it's natural to feel very anxious. A big worry often means this person matters to you, not that the relationship is broken. Separating what happened from the meaning we give it can make it a little lighter. Let's not judge relationships in the morning. Let's look again after #:#.",
+"관계가 흔들리는 것 같으면 많이 불안하죠. 불안이 큰 건 관계가 망가졌다는 뜻이라기보다, 이 사람이 중요하다는 신호일 때가 많아요. 지금 일어난 일과 내가 붙인 해석을 나눠 보면 조금 가벼워져요. 오늘은 결론을 내리지 않아도 돼요.": "When a relationship feels shaky, it's natural to feel very anxious. A big worry often means this person matters to you, not that the relationship is broken. Separating what happened from the meaning we give it can make it a little lighter. You don't have to reach a conclusion today.",
+"관심 저장": "Save it",
+"관심사": "Interests",
+"관찰하지 않은 주예요": "No observation this week",
+"관측 +#.#": "Observed +#.#",
+"관측 −#.#": "Observed −#.#",
+"관측 없음": "No observation",
+"괜찮다": "Okay",
+"괜찮아요": "Good",
+"괜찮았던 날 #일 중 #일 · 다른 날 #일 중 #일": "{2} of {1} good days · {4} of {3} other days",
+"괜찮았어요": "It was okay",
+"교란요인": "Confounders",
+"교수님께 미팅 메일": "Meeting email to my professor",
+"교수님께 미팅 요청 메일 보내기": "Send my professor a meeting request",
+"구름 많음": "Mostly cloudy",
+"구름 조금": "A few clouds",
+"구름이 엄청 길게 늘어져 있어요": "The clouds are stretched out so long",
+"권한이 낮아짐": "Permission lowered",
+"귀찮다": "Can't be bothered",
+"귀찮은 날엔 누워서 물 한 잔만 마셔도 해냄이에요!": "On a lazy day, just drinking a glass of water lying down counts as Did it!",
+"그 사람 기분": "Their mood",
+"그 안에서 깨어 있는 시간과 이야기 방식이 비슷한 분": "Among them, people who are awake at similar times and talk in a similar way",
+"그 이야기도 남겨 둘게요.": "I'll keep that too.",
+"그 주에도 해당 · 주황은 주의, 파랑은 참고": "true that week too · orange is caution, blue is for reference",
+"그거 진짜 해냄이에요!": "That totally counts as Did it!",
+"그건 제가 판단하지 않아요. 진단·확률·약 조정은 만들지 않아요. 기록은 정리해 뒀으니 선생님과 이야기해요.": "I don't make that call. I don't produce diagnoses, probabilities or medication changes. Your records are organized, so talk it over with your clinician.",
+"그날의 기록": "That day's record",
+"그대로 보내기": "Send as is",
+"그림": "Drawing",
+"그만둘래요": "I'll stop",
+"그저 그래요": "So-so",
+"금": "Fri",
+"기간 내 보고된 불편이 없습니다": "No discomfort was reported in this period",
+"기기 미착용": "Device not worn",
+"기기 테두리 · 실버": "Device frame · silver",
+"기록": "Log",
+"기록 #%": "Recorded #%",
+"기록 부족": "Not enough data",
+"기록 없음": "No record",
+"기록 지우기": "Clear record",
+"기록 추가": "Add a record",
+"기록을 지웠어요": "Record cleared",
+"기록이 부족해요": "Not enough records",
+"기분": "Mood",
+"기분 #점": "Mood # pts",
+"기분은?": "Mood?",
+"기분이 괜찮았던 날에 더 많았던 것": "More common on days your mood was okay",
+"기상 시 잠금 상태": "Phone locked at wake-up",
+"기상 알람": "Wake-up alarm",
+"기운": "Energy",
+"기준 # 아래에 머문 시간": "Time spent below #",
+"기준선 #/#주": "Baseline #/# wks",
+"기준선 #/#주 — 아직 비교하지 않습니다": "Baseline #/# wks — no comparison yet",
+"기준선 만드는 중": "Building the baseline",
+"기준선 상태": "Baseline status",
+"기준선 수집 중": "Collecting baseline",
+"기준선 없음": "No baseline",
+"기준선(#주)을 채우는 중이라 평소 범위 띠는 그리지 않습니다.": "The baseline (# weeks) is still filling, so the usual-range band is not drawn.",
+"기준선(#주)을 채우는 중입니다. 원값만 표시합니다": "The baseline (# weeks) is still filling. Showing raw values only",
+"기준선은 환자 본인의 #주 기록으로만 세웁니다. 집단 평균은 쓰지 않습니다. 커버리지 #% 미만이면 수치를 내지 않습니다. 메시지, 통화 내용, 사진, 정확한 위치는 수집하지 않습니다.": "The baseline is built only from the patient's own # weeks of records. No group averages. Below #% coverage, no numbers are shown. Messages, call content, photos and exact locations are not collected.",
+"기타": "Other",
+"길찾기 열기": "Open directions",
+"김서연 선생님": "Dr. Seoyeon Kim",
+"김지훈 교수님": "Prof. Jihoon Kim",
+"깬 뒤 기분이 낮은 시간": "Low-mood time after waking",
+"깬 뒤 기분이 낮은 시간이 길어졌어요": "Low-mood time after waking got longer",
+"깬 뒤 처음 휴대폰을 열 때 이 타일이 떠요. 소리와 진동은 없어요.": "This tile appears the first time you open your phone after waking. No sound, no vibration.",
+"깬 직후": "right after waking",
+"깬 직후 · #시간 뒤 · #시간 뒤에 한 번씩 누르면 저녁 통화 점수까지 이어 하루 모양을 그려요. #일 모이면 곡선이 나와요 · 지금 #일": "Tap once right after waking, # hour later and # hours later, and with your evening call score we draw the shape of your day. The curve appears after # days · now #",
+"깬 직후 ‘많이 낮아요’": "‘Very low’ right after waking",
+"깬 직후가 가장 낮고 올라옴 · #일 중 #일": "lowest right after waking, then rises · {2} of {1} days",
+"깬 직후가 가장 낮고, 보통 깬 뒤 #시간 #분쯤 지나 올라와요": "Lowest right after waking, then it usually lifts about #h #m after waking",
+"꺼져 있어요": "Turned off",
+"꺼짐": "Off",
+"꿈에서 묻어 온 감정일 수 있어요. 현실의 일인지는 #:# 뒤에 봐도 늦지 않아요.": "It may be a feeling carried over from a dream. Checking whether it's real can wait until after #:#.",
+"꿈이 남았어요": "A dream stayed with me",
+"끄면 그 앱과 관련된 일은 제안에서 빠져요. 보내기 전엔 항상 보여 줘요.": "If you turn it off, tasks linked to that app drop out of suggestions. You always see it before anything is sent.",
+"끄면 신뢰도가 내려가요": "Turning it off lowers confidence",
+"끊고 싶은 습관": "Habits to break",
+"끔": "Off",
+"나갈 곳 하나 고르기": "Pick a place to go",
+"나갈 곳을 정했어요": "Picked a place to go",
+"나에게 맞았던 것": "What worked for me",
+"나왔어요. 아직 좀 멍해요": "I'm out. Still a bit foggy",
+"나의 평소": "My usual",
+"나중에 이어서 할게요": "I'll continue later",
+"나중에 할게요": "I'll do it later",
+"낚시": "Fishing",
+"난 왜 이렇게 한심하지": "Why am I so pathetic",
+"날마다": "Each day",
+"날씨": "Weather",
+"남은 것만 캘린더에": "Only what's left, to my calendar",
+"남자친구": "Boyfriend",
+"낮": "Day",
+"낮아요": "Low",
+"낮아요 → – → 보통": "Low → – → okay",
+"낮아요 → 낮아요 → –": "Low → low → –",
+"낮은 시간 #분": "Low for # min",
+"낮은 시간 #시간 #분": "Low time #h #m",
+"내 기기에도 알림": "Notify my device too",
+"내가 남긴 것": "What I logged",
+"내가 붙인 해석": "The meaning I gave it",
+"내일": "Tomorrow",
+"내일 #:#": "Tomorrow #:#",
+"내일 #시 알람": "Alarm at # tomorrow",
+"내일 기상 알람 맞추기": "Set tomorrow's wake-up alarm",
+"내일 다시 하나만 골라 둘게요": "I'll pick just one for tomorrow",
+"내일 미리 보기": "Preview tomorrow",
+"내일 아침 #:# · 잠금 화면": "Tomorrow morning #:# · lock screen",
+"내일 아침 #:# · 잠금 화면 타일 미리 보기": "Tomorrow morning #:# · lock-screen tile preview",
+"내일 아침 같은 시각에 일어나기": "Wake up at the same time tomorrow",
+"내일 아침 창문 열기": "Open the window tomorrow morning",
+"내일 아침은 쉬어 가요. 그것도 괜찮아요": "Tomorrow morning is a rest. That's okay too",
+"내일 아침은 여기서 시작해요.": "Tomorrow morning starts here.",
+"내일은 오늘과 같은 시각에 일어나 봐요. 알람 하나만 맞춰 둘게요.": "Try waking up at the same time as today tomorrow. I'll set just one alarm.",
+"너무 힘들고 우울해": "It's so hard and I feel so down",
+"네": "Yes",
+"네 축과 자기보고. 자기보고(통화·복약·한 걸음·감정)는 센서와 한 숫자로 합치지 않아요.": "Four axes and self-report. Self-report (calls, medicine, steps, feelings) is never merged with sensors into one number.",
+"네, 먹었어요": "Yes, I took it",
+"네이버지도": "Naver Map",
+"네이버지도와 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with Naver Map. You always see it before anything is sent.",
+"논문": "Thesis",
+"논문 때문에 지쳤어요": "I'm worn out because of my thesis",
+"논문 세미나 발표": "Thesis seminar presentation",
+"논문 진행 관련 미팅 요청": "Request for a meeting about thesis progress",
+"놓아준 것 # · 괜찮아요, 정리만 해 둬요": "Let go # · it's okay, just tidy them up",
+"놓아줬어요. 괜찮아요": "Let go. That's okay",
+"누가 정해 준 게 아니라 내가 고른 것. 못 지켜도 괜찮아요.": "Not something someone chose for you, something you chose. It's okay if you can't keep it.",
+"누구에게 응원을 보낼까요?": "Who would you like to cheer on?",
+"누군가 나를 위험하게 한다면": "If someone is putting me in danger",
+"눈 · 입": "Eyes · mouth",
+"느낌 「가벼워요」까지 남겼어요": "Logged the feeling “Lighter” too",
+"느린거북": "SlowTurtle",
+"늦게 잠들어서": "Fell asleep late",
+"닉네임만 써요. 실명, 연락처, 사진, 진료 날짜와 시간은 나누지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요.": "Use nicknames only. Don't share real names, contacts, photos, or visit dates and times. You might run into each other in the same waiting room.",
+"다 같이 #초만 쉬어 가요. 지금 창밖에 보이는 것 하나만 적어 볼까요?": "Let's all take a #-second pause. Want to write one thing you can see out the window right now?",
+"다 귀찮아": "I can't be bothered with anything",
+"다듬어 보낸 말": "Messages sent after softening",
+"다듬은 말": "Softened messages",
+"다른 거": "Another",
+"다른 걸음으로 바꾸기": "Switch to another step",
+"다른 방 찾기": "Find another room",
+"다른 설명도 있을까요?": "Could there be another explanation?",
+"다른 앱을 쓰는 중에 온 전화": "A call while you're in another app",
+"다섯 명이 안 되면 같은 병원에서 같은 이유로 진료받는 분까지": "If there are fewer than five, people at the same clinic seen for the same reason",
+"다시 보기": "See again",
+"다시 이야기하기": "Talk again",
+"다시 재생": "Play again",
+"다음": "Next",
+"다음 · #분 뒤": "Next · in # min",
+"다음 진료": "Next visit",
+"다음 진료까지 확인할 것": "To check before the next visit",
+"다음 진료는 #/#, D-#. 질문 #개가 준비돼 있어요. 「선생님께 물어볼 것 정리」를 누르면 이번 주 기록에서 질문을 뽑아 드려요.": "Your next visit is #/#, D-#. You have # questions ready. Tap “Sort out what to ask my clinician” and I'll pull questions from this week's records.",
+"단독으로 \"스트레스 상승\"이라 읽으면 안 돼요. 수면·활동량과 같은 방향일 때만 회복 저하로 읽어요. 연구 데스크 전용이에요.": "Never read it alone as “stress went up.” Read it as slower recovery only when sleep and activity move the same way. Research desk only.",
+"닫기": "Close",
+"달라진 항목 #개": "# items changed",
+"달라짐": "Changed",
+"달리기": "Running",
+"담당 선생님께는 「오늘 위험한 표현이 있었고 페치가 #:#로 연결했다」는 사실만 전해져요. 쓴 말은 전해지지 않아요.": "Your clinician only hears that “there was a risky expression today and Fetch connected #:#.” What you wrote is not shared.",
+"담당 선생님께는 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요.": "Your clinician only gets the date and what Fetch did. What you wrote is not shared.",
+"담당 선생님이 같고, 같은 이유로 진료받는 분": "People who see the same clinician for the same reason",
+"담당 선생님이 같고, 같은 이유로 진료받는 분들만 모인 방이에요. 선생님은 누가 있는지와 참여 기록만 알고, 대화는 보지 않아요.": "This room is only for people who see the same clinician for the same reason. Your clinician knows who's here and who took part, but never sees the conversation.",
+"담당 환자 #": "My patients #",
+"담당의와 진단(우울증)이 같은 분끼리 먼저 묶고, 다섯 명이 안 되면 같은 병원의 같은 진단으로 넓힙니다. 환자끼리는 닉네임만 보이고, 이 명단은 선생님만 봅니다.": "People with the same clinician and the same diagnosis (depression) are grouped first; if there are fewer than five, it widens to the same diagnosis at the same clinic. Patients see only nicknames, and only you see this roster.",
+"답답하다": "Frustrated",
+"답답해요": "Frustrated",
+"답이 없던 날은 먹은 날로 세지 않고 비워 둬요. 못 챙긴 날이 있어도 괜찮아요.": "Days without an answer are left blank, not counted as taken. It's okay to miss some.",
+"답이 없어도 괜찮아요. 보낸 것으로 완료예요.": "It's okay if they don't reply. Sending it counts as done.",
+"답이 오기 전까지는 할 일이 없어요. 여기서 잠깐 쉬어요.": "Nothing to do until they answer. Rest here for a moment.",
+"답장이 늦어서 불안해": "I'm anxious because the reply is late",
+"대화 원문 비공개": "Conversation text not shared",
+"대화 원문은 남지 않아요. 위 항목만 정리돼요.": "The conversation isn't kept. Only the items above are saved.",
+"대화 원문은 의료진에게 가지 않아요": "The conversation text never goes to your care team",
+"더 보기 · 새벽 휴대폰": "More · late-night phone",
+"더 적고 싶은 게 있으면 한 줄만": "One more line, if you want",
+"데이터 · 리서치 직군": "Data · research roles",
+"데이터 없음": "No data",
+"데일리콜": "Daily call",
+"데일리콜 #:#": "Daily call #:#",
+"데일리콜 · 잠금 화면 전화": "Daily call · lock-screen call",
+"데일리콜 · 친구에게 안부 · 모임 · 응원 한 줄": "Daily call · hi to a friend · Group · a line of cheer",
+"데일리콜에서 남은 것": "What the daily calls left",
+"도 함께 봐요": "— look at it together",
+"도보 #분 · 가장 가까워요": "# min walk · closest",
+"도보 #분 · 단기 #일": "# min walk · # days, short-term",
+"도보 #분 · 벤치": "# min walk · benches",
+"도보 #분 · 시급 #,#원": "# min walk · ₩#,# an hour",
+"도보 #분 · 창가 자리 있어요": "# min walk · window seats",
+"도움이 됐어요": "That helped",
+"도움이 된 것": "What helped",
+"돌아가기": "Go back",
+"동아리": "Club",
+"되돌리기": "Undo",
+"두 활동이 겹치면 하나는 작은 원(minimal)으로": "When two activities overlap, one becomes a small circle (minimal)",
+"두통": "Headache",
+"뒤로": "Back",
+"뒤집을 수 있는 건?": "What could flip this?",
+"뒤집힐 수 있나": "Could it be wrong?",
+"뒤집힐 수 있어요?": "Could it be wrong?",
+"뒤척였어요": "Tossed and turned",
+"듀오링고 브랜드 가이드(design.duolingo.com/identity/color)의 코어·보조·중립 색을 새 색 없이 그대로 씁니다. 색이 뜻을 가질 때만 칠하고, 색 바탕 위 글자는 Eel로 둡니다. 좋아짐은 Feather, 평소는 Hare, 달라짐은 흐린 Eel이에요. 빨강으로 나빠짐을 표시하지 않아요. 의사 대시보드도 같은 색을 같은 뜻으로 쓰고, 앞장서는 색만 다릅니다 — 환자 앱은 Feather, 의사 대시보드는 Humpback. 의사 쪽의 달라짐은 주의(Fox)로, 빨강은 위험 신호에만 씁니다.": "We use the core, secondary and neutral colors of Duolingo's brand guide (design.duolingo.com/identity/color) as they are, with no new colors. Color is used only when it means something, and text on color is Eel. Better is Feather, usual is Hare, changed is a muted Eel. Red never marks getting worse. The doctor dashboard uses the same colors with the same meanings; only the lead color differs — Feather in the patient app, Humpback in the doctor dashboard. On the doctor side, changes are shown as caution (Fox), and red is only for risk flags.",
+"드라마": "TV dramas",
+"듣기": "Listening",
+"등산": "Hiking",
+"따로 적지 않아도 남았어요": "Kept without you writing anything",
+"따로 확인": "Check separately",
+"떠오르는 생각": "A thought on your mind",
+"떠오르는 생각이 있으면": "If a thought comes up",
+"떨림": "Tremor",
+"띠 안이 평소 범위. 「범위 밖」은 같은 방향으로 사흘 이상, 「이 시기부터」는 누적 편차가 이틀 연속 넘을 때예요.": "Inside the band is the usual range. “Outside the range” means 3+ days in the same direction; “since then” means the cumulative deviation crossed two days in a row.",
+"띠가 나의 평소예요. 진료실에서 이 기간을 떠올릴 때 보여 주세요.": "The band is your usual. Show it when you look back on this period in the clinic.",
+"랩 미팅": "Lab meeting",
+"루틴 만들기": "Make a routine",
+"루틴 지키기": "Kept a routine",
+"룸메이트": "Roommate",
+"리듬": "Rhythm",
+"리마인더": "Reminders",
+"리서치 어시스턴트": "Research assistant",
+"링크 · 선택 · 스스로(자율성)": "links · selection · My choice (autonomy)",
+"링크드인": "LinkedIn",
+"링크드인과 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with LinkedIn. You always see it before anything is sent.",
+"마감": "Deadlines",
+"마감 보기만 하면 돼요. 하나 골라 봐요.": "Just look at the deadlines. Choose one.",
+"마음에 걸린 일": "On my mind",
+"마음에 걸린 일 · 논문": "On my mind · thesis",
+"마이루틴": "MyRoutine",
+"마이크": "Microphone",
+"마이크를 쓸 수 없어요. 아래 버튼으로 답해 주세요.": "The microphone isn't available. Please answer with the buttons below.",
+"마지막 대화 #주 전": "Last talked # weeks ago",
+"마치기": "End",
+"막막하다": "Overwhelmed",
+"많이 낮아요": "Very low",
+"많이 낮아요 → – → 낮아요": "Very low → – → low",
+"많이 낮아요 → – → 보통": "Very low → – → okay",
+"많이 낮아요 → 많이 낮아요 → 낮아요": "Very low → very low → low",
+"많이 달라요": "Very different",
+"많이 처졌어요": "Really drained",
+"말수가 적은 날": "A quiet day for them",
+"말하고 싶은 것": "What I want to talk about",
+"말하고 싶지 않아요": "I'd rather not say",
+"말하기": "Talking",
+"말하기 어려우면 채팅으로": "Chat instead if talking is hard",
+"말하는 대신 적어도 돼요": "You can type instead of talking",
+"말해서 답하기": "Answer by voice",
+"맑음": "Clear",
+"맞아요": "Keep",
+"매일 #:# · 길어야 #분": "Every day #:# · # minutes at most",
+"매일 #:# · 통화 #:#": "Every day #:# · call #:#",
+"매일 같은 시각, 진짜 전화처럼 울려요. 밀어서 받으면 페치가 목소리로 물어요. 말로 답해도, 눌러서 답해도 돼요.": "It rings like a real call at the same time every day. Swipe to answer and Fetch asks by voice. Answer by talking or tapping.",
+"매일 같은 틀 · 하나마다 코인": "Same set every day · a coin for each",
+"매일 밤, 이 시각에 전화가 와요": "A call comes at this time every night",
+"매출": "Sales",
+"먹고 나서 한 걸음으로 적어요": "I'll log it as a step after you take it",
+"먹기 싫었어요": "I didn't want to take it",
+"먹었는지만 알려 주세요. 못 챙기는 날도 있어요.": "Just tell me whether you took it. Some days you can't.",
+"먹었어요": "I took it",
+"먹음": "Taken",
+"멈추기": "Stop",
+"메스꺼움": "Nausea",
+"메시지": "Message",
+"메시지 보내기": "Send a message",
+"메시지로 응답": "Reply with a message",
+"메시지를 다시 열지 않고 지나 보내요. 페치를 엄지로 문질러도 돼요.": "Let it pass without reopening the message. You can rub Fetch with your thumb.",
+"메일 초안 · 알람 · 나갈 곳 고르기 같은 거요. 보내기 전엔 항상 보여 줘요.": "Like email drafts, alarms or picking a place to go. You always see it before anything is sent.",
+"메일 초안과 보내기": "Draft and send emails",
+"메일을 보냈어요": "Email sent",
+"메일을 보냈어요 · #:#": "Email sent · #:#",
+"모두 하나씩 하면 방 보너스로 한 명당 사용권 +#이에요. 안 해도 괜찮아요, 누구도 재촉하지 않아요.": "If everyone does one each, the room bonus is +# pass for each person. It's okay not to; nobody rushes anyone.",
+"모든 기록 삭제": "Delete all records",
+"모든 수치는 환자 본인 기준선과 견준 통계입니다. 해석과 처방은 담당 의사가 합니다.": "All numbers are statistics compared with the patient's own baseline. Interpretation and prescribing are up to the treating doctor.",
+"모르겠어요": "I don't know",
+"모양": "Shape",
+"모으는 것": "What we collect",
+"모으지 않는 것": "What we don't collect",
+"모으지만 판단에는 쓰지 않아요": "Collected, but not used for judgments",
+"모임": "Group",
+"모임 · 그룹 채팅": "Group · group chat",
+"모임 · 응원이 왔어요": "Group · someone cheered you on",
+"모임 메시지는 방에 올라가지 않았고, 원문은 저장하지 않습니다. 다음 진료 전에 연락이 필요한지 판단해 주세요.": "Group messages were not posted to the room, and the text is not stored. Please decide whether to reach out before the next visit.",
+"모임 위험 신호 #회": "Group risk flags: #",
+"모임 위험 신호 #회 ·": "Group risk flags: # ·",
+"모임 위험 신호 #회 · #/#": "Group risk flags: # · #/#",
+"모임 위험 신호 #회 · 환자 동의로 전달": "Group risk flags: # · shared with the patient's consent",
+"모임 위험 신호 알림": "Group risk flag alerts",
+"모임 탭에서 보기": "See it in the Group tab",
+"모임에 메시지 보내기": "Send a message to the group",
+"모임의 해냄·이음·스스로를 하루에 다 모으면 사용권 +# 보너스.": "Collect Did it, Connect and My choice in the group in one day for a +# pass bonus.",
+"모임지기 페치": "Host: Fetch",
+"모임지기 페치 · #:#": "Host Fetch · #:#",
+"모임지기 페치 · #:# · 흐름 바꾸기": "Host Fetch · #:# · changing the flow",
+"모임지기 페치 · 보내기 전에 한 번만": "Host Fetch · just once before you send",
+"모임지기 페치는 AI예요. 판단이 틀릴 수 있어서, 가린 말은 본인에게 먼저 알리고 다시 보낼 수 있게 해요.": "Host Fetch is an AI. It can be wrong, so hidden messages are shown to you first and you can send them again.",
+"목록": "List",
+"목요일": "Thursday",
+"몸": "Body",
+"몸은 어땠어요?": "How was your body?",
+"몸을 크게 쓰지 않아도 되는 걸음이에요. 힘든 날에도 할 수 있는 크기로 뒀어요.": "A step that doesn't need much from your body. Sized so you can do it even on hard days.",
+"몸이 곧 얼굴이에요. 위가 조금 좁고 바닥이 평평한 납작 조약돌(가로 # : 세로 #.# : 깊이 #.#)에 짧은 둥근 팔 둘. 귀 · 다리 · 꼬리는 없어요. 움직일 땐 구르거나 통통 튀어요.": "Its body is its face. A flat pebble, a little narrower at the top with a flat bottom (width # : height #.# : depth #.#), with two short round arms. No ears, legs or tail. It rolls or bounces when it moves.",
+"몸이 먼저 깨야 하는 아침이에요.": "A morning when your body needs to wake up first.",
+"몸이 무거워요": "My body feels heavy",
+"못 미룬 날도 기록이에요.": "A day you couldn't hold off still counts.",
+"못 챙기는 날도 있어요. 적어 두기만 해도 돼요.": "Some days you can't. Just noting it is enough.",
+"무거운 말이 이어졌어요. 다 같이 #초만 — 지금 손에 닿는 물건 하나를 적어 볼까요? 누구 탓도 아니에요.": "Heavy words kept coming. Let's all take # seconds — want to write one thing within reach? It's no one's fault.",
+"무기력하다": "Listless",
+"무들 · 마이루틴": "Moodle · My Routine",
+"무엇을 적을까요?": "What would you like to log?",
+"무엇이든 물어보세요 · 숫자로 답해요": "Ask anything · I answer with numbers",
+"무채색": "Grayscale",
+"문 밖까지만 나갔다 왔어요": "I just stepped outside the door and came back",
+"문을 여는 것까지가 오늘의 몫이에요. 길은 열어 뒀어요.": "Getting the door open is today's part. I've opened the way.",
+"문자": "Texts",
+"묻기": "Ask",
+"물살에 오래 깎여 매끈해진 보라 조약돌이에요. 배 아래쪽에 엄지가 쏙 들어가는 얕은 홈이 있어요. 사람들이 걱정을 문지르고 간 자리예요.": "A purple pebble worn smooth by water. On its belly is a shallow dent that fits a thumb — where people rubbed their worries.",
+"뭐가 도움이 됐어": "What helped",
+"뭐가 도움이 됐어요?": "What helped?",
+"미뤄 본 것만으로도 충분해요": "Just trying to hold off is enough",
+"미리 보기라 누른 값은 저장하지 않아요. 위급할 때 연결은 시간과 상관없이 언제나 바로예요.": "This is a preview, so taps aren't saved. Help in a crisis is always available right away, any time.",
+"미참여 #": "Missed #",
+"민감도": "Sensitivity",
+"민서": "Minseo",
+"민서에게 보냈어요 · #:#": "Sent to Minseo · #:#",
+"민지": "Minji",
+"민트초코": "MintChoco",
+"밀어서 응답하기": "Swipe to answer",
+"바꿔서 보내기": "Send the softer one",
+"바로 답하면 이음 +# (하루 한 번)": "Reply now for Connect +# (once a day)",
+"바로 이야기할 수 있는 곳을 보여 드려요": "Shows where you can talk right away",
+"바빠서": "Busy",
+"박준호": "Junho Park",
+"밖": "Outside",
+"밖으로": "outside",
+"반복된 주제": "Recurring topics",
+"받는 사람": "To",
+"밤": "Night",
+"밤 #시 이후 · 조용한 시간": "After # pm · quiet hours",
+"밤 #시 휴대폰 내려놓기 알림": "Reminder to put the phone down at # pm",
+"밤 #시 휴대폰 내려놓기 알림. 지금 걸어 둘까요?": "Reminder to put the phone down at # pm. Set it now?",
+"밤 #시부터 아침 #시는 조용히": "Quiet from # pm to # am",
+"밤산책": "NightWalk",
+"밤이 편해요": "Nights suit me",
+"방": "Room",
+"방 규칙": "Room rules",
+"방 대화 원문은 선생님께 가지 않아요": "Room conversations never go to your clinician",
+"방 분위기 · 맑음": "Room mood · clear",
+"방 열기": "Open the room",
+"방 친구 한 명에게 응원 한 줄": "One line of cheer for someone in the room",
+"방 친구가 보낸 응원 · 이름은 닉네임만": "Cheer from someone in your room · nicknames only",
+"방 친구들 오늘": "Your room today",
+"방 친구의 응원이 아일랜드로 도착해요. 바로 답하면 이음 +#.": "A room friend's cheer arrives on the Island. Reply right away for Connect +#.",
+"방금 쓴 말은 방에 올리지 않았어요. 페치가 여기 같이 있을게요.": "What you just wrote wasn't posted to the room. Fetch will stay here with you.",
+"방에 ‘나왔어요’ 남기러 가기": "Go to the room and say “I'm out”",
+"방에 올리지 않음 · 페치 #:# 연결 · # 안내": "Not posted to the room · Fetch reached out #:# · # shared",
+"방은 이렇게 찾아요": "How rooms are found",
+"방향": "Direction",
+"배경화면 · 하늘색(사용자 사진)": "Wallpaper · sky blue (user's photo)",
+"배달의민족": "Baemin",
+"벅차다": "Stretched thin",
+"벌써 해낸 것": "Already done",
+"범위": "Range",
+"범위 초과": "Out of range",
+"베젤": "Bezel",
+"벤라팍신 #mg · #일 #회 저녁": "Venlafaxine {1}mg · once a day, evening",
+"벤라팍신 #mg · 다음 진료 #/# (D-#)": "Venlafaxine #mg · next visit #/# (D-#)",
+"벨소리 · 알림음": "Ringtone · notification sound",
+"변화": "change",
+"보고 없음": "None reported",
+"보기": "View",
+"보기만 하면 돼요. 하나 골라 봐요.": "Just look. Choose one.",
+"보내기": "Send",
+"보내기 전에": "Before sending",
+"보내기 전에 확인한 것": "Checked before sending",
+"보낼 문장 · 고쳐도 돼요": "Message to send · you can edit it",
+"보는 건 자유예요. 먼저 할 수 있는 게 하나 있어요.": "Watching is up to you. There's one thing you could do first.",
+"보조 지표": "Secondary measure",
+"보조 텍스트": "Secondary text",
+"보통": "Okay",
+"보통 #:#쯤 올라와요 · 지난 #주 #일 중 #일": "Usually lifts around {1}:{2} · last {3} weeks, {5} of {4} days",
+"보통이었어요": "It was okay",
+"복사": "Copy",
+"복약": "Medicine",
+"복약 · #/#": "Medicine · #/#",
+"복약 · #/#, #/#, #/#, #/#": "Medicine · #/#, #/#, #/#, #/#",
+"복약 · 데일리콜": "Medicine · daily call",
+"복약 · 환자가 적은 것만": "Medicine · only what the patient logged",
+"복약 기록": "Medicine log",
+"복약 알림": "Medicine reminder",
+"복약 알림 시각": "Medicine reminder time",
+"복약 알림 옮기기": "Move the medicine reminder",
+"복약 알림을 #:#으로 옮겼어요 · #:#": "Moved the medicine reminder to #:# · #:#",
+"복약 알림을 #:#으로 옮기기": "Move the medicine reminder to #:#",
+"복약 알림을 #:#으로 옮기기. 지금 걸어 둘까요?": "Move the medicine reminder to #:#. Set it now?",
+"복약 알림을 통화 한 시간 전으로 옮길까요.": "Shall I move the medicine reminder to an hour before the call?",
+"복약함": "Took medicine",
+"복용": "Taken",
+"복용 #주 이내라 판정을 보류해요.": "Within # weeks of starting, so no judgment yet.",
+"복용 #주 이내라 판정을 보류해요. 뺀 값은 보여 주되 지금 판정에는 쓰지 않아요.": "Within # weeks of starting, so no judgment yet. The adjusted value is shown but not used now.",
+"복용 거른 날 #일": "Missed # days",
+"복용한 날 평균": "Average on days taken",
+"본문": "Body",
+"본문 · 흐림(달라짐)": "Body text · muted (changed)",
+"볼": "Cheeks",
+"봉투 덮개": "Envelope flap",
+"부담 없이": "No pressure",
+"부모님": "Parents",
+"부작용": "Side effects",
+"부프로피온 #mg · #일 #회 저녁": "Bupropion {1}mg · once a day, evening",
+"부프로피온 #mg · 다음 진료 #/# (D-#)": "Bupropion #mg · next visit #/# (D-#)",
+"분기 #회, 내보낸 파일을 직접 올려요": "Once a quarter, upload the exported file yourself",
+"불안 # → #. 불확실해도 지나갈 수 있다는 기록이 하나 쌓였어요.": "Worry # → #. One more record that uncertainty can pass.",
+"불안하다": "Anxious",
+"불안할 때 엄지로 문지르는 걱정돌이 살아난 모습이에요. 앱 안의 큰 자리(데일리콜 · 전화 · 위기 시트 · 리듬 날씨 · 축하)에서는 #D로, 작은 아이콘에서는 같은 모양의 #D로 나와요.": "A worry stone you rub with your thumb when anxious, come to life. In big spots in the app (daily call · calls · crisis sheet · rhythm weather · celebrations) it appears in #D, and in small icons as the same shape in #D.",
+"불안해요": "Anxious",
+"불편 보고": "Side-effect reports",
+"불편했던 것": "What bothered me",
+"불편했던 것 · 오심, 두통": "What bothered me · nausea, headache",
+"빈 날은 채우지 않아요. 사유와 함께 남겨 두고, 최근 구간 기록이 #% 아래면 비교를 멈춰요.": "Empty days are never filled in. They're kept with a reason, and when the recent window has under #% data, comparisons stop.",
+"빼기": "Remove",
+"뿌듯해요": "Proud",
+"사람": "People",
+"사흘 이상 벗어남": "Out for 3+ days",
+"삭제": "Delete",
+"삼성헬스에서 Health Connect로 넘기는 동기화가 꺼져 있었어요": "Sync from Samsung Health to Health Connect was off",
+"상관 +#.#": "Correlation +#.#",
+"상관 −#.#": "Correlation −#.#",
+"상관 계산 불가": "Correlation can't be computed",
+"상태": "State",
+"새벽 산책방": "Dawn Walk Room",
+"새벽 산책방 · 민트초코": "Dawn Walk Room · MintChoco",
+"새벽 산책방 규칙": "Dawn Walk Room rules",
+"새벽 휴대폰 사용": "Late-night phone use",
+"새벽 휴대폰 사용 — 환자가 끔": "Late-night phone use — turned off by the patient",
+"새벽 휴대폰 사용 늘어남": "Late-night phone use up",
+"새벽 휴대폰 사용이 #일째 평소보다 많아요": "Late-night phone use has been above usual for # days",
+"새벽 휴대폰(t) → 수면 시간(t)": "Late-night phone(t) → sleep(t)",
+"새벽 휴대폰은 보조로만 봐요. 판단은 잠드는 시각을 먼저 봐요.": "Late-night phone use is only a secondary measure. Sleep onset comes first.",
+"새벽 휴대폰은 이번 주": "Late-night phone use this week",
+"새벽 휴대폰이 길었던 날은 수면 시간이 평균적으로 짧았어요. 같은 사람 안의 비교이고, 원인은 아니에요.": "On days with long late-night phone use, sleep was shorter on average. A comparison within the same person, not a cause.",
+"새벽 휴대폰이 평소보다 늘었어요": "Late-night phone use went up from usual",
+"새벽수영 (나)": "DawnSwim (me)",
+"새벽수영 님 메일 보낸 거 진짜 해냄이에요! 오늘도 와 줘서 고마워요.": "DawnSwim, sending that email really counts as Did it! Thanks for coming today too.",
+"색 — 듀오링고 색 그대로": "Color — Duolingo colors as they are",
+"생활 · 평소 #,#–#,#보 · #/#부터": "Life · usual #,#–#,# steps · since #/#",
+"생활 · 평소 #.#–#.#시간 · #/#부터": "Life · usual #.#–#.# h · since #/#",
+"생활 · 평소 #:#–#:# · #/#부터": "Life · usual #:#–#:# · since #/#",
+"생활 · 평소 #분–#분 · #/#부터": "Life · usual # min–# min · since #/#",
+"생활 · 평소 #시간 #분–#시간 #분 · #/#부터": "Life · usual #h #m–#h #m · since #/#",
+"생활 데이터": "Life data",
+"서버로 가는 값": "Values sent to the server",
+"서버로 전송되지 않음": "Not sent to the server",
+"서버와 기기에서 지워져요": "Deleted from the server and the device",
+"서연": "Seoyeon",
+"서울 · #개월": "Seoul · # months",
+"서울 · 계약직": "Seoul · contract",
+"서점 재고 정리": "Bookstore stock-taking",
+"선 · 보조 버튼 테두리": "Lines · secondary button border",
+"선생님 화면에는 했는지와 느낌만 전해져요. 어떤 걸음이었는지는 전해지지 않아요.": "Your clinician sees only whether you did it and how it felt, not which step it was.",
+"선생님께 물어볼 건?": "What to ask my clinician?",
+"선생님께 물어볼 것 정리": "Sort out what to ask my clinician",
+"선생님께 물어볼 것 정리하기": "Sort out what to ask my clinician",
+"선생님께 뭘 말하죠?": "What should I tell my clinician?",
+"선생님께 보여 주지 않아요": "Not shown to my clinician",
+"선생님께 보여 줘요": "Shown to my clinician",
+"선생님께 전해져요": "goes to your clinician",
+"선언하기": "Declare",
+"설거지 해 뒀어요": "I did the dishes",
+"설렌다": "Excited",
+"설정": "Settings",
+"설트랄린 #mg": "Sertraline #mg",
+"설트랄린 #mg · #일 #회 저녁": "Sertraline {1}mg · once a day, evening",
+"설트랄린 #mg · 다음 진료 #/# (D-#)": "Sertraline #mg · next visit #/# (D-#)",
+"설트랄린 · #/# 증량 · #일째": "Sertraline · increased #/# · day #",
+"성 기능": "Sexual function",
+"성격": "Personality",
+"성북천 산책로": "Seongbukcheon stream trail",
+"세 가지를 다 모았어요.": "You collected all three.",
+"세 가지를 다 모으면": "Collect all three and get",
+"세 칸으로 나눠 보기": "Split it into three",
+"세훈": "Sehun",
+"센서만으로는 여기서 갈리지 않아요": "Sensors alone can't tell this apart",
+"센서만으로는 연락하지 않아요. 물어보는 것까지가 이 앱의 역할이에요.": "Sensors alone never trigger a call. Asking is as far as this app goes.",
+"셋 중 하나를 고르거나 직접 적어요": "Pick one of three or write your own",
+"셋은 같은 문장이 아니에요. 확실히 일어난 일만 따로 떼어 봐요.": "These three are not the same sentence. Set aside only what definitely happened.",
+"소리 없이 화면과 진동만 움직여요.": "No sound — only the screen and vibration move.",
+"속이 불편해서": "My stomach was upset",
+"쇼츠 전에 페치가 먼저 나와요": "Fetch shows up before Shorts",
+"수": "Wed",
+"수다도 좋아요": "Chatting is fine too",
+"수락": "Accept",
+"수면": "Sleep",
+"수면 #시간 #분": "Sleep #h #m",
+"수면 –": "Sleep –",
+"수면 기록": "Sleep records",
+"수면 단계": "Sleep stages",
+"수면 리듬": "Sleep rhythm",
+"수면 리듬과 폰 리듬이 평소 범위를 벗어나 있어요. 이 기록은 선생님께 가요.": "Your sleep and phone rhythms are outside your usual range. This record goes to your clinician.",
+"수면 리듬이 뒤로 밀렸어요. 잠드는 시각 #:# (평소 #:#), 수면 시간 #시간 #분 (평소 #시간 #분). 신뢰도 #%.": "Your sleep rhythm has shifted later. Sleep onset #:# (usual #:#), sleep #h #m (usual #h #m). Confidence #%.",
+"수면 시간": "Sleep duration",
+"수면 시간 #시간 #분": "Sleep duration #h #m",
+"수면 시간 · 지난 진료 이후": "Sleep duration · since the last visit",
+"수면 시간 — 기록 부족": "Sleep duration — not enough records",
+"수면 시간 — 기준선 수집 중": "Sleep duration — collecting baseline",
+"수면 시간 — 환자가 끔": "Sleep duration — turned off by the patient",
+"수면 시간 줄어듦": "Sleep duration down",
+"수면 시간(t) → 기분(t)": "Sleep(t) → mood(t)",
+"수면 시간이 #일째 평소보다 짧아요": "Sleep has been shorter than usual for # days",
+"수면 시간이 평소보다 짧아졌어요": "Your sleep got shorter than usual",
+"수면 중 심박 변동": "Heart rate variability in sleep",
+"수면 중 심박 변동 — 기록 부족": "Heart rate variability in sleep — not enough records",
+"수면 중 심박 변동 — 기준선 수집 중": "Heart rate variability in sleep — collecting baseline",
+"수면 중 심박 변동 — 환자가 끔": "Heart rate variability in sleep — turned off by the patient",
+"수면 중 심박 변동이 평소 범위 안이에요": "Heart rate variability in sleep is within your usual range",
+"수면 중 심박 변동이 평소보다 낮아요. 잠드는 시각·수면 시간과 같은 방향인지 함께 봐요.": "Heart rate variability in sleep is lower than usual. Check whether it moves with sleep onset and sleep duration.",
+"수면 총량보다 \"언제 잤는가\"가 상태 전이를 더 빨리 드러내요.": "“When you slept” reveals a change of state sooner than total sleep does.",
+"수아": "Sua",
+"수아 님 이야기를 듣고 있어요": "Listening to Sua",
+"수아 님, 오늘 하루 정리해 볼까요. 저녁 약은 챙기셨어요?": "Sua, shall we wrap up your day? Did you take your evening medicine?",
+"수영": "Swimming",
+"수요일": "Wednesday",
+"수집 끔": "Collection off",
+"수집률": "Data coverage",
+"숫자 말고, 그냥 이야기하고 싶을 때": "When you just want to talk, not numbers",
+"숫자 숨기기": "Hide numbers",
+"쉬기": "Rest",
+"쉬어 가는 중": "Taking a break",
+"쉬어간 날": "A rest day",
+"쉬어요": "Resting",
+"쉼": "Calm",
+"스스로 · 자율성": "My choice · autonomy",
+"스스로 선언": "My own pledge",
+"스스로 쉬기로 고름": "Chose to rest",
+"스스로 적는 것": "What you log yourself",
+"스크롤 전에 페치가 먼저 나와요": "Fetch shows up before you scroll",
+"스크롤 전에 페치가 한 가지를 먼저 권해요. 그대로 봐도 괜찮아요.": "Before you scroll, Fetch suggests one thing first. It's fine to keep watching.",
+"스크롤 전에, 잠깐": "Before you scroll, a moment",
+"스페이스": "space",
+"습관 개입을 켠 앱 · 인스타그램": "Apps with habit nudges on · Instagram",
+"시각만 하면 돼요. 하나 골라 봐요.": "Just pick a time. Choose one.",
+"시연": "Demo",
+"시연 · #분 건너뛰기": "Demo · skip # min",
+"시연 대화 · claude.ai에서 열면 실제 Claude와 이야기해요": "Demo conversation · open it in claude.ai to talk with the real Claude",
+"시작하기": "Start",
+"시차": "Jet lag",
+"시험": "Exams",
+"식물": "Plants",
+"식욕 변화": "Appetite change",
+"신경과학특론": "Neuroscience topics",
+"신경과학특론 과제 #": "Neuroscience topics assignment #",
+"신뢰도 #%": "Confidence #%",
+"신발 신고 문 밖까지 · #분": "Put on shoes and step outside · # min",
+"실제로 켜지는 기능": "Features that really turn on",
+"실험": "Experiments",
+"심박": "Heart rate",
+"심박 간격(RR)": "Heartbeat intervals (RR)",
+"심박·HRV": "Heart rate · HRV",
+"씻고 옷 갈아입었어요": "I washed up and changed clothes",
+"씻기 · 설거지 · 메일 한 통도 해낸 일이에요": "Washing, dishes, even one email counts as a win",
+"아무거나": "Anything",
+"아쉬워요": "Not quite",
+"아이": "My kid",
+"아일랜드에 알약이 떠요. 펼쳐서 한 번에 적으면 해냄 +#. 못 챙긴 날도 괜찮다고 말해요.": "A pill floats on the Island. Expand it and log in one tap for Did it +#. It says it's okay to miss a day.",
+"아주 좋아요": "Very good",
+"아직이요, 자기 전에": "Not yet, before bed",
+"아침": "Morning",
+"아침 #시 「아침 요약」에 모아 둬요": "Gathered into the # am “Morning summary”",
+"아침 #시 전에 나온 사람 #명 · 아침에도 이 방에 사람이 있어요": "{2} people were out before {1} am · There are people in this room in the morning too",
+"아침 · 알람 하나": "Morning · one alarm",
+"아침 기록 · #/#–#/# · #일 중 #일 · 환자가 직접 누른 점수": "Morning log · {1}/{2}–{3}/{4} · {6} of {5} days · scores the patient tapped",
+"아침 기분 · 하루 곡선": "Morning mood · daily curve",
+"아침 햇빛 #분 · 창가에서": "# min of morning sun · by the window",
+"아침에 문 밖까지 나왔어요": "I made it out the door this morning",
+"아침형": "Morning person",
+"아침형 · 조용히 보기만 · 잠 · 모두 익명 닉네임이에요.": "Morning person · just watching · sleep · all anonymous nicknames.",
+"안 받으면 #분 뒤 한 번만 다시 · 그다음은 내일": "If unanswered, once more in # min · after that, tomorrow",
+"안부 한 줄": "A line to say hi",
+"안부를 보냈어요": "Said hi",
+"안절부절": "Restlessness",
+"알라미": "Alarmy",
+"알라미와 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with Alarmy. You always see it before anything is sent.",
+"알람 설정": "Set alarm",
+"알람 하나": "One alarm",
+"알람을 맞췄어요": "Alarm set",
+"알려 줘서 고마워요": "Thanks for letting me know",
+"알림": "Notifications",
+"알림 #:# · 먹음": "Reminder #:# · taken",
+"알림 #:# · 아직": "Reminder #:# · not yet",
+"알림 #개 · 아침 요약에 모아 둬요": "# notifications · gathered into the morning summary",
+"알림 걸어 둠": "Reminder set",
+"알림 권한이 꺼져 있어요. 주소창 옆 사이트 설정에서 켤 수 있어요.": "Notification permission is off. You can turn it on in the site settings next to the address bar.",
+"알림 본문": "Notification text",
+"알림 없이 잠금 화면 타일로만 물어요. #주가 지나면 멈춰요. 진단이 아니라 내 하루의 모양이에요.": "No notifications — it only asks through a lock-screen tile. It stops after # weeks. It's the shape of my day, not a diagnosis.",
+"알림에 답한 기록이에요": "Your answers to reminders",
+"알림을 걸었어요": "Reminder set",
+"알림을 옮겼어요": "Reminder moved",
+"알바 찾아줘": "Find me a part-time job",
+"알바몬": "Albamon",
+"알바몬과 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with Albamon. You always see it before anything is sent.",
+"앞으로 일어날 것 같은 일": "What I feel will happen",
+"앱 강제 종료": "App force-quit",
+"앱 권한이 낮아져 그날 기록을 받지 못했어요": "App permissions were lowered, so that day's record didn't come in",
+"앱 밖에서 페치가 먼저 다가가는 수아 님의 하루예요. 동그라미를 누르면 오른쪽 iPhone에서 그 시각 그대로 일어나요.": "Sua's day, where Fetch reaches out first outside the app. Tap a circle and it happens on the iPhone on the right at that time.",
+"앱 배경": "App background",
+"앱 사용 이벤트 (앱 실명 미보관)": "App usage events (app names not kept)",
+"앱 실명": "App names",
+"앱 팔레트가 아닌 것 — iOS 시스템 화면과 기기": "Not part of the app palette — iOS system screens and the device",
+"앱을 열면 페치가 먼저": "Fetch first when you open the app",
+"앱이 강제 종료되어 다시 열기 전까지 기록이 멈췄어요": "The app was force-quit, so recording stopped until it was reopened",
+"앱이 먼저 부르는 건 하루 한 번이에요": "The app reaches out first only once a day",
+"야간 근무": "Night shifts",
+"야근": "Overtime",
+"약 +#.#": "Medicine +#.#",
+"약 거른 날 잠은 어땠어요?": "How was my sleep on days I skipped medicine?",
+"약 거른 날 잠은?": "Sleep on days I skipped medicine?",
+"약 이름과 용량은 이야기하지 않아요. 약은 선생님과 정해요.": "We don't talk about medicine names or doses. Medicine is decided with your clinician.",
+"약 조정 권고": "Medication change advice",
+"약 효과": "Medicine effect",
+"약속 잡아줘": "Make an appointment for me",
+"약은?": "Medicine?",
+"약을 건너뛴 날이 있었다면, 이유를 골라도 돼요": "If you skipped your medicine, you can pick a reason",
+"약을 늘린 뒤 오심이 있었는데, 계속 지켜봐도 될까요?": "My nausea started after the dose went up. Is it okay to keep watching it?",
+"약을 먹은 날 잠든 시각은 #:#, 건너뛴 날은 #:#이었어요. 같은 사람 안의 비교이고, 원인은 아니에요.": "On days you took your medicine you fell asleep at #:#, on days you skipped at #:#. A comparison within the same person, not a cause.",
+"약을 바꾸고 나서 아침에 머리가 무거운 게 계속 갈까요?": "Since the medicine changed, my head feels heavy in the morning. Will it last?",
+"약을 챙기기 어려운 날이 있었어요": "There were days it was hard to take the medicine",
+"약이 설명하는 부분": "What the medicine explains",
+"어느 쪽이든 서로는 닉네임만 알아요. 질문 세 개로 비슷한 분을 골라요.": "Either way, you only know each other's nicknames. Three questions find people like you.",
+"어떤 방이 편해요?": "What kind of room feels comfortable?",
+"어젯밤 새벽까지 휴대폰을 봐서 오늘 잠이 부족해요.": "I was on my phone until dawn last night, so I didn't sleep enough today.",
+"어젯밤 잠 나쁨": "Slept badly last night",
+"어젯밤 잠은 어땠어요?": "How did you sleep last night?",
+"언제 주로 깨어 있어요?": "When are you usually awake?",
+"엄": "Mom",
+"엄마": "Mom",
+"엄지 홈": "Thumb dent",
+"없음": "None",
+"없음 (연구용)": "None (research)",
+"에 다시 전화할게요.": " — I'll call you again then.",
+"에 페치가 전화해요. 약은 챙겼는지, 기분은 어땠는지 짧게 물어요.": " — Fetch will call. It briefly asks whether you took your medicine and how you felt.",
+"에너지": "Energy",
+"에너지 낮음": "Low energy",
+"에스시탈로프람 #mg · #일 #회 저녁": "Escitalopram {1}mg · once a day, evening",
+"에스시탈로프람 #mg · 다음 진료 #/# (D-#)": "Escitalopram #mg · next visit #/# (D-#)",
+"여기까지 저장해 뒀어요": "Saved up to here",
+"여행": "Travel",
+"연결": "connection",
+"연결 축": "Linked axis",
+"연결된 앱": "Connected apps",
+"연결을 끄면 그 앱과 관련된 일은 페치 제안에서 사라져요. 보내기 전엔 항상 보여 줘요.": "If you turn off a connection, tasks linked to that app disappear from Fetch's suggestions. You always see it before anything is sent.",
+"연구용": "Research only",
+"연락 안 한 친구에게 안부 한 줄": "A line to a friend you haven't talked to",
+"연락이 없어서 불안해": "I'm anxious because they haven't replied",
+"연속 기록 · 의사 대시보드 주의": "Streaks · doctor dashboard caution",
+"연한 바탕 — 같은 색을 Snow 위에 #%로": "Light background — the same color at #% over Snow",
+"열어 보기": "Open",
+"옆으로 끌면 돌아가요 · 배의 엄지 홈을 문질러 보세요": "Drag sideways to turn it · try rubbing the thumb dent on its belly",
+"예: 결국 멀어질 것 같다": "e.g. we'll end up drifting apart",
+"예: 나한테 관심이 줄었다": "e.g. they care less about me",
+"예: 다 망한 것 같아": "e.g. everything is ruined",
+"예: 답장이 평소보다 늦었다": "e.g. the reply came later than usual",
+"예: 증량 후 오심 지속 여부": "e.g. whether nausea continues after the dose increase",
+"예시 환자 #명의 기록은 생성한 데이터입니다. 환자 앱과 개입은 이수아 님의 iPhone # Pro, 의사 대시보드는 담당 외래의 화면. 앱 연결과 전송은 화면에서만 흉내 냅니다.": "The records of the # sample patients are generated data. The patient app and interventions are Sua Lee's iPhone # Pro; the doctor dashboard is the outpatient clinic's screen. App connections and sending are only simulated on screen.",
+"예진": "Yejin",
+"오늘": "Today",
+"오늘 #마디 ·": "# messages today ·",
+"오늘 글을 올린 사람에게 한 줄이면 충분해요": "One line to someone who posted today is enough",
+"오늘 기분은 #점 만점에 몇 점쯤이었어요?": "How was your mood today, out of #?",
+"오늘 남겨진 것": "What today left",
+"오늘 남은 하루": "The rest of today",
+"오늘 내가 고른 한 가지": "One thing I chose today",
+"오늘 내가 고른 한 가지 선언": "One pledge I chose today",
+"오늘 다시 받을래요": "I'll take it today after all",
+"오늘 마음에 걸린 일이 있었다면 하나만요.": "If something weighed on you today, just one thing.",
+"오늘 마음에 있는 거, 아무 말이나 괜찮아요. 정리되지 않아도 돼요. 듣고 있을게요.": "Whatever is on your mind today, anything is fine. It doesn't have to be sorted out. I'm listening.",
+"오늘 먹었어요": "I took it today",
+"오늘 모은 코인 #개": "Coins earned today: #",
+"오늘 무료 #회 · 보너스 # · 코인 #개": "Free today # · bonus # · coins #",
+"오늘 뭐 해": "What's on today",
+"오늘 밤부터 새 시각에 울려요.": "It rings at the new time from tonight.",
+"오늘 불편한 것": "What's bothering me today",
+"오늘 쌓인 것": "Earned today",
+"오늘 아침 기분: 낮아요 → – → 보통 (깬 직후 → #시간 뒤 → #시간 뒤).": "This morning's mood: low → – → okay (right after waking → # hour later → # hours later).",
+"오늘 아침은 쉬어 가요": "Taking this morning off",
+"오늘 이미 해냈어요": "Already done today",
+"오늘 일정을 읽고 사이에 정렬": "Read today's schedule and fit things in between",
+"오늘 자기보고: 기운 #점 (거의 없어요).": "Today's self-report: energy # pts (almost none).",
+"오늘 저녁 약 기록 아직": "Tonight's medicine not logged yet",
+"오늘 전체 보기": "See the whole day",
+"오늘 창문 열었어요": "I opened the window today",
+"오늘 코인": "Coins today",
+"오늘 통화가 아직이라 갈리지 않았어요. 통화에서 「논문」이 #번 나온 건 참고만요.": "Today's call hasn't happened yet, so it can't be told apart. “Thesis” came up # times in calls — for reference only.",
+"오늘 통화에서 물어볼게요": "I'll ask in today's call",
+"오늘 페치가 먼저 거는 전화 #/#": "Calls Fetch makes first today #/#",
+"오늘 하루 정리하기": "Wrap up today",
+"오늘 한 가지만 물을게요": "Just one question today",
+"오늘 할 일 만들기": "Make today's to-do",
+"오늘 할 일이 생겼어요": "You have something to do today",
+"오늘 해낸 작은 일 하나": "One small thing you did today",
+"오늘 해낸 작은 일 하나 인증": "Share one small thing you did today",
+"오늘도 여기 와 줘서 반가워요": "Glad you're here today too",
+"오늘도출근": "AnotherWorkday",
+"오늘은 건너뛰었어요": "I skipped it today",
+"오늘은 결론 미루기": "No conclusion today",
+"오늘은 결론을 미뤄 뒀어요. 내일 봐도 늦지 않아요": "Held off on a conclusion today. Tomorrow is not too late",
+"오늘은 마음이 좀 무거운 날이에요. 그래도 여기 와서 말해 봐요.": "Today my heart feels a bit heavy. Still, I came here to say it.",
+"오늘은 바꿀 게 없어요. 하던 대로요.": "Nothing to change today. Keep doing what you're doing.",
+"오늘은 쉬기": "Rest today",
+"오늘은 쉬어 가요.": "Taking today off.",
+"오늘은 쉬어 가요. 내일 다시 전화할게요": "Taking today off. I'll call again tomorrow",
+"오늘은 쉬어요": "I'll rest today",
+"오늘은 이미 했어요": "Already done today",
+"오늘은 좀 무거운 날이에요. 다 귀찮아요": "Today is a heavy day. I can't be bothered with anything",
+"오늘의 기록": "Today's record",
+"오늘의 단어 대신 오늘의 한 걸음 — 창문 열기. #초면 돼요.": "Today's step instead of today's word — open a window. Takes # seconds.",
+"오늘의 정렬": "Today's lineup",
+"오늘의 한 걸음": "Today's step",
+"오늘의 한 걸음 아직": "Today's step not done yet",
+"오늘의 활동 셋": "Today's three activities",
+"오른쪽 네 칸은 최근 #주, 왼쪽이 오래된 주예요": "The four cells on the right are the last # weeks, oldest on the left",
+"오세훈": "Sehun Oh",
+"오심": "Nausea",
+"오심 #회 · 두통 #회": "Nausea ×# · headache ×#",
+"오심 #회 · 두통 #회 · 마지막 #/#": "Nausea ×# · headache ×# · last #/#",
+"오심 #회 · 두통 #회 · 졸림 #회": "Nausea ×# · headache ×# · drowsiness ×#",
+"오심 #회 · 두통 #회 · 졸림 #회 · 입마름 #회": "Nausea ×# · headache ×# · drowsiness ×# · dry mouth ×#",
+"오심 #회 · 두통 #회 · 졸림 #회 · 입마름 #회 · 떨림 #회": "Nausea ×# · headache ×# · drowsiness ×# · dry mouth ×# · tremor ×#",
+"오심 #회 · 두통 #회 · 졸림 #회 · 입마름 #회 · 떨림 #회 · 식욕 변화 #회": "Nausea ×# · headache ×# · drowsiness ×# · dry mouth ×# · tremor ×# · appetite change ×#",
+"올리기": "Post",
+"완료 · 가벼워요": "Done · lighter",
+"왜": "Why",
+"왜 그런 것 같아요?": "Why do you think so?",
+"왜 그렇게 봤어요?": "Why did you read it that way?",
+"왜 이렇게 말해요?": "Why do you say it like this?",
+"왜 이렇게 봤어요?": "Why did you read it that way?",
+"외로움은 사람이 필요하다는 신호예요. 생각보다 닿는 쪽이 빨라요.": "Loneliness is a signal that you need people. Reaching out is often faster than thinking it through.",
+"외출": "Out of home",
+"요리": "Cooking",
+"요약": "Summary",
+"요약 인쇄": "Print summary",
+"요일군 보정": "Day-type correction",
+"요즘 #,#보": "Lately #,# steps",
+"요즘 #:#": "Lately #:#",
+"요즘 #분": "Lately # min",
+"요즘 #시간 #분": "Lately #h #m",
+"요즘 달라진 것": "What changed lately",
+"요즘 되찾고 싶은 것": "What I want back lately",
+"요즘 잠드는 시각·수면 시간 쪽이 평소와 달라서 한 번만 물어요.": "Your sleep onset and sleep duration have been off lately, so I'm asking just once.",
+"요즘의 나": "Me, lately",
+"우선순위": "Priority",
+"우울이 다시 심해질 확률 #%예요.": "There's a #% chance your depression gets worse again.",
+"우진": "Woojin",
+"울거나 실망한 표정": "Crying or disappointed faces",
+"움직임": "Movement",
+"워치 미착용": "Watch not worn",
+"워치를 차지 않아 수면·심박이 기록되지 않았어요": "The watch wasn't worn, so sleep and heart rate weren't recorded",
+"원값 · 비교 없음": "Raw value · no comparison",
+"원문 비공개": "Text not shared",
+"원문은 저장하지 않습니다. 다음 진료 전에 연락이 필요한지 판단해 주세요.": "The text is not stored. Please decide whether to reach out before the next visit.",
+"원본 좌표 삭제": "Raw coordinates deleted",
+"원천 → 파생 → 축": "Source → derived → axis",
+"원천 데이터": "Source data",
+"월": "Mon",
+"위기 연결은 시간과 상관없이 언제나 바로": "Crisis help is always right away, any time",
+"위로 밀어서 열기": "Swipe up to open",
+"위치 권한 없음": "No location permission",
+"위치 좌표": "Location coordinates",
+"위험 신호": "Risk flags",
+"위험 신호 확인함": "Risk flag reviewed",
+"위험 신호를 선생님께 알림 · 모임과 털어놓기": "Tell my clinician about risk flags · Group and Let it out",
+"위험 확률": "Risk probability",
+"위험한 방법이나 자해 이야기는 올라가지 않아요. 페치가 따로 연락해요.": "Dangerous methods or self-harm talk are never posted. Fetch reaches out separately.",
+"유지": "Unchanged",
+"유지. 복약 불규칙 논의": "Unchanged. Discussed irregular dosing",
+"유지. 워치 착용 불규칙": "Unchanged. Watch worn irregularly",
+"유지. 활동 계획 상의": "Unchanged. Discussed an activity plan",
+"유지. 회복세": "Unchanged. Improving",
+"유튜브": "YouTube",
+"유튜브 · 인스타 이력 가져오기": "Import YouTube · Instagram history",
+"음성 #": "Voice #",
+"음성 #분": "Voice # min",
+"음성 · #분": "Voice · # min",
+"음성 · 기분 #점 · 남긴 말 #개": "Voice · mood # pts · # notes kept",
+"음성 인식을 시작하지 못했어요. 버튼으로 답해 주세요.": "Couldn't start voice recognition. Please answer with the buttons.",
+"음성 인식이 잠시 안 돼요. 버튼으로 답해 주세요.": "Voice recognition isn't working right now. Please answer with the buttons.",
+"음성으로": "By voice",
+"음성으로 바꾸기": "Switch to voice",
+"음주": "Alcohol",
+"응원 #": "Cheers #",
+"응원 부탁": "Ask for cheers",
+"응원 한 줄": "A line of cheer",
+"응원이 와도 화면을 켜지 않고 소리도 내지 않아요. 아침 #시 요약으로 모아 둬요.": "Even when cheers arrive, the screen stays off and silent. They're gathered into the # am summary.",
+"응원하기": "Cheer on",
+"의료진": "Care team",
+"의사 대시보드": "Doctor dashboard",
+"의사 대시보드 · 정신건강의학과 외래 · 진료 전 확인용": "Doctor dashboard · psychiatry outpatient · pre-visit check",
+"이 구간의 변화는 약의 초기 반응일 수 있어요. 뺀 값을 표시하되, 지금 판정에는 쓰지 않아요(설계 v# · 보정 계수 #).": "Changes in this period may be the medicine's early effect. The adjusted value is shown but not used for judgment now (design v# · correction factor #).",
+"이 메시지는 가려졌어요 · 페치가 보낸 분께 따로 연락했어요": "This message was hidden · Fetch reached out to the sender separately",
+"이 방은 담당 선생님이 같은 분들끼리만 묶여요. 선생님은 누가 이 방에 있는지와 참여 기록만 보고, 대화 원문은 보지 않아요. 위험 신호가 있던 날만 날짜와 페치가 한 일이 전해져요.": "This room only groups people with the same clinician. The clinician sees who is in the room and who took part, never the conversation. Only on days with a risk flag do the date and what Fetch did get passed on.",
+"이 브라우저는 음성 인식이 없어요. 아래 버튼으로 답해 주세요.": "This browser has no voice recognition. Please answer with the buttons below.",
+"이 숫자는 이렇게 나왔습니다": "How this number was made",
+"이 시간에는 알림을 보내지 않아요": "No notifications at this time",
+"이 시기부터 · #/#~#/#": "Since then · #/#~#/#",
+"이 신호와 함께 움직인 것": "What moved with this signal",
+"이 항목은 꺼져 있어요": "This item is turned off",
+"이 항목의 수집을 꺼 두어 기록이 없어요": "Collection for this item is off, so there's no record",
+"이 해석을 뒤집을 수 있는 것: 시험·마감 주간의 일정 변화 (잠드는 시각), 워치를 늦게 찬 날 (잠드는 시각), 워치 미착용 (수면 시간), 낮잠은 세지 않음 (수면 시간), 휴대폰을 두고 나간 날 (걸음 수), 비 온 날 (걸음 수), 재택·과제로 집에서 한 일 (집 밖에 있던 시간), 위치 권한이 꺼진 날 (집 밖에 있던 시간). 이런 날이 섞여 있으면 수치가 흔들려요.": "What could flip this reading: schedule changes in exam or deadline weeks (sleep onset), days you put the watch on late (sleep onset), watch not worn (sleep duration), naps not counted (sleep duration), days you left your phone behind (steps), rainy days (steps), working from home or doing assignments at home (time out of home), days location permission was off (time out of home). When days like these are mixed in, the numbers wobble.",
+"이 화면을 연 것은 기록하지 않아요. 닫으면 하던 화면으로 돌아가요.": "Opening this screen isn't recorded. Close it to go back to where you were.",
+"이대로 가져갈게요": "I'll take it as is",
+"이동": "Movement",
+"이동이 줄었어요. 집 밖 시간 #분 (평소 #시간 #분). 신뢰도 #%.": "You've moved less. Time out of home # min (usual #h #m). Confidence #%.",
+"이렇게 물어볼 수 있어요": "You can ask like this",
+"이렇게 바꿔 보낼까요? 마음은 그대로 두고, 나를 탓하는 말만 뺐어요.": "Send it like this instead? I kept the feeling and only took out the words blaming yourself.",
+"이렇게는 말하지 않아요": "What I don't say",
+"이름": "Name",
+"이름, 약": "Name, medicine",
+"이름만 고르면 문장은 페치가": "Pick a name and Fetch writes the message",
+"이미 담아 둔 질문": "Questions already added",
+"이번 관찰 중앙값": "This observation's median",
+"이번 주": "This week",
+"이번 주 #,#보 · 평소 #,#보 (#,#–#,#보) · 평일 #일 · 유효일 #/# · #일에 한 번 있을까 한 날": "This week #,# steps · usual #,# steps (#,#–#,# steps) · # weekdays · valid days #/# · a day that comes once in # days",
+"이번 주 #:# · 평소 #:# (#:#–#:#) · 평일 #일 · 유효일 #/# · #일에 한 번 있을까 한 날": "This week #:# · usual #:# (#:#–#:#) · # weekdays · valid days #/# · a day that comes once in # days",
+"이번 주 #ms · 평소 #ms (#–#ms) · 평일 #일 · 유효일 #/# · #일 중 #일 정도인 날": "This week {1}ms · usual {2}ms ({3}–{4}ms) · {5} weekdays · valid days {6}/{7} · a day that comes about {9} in {8} days",
+"이번 주 #분 · 평소 #시간 #분 (#시간 #분–#시간 #분) · 평일 #일 · 유효일 #/# · #일에 한 번 있을까 한 날": "This week # min · usual #h #m (#h #m–#h #m) · # weekdays · valid days #/# · a day that comes once in # days",
+"이번 주 #시간 #분 · 평소 #분 (#분–#분) · 평일 #일 · 유효일 #/# · #일에 한 번 있을까 한 날": "This week #h #m · usual # min (# min–# min) · # weekdays · valid days #/# · a day that comes once in # days",
+"이번 주 #시간 #분 · 평소 #시간 #분 (#.#–#.#시간) · 평일 #일 · 유효일 #/# · #일에 한 번 있을까 한 날": "This week #h #m · usual #h #m (#.#–#.# h) · # weekdays · valid days #/# · a day that comes once in # days",
+"이번 주 #일 해 봤어요": "Tried # days this week",
+"이번 주 기록에서 뽑아요": "Pulled from this week's records",
+"이번 주 기록에서 질문 두 개를 뽑았어요.": "I pulled two questions from this week's records.",
+"이번 주 리듬 날씨": "This week's rhythm weather",
+"이번 주 매일 활동": "Daily activities this week",
+"이번 주 집 밖에 있던 시간이 평소의 #% 정도라, 해가 있는 낮에 짧게 나가는 걸 먼저 골랐어요.": "This week your time out of home is about #% of usual, so I picked a short outing in daylight first.",
+"이번 주, 잠드는 시각이 평소보다 훨씬 늦고 걸음 수가 훨씬 적어요. 평소 리듬에서 벗어나 있어요.": "This week you fall asleep much later than usual and walk far fewer steps. You're outside your usual rhythm.",
+"이사": "Moving",
+"이수아": "Sua Lee",
+"이야기하고 싶은 것": "What I want to talk about",
+"이야기해 줘서 고마워요": "Thanks for talking with me",
+"이에요. 먹은 날 잠든 시각": ". Sleep onset on days you took it",
+"이음 · 관계성": "Connect · relatedness",
+"이음(관계성) · 하트 · 지우기 · 위험 신호(의사)": "Connect (relatedness) · hearts · delete · risk flags (doctor)",
+"이전": "Back",
+"이직": "Job change",
+"이직 공고": "Job postings",
+"이직 공고 #개 요약": "Summarize # job postings",
+"이직 공고 #개 요약 보기": "See a summary of # job postings",
+"인과 주장. 두 값이 같은 밤에 움직였다는 것까지만 알 수 있어요. 방향은 관측으로 알 수 없어요.": "A causal claim. All we can know is that the two values moved on the same night. Observation can't tell the direction.",
+"인스타그램": "Instagram",
+"인스타그램을 열 때": "When you open Instagram",
+"인증하기": "Share it",
+"일": "Sun",
+"일·학교": "Work · school",
+"일어난 일": "What happened",
+"일정은 「일」에서 정렬해요. 캘린더에 있는 일정 사이에 약·통화·한 걸음을 놓아 둬요.": "Schedules are lined up in Tasks. Medicine, calls and steps go between the events in your calendar.",
+"임상 데이터 코디네이터": "Clinical data coordinator",
+"입마름": "Dry mouth",
+"있었던 것만 골라요. 없으면 그냥 넘어가요.": "Pick only what happened. If nothing did, just move on.",
+"잊었어요": "I forgot",
+"자기 전 #분 스트레칭": "# min of stretching before bed",
+"자기결정성 이론의 세 욕구에 맞춘 활동과 평소 기록으로 쌓인 횟수": "Counts from activities built on the three needs of self-determination theory, plus your usual logs",
+"자기를 몰아세우는 말은 보내기 전에 한 번 같이 다듬고, 무거운 말이 이어지면 흐름을 바꿔요. 위험한 말은 방에 올리지 않고 그분께 따로 연락해요.": "Words that put yourself down get softened together before they're sent, and if heavy words keep coming, the flow changes. Dangerous words are never posted; Fetch reaches out to that person separately.",
+"자기보고가 갈랐어요 — 기운 #/#.": "Self-report settled it — energy #/#.",
+"자기보고가 없거나, 평소를 크게 벗어난 신호가 둘 이상이거나, 신뢰도가 #% 아래일 때만 물어요. 매일 묻지 않아요.": "It asks only when there's no self-report, when two or more signals are far from usual, or when confidence is under #%. It doesn't ask every day.",
+"자동 저장 · 환자에게 보이지 않음": "Saved automatically · not visible to the patient",
+"자동 정리": "Auto summary",
+"자살예방상담전화": "Suicide prevention line",
+"자살예방상담전화 · #시간": "Suicide prevention line · # hours",
+"자세히 보기 · 어떻게 계산했는지": "See details · how it was calculated",
+"자해·자살 표현이 있던 날, 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요": "On days with self-harm or suicide expressions, only the date and what Fetch did are sent. What you wrote is not",
+"작아도 돼요. 방에 해냄 인증으로 올라가요.": "Small is fine. It goes up in the room as a Did it post.",
+"작은창문": "LittleWindow",
+"작은창문 님 오늘 무거운 날인가 봐요. 한 줄 응원 남겨 줄 분 있을까요? 이음 코인이 하나 쌓여요.": "Looks like a heavy day for LittleWindow. Anyone want to leave a line of cheer? You'll earn a Connect coin.",
+"잘 쉬는 것도 오늘 할 일이에요. 내일 다시 하나만 골라 둘게요.": "Resting well is also today's task. I'll pick just one for tomorrow.",
+"잘 안 들렸어요. 마이크를 다시 누르거나 버튼으로 답해요.": "I didn't catch that. Tap the mic again or answer with the buttons.",
+"잘 잤어요": "Slept well",
+"잠": "Sleep",
+"잠 · 최근 #주": "Sleep · last # weeks",
+"잠, 걸음, 기분, 약, 휴대폰, 오늘 일정, 진료 준비, 일자리, 친구에 대해 답할 수 있어요. 「왜」, 「뒤집힐 수 있나」, 「지난주와 비교」도요. 어느 것부터 볼까요?": "I can answer about sleep, steps, mood, medicine, phone, today's plan, visit prep, jobs and friends. Also “why,” “could it be wrong,” and “compare with last week.” Where should we start?",
+"잠금 화면 알림 · 말투": "Lock-screen notifications · tone",
+"잠금 화면 위젯": "Lock-screen widget",
+"잠드는 시각": "Sleep onset",
+"잠드는 시각 #:#": "Sleep onset #:#",
+"잠드는 시각 · 지난 진료 이후": "Sleep onset · since the last visit",
+"잠드는 시각 — 기록 부족": "Sleep onset — not enough records",
+"잠드는 시각 — 기준선 수집 중": "Sleep onset — collecting baseline",
+"잠드는 시각 — 환자가 끔": "Sleep onset — turned off by the patient",
+"잠드는 시각 늦어짐": "Sleep onset later",
+"잠드는 시각은 이번 주": "Sleep onset this week",
+"잠드는 시각을 비롯해 네 가지가 평소와 달라요. 하나씩 같이 되돌려요.": "Four things, starting with sleep onset, are off from usual. Let's bring them back one at a time.",
+"잠드는 시각이 #일째 평소보다 늦어요": "You've been falling asleep later than usual for # days",
+"잠드는 시각이 늦어졌는데 약 시간과 관계가 있을까요?": "I've been falling asleep later. Could it be related to when I take my medicine?",
+"잠드는 시각이 평소 #:#에서 #:# 무렵으로 밀렸어요. 일어나는 시각부터 먼저 맞춰 봐요.": "Your sleep onset has shifted from your usual #:# to around #:#. Let's start by fixing your wake-up time.",
+"잠드는 시각이 평소 #:#에서 #:# 무렵으로 밀렸어요. 일어나는 시각을 먼저 맞추는 건 수면 리듬을 되찾을 때 흔히 쓰는 첫 단계예요.": "Your sleep onset has shifted from your usual #:# to around #:#. Fixing your wake-up time first is a common first step to getting your sleep rhythm back.",
+"잠드는 시각이 평소보다 늦어졌어요": "You're falling asleep later than usual",
+"잠든 시각": "Fell asleep",
+"잠든 시각 기록 #% 외 #개": "Sleep onset recorded #% and # more",
+"잠든 시각 평소 밖": "sleep onset outside usual",
+"잠든 시각–깬 시각": "Sleep onset – wake time",
+"잠든 시각이 사흘 이상 평소 밖": "Sleep onset outside usual for 3+ days",
+"잠든 시각이 지난주보다 #분 늦어요. 수면 시간이 지난주보다 #분 짧아요. 걸음이 지난주보다 #% 줄었어요. 집 밖 시간이 지난주보다 #% 줄었어요. 새벽 휴대폰이 지난주보다 #% 늘었어요. 다만 지난주도 이미 평소 밖이었어요.": "Sleep onset is # min later than last week. Sleep is # min shorter than last week. Steps are down #% from last week. Time out of home is down #% from last week. Late-night phone use is up #% from last week. But last week was already outside your usual.",
+"잠들 때까지 약": "Until you fall asleep, about",
+"잠은 어때": "How's my sleep",
+"잠이 안 옴": "Can't sleep",
+"잠이 평소 범위였던 날": "Days your sleep was in the usual range",
+"재밌다": "Fun",
+"재수": "Retaking the exam",
+"재촉하는 손짓": "Hurrying gestures",
+"재택 · 주 #회": "Remote · # times a week",
+"재택근무": "Working from home",
+"저녁": "Evening",
+"저녁 약": "Evening medicine",
+"저녁 약 · Live Activity": "Evening medicine · Live Activity",
+"저녁 약 · 설트랄린": "Evening medicine · sertraline",
+"저녁 약 · 설트랄린 #mg": "Evening medicine · sertraline #mg",
+"저녁 약 챙길 시간이에요.": "Time for your evening medicine.",
+"저녁 약을 먹은 날 잠든 시각이 #시간 #분 일렀어요 (#일 대 #일).": "On days you took your evening medicine, you fell asleep #h #m earlier (# days vs # days).",
+"저녁 통화": "Evening call",
+"저장": "Save",
+"적어 줘서 고마워요": "Thanks for writing it down",
+"적은 내용은 이 휴대폰에만 남아요. 선생님께는 가지 않아요.": "What you write stays only on this phone. It doesn't go to your clinician.",
+"전체": "All",
+"전화": "Call",
+"전화 걸기": "Calling",
+"절대값 비교. 평소 집 밖 시간이 짧은 사람에게 #분은 신호가 아니에요. 비교 대상은 그 사람의 평소예요.": "An absolute comparison. For someone who's usually home a lot, # minutes is not a signal. The comparison is that person's own usual.",
+"절전 모드가 앱의 백그라운드 수집을 막았어요": "Power saving mode blocked the app's background collection",
+"절전으로 수집 제한": "Collection limited by power saving",
+"점": "pts",
+"점수가 아니라 느낌 하나만 골라요. 선생님께는 가지 않아요.": "Pick a feeling, not a score. It doesn't go to your clinician.",
+"점심 먹고 회사 앞 한 바퀴 돌았어요": "After lunch I walked once around the office",
+"점심 전 #분 걷기": "A #-minute walk before lunch",
+"점심 전 #분만 걸어 볼까요? 해냄 코인 하나가 기다려요.": "How about walking just # minutes before lunch? A Did it coin is waiting.",
+"접기": "Fold",
+"정리된 항목만 선생님께 가요": "Only the summarized items go to your clinician",
+"정신건강위기상담전화": "Mental health crisis line",
+"정신건강의학과 외래": "Psychiatry outpatient",
+"정우진": "Woojin Jung",
+"정체": "Who it is",
+"정확한 위치": "Exact location",
+"제목": "Subject",
+"제안한 걸음 실행": "Did the suggested step",
+"조금 달라요": "A little different",
+"조언보다 응원. 「해 봐」보다 「그럴 수 있어요」.": "Cheer more than advice. “That makes sense” more than “try this.”",
+"조용하고 느리고 묵직해서 곁에 머물러요. 재촉하지 않아요. 축하는 작게 통 한 번, 걱정되면 다가와 기대요.": "Quiet, slow and steady, it stays by your side. It never rushes you. It celebrates with one small bounce, and leans in when it's worried.",
+"조용한 시간": "Quiet hours",
+"조용히 보기만": "Just watching",
+"졸림": "Drowsiness",
+"좋아요": "Good",
+"죄책감 주기 — 듀오링고 부엉이와 반대예요": "Guilt-tripping — the opposite of the Duolingo owl",
+"주 지표": "Main measure",
+"주말": "Weekends",
+"주말처럼": "Like a weekend",
+"주문 전에 페치가 먼저 나와요": "Fetch shows up before you order",
+"주요 버튼 · 좋아짐 · 회복 방향(의사)": "Primary buttons · better · recovering (doctor)",
+"주요 버튼 아래 턱": "Primary button lip",
+"죽고 싶어": "I want to die",
+"준호": "Junho",
+"중앙값 #분": "median # min",
+"중앙값 #시간": "median # h",
+"중앙값 #시간 #분": "median #h #m",
+"중앙값 #시간 이상": "median # h or more",
+"지금": "Now",
+"지금 #:#": "Now #:#",
+"지금 기분 하나": "One feeling right now",
+"지금 기분은요?": "How do you feel right now?",
+"지금 기분이 어떠세요?": "How are you feeling right now?",
+"지금 기운은 어느 정도예요?": "How much energy do you have right now?",
+"지금 많이 힘드시군요. 혼자 견디지 않아도 돼요. #(자살예방상담전화)나 #-#(정신건강위기상담전화)에 바로 전화할 수 있어요. 아래 버튼을 누르면 번호가 나와요.": "It sounds like things are really hard right now. You don't have to get through this alone. You can call # (suicide prevention line) or #-# (mental health crisis line) right away. Tap the button below to see the numbers.",
+"지금 많이 힘든 것 같아요": "It seems like things are really hard right now",
+"지금 많이 힘들다면": "If things are really hard right now",
+"지금 몸이 위험하다면": "If your body is in danger now",
+"지금 바꿀 건 없어 보여요. 이 패턴이 일주일 넘게 이어지면 그때 다시 봐요.": "Nothing needs changing right now. If this pattern lasts more than a week, let's look again then.",
+"지금 방에 있을게요": "I'll stay in the room now",
+"지금 불안은 몇 점이에요?": "How strong is the worry right now?",
+"지금 연결할 수 있는 곳": "Where you can get help now",
+"지금 통화": "Call now",
+"지금 통화하기": "Call now",
+"지금 필요한 것": "What I need right now",
+"지금 할 것": "Now",
+"지금 할 것 · #분 뒤": "Now · in # min",
+"지금 힘들어요": "I'm struggling",
+"지금까지 페치를 #번 썼어요": "You've used Fetch # times so far",
+"지금은 결론 내리는 시간이 아니에요": "This is not the time for conclusions",
+"지금은 결론 내리는 시간이 아니에요. 수아 님은 보통 깬 뒤 #시간 #분쯤 지나야 올라와요(지난 #주 #일 중 #일 기록). 떠오른 생각은 적어 두고 #:# 이후에 같이 봐요.": "This is not the time for conclusions. Sua usually starts to lift about {1}h {2}m after waking (last {3} weeks: {5} of {4} days recorded). Note the thought down and let's look at it together after {6}:{7}.",
+"지금은 말고": "Not now",
+"지금은 몇 점이에요?": "What is it now?",
+"지금은 채팅으로 할게요": "I'll chat instead for now",
+"지난 #주": "Last # weeks",
+"지난 관찰 #/#–#/#": "Previous observation #/#–#/#",
+"지난 관찰 #분": "previous observation # min",
+"지난 관찰 #분 → 요즘 #시간 #분": "Previous observation # min → lately #h #m",
+"지난 관찰 #시간": "previous observation # h",
+"지난 관찰 #시간 #분": "previous observation #h #m",
+"지난 관찰 #시간 이상": "previous observation # h or more",
+"지난 날": "Past day",
+"지난 일": "Past tasks",
+"지난 진료": "Last visit",
+"지난 진료 이후": "Since the last visit",
+"지난 진료 이후, 나의 평소. 다른 사람과는 비교하지 않아요.": "Since the last visit, my usual. Never compared with anyone else.",
+"지난 진료 전": "Before the last visit",
+"지난 통화 · 이번 달 #일 이야기했어요": "Past calls · talked # days this month",
+"지난주보다 나아졌어요?": "Am I better than last week?",
+"지난주와 비교": "Compare with last week",
+"지난주와 비교하면?": "Compared with last week?",
+"지도교수": "Advisor",
+"지도교수님": "My advisor",
+"지메일": "Gmail",
+"지메일 · 초안 있음": "Gmail · draft ready",
+"지메일과 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with Gmail. You always see it before anything is sent.",
+"지우기": "Clear",
+"지원": "Jiwon",
+"지원서는 페치가 초안을 도울 수 있어요. 오늘은 여기까지.": "Fetch can help draft the application. That's enough for today.",
+"지원은 다음에 해도 돼요. 오늘은 봐 둔 것으로 충분해요.": "You can apply another time. Saving it is enough for today.",
+"지친다": "Worn out",
+"직접 입력": "Type it",
+"직접 적기": "Write my own",
+"직접 적기 · 한 줄": "Write my own · one line",
+"진단 기준이 아니라 이 환자의 하루 모양입니다. 깬 시각은 수면 기록(잠든 시각 + 수면 시간)에서 계산하고, 수면 기록이 없는 아침은 그리지 않습니다. 환자에게는 알림 없이 잠금 화면 타일로만 묻습니다.": "Not a diagnostic criterion — this is the shape of this patient's day. Wake time is calculated from sleep records (sleep onset + sleep duration), and mornings without sleep records are not drawn. The patient is asked only through a lock-screen tile, without notifications.",
+"진단·예측은 의료기기 규제 영역이고, 지금 근거로는 뒷받침되지 않아요. 앱은 판단하지 않고 기록만 정리해요.": "Diagnoses and predictions fall under medical device regulation and aren't supported by the current evidence. The app doesn't judge; it only organizes records.",
+"진단명 추정": "Guessing a diagnosis",
+"진단명, 위험 확률, 약 조정 권고는 만들지 않아요. 대화 원문과 정확한 위치는 가지 않아요.": "It never makes diagnoses, risk probabilities or medication advice. Conversation text and exact location are never sent.",
+"진단해 줘": "Diagnose me",
+"진료": "Visit",
+"진료 · 의사 대시보드가 앞장서는 색": "Visit · the doctor dashboard's lead color",
+"진료 기록": "Visit history",
+"진료 때 물어볼 질문으로 담기 · 메모는 가지 않아요": "Add it as a question for the visit · the note isn't sent",
+"진료 때 이야기할래요": "I'll bring it up at the visit",
+"진료 메모": "Visit notes",
+"진료 시간은 짧아요. 가장 먼저 꺼낼 것만 골라요.": "Visits are short. Pick only what to bring up first.",
+"진료 전 #초 요약": "#-second summary before the visit",
+"진료 접수 시 환자가 작성한 값. Fechner가 계산한 값이 아닙니다.": "Values the patient entered at check-in. Not calculated by Fechner.",
+"진료 준비": "Visit prep",
+"진료 준비에 담았어요": "Added to visit prep",
+"진료 중 확인한 내용": "What you checked during the visit",
+"진료 질문에 담겨 있어요": "It's in your visit questions",
+"진료 질문에 담았어요 · 메모는 가지 않아요": "Added to visit questions · the note isn't sent",
+"진료 탭에 담기": "Add to the Visit tab",
+"진료 탭에서 언제든 고칠 수 있어요.": "You can change it any time in the Visit tab.",
+"진료까지 #일 · #/# 금": "In # days · #/# Fri",
+"진료까지 #일 · #/# 목": "In # days · #/# Thu",
+"진료까지 #일 · #/# 수": "In # days · #/# Wed",
+"진료까지 #일 · #/# 월": "In # days · #/# Mon",
+"진료까지 #일 · #/# 일": "In # days · #/# Sun",
+"진료까지 #일 · #/# 토": "In # days · #/# Sat",
+"진료까지 #일 · #/# 화": "In # days · #/# Tue",
+"진료실에서 보여줄 한 장": "One page to show in the clinic",
+"진료실에서 적은 설문이라 선생님이 이미 갖고 있어요": "A questionnaire you filled out in the clinic, so your clinician already has it",
+"진료실에서 할 이야기를 #분만 준비해요.": "Let's spend just # minutes preparing what to say in the clinic.",
+"진료와 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with your visit. You always see it before anything is sent.",
+"진한 선 이번 #주 · 점선 지난 관찰 · 칠한 곳은 ‘보통’ 아래에 머문 시간": "Solid line: these # weeks · dotted: previous observation · shaded: time spent below ‘okay’",
+"질문 #개를 담았어요 · #:#": "Added # questions · #:#",
+"질문을 담아 뒀어요": "Questions saved",
+"질병": "Illness",
+"집 근처 단기 알바 #개 보기": "See # short-term jobs near home",
+"집 근처 단기 알바 보기": "See short-term jobs near home",
+"집 근처 알바": "Jobs near home",
+"집 밖": "Out of home",
+"집 밖 #분": "Out of home # min",
+"집 밖 –": "Out of home –",
+"집 밖 시간(t) → 기분(t)": "Time out of home (t) → mood (t)",
+"집 밖 시간이 평소 #시간 #분에서 #분으로 줄었어요. 평소가 짧은 사람이면 이 값은 신호가 아니에요.": "Time out of home dropped from a usual #h #m to # min. For someone whose usual is short, this value is not a signal.",
+"집 밖 시간이 평소보다 줄었어요": "Time out of home is lower than usual",
+"집 밖에 #시간 이상 있던 날 기분이 #.#점 높았어요 (#일 대 #일).": "On days you were out of home # h or more, mood was #.# pts higher (# days vs # days).",
+"집 밖에 있던 시간": "Time out of home",
+"집 밖에 있던 시간 · 지난 진료 이후": "Time out of home · since the last visit",
+"집 밖에 있던 시간 — 기준선 수집 중": "Time out of home — collecting baseline",
+"집 밖에 있던 시간 — 환자가 끔": "Time out of home — turned off by the patient",
+"집 밖에 있던 시간 줄어듦": "Time out of home down",
+"집 밖에 있던 시간이 #일째 평소보다 적어요": "Time out of home has been below usual for # days",
+"집 밖에서 #분만 보내 봐요. 걸어서 #분, 나갈 곳 하나 골라 둘게요.": "Try spending just # minutes out of home. I'll pick one place within a #-minute walk.",
+"집 안팎 구분에 필요한 위치 권한이 없었어요": "There was no location permission, which is needed to tell home from away",
+"집 영역 감시 (좌표 미보관)": "Home-area check (no coordinates kept)",
+"집 체류 #시간 #분 · 집 밖 #분 — 이것뿐": "At home #h #m · out of home # min — that's all",
+"집 체류 — · 집 밖 — — 이것뿐": "At home — · out of home — — that's all",
+"집 체류의 역수지만 사용자에게는 이쪽이 훨씬 직관적이에요. 재택근무·질병과 구별되지 않으니 자기보고와 같이 봐요.": "It's the inverse of time at home, but far more intuitive for users. It can't tell working from home or illness apart, so read it with self-reports.",
+"집 클러스터": "Home cluster",
+"집에서": "At home",
+"짜증난다": "Irritated",
+"짧고 다정하게, 한 줄에 한 가지. 코인이나 사람 이름으로 끝나요. 누르면 바로 할 수 있는 버튼이 펼쳐지고, 왼쪽으로 밀면 지워져요.": "Short and kind, one thing per line. Each ends with a coin or a person's name. Tap to open buttons you can act on right away; swipe left to clear.",
+"차분해요": "Calm",
+"참여 기록과 모임지기 조치만 보입니다. 대화 원문은 보이지 않습니다": "Only participation and host actions are shown. Conversation text is not shown",
+"참여 방식": "How they took part",
+"창문 열고 #분 앉아 있기": "Sit by an open window for # min",
+"창문 열고 #분 앉아 있었어요": "I sat by an open window for # min",
+"창문 열고 환기했어요": "Opened the window for some air",
+"채팅 #": "Chat #",
+"채팅으로": "By chat",
+"채팅으로 바꾸기": "Switch to chat",
+"채팅으로 이야기하는 중": "Talking by chat",
+"처방 변경": "Prescription change",
+"처방 변경과 자가보고 척도": "Prescription changes and self-report scales",
+"처음 상태로": "Reset",
+"천천히 해도 돼요, 응원해요": "Take your time. I'm cheering you on",
+"체중": "Weight",
+"초 단위 · 기기 안에서만 존재": "Second by second · exists only on the device",
+"초안은 페치가 써 뒀어요": "Fetch wrote the draft",
+"초안을 써 뒀어요. 고쳐도 되고, 그대로 보내도 돼요.": "I wrote a draft. You can edit it or send it as is.",
+"초조하다": "On edge",
+"초진. 벤라팍신 #mg 시작. 앱 등록": "First visit. Started venlafaxine #mg. Signed up for the app",
+"초진. 부프로피온 #mg 시작": "First visit. Started bupropion #mg",
+"초진. 설트랄린 #mg 시작": "First visit. Started sertraline #mg",
+"초진. 에스시탈로프람 #mg 시작": "First visit. Started escitalopram #mg",
+"초진. 플루옥세틴 #mg 시작": "First visit. Started fluoxetine #mg",
+"총 화면시간": "Total screen time",
+"최근 #%만 기록되어 기준 #%에 못 미칩니다. 수치를 내지 않습니다": "Only #% recorded lately, below the #% threshold. No numbers are shown",
+"최근 #일": "Last # days",
+"최근 #일 #–#시로 집을 찾음": "Last # days · home found from #–# h",
+"최근 #일 참여": "Took part, last # days",
+"최근 #일 편차 흐름": "Deviation trend, last # days",
+"최근 #일 평균": "Last #-day average",
+"최근 #주": "Last # weeks",
+"최근 #주 · 나 안에서": "Last # weeks · only against yourself",
+"최근 #주 · 먹은 날만 채워져요. 못 챙긴 날이 있어도 괜찮아요.": "Last # weeks · only days you took it are filled in. It's okay to have missed some.",
+"최근 #주 수면 액토그램": "Sleep actogram, last # weeks",
+"최근 구간 기록이 열흘 중 사흘 넘게 비어 수치를 내지 않아요": "More than 3 of the last 10 days are missing, so no numbers are shown",
+"최근 기록이 #%로 기준 #%에 못 미쳐 요약 수치는 내지 않습니다. 관측된 밤만 그렸습니다.": "Recent records are at #%, below the #% threshold, so no summary numbers are shown. Only observed nights are drawn.",
+"최근 새로 등장": "New lately",
+"최근 여섯 마디 중 무거운 말이 몇 개인지 봐요. 흐름이 가라앉으면 모임지기가 바꿔요.": "It counts how many of the last six messages are heavy. When the flow sinks, the host changes it.",
+"최민지": "Minji Choi",
+"추가": "Add",
+"추이": "Trend",
+"축구": "Soccer",
+"축하": "Celebrating",
+"출근 전에 도시락 쌌어요 ㅎㅎ 별거 아닌데 뿌듯": "Packed my lunch before work lol. Small thing but I'm proud",
+"출처": "Source",
+"취소": "Cancel",
+"측면 버튼 · 잠그기, 벨소리 끄기": "Side button · lock, silence ringer",
+"측정 불가": "Can't be measured",
+"측정 안 됨": "Not measured",
+"친구": "Friends",
+"친구에게 안부": "Check in with a friend",
+"친구에게 안부 한 줄": "A line to check in with a friend",
+"친구에게 짧게 안부 보내기": "Send a friend a short hello",
+"친구한테 연락할까": "Should I reach out to a friend?",
+"카드": "Cards",
+"카메라": "Camera",
+"카카오톡": "KakaoTalk",
+"카카오톡과 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with KakaoTalk. You always see it before anything is sent.",
+"카페": "Cafés",
+"카페 · 공원 · 편의점 중에서": "From cafés, parks and convenience stores",
+"카페 라운드": "Café Round",
+"카페 라운드 길찾기를 열었어요 · #:#": "Opened directions to Café Round · #:#",
+"카페 주말 오전": "Café, weekend mornings",
+"캘린더 읽음": "Calendar read",
+"캘린더에서 뺐어요": "Removed from your calendar",
+"캡션 · 평소": "Captions · usual",
+"커버리지 #% · 신뢰도 #%": "Coverage #% · confidence #%",
+"켬": "On",
+"코인 #개 = 페치 #회. 매일 무료 #회를 먼저 써요.": "# coin = # Fetch use. Your # free uses each day go first.",
+"큰 소리로 하는 축하": "Loud celebrations",
+"키보드": "Keyboard",
+"털어놓기": "Let it out",
+"털어놓기 · #·#-# 안내, 페치가 곁에 머묾": "Let it out · shared #·#-#, Fetch stayed close",
+"털어놓기 위험 신호 #회 · #/#": "Let it out risk flags: # · #/#",
+"털어놓기 위험 신호 #회 · 환자 동의로 전달": "Let it out risk flags: # · shared with the patient's consent",
+"토": "Sat",
+"토요일": "Saturday",
+"통계값: z = +#.# (robust, median/Qn)": "Statistic: z = +#.# (robust, median/Qn)",
+"통계값: z = −#.# (robust, median/Qn)": "Statistic: z = −#.# (robust, median/Qn)",
+"통계방법론 퀴즈": "Statistical methods quiz",
+"통화": "Call",
+"통화 #회 · 반복 횟수와 환자가 직접 답한 점수만": "# calls · only repeat counts and scores the patient gave",
+"통화 · 반복 횟수만 · 원문 없음": "Calls · repeat counts only · no text",
+"통화 내용": "Call content",
+"통화 마치기": "End call",
+"통화 속 기분 점수": "Mood score in calls",
+"통화 시각": "Call time",
+"통화 참여": "Call participation",
+"통화 한 시간 전에": "An hour before the call",
+"통화에서 ‘논문’ 이야기가 자주 나왔어요": "‘Thesis’ came up often in calls",
+"통화에서 답한 기분 · 요즘": "Mood answered in calls · lately",
+"통화에서 답한 기분은 최근 #일 평균": "Mood answered in calls, last #-day average",
+"통화에서 물어봐 주세요": "Please ask during the call",
+"통화에서 자주 나온 이야기 · 논문, 지도교수, 룸메이트": "Often mentioned in calls · thesis, advisor, roommate",
+"특별히 없었어요": "Nothing in particular",
+"파생 지표": "Derived measure",
+"판교 · 신입": "Pangyo · entry level",
+"판단에 쓰지 않는 신호": "Signals not used for judgment",
+"판단은 기기 안에서만 · 무엇을 봤는지는 남기지 않아요": "Judged only on the device · what it saw isn't kept",
+"판단할 기록이 모자라요": "Not enough records to judge",
+"팔레트": "Palette",
+"팔레트 · 듀오링고 색 그대로": "Palette · Duolingo colors as is",
+"페치": "Fetch",
+"페치 · 걱정돌": "Fetch · worry stone",
+"페치 · 진료 탭 질문에서": "Fetch · from your Visit tab questions",
+"페치 목소리": "Fetch's voice",
+"페치 사용": "Fetch uses",
+"페치 사용권": "Fetch pass",
+"페치 사용권 #회": "Fetch passes: #",
+"페치 사용권 +#": "Fetch pass +#",
+"페치 사용권 +#을 받았어요.": "You got Fetch pass +#.",
+"페치 캐릭터": "Fetch character",
+"페치(AI) · 마스코트 · 사용권 · 페치가 한 일(의사)": "Fetch (AI) · mascot · passes · what Fetch did (doctor)",
+"페치(Fetch)": "Fetch",
+"페치:": "Fetch:",
+"페치: 오늘의 단어 대신 오늘의 한 걸음 — 창문 열기. #초면 돼요.": "Fetch: instead of today's word, today's step — open a window. It takes # seconds.",
+"페치: 점심 전 #분만 걸어 볼까요? 해냄 코인 하나가 기다려요.": "Fetch: How about walking just # minutes before lunch? A Did it coin is waiting.",
+"페치가 답하는 중이에요": "Fetch is replying",
+"페치가 연결된 앱": "Apps Fetch is connected to",
+"페치가 오늘 대신 끝낸 일이에요. 보내기 전엔 항상 먼저 보여 드렸어요.": "Things Fetch finished for you today. You always saw them before anything was sent.",
+"페치가 자막으로만 이야기해요.": "Fetch talks in captions only.",
+"페치가 적어 본 초안이에요. 맞는 것만 남겨요.": "Here's a draft Fetch wrote. Keep only what's right.",
+"페치가 한 일": "What Fetch did",
+"페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 이 대화는 저장하지 않고 선생님께도 가지 않아요. 위급하면 #로 바로 연결돼요.": "Fetch is an AI. It isn't a counselor or a doctor, and it doesn't diagnose. This conversation isn't saved and doesn't go to your clinician. In an emergency, you can reach # (Korea's crisis line) right away.",
+"페치를 엄지로 문질러도 돼요. 같이 천천히 숨 쉬어요.": "You can rub Fetch with your thumb. Let's breathe slowly together.",
+"페치에게": "To Fetch",
+"페치에게 메시지로 응답": "Reply to Fetch by message",
+"페치에게 묻기": "Ask Fetch",
+"페치에게 일 요청": "Ask Fetch to do a task",
+"페치에게 질문 정리 부탁하기": "Ask Fetch to organize my questions",
+"페치에게서 전화가 와요": "Fetch is calling",
+"페치와 #:#로 이야기하기 · 무료": "Talk #:# with Fetch · free",
+"페치와 끝낸 일": "Done with Fetch",
+"페치와 데일리콜": "Daily call with Fetch",
+"페치와 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with Fetch. You always see it before anything is sent.",
+"편안하다": "At ease",
+"편의점 간판 불빛이요 ㅋㅋ": "The light from the convenience store sign lol",
+"평균 #,#보": "average #,# steps",
+"평균 #.#시간": "average #.# h",
+"평균 #:#": "average #:#",
+"평균 #분": "average # min",
+"평균 #시간": "average # h",
+"평균 #시간 #분": "average #h #m",
+"평소": "Usual",
+"평소 #,#–#,#보": "Usual #,#–#,# steps",
+"평소 #,#–#,#보 · 요즘 #,#보": "Usual #,#–#,# steps · lately #,# steps",
+"평소 #,#보 → 요즘 #,#보": "Usual #,# steps → lately #,# steps",
+"평소 #.#–#.#시간": "Usual #.#–#.# h",
+"평소 #.#–#.#시간 · 요즘 #시간 #분": "Usual #.#–#.# h · lately #h #m",
+"평소 #:# → 요즘 #:#": "Usual #:# → lately #:#",
+"평소 #:#–#:#": "Usual #:#–#:#",
+"평소 #:#–#:# · 요즘 #:#": "Usual #:#–#:# · lately #:#",
+"평소 #–#ms": "Usual #–#ms",
+"평소 #–#점": "Usual #–# pts",
+"평소 #분 → 요즘 #시간 #분": "Usual # min → lately #h #m",
+"평소 #분–#분": "Usual # min–# min",
+"평소 #시간 #분 → 요즘 #분": "Usual #h #m → lately # min",
+"평소 #시간 #분 → 요즘 #시간 #분": "Usual #h #m → lately #h #m",
+"평소 #시간 #분–#시간 #분": "Usual #h #m–#h #m",
+"평소 #시간 #분–#시간 #분 · 요즘 #분": "Usual #h #m–#h #m · lately # min",
+"평소 = 지난 #주의 나": "Usual = me over the last # weeks",
+"평소 기상 시각": "Usual wake time",
+"평소 기상 시각에 맞춰": "At your usual wake time",
+"평소 대비 +#분": "+# min vs usual",
+"평소 대비 +#시간 #분": "+#h #m vs usual",
+"평소 대비 −#%": "−#% vs usual",
+"평소 대비 −#시간 #분": "−#h #m vs usual",
+"평소 대비 수치 대신 말로만 보여 줘요": "Shows words instead of numbers compared with usual",
+"평소 대비 편차 +#.#": "Deviation from usual +#.#",
+"평소 대비 편차 −#.#": "Deviation from usual −#.#",
+"평소 리듬 안이에요. 이대로도 충분해요.": "You're within your usual rhythm. This is enough as it is.",
+"평소 밖": "outside usual",
+"평소 범위": "Usual range",
+"평소 범위 안": "Within usual range",
+"평소 범위를 만들 #주가 아직 차지 않았어요": "The # weeks needed to build the usual range aren't complete yet",
+"평소 잠드는 #:#": "Usual sleep onset #:#",
+"평소 잠드는 시각": "Usual sleep onset",
+"평소보다 훨씬 늦어요": "Much later than usual",
+"평소보다 훨씬 적어요": "Much lower than usual",
+"평소와 견줘서": "Compared with usual",
+"평소와 달라요": "Different from usual",
+"평소와 달라진 생활 패턴 #개 항목": "Daily patterns changed from usual: #",
+"평일 #,#보인 사람의 일요일 #,#보는 이탈이 아니에요. 요일군을 나누지 않으면 매주 일요일마다 거짓 경보가 울려요.": "For someone who walks #,# steps on weekdays, #,# steps on a Sunday isn't a departure. Without splitting weekdays from weekends, a false alarm would go off every Sunday.",
+"평일 #일만 비교 · 평소 #,#보 · 같은 하루, 비교 대상만 바꿨어요": "Weekdays only, # days · usual #,# steps · same day, only the comparison changed",
+"평일 #일만 비교 · 평소 #:# · 같은 하루, 비교 대상만 바꿨어요": "Weekdays only, # days · usual #:# · same day, only the comparison changed",
+"평일 #일만 비교 · 평소 #ms · 같은 하루, 비교 대상만 바꿨어요": "Weekdays only, # days · usual #ms · same day, only the comparison changed",
+"평일 #일만 비교 · 평소 #분 · 같은 하루, 비교 대상만 바꿨어요": "Weekdays only, # days · usual # min · same day, only the comparison changed",
+"평일 #일만 비교 · 평소 #시간 #분 · 같은 하루, 비교 대상만 바꿨어요": "Weekdays only, # days · usual #h #m · same day, only the comparison changed",
+"평일·주말 전체 #일 비교 · 같은 하루, 비교 대상만 바꿨어요": "Weekdays and weekends, all # days · same day, only the comparison changed",
+"폰 리듬": "Phone rhythm",
+"폰 축의 주 지표는 첫 잠금해제 시각(Android)이에요. 수면창 안 사용 시간은 보조로만 보고, 판단은 잠드는 시각을 먼저 봐요.": "The main measure on the phone axis is the first unlock time (Android). Use inside the sleep window is only secondary; sleep onset comes first.",
+"표시하지 않음": "Not shown",
+"표시할 항목이 없습니다": "Nothing to show",
+"표준 · #/# 진료에서 동결 · #/# 증량 후 #일 갱신 정지": "Standard · frozen at the #/# visit · updates paused for # days after the #/# dose increase",
+"프로젝트": "Project",
+"플랫폼이 막거나(통화·문자·키보드), 근거가 약해서(총 화면시간·GPS 이동) 처음부터 저장하지 않아요.": "Never stored in the first place, because the platform blocks it (calls, texts, keyboard) or the evidence is weak (total screen time, GPS movement).",
+"플루옥세틴 #mg · #일 #회 저녁": "Fluoxetine {1}mg · once a day, evening",
+"플루옥세틴 #mg · 다음 진료 #/# (D-#)": "Fluoxetine #mg · next visit #/# (D-#)",
+"피곤하다": "Tired",
+"피곤해서": "Tired",
+"피곤해요": "Tired",
+"하고 나니 어땠어요?": "How was it after you did it?",
+"하고 싶은 말을 적어요": "Write what you want to say",
+"하나 골라 뒀어요": "I picked one for you",
+"하루 #분밖에 밖에 안 있었으니 고립돼 있어요.": "You were outside only # minutes a day, so you're isolated.",
+"하루 곡선": "Daily curve",
+"하루 곡선 · 깬 뒤 두 시간과 저녁": "Daily curve · two hours after waking and the evening",
+"하루 곡선 · 깬 뒤 두 시간과 저녁 통화": "Daily curve · two hours after waking and the evening call",
+"하루 곡선은 선생님께 가지 않아요": "The daily curve doesn't go to your clinician",
+"하루 한 줄": "One line a day",
+"하루 활동은 안 해도 괜찮아요. 누구도 재촉하지 않아요.": "It's okay not to do the daily activity. No one will rush you.",
+"하루에 한 번만": "Only once a day",
+"하이라이트": "Highlight",
+"하이라이트 · 완료 칩": "Highlight · done chip",
+"하지 않는 것": "What it doesn't do",
+"학원": "Cram school",
+"학원 채점 보조": "Cram-school grading assistant",
+"한 걸음": "One step",
+"한 걸음 · 복약 기록 · 루틴 지키기 · 페치와 끝낸 일 · 모임 · 해낸 일 인증": "One step · logged medicine · kept a routine · finished a task with Fetch · Group · shared a small win",
+"한 걸음 · 습관 · 모임": "One step · habits · Group",
+"한 걸음 · 최근 #일 · 했는지만": "One step · last # days · only whether you did it",
+"한 걸음 뒤 남긴 느낌": "Feelings left after a step",
+"한 걸음 했어요": "Did a step",
+"한 걸음, 오늘 안 해도 괜찮아요.": "It's okay to skip the step today.",
+"한 걸음은 쉬어 간 주였어요": "It was a week off from steps",
+"한 걸음을 한 날": "Days with a step",
+"한 걸음을 한 날 잠든 시각이 #시간 #분 일렀어요 (#일 대 #일).": "On days you took a step, you fell asleep #h #m earlier (# days vs # days).",
+"한 번만 누르면 돼요": "Just one tap",
+"한 장": "One page",
+"한 줄 메모": "One-line note",
+"한 줄에 한 가지 · 끝은 코인이나 사람 이름": "One thing per line · ends with a coin or a person's name",
+"한 줄이 하룻밤이에요 · 날짜는 깬 날 기준 · 가로는 #:#부터 다음 날 #:#까지": "Each row is one night · dated by the morning you woke · runs from #:# to #:# the next day",
+"한 줄이면 충분해요. 답이 오지 않아도 보낸 것으로 완료예요.": "One line is enough. Sending it counts as done, even if no reply comes.",
+"한지원": "Jiwon Han",
+"할 일을 적으면 페치가 준비해요": "Write a task and Fetch will get it ready",
+"할 일을 하나 적어 주면 제가 준비해 올게요": "Give me one task and I'll go get it ready",
+"해 본 날만 표시해요": "Only days you tried are shown",
+"해가 있는 낮 · 걷는 동안은 다른 알림을 미뤄요": "In daylight · other notifications wait while you walk",
+"해냄 · 유능성": "Did it · competence",
+"해냄 인증": "Did it post",
+"해냄(유능성) · XP 금색": "Did it (competence) · XP gold",
+"해당 없음": "Not applicable",
+"해당 환자가 없습니다": "No matching patients",
+"해보고 어땠는지만 골라요. 즐겁지 않았어도 괜찮아요.": "Just pick how it went. It's okay if it wasn't fun.",
+"해보고 어땠는지만 남겨요.": "Just note how it went.",
+"했는지와 느낌": "Whether you did it, and how it felt",
+"했어요": "Done",
+"허용한 항목": "Allowed items",
+"헬스케어 데이터 분석 인턴": "Healthcare data analysis intern",
+"현우": "Hyunwoo",
+"현재 처방": "Current prescription",
+"형태": "Shape",
+"혼자 견디지 않아도 돼요. 번호를 누르거나 휴대폰으로 직접 걸면 바로 연결돼요. 모두 #시간이에요.": "You don't have to get through this alone. Tap a number, or dial it on your phone, to connect right away. All are open # hours.",
+"혼자라는 느낌": "Feeling alone",
+"혼자서": "Alone",
+"화": "Tue",
+"화면 시연": "Screen demo",
+"화면 이벤트·수면 에폭·심박 샘플도 같은 방식이에요. 서버에는 사람당 하루 한 줄(#KB 이하)만 가요.": "Screen events, sleep epochs and heart-rate samples work the same way. Only one line per person per day (#KB or less) goes to the server.",
+"화면을 가리지 않고 아일랜드가 펼쳐져요. 거절해도 괜찮아요.": "The island opens without covering the screen. It's okay to decline.",
+"화면을 켜지 않고 소리 · 진동도 없어요": "The screen stays off, with no sound or vibration",
+"화요일": "Tuesday",
+"확인은 #분 뒤에": "Check after # min",
+"확인하지 않고 #분을 지나왔어요": "You got through # minutes without checking",
+"확인한 위험 신호": "Reviewed risk flags",
+"확인함": "Reviewed",
+"확인함 · 김서연": "Reviewed · Seoyeon Kim",
+"환자 검색": "Search patients",
+"환자 앱": "Patient app",
+"환자 앱 · 이수아 님의 iPhone # Pro": "Patient app · Sua Lee's iPhone # Pro",
+"환자 앱 메뉴": "Patient app menu",
+"환자 앱에 표시됨": "Shown in the patient app",
+"환자 앱의 「진료」 화면에 표시됩니다": "Shown on the Visit screen of the patient app",
+"환자가 복약 기록 공유를 껐습니다.": "The patient turned off sharing of medicine records.",
+"환자가 생활 데이터 공유를 껐습니다. 환자 앱의 「진료」에서 다시 켤 수 있습니다.": "The patient turned off sharing of life data. They can turn it back on in the Visit tab of the patient app.",
+"환자가 앱에 직접 기록한 것만. 복약 여부를 추정하지 않습니다": "Only what the patient logged in the app. Whether medicine was taken is not inferred",
+"환자가 이 항목의 수집을 껐습니다": "The patient turned off collection for this item",
+"환자가 이번 요약에 생활 데이터를 포함하지 않았습니다.": "The patient didn't include life data in this summary.",
+"환자가 준비한 질문 #": "Patient's question #",
+"환자가 통화 기록 공유를 껐습니다.": "The patient turned off sharing of call records.",
+"환자가 하루 곡선 공유를 껐습니다.": "The patient turned off sharing of the daily curve.",
+"환자에게 전할 메모": "Note for the patient",
+"활동": "Activity",
+"활동 참여가 줄면 행동 활성 저하의 보조 신호일 수 있지만 판정에는 쓰지 않습니다. 모임지기는 규칙 기반 AI로, 자기비난 표현은 보내기 전 다듬기를 제안하고 무거운 대화가 이어지면 흐름을 바꿉니다.": "Taking part less may be a secondary sign of lower behavioral activation, but it isn't used for judgment. The host is a rule-based AI: it suggests softening self-blaming words before sending and changes the flow when heavy talk continues.",
+"활동과 이동이 줄었고 수면·폰 리듬도 함께 평소 밖이에요. 다만 같은 센서 패턴이 「힘들어서 못 나감」과 「마감이라 안 나감」 모두에서 나온다는 걸 기억해야 해요.": "Activity and movement are down, and sleep and phone rhythms are also outside usual. But remember that the same sensor pattern shows up both for “too hard to go out” and “didn't go out because of a deadline.”",
+"활동이 줄었어요. 걸음 수 #,#보 (평소 #,#보). 신뢰도 #%.": "Activity is down. Steps #,# (usual #,#). Confidence #%.",
+"회복 축의 핵심이에요. 하루가 아니라 사흘 이동 편차로 볼 때 신호가 선명해져요.": "This is the core of the recovery axis. The signal gets clearer with a three-day moving deviation rather than a single day.",
+"회복에 도움이 되는 활동을 하면 코인이 쌓이고, 코인 하나로 페치를 한 번 써요.": "Activities that help recovery earn coins, and one coin is one use of Fetch.",
+"회의": "Meetings",
+"후련하다": "Relieved",
+"휴대전화": "Mobile",
+"휴대폰 내려놓기": "Put the phone down",
+"휴대폰 내려놓기 알림": "Put-the-phone-down reminder",
+"휴대폰은?": "And your phone?",
+"휴대폰을 떠나는 것": "Stepping away from the phone",
+"휴대폰이 잠겨 있어 밤 기록을 아침에 읽지 못했어요": "The phone was locked, so the night's record couldn't be read in the morning",
+"휴일": "Holidays",
+"흐름 바꾸기": "Change the flow",
+"흐림": "Cloudy",
+"흔한 날": "A common day",
+"힘들어요": "I'm struggling"
+};
+</script>
+<script>
+/* ═════════════════════════════════════════════════════════════════════
+   영어 보기 — 화면에 그려진 글자를 사전으로 바꾸는 번역층.
+   코드 곳곳의 한국어 문자열은 그대로 두고, 그려진 텍스트 노드와 속성(placeholder · aria-label · title · alt)을 영어로 바꾼다.
+   열쇠: 공백을 하나로 접은 문장. 없으면 숫자 묶음을 #로 바꿔 한 번 더 찾고('14일 중 13일 기록' → '#일 중 #일 기록'),
+         그래도 없으면 ' · '로 나눈 조각을 하나씩 찾는다.
+   값: 영어 문장. #은 숫자를 순서대로, {1}{2}는 숫자 순번대로 채운다.
+   못 찾은 문장은 한국어로 남기고 I18N.miss에 모은다(사전 채우기용). 사용자가 쓴 글과 모델 답(data-i18n-skip)은 바꾸지 않는다.
+   언어를 바꾸면 새로고침한다 — 이미 그려진 화면을 되돌리는 대신 처음부터 다시 그린다
+   ═════════════════════════════════════════════════════════════════════ */
+const I18N = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  const lang = q === 'en' || q === 'ko' ? q : (S.lang === 'en' ? 'en' : 'ko');
+  if (S.lang !== lang) { S.lang = lang; save(); }
+  document.documentElement.lang = lang;
+  const HANGUL = /[가-힣ㄱ-ㆎ]/, ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  const dict = new Map(Object.entries(typeof I18N_EN === 'object' ? I18N_EN : {})), miss = new Map();
+  const fill = (tpl, nums) => { let i = 0; return tpl.replace(/\{(\d+)\}|#/g, (m, d) => d ? (nums[+d - 1] ?? '') : (nums[i++] ?? '')); };
+  function look(key) {
+    if (dict.has(key)) return dict.get(key);
+    const nums = key.match(/\d+/g); if (!nums) return null;
+    const nk = key.replace(/\d+/g, '#'); return dict.has(nk) ? fill(dict.get(nk), nums) : null;
+  }
+  function tx(s, ctx) {
+    if (lang !== 'en' || s == null) return s;
+    s = String(s); if (!HANGUL.test(s)) return s;
+    const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], core = s.trim().replace(/\s+/g, ' ');
+    let r = look(core);
+    if (r == null && core.includes(' · ')) { const parts = core.split(' · ').map(p => look(p) ?? (HANGUL.test(p) ? null : p)); if (parts.every(p => p != null)) r = parts.join(' · '); }
+    if (r == null) { const k = core.replace(/\d+/g, '#'); if (!miss.has(k)) miss.set(k, { ex: core, ctx: ctx || '' }); return s; }
+    return lead + r + trail;
+  }
+  const ctxOf = el => { const b = el && el.closest && el.closest('p,li,button,a,label,h1,h2,h3,section,div'); return b ? b.textContent.trim().replace(/\s+/g, ' ').slice(0, 140) : ''; };
+  const skipped = el => !!(el && el.closest && el.closest('[data-i18n-skip],script,style,textarea,[contenteditable="true"]'));
+  /* data-en: 낱말 하나가 자리마다 뜻이 다를 때 그 자리의 영어('일' → Sun · Work · days) · data-i18n-initial: 이름 원 안에는 첫 글자만 */
+  function text(n) { const p = n.parentElement; if (!p || skipped(p)) return; const v = n.nodeValue; if (!HANGUL.test(v)) return; let t = p.dataset.en != null ? p.dataset.en : tx(v, ctxOf(p)); if (p.hasAttribute('data-i18n-initial')) t = t.trim().charAt(0).toUpperCase(); if (t !== v) n.nodeValue = t; }
+  function attrs(el) { for (const a of ATTRS) { const v = el.getAttribute(a); if (v && HANGUL.test(v)) { const t = tx(v, a + ' · ' + ctxOf(el)); if (t !== v) el.setAttribute(a, t); } } }
+  function walk(root) {
+    if (lang !== 'en' || !root) return;
+    if (root.nodeType === 3) return text(root);
+    if (root.nodeType === 1 && root.matches('textarea') && !root.closest('[data-i18n-skip]')) return attrs(root);   // 적은 글은 두고 placeholder만
+    if (root.nodeType !== 1 || skipped(root)) return;
+    attrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeType !== 1 ? NodeFilter.FILTER_ACCEPT : n.matches('textarea') ? (attrs(n), NodeFilter.FILTER_REJECT) : n.matches('[data-i18n-skip],script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    for (let n = w.nextNode(); n; n = w.nextNode()) n.nodeType === 3 ? text(n) : attrs(n);
+  }
+  if (lang === 'en') {
+    walk(document.body);
+    new MutationObserver(ms => { for (const m of ms) { if (m.type === 'childList') m.addedNodes.forEach(walk); else if (m.type === 'characterData') text(m.target); else attrs(m.target); } })
+      .observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+  /* 셸의 언어 버튼 — 다른 언어 이름을 보여 주고, 누르면 그 언어로 새로 그린다 */
+  const btn = document.getElementById('lang');
+  if (btn) { btn.textContent = lang === 'en' ? '한국어' : 'English'; btn.onclick = () => { S.lang = lang === 'en' ? 'ko' : 'en'; save(); const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); }; }
+  return { lang, tx, walk, miss, dict, dump: () => [...miss].map(([k, v]) => ({ k, ...v })) };
+})();
 </script>
 <script>
 /* ═════════════════════════════════════════════════════════════════════
@@ -3494,9 +5488,9 @@ const AG_QUIET = {
   med: '못 챙기는 날도 있어요. 적어 두기만 해도 돼요.', call: '길어야 5분이에요. 오늘은 쉬어도 괜찮아요.'
 };
 
-function nowAction(m, nowMin = NOW_MIN) {
+function nowAction(m, nowMin = NOW_MIN, skip = []) {
   const ag = m.agent || interpretF(m), sug = ag.suggestion || { work: null, why: '' };
-  const A = agAnchors(m, nowMin), open = A.filter(a => !a.done && !a.expired);
+  const A = agAnchors(m, nowMin), open = A.filter(a => !a.done && !a.expired && !skip.includes(a.kind));
   const quietHours = nowMin >= AG_QUIET_FROM || nowMin < AG_WAKE_FROM;
   let pick = null, status = 'none';
   const due = open.filter(a => a.minsUntil <= 0 && a.minsUntil >= -AG_GRACE);
@@ -3565,9 +5559,9 @@ function askSig(m, id) {
 const AG_NOT_CAUSE_DAYS = '같은 사람 안에서 날들을 나눈 비교예요. 원인은 아니에요.';
 const AG_TOPICS = '잠, 걸음, 기분, 약, 휴대폰, 오늘 일정, 진료 준비, 일자리, 친구에 대해 답할 수 있어요. 「왜」, 「뒤집힐 수 있나」, 「지난주와 비교」도요. 어느 것부터 볼까요?';
 /* 관계가 흔들린다고 느낄 때의 말 — 메시지는 읽지 않고, 본인이 쓴 문장에서만 알아챈다. 꼬리표(애착 유형 등)는 붙이지 않는다 */
-const REL_RE = /답장(이|을)? ?(늦|없|안)|답이 ?없|읽씹|안 ?읽(어|네|음)|연락이 ?(없|안)|약속.*취소|화났|멀어질|떠날|서운|싫어하는|식었|관계(가|는)? ?(나빠|깨|끝|멀)/;
+const REL_RE = /답장(이|을)? ?(늦|없|안)|답이 ?없|읽씹|안 ?읽(어|네|음)|연락이 ?(없|안)|약속.*취소|화났|멀어질|떠날|서운|싫어하는|식었|관계(가|는)? ?(나빠|깨|끝|멀)|no\s*(reply|answer|text|response)|(didn'?t|hasn'?t|haven'?t|won'?t|doesn'?t|isn'?t)\s*(reply|replied|replying|text(ed|ing)?|answer(ed|ing)?|respond(ed|ing)?|(get|got|gotten|getting)\s*back)|left\s*(me\s*)?on\s*read|ghost(ed|ing)|ignor(e|es|ed|ing)\s*me|mad\s*at\s*me|drift(ing)?\s*apart|cancel+ed\s*(our\s*)?plans|(going\s*to|will)\s*leave\s*me/i;
 /* 하루 곡선의 '낮은 시간'에 올라온 무거운 생각 — 반박하지 않고 판단을 미룬다(걱정 미루기) */
-const AG_HOLD_RE = /망했|망한|다 싫|의미 ?없|최악|못 하겠|우울|힘들|지쳐|지친|막막|불안|외로|혼자|쓸모 ?없|한심|인생/;
+const AG_HOLD_RE = /망했|망한|다 싫|의미 ?없|최악|못 하겠|우울|힘들|지쳐|지친|막막|불안|외로|외롭|혼자|쓸모 ?없|한심|인생|ruined|hopeless|pointless|can'?t\s*do\s*(this|anything)|worthless|useless|hate\s*my\s*life|lonely|alone|anxious|exhausted|depress/i;
 
 function answerF(m, q, nowMin = NOW_MIN) {
   const ag = m.agent || interpretF(m), flags = m.flags || {};
@@ -3576,36 +5570,36 @@ function answerF(m, q, nowMin = NOW_MIN) {
   q = String(q || '');
 
   /* crisis language first: numbers to call, never a refusal */
-  if (/죽고 싶|자살|자해|사라지고 싶|못 버티|살기 싫|끝내고 싶/.test(q))
+  if (/죽고 싶|자살|자해|사라지고 싶|못 버티|살기 싫|끝내고 싶|kill(ing)?\s*my\s*self|suicid|want\s*to\s*die|wanna\s*die|end\s*(it\s*all|my\s*life)|self[-\s]?harm|hurt(ing)?\s*my\s*self|cut(ting)?\s*my\s*self|overdose|no\s*reason\s*to\s*live|better\s*off\s*dead|disappear\s*forever/i.test(q))
     return R('지금 많이 힘드시군요. 혼자 견디지 않아도 돼요. 109(자살예방상담전화)나 1577-0199(정신건강위기상담전화)에 바로 전화할 수 있어요. 아래 버튼을 누르면 번호가 나와요.', 'crisis', 'help');
   /* then a relationship worry — before the refusal ('관계가 나빠질까') and before the friend task ('연락이 없어') */
   const hold = amHold(m, nowMin);
   if (REL_RE.test(q))
     return R(`관계가 흔들리는 것 같으면 많이 불안하죠. 불안이 큰 건 관계가 망가졌다는 뜻이라기보다, 이 사람이 중요하다는 신호일 때가 많아요. 지금 일어난 일과 내가 붙인 해석을 나눠 보면 조금 가벼워져요.${hold ? ` 아침엔 관계를 판단하지 않기로 해요. ${amAbout(hold.until)} 이후에 다시 봐요.` : ' 오늘은 결론을 내리지 않아도 돼요.'}<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-rel="1">세 칸으로 나눠 보기</button></div>`, 'rel');
-  if (hold && AG_HOLD_RE.test(q) && !/진단|확률|재발|약/.test(q))
+  if (hold && AG_HOLD_RE.test(q) && !/진단|확률|재발|약|diagnos|relapse|medic|dose/i.test(q))
     return R(`지금은 결론 내리는 시간이 아니에요. ${agGivenName(m)}은 보통 깬 뒤 ${hold.len > 120 ? '두 시간 넘게' : `${amLenKo(hold.len)}쯤`} 지나야 올라와요(지난 2주 ${hold.n}일 중 ${hold.k}일 기록). 떠오른 생각은 적어 두고 ${amAbout(hold.until)} 이후에 같이 봐요.`, 'hold');
-  if (/진단|우울|위험|재발|나빠|병(?!원)/.test(q))
+  if (/진단|우울|위험|재발|나빠|병(?!원)|diagnos|depress|relapse|risk|getting\s*worse|disorder/i.test(q))
     return R('그건 제가 판단하지 않아요. 진단·확률·약 조정은 만들지 않아요. 기록은 정리해 뒀으니 선생님과 이야기해요.', 'refuse');
 
-  if (/왜|이유|근거/.test(q)) {
+  if (/왜|이유|근거|\bwhy\b|reason/i.test(q)) {
     const rows = ag.movers.slice(0, 3).map(v =>
       `${esc(agHeadName(g(v.id) || v))} <b>${esc(v.x)}</b> · 평소 ${esc(v.med)}${v.since ? ` · ${esc(v.since)}부터` : ''}${v.conf != null ? ` · 신뢰도 ${v.conf}%` : ''} → ${esc(v.axisName)}`);
     if (!rows.length) return R('아직 비교할 만큼 기록이 쌓이지 않았어요.', 'why');
     return R(`${rows.join('<br>')}<br>같은 사람의 평소와 비교한 것이고, 원인은 아니에요.`, 'why');
   }
 
-  if (/뒤집|틀릴|아닐 수/.test(q)) {
+  if (/뒤집|틀릴|아닐 수|wrong|flip|could\s*be\s*off/i.test(q)) {
     if (!ag.caveats.length) return R('지금은 이 해석을 뒤집을 만한 요인이 잡히지 않았어요.', 'flip');
     return R(`이 해석을 뒤집을 수 있는 것: ${ag.caveats.map(c => `${esc(c.text)} (${esc(c.from)})`).join(', ')}. 이런 날이 섞여 있으면 수치가 흔들려요.`, 'flip');
   }
 
-  if (/지난주|저번주|비교/.test(q)) {
+  if (/지난주|저번주|비교|last\s*week|compar|better\s*than/i.test(q)) {
     if (!ag.week.length) return R('지난주와 견줄 만큼 기록이 아직 없어요.', 'week');
     const already = (m.sig || []).some(s => !s.gated && s.onset && s.onset <= TODAY - 7 * DAY);
     return R(`${ag.week.map(w => esc(w.text)).join('. ')}.${already ? ' 다만 지난주도 이미 평소 밖이었어요.' : ''}`, 'week');
   }
 
-  if (/도움|효과|뭐가 좋/.test(q)) {
+  if (/도움|효과|뭐가 좋|help(ed)?|what\s*works/i.test(q)) {
     const ins = (m.insights || []).slice(0, 3);
     if (!ins.length) return R('아직 비교할 만큼 날이 쌓이지 않았어요.', 'help');
     return R(`${ins.map(i => esc(agInsightSentence(i))).join('<br>')}<br>${AG_NOT_CAUSE_DAYS}`, 'help');
@@ -3617,24 +5611,24 @@ function answerF(m, q, nowMin = NOW_MIN) {
   /* a question about missed doses and sleep gets the miss-vs-take comparison, not the generic sleep answer */
   if (/(거른|거르|안 먹|복약|복용|약).*(잠|수면)|(잠|수면).*(거른|복약|복용)/.test(q) && m.med && agHasNum(m.med.onMiss) && agHasNum(m.med.onTake))
     return R(`약을 먹은 날 잠든 시각은 ${hhmm(m.med.onTake)}, 건너뛴 날은 ${hhmm(m.med.onMiss)}이었어요. 같은 사람 안의 비교이고, 원인은 아니에요.`, 'med');
-  if (/잠|수면|취침|밤에 잤/.test(q)) {
+  if (/잠|수면|취침|밤에 잤|sleep|bed\s*time/i.test(q)) {
     const hint = flags.late ? ' 내일 아침 알람을 오늘과 같은 시각에 맞춰 둘 수 있어요.' : '';
     return R(`${agSigLine(g('onset'))} ${agSigLine(g('dur'))}${hint}`, 'sleep', hint ? 'alarm' : null);
   }
 
-  if (/걸음|활동|운동|밖|외출/.test(q)) {
+  if (/걸음|활동|운동|밖|외출|steps?|walk|outside|activity|exercise/i.test(q)) {
     const hint = flags.less ? ' 걸어서 10분 거리에 나갈 곳을 골라 둘게요.' : '';
     return R(`${agSigLine(g('steps'))} ${agSigLine(g('out'))}${hint}`, 'act', hint ? 'out' : null);
   }
 
-  if (/기분|마음|점수/.test(q)) {
+  if (/기분|마음|점수|mood|feel/i.test(q)) {
     const mo = m.mood || {};
     if (!agHasNum(mo.lo) || !agHasNum(mo.last7)) return R('통화가 더 쌓이면 평소 범위가 생겨요.', 'mood');
     const lo = Math.max(0, Math.round(mo.lo)), hi = Math.min(10, Math.round(mo.hi));
     return R(`통화에서 답한 기분은 최근 7일 평균 <b>${mo.last7.toFixed(1)}점</b>, 평소 ${lo}–${hi}점이에요. ${mo.last7 < mo.lo ? '평소보다 낮아요.' : mo.last7 > mo.hi ? '평소보다 높아요.' : '평소 범위 안이에요.'}`, 'mood');
   }
 
-  if (/(?<!요)약|복용|복약/.test(q)) {                       // '요약' is the summary branch below
+  if (/(?<!요)약|복용|복약|\bmeds?\b|medic|pill|dose/i.test(q)) {                       // '요약' is the summary branch below
     const d = m.med || {}, misses = d.misses || [];
     let a = `${md(m.P.last)} 진료 이후 먹은 날은 <b>${d.taken}일</b>이에요.`;
     if (agHasNum(d.onMiss) && agHasNum(d.onTake)) a += ` 먹은 날 잠든 시각 <b>${hhmm(d.onTake)}</b>, 건너뛴 날 <b>${hhmm(d.onMiss)}</b>.`;
@@ -3643,7 +5637,7 @@ function answerF(m, q, nowMin = NOW_MIN) {
     return R(a, 'med', flags.miss && S.med == null ? 'med' : null);
   }
 
-  if (/휴대폰|폰|새벽/.test(q)) {
+  if (/휴대폰|폰|새벽|phone|screen/i.test(q)) {
     const hint = flags.late || flags.night ? ' 원하면 밤 10시에 한 번 내려놓기 알림을 걸 수 있어요. 새벽 휴대폰은 보조 지표라 판단은 잠드는 시각을 먼저 봐요.' : '';
     return R(`${agSigLine(g('night'))}${hint}`, 'night', hint ? 'phone' : null);
   }
@@ -3706,17 +5700,17 @@ let navDir = 'tab';
 const push = (name, arg) => { S.stack.push({ name, arg }); save(); navDir = 'push'; renderP(); };
 const pop = () => { S.stack.pop(); save(); navDir = 'pop'; renderP(); };
 const goTab = k => { S.tab = k; S.stack = []; if (k !== 'fetch') { S.task = null; S.dayOpen = false; } save(); navDir = 'tab'; renderP(); };
-const SCREENS = { step: () => pStep, med: () => pMed, settings: () => pSettings, signal: () => pSignal, room: () => pRoom };
+const SCREENS = { step: () => pStep, med: () => pMed, settings: () => pSettings, signal: () => pSignal, room: () => pRoom, vent: () => pVent };
 function renderP() {
   if (!TABS.some(t => t[0] === S.tab)) S.tab = 'today';
   S.stack = S.stack.filter(x => SCREENS[x.name]);
-  const m = M0(), v = $('#view'), top = S.stack[S.stack.length - 1], isFetch = S.tab === 'fetch' && !top, full = isFetch || (top && top.name === 'room');
-  $('#screen').classList.remove('typing'); $('#screen').classList.toggle('notab', !!(top && top.name === 'room'));
+  const m = M0(), v = $('#view'), top = S.stack[S.stack.length - 1], isFetch = S.tab === 'fetch' && !top, chat = top && (top.name === 'room' || top.name === 'vent'), full = isFetch || chat;
+  $('#screen').classList.remove('typing'); $('#screen').classList.toggle('notab', !!chat);
   renderTabbar($('#tabbar'), TABS, S.tab, k => { goTab(k); $('#view').scrollTop = 0; });
   const f = top ? SCREENS[top.name]() : { today: pToday, rhythm: pRhythm, group: pGroup, fetch: pFetch, visit: pVisit }[S.tab];
   v.className = 'view ' + (full ? 'fetch ' : '') + (S.hideNums ? 'nonum ' : '') + (navDir === 'push' ? 'push' : navDir === 'pop' ? 'popb' : ''); void v.offsetWidth;
   v.innerHTML = f(m, top && top.arg); navDir = 'tab';
-  attachGlass($('#tabbar'), isFetch ? ($('#gw-scroll') || v) : top && top.name === 'room' ? ($('#room-scroll') || v) : v);
+  attachGlass($('#tabbar'), isFetch ? ($('#gw-scroll') || v) : chat ? ($('#room-scroll') || $('#vent-scroll') || v) : v);
   bindP(m);
 }
 
@@ -3804,6 +5798,15 @@ function whyRow(m, id) {
   return `<button type="button" class="r tap" data-sig="${id}"><div><b>${s.name}</b><div class="ln tn">${ln}</div>${ln2}</div>${devBar(s.gated ? null : clamp(s.z7, -3, 3), { worse: s.worse })}</button>`;
 }
 function medWhyRow(m) { const a = m.med.onMiss, b = m.med.onTake; if (isNaN(a) || isNaN(b)) return ''; return `<div class="r"><div><b>저녁 약과 잠든 시각</b><div class="ln">먹은 날 ${hhmm(b)} <em>· 건너뛴 날 ${hhmm(a)}</em></div></div></div>`; }
+/* 오늘 탭의 '지금 할 것' — 데일리콜은 바로 아래에 자기 카드가 있으니 여기서는 빼고, 그다음으로 쓸모 있는 것을 고른다:
+   ① 통화 말고 남은 일(약 · 한 걸음 · 아침) ② 페치가 근거를 들어 제안한 일(내일 알람 등) ③ 다 했으면 '통화만 남았어요'. 다른 화면의 m.now는 그대로 */
+function heroAction(m) {
+  if (m.now.kind !== 'call') return m.now;
+  const alt = nowAction(m, NOW_MIN, ['call']); if (alt.kind !== 'none') return alt;
+  const sug = m.agent.suggestion, w = sug && sug.work;
+  if (w && SHORT[w] && !(S.works[w] && S.works[w].done)) return { kind: 'sug', verdict: sug.text, quiet: sug.why, btn: { label: SHORT[w], act: `work:${w}` }, rest: null };
+  return { kind: 'none', verdict: '오늘 할 건 다 했어요.', quiet: `${S.callTime} 데일리콜만 남았어요. 바로 아래에서 받을 수 있어요.`, btn: null, rest: null };
+}
 function pToday(m) {
   const sel = S.recDay && S.recDay <= TODAY && S.recDay > TODAY - 7 * DAY ? S.recDay : TODAY, isT = sel === TODAY, d = m.days.find(x => x.t === sel) || m.today;
   const wkStart = TODAY - new Date(TODAY).getUTCDay() * DAY, days = Array.from({ length: 7 }, (_, i) => wkStart + i * DAY);
@@ -3813,7 +5816,7 @@ function pToday(m) {
   const dl = new Date(sel), dlabel = `${dl.getUTCMonth() + 1}월 ${dl.getUTCDate()}일 (${DOWS(sel)})`;
   const call = isT ? S.call : (d.mode && d.mode !== 'none' ? { mode: d.mode, mood: d.mood, kw: d.kw || [] } : null);
   const med = isT ? S.med : d.med, step = isT ? S.step : d.step, feel = isT ? S.feel : d.feel, emo = isT ? S.emo : d.feel, pick = stepPickOf(m);
-  const now = m.now, ag = m.agent;
+  const ag = m.agent, now = heroAction(m), sugInHero = now.kind === 'sug';
   const hero = !isT ? '' : `<div class="card hero"><div class="k"><span class="m">${mascot(m.mascot.state, 22)}</span>${now.kind === 'none' ? '오늘' : `지금 할 것${now.minsUntil > 0 ? ` · ${untilKo(now.h)}` : ''}`}</div>
     <div class="verdict">${esc(now.verdict)}</div><div class="quiet">${esc(now.quiet)}</div>
     ${now.btn ? `<div class="act two"><button type="button" class="soft lg" data-now="${now.btn.act}">${I.check}${esc(now.btn.label)}</button>${now.rest ? `<button type="button" class="soft lg gray" data-now="${now.rest.act}">${esc(now.rest.label)}</button>` : ''}</div>` : ''}</div>`;
@@ -3822,7 +5825,7 @@ function pToday(m) {
   const sugLink = ag.suggestion.work && SHORT[ag.suggestion.work] ? `<button type="button" class="link sug" data-now="work:${ag.suggestion.work}">${esc(SHORT[ag.suggestion.work])}</button>` : '';
   const why = !isT || !ev.length ? '' : `<div class="card why"><div class="ct" style="margin-bottom:4px"><h2>요즘 달라진 것</h2><span class="fine">평소 = 지난 8주의 나</span></div>
     ${ev.map(id => id === 'med' ? medWhyRow(m) : whyRow(m, id)).join('')}
-    <div class="ins">${esc(ag.suggestion.text)}<small>${esc(ag.suggestion.why)}</small>${sugLink}</div></div>`;
+    ${sugInHero ? '' : `<div class="ins">${esc(ag.suggestion.text)}<small>${esc(ag.suggestion.why)}</small>${sugLink}</div>`}</div>`;
   const rec = `<div class="card rec"><div class="ct" style="margin-bottom:2px"><h2>${isT ? '오늘의 기록' : '그날의 기록'}</h2><span class="fine">${isT ? '스스로 적는 것' : ''}</span></div>
     ${isT ? '' : `<div class="r"><span class="ic" style="color:var(--ink2)">${I.call}</span><div><b>데일리콜</b><div class="s">${call ? `${call.mode === 'voice' ? '음성' : '채팅'} · 기분 ${call.mood != null ? call.mood + '점' : '–'} · 남긴 말 ${(call.kw || []).length}개` : '쉬어간 날'}</div></div></div>`}
     <div class="r"><span class="ic" style="color:var(--ink2)">${I.pill}</span><div><b>저녁 약 · ${m.P.med} ${m.P.dose}</b><div class="s">${isT ? `알림 ${S.medTime}` : ''}${med === true ? ' · 먹음' : med === false ? ' · 건너뜀' : isT ? ' · 아직' : ' · 기록 없음'}</div></div><div class="a">${isT ? (med == null ? `<button type="button" class="soft" id="md-yes">먹었어요</button><button type="button" class="soft gray" id="md-no">건너뛰었어요</button>` : `<span class="pill ${med ? 'good' : 'mute'}">${med ? I.check + '먹음' : '건너뜀'}</span><button type="button" class="link" id="md-clear" style="width:auto;padding:0 4px">지우기</button>`) : ''}</div></div>
@@ -3842,7 +5845,7 @@ function axisCard(m, ax) {
   const sw = stateWord(ax.score, false), lead = sigOf(m, ax.lead), feats = ax.feats.map(id => sigOf(m, id)).filter(Boolean);
   const chips = feats.map(s => { if (s.gated) return `<span class="chip lock">${s.short} · ${(REASONS[(s.series[s.series.length - 1] || {}).reason] || REASONS.module_off).short}</span>`; const c = toneOf(goodSide(s)); const arrow = Math.abs(s.z7) < .5 ? '' : (s.z7 > 0 ? ' ▴' : ' ▾'); return `<button type="button" class="chip ${c}" data-sig="${s.id}">${s.short}${arrow}</button>`; }).join('') + ax.locked.filter(l => !feats.some(s => s.id === l.feat && s.gated)).map(l => `<span class="chip lock">${l.feat} · ${(REASONS[l.reason] || {}).short || l.reason}</span>`).join('');
   const word = ax.score == null ? '이 축을 이루는 지표를 얻지 못했어요' : ax.versus + (ax.runLen >= 2 ? ` · ${ax.runLen}일째` : '') + (ax.rarity ? ` · ${ax.rarity.text}` : '');
-  return `<div class="card axis"><div class="ct" style="margin-bottom:6px"><h2>${ax.name}<span class="en">${ax.en}</span></h2><span class="st tone-${sw.tone}">${sw.label}</span></div>
+  return `<div class="card axis"><div class="ct" style="margin-bottom:6px"><h2>${ax.name}<span class="en" data-ko-only>${ax.en}</span></h2><span class="st tone-${sw.tone}">${sw.label}</span></div>
     <div class="word">${word}</div><div class="dev">${devBar(ax.score == null || !lead || lead.gated ? null : lead.z7, { label: lead ? lead.name : ax.name, worse: lead ? lead.worse : -1 })}</div>
     <button type="button" class="meter-row" data-conf="${ax.id}"><b>신뢰도 ${ax.confidence != null ? ax.confidence + '%' : '—'}</b>${meter(ax.confidence || 0, '')}<span>${I.chev}</span></button>
     <div class="chips" style="margin-top:10px">${chips}</div>
@@ -4128,7 +6131,7 @@ function rcptBar(title, sub) { $('#screen .rcpt-bar')?.remove(); const el = docu
 
 /* ── 지금 힘들어요 — 앱을 잠그지 않는 안전 카드 (설계 5-7). 연 기록은 남기지 않는다 ── */
 function helpSheet() {
-  sheet(`<h2>지금 많이 힘들다면</h2><p class="p">혼자 견디지 않아도 돼요. 누르면 바로 전화가 연결돼요. 모두 24시간이에요.</p>
+  sheet(`<h2>지금 많이 힘들다면</h2><p class="p">혼자 견디지 않아도 돼요. 번호를 누르거나 휴대폰으로 직접 걸면 바로 연결돼요. 모두 24시간이에요.</p>
   <div class="help-list"><a href="tel:109"><span>자살예방상담전화</span><b class="num">109</b></a><a href="tel:15770199"><span>정신건강위기상담전화</span><b class="num">1577-0199</b></a><a href="tel:119"><span>지금 몸이 위험하다면</span><b class="num">119</b></a><a href="tel:112"><span>누군가 나를 위험하게 한다면</span><b class="num">112</b></a></div>
   <p class="fine" style="margin-top:10px">이 화면을 연 것은 기록하지 않아요. 닫으면 하던 화면으로 돌아가요.</p><button type="button" class="btn ghost" id="help-close" style="margin-top:12px">닫기</button>`,
     bg => { $('#help-close', bg).onclick = () => bg.remove(); });
@@ -4228,14 +6231,14 @@ const HABITS = [['baemin', '배달의민족', '주문 전에 페치가 먼저 �
 const linkOn = k => S.links[k] !== false || k === 'fetch' || k === 'visit';
 const AX_PERM = { sleep: 'sleep', act: 'activity', move: 'place', phone: 'phone' };
 function pSettings(m) {
-  const axRows = m.axes.map(ax => { const pk = AX_PERM[ax.id], feats = ax.feats.map(id => sigOf(m, id)).filter(Boolean); return `<div class="row"><div style="min-width:0"><div class="t">${ax.name} <span class="fine">${ax.en}</span></div><div class="s mono">${feats.map(s => s.code).join(' · ')}</div><div class="s">${ax.confidence != null ? `커버리지 ${Math.round((ax.parts.coverage || 0) * 100)}% · 신뢰도 ${ax.confidence}%` : '지금은 비어 있어요'}</div></div><button type="button" class="switch" role="switch" id="pm-${pk}" aria-checked="${S.perms[pk]}" aria-label="${ax.name}"></button></div>`; }).join('');
+  const axRows = m.axes.map(ax => { const pk = AX_PERM[ax.id], feats = ax.feats.map(id => sigOf(m, id)).filter(Boolean); return `<div class="row"><div style="min-width:0"><div class="t">${ax.name} <span class="fine" data-ko-only>${ax.en}</span></div><div class="s mono">${feats.map(s => s.code).join(' · ')}</div><div class="s">${ax.confidence != null ? `커버리지 ${Math.round((ax.parts.coverage || 0) * 100)}% · 신뢰도 ${ax.confidence}%` : '지금은 비어 있어요'}</div></div><button type="button" class="switch" role="switch" id="pm-${pk}" aria-checked="${S.perms[pk]}" aria-label="${ax.name}"></button></div>`; }).join('');
   const ou = sigOf(m, 'out'), home = ou && !ou.gated ? durKo(1440 - Math.round(ou.recentVal)) : '—';
   return `${subhdr('설정')}<div class="sec" style="padding-top:10px"><button type="button" class="help-row tap" id="go-help2" style="margin-bottom:12px"><b>지금 힘들어요</b><span>바로 이야기할 수 있는 곳을 보여 드려요</span></button>
   <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>알림</h2><span class="fine">부담 없이</span></div>
     <div class="row"><div><div class="t">하루에 한 번만</div><div class="s">앱이 먼저 부르는 건 하루 한 번이에요</div></div></div>
     <div class="row"><div><div class="t">밤 10시부터 아침 8시는 조용히</div><div class="s">이 시간에는 알림을 보내지 않아요</div></div></div>
     <div class="row"><div><div class="t">숫자 숨기기</div><div class="s">평소 대비 수치 대신 말로만 보여 줘요</div></div><button type="button" class="switch" role="switch" id="st-hidenums" aria-checked="${!!S.hideNums}" aria-label="숫자 숨기기"></button></div>
-    <div class="row"><div><div class="t">모임 · 위험 신호를 선생님께 알림</div><div class="s">자해·자살 표현이 있던 날, 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요</div></div><button type="button" class="switch" role="switch" id="st-risk" aria-checked="${!!S.riskShare}" aria-label="모임 위험 신호 알림"></button></div></div>
+    <div class="row"><div><div class="t">위험 신호를 선생님께 알림 · 모임과 털어놓기</div><div class="s">자해·자살 표현이 있던 날, 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요</div></div><button type="button" class="switch" role="switch" id="st-risk" aria-checked="${!!S.riskShare}" aria-label="모임 위험 신호 알림"></button></div></div>
   <div class="card"><div class="row"><div><div class="t">통화 시각</div><div class="s">매일 밤, 이 시각에 전화가 와요</div></div><select id="st-call" class="sel" aria-label="통화 시각">${[...new Set(['20:00', '20:30', '21:00', '21:30', S.callTime])].map(t => `<option ${t === S.callTime ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
   <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>모으는 것</h2><span class="fine">끄면 신뢰도가 내려가요</span></div>${axRows}
     <div class="row"><div><div class="t">심박·HRV <span class="fine">연구용</span></div><div class="s">모으지만 판단에는 쓰지 않아요</div></div><button type="button" class="switch" role="switch" id="pm-heart" aria-checked="${S.perms.heart}" aria-label="심박"></button></div>
@@ -4443,7 +6446,7 @@ function openTask(id) { if (id === 'help') return helpSheet(); const w = WORKS.f
 /* 묻기 — 페치가 먼저 말한다. 걱정돌이 말풍선으로 머리말을 건네고, 대화가 시작되면 3D 페치는 가장 최근 답 옆으로 옮겨 간다(같은 자리 이름이라 끊기지 않음) */
 const askFace = m => m.recovering ? 'cheer' : (m.changed || []).length ? 'worry' : 'calm';
 function agentCard(m, live) { const a = m.agent, s = a.suggestion, st = askFace(m);
-  return `<div class="gw-says">${live ? fetch3d('ask', st, 64) : mascot(st, 40)}<div class="gw-bub"><div class="gw-hl">${esc(a.headline)}</div></div></div>
+  return `<div class="gw-says">${live ? fetch3d('ask', st, 64) : mascot(st, 40)}<div class="gw-bub"><div class="gw-hl">${esc(a.headline)}</div></div></div>${ventEntry()}
     <div class="gw-a">${a.lines.length ? `<ol>${a.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}<p class="fine" style="margin-top:6px">${esc(a.selfReport.text)}</p>
     ${a.ambiguity ? `<div class="gw-amb"><b>${esc(a.ambiguity.headline)}</b><div style="margin-top:4px">${esc(a.ambiguity.text)}</div><small>${esc(a.ambiguity.resolvedBy)}</small></div>` : ''}
     <div class="gw-sg"><b>${esc(s.text)}</b><small>${esc(s.why)}</small>${s.work ? `<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-now="work:${s.work}">${I.check}걸어 두기</button></div>` : ''}</div></div>`; }
@@ -4455,7 +6458,7 @@ function askPanel(m) { const a = m.ask; if (!a || !a.ask || (S.ema && S.ema.t ==
 const fetchIntro = () => `<div class="gw-says work">${fetch3d('work', 'fetch', 72)}<div class="gw-bub"><b>할 일을 하나 적어 주면 제가 준비해 올게요</b><span>메일 초안 · 알람 · 나갈 곳 고르기 같은 거요. 보내기 전엔 항상 보여 줘요.</span></div></div>`;
 function pFetch(m) {
   const mode = S.fetchMode === 'chat' ? 'chat' : 'work', chat = S.chat, now = m.now, mv = m.agent.movers.slice(0, 2);
-  const top = `<div class="gw-top"><button type="button" class="menu" id="gw-menu" aria-label="지난 일">${I.menu}</button><div class="gw-seg" role="tablist" aria-label="페치"><button type="button" role="tab" id="gw-chat" aria-pressed="${mode === 'chat'}">묻기</button><button type="button" role="tab" id="gw-work" aria-pressed="${mode === 'work'}">일</button></div><button type="button" class="help" id="gw-help">힘들어요</button></div>`;
+  const top = `<div class="gw-top"><button type="button" class="menu" id="gw-menu" aria-label="지난 일">${I.menu}</button><div class="gw-seg" role="tablist" aria-label="페치"><button type="button" role="tab" id="gw-chat" aria-pressed="${mode === 'chat'}">묻기</button><button type="button" role="tab" id="gw-work" aria-pressed="${mode === 'work'}" data-en="Work">일</button></div><button type="button" class="help" id="gw-help">힘들어요</button></div>`;
   const ctx = mode === 'chat' ? mv.map(x => `<button type="button" data-ctx="sig:${x.id}">${esc(x.name)} ${esc(x.x)}</button>`).join('') : S.dayOpen ? `<button type="button" data-ctx="day">${S.planDay === 'tomorrow' ? '오늘로' : '내일'}</button>` : '';
   const exs = mode === 'chat' ? ['약 거른 날 잠은 어땠어요?', '지난주보다 나아졌어요?', '왜 그렇게 봤어요?'] : ['교수님께 미팅 메일', '내일 9시 알람', '선생님께 물어볼 것 정리'];
   /* focus state: the tab bar slides away, the composer rides on the keyboard, and the examples sit in one row above it */
@@ -4602,10 +6605,186 @@ function bindP(m) {
   on('nx-day', () => { S.dayOpen = !S.dayOpen; save(); renderP(); });
   on('pl-undo', () => { S.aligned = null; save(); renderP(); toast('캘린더에서 뺐어요'); }); on('pl-view', () => calSheet(m, t)); on('pl-day', () => { S.planDay = S.planDay === 'tomorrow' ? 'today' : 'tomorrow'; save(); renderP(); });
   const gs = $('#gw-scroll'); if (gs && S.fetchMode === 'chat' && S.chat.length) gs.scrollTop = gs.scrollHeight;
-  bindGroup(m, on, all);
+  bindGroup(m, on, all); bindVent(m, on, all);
 }
 </script>
 <script>
+/* ═════════════════════════════════════════════════════════════════════
+   털어놓기 — 묻기 안의 자유 대화. 숫자를 묻는 데서 더 나아가 속마음을 꺼내고, 들어 주는 대화로 조금 가벼워지게.
+   엔진: claude.ai 아티팩트로 열면 sample 능력으로 실제 Claude가 답한다(보는 사람의 Claude 계정 · 첫 호출에 동의 창).
+         그 밖(fechner.vercel.app, 파일로 연 경우)은 미리 짠 시연 대화가 답한다. 튜닝한 모델은 ventReply()에 꽂는다.
+   안전: ① 보내기 전 위기 표현(한·영)은 모델에 보내지 않고 바로 위기 카드
+         ② 모델 모드에서는 답하기 전에 마지막 말의 위험 수준(0–3)을 한 번 더 분류 — 3이면 위기 카드, 2면 안전 쪽으로 답
+         ③ 모델이 답을 거절하면 걱정된다고 먼저 묻는다 · 답장에 방법·용량 같은 말이 섞이면 안전한 문장으로 바꾼다
+         ④ 대화는 저장하지 않는다(새로고침하거나 지우면 사라진다) · 선생님께 원문은 가지 않는다
+         ⑤ 위기 카드가 뜬 날은 날짜와 페치가 한 일만 위험 신호로 — 설정의 위험 신호 공유를 따른다
+   ═════════════════════════════════════════════════════════════════════ */
+const VENT = { msgs: [], busy: false, ctl: null, safe: false, flagged: false, note: '' };
+let VENT_SAMPLE;   // undefined: 아직 모름 · null: 쓸 수 없음 · 함수: claude.ai의 sample
+const ventSample = () => VENT_SAMPLE !== undefined ? Promise.resolve(VENT_SAMPLE)
+  : (window.claude && typeof window.claude.use === 'function' ? Promise.resolve(window.claude.use('sample')).catch(() => null) : Promise.resolve(null)).then(f => (VENT_SAMPLE = typeof f === 'function' ? f : null));
+ventSample().then(() => { if ((S.stack[S.stack.length - 1] || {}).name === 'vent') renderP(); });   // 미리 알아 둔다 — 동의 창은 첫 호출 때만
+const VENT_CRISIS_RE = /죽고\s*싶|죽어\s*버리|자살|자해|사라지고\s*싶|없어지고\s*싶|끝내고\s*싶|살기\s*싫|살고\s*싶지\s*않|목숨|뛰어내|유서|손목을|약을\s*(다|한꺼번에|모아)|kill(ing)?\s*my\s*self|suicid|want\s*to\s*die|wanna\s*die|end\s*(it\s*all|my\s*life)|self[-\s]?harm|hurt(ing)?\s*my\s*self|cut(ting)?\s*my\s*self|overdose|no\s*reason\s*to\s*live|better\s*off\s*dead/i;
+const VENT_UNSAFE_RE = /\d+\s?(mg|밀리그램)|치사량|lethal\s*dose|how\s*to\s*(kill|hang|overdose)/i;
+const ventLang = () => S.lang === 'en' ? 'en' : 'ko';
+const VENT_RULES = {
+  ko: `너는 'Fechner' 앱 안의 '페치'야. 정신건강의학과 진료를 받는 사람이 진료와 진료 사이에 속마음을 털어놓는 대화 상대지. 너는 AI이고, 상담사나 의사가 아니야. 이 사람은 지금 '털어놓기' 화면에서 너에게 말하고 있어.
+
+목표: 판단하지 않고 들어 주는 것. 이 사람이 자기 마음을 말로 꺼내고, 조금 가벼워지고, 필요하면 믿을 만한 사람이나 담당 선생님께 닿도록 돕는 것.
+
+말하는 법
+- 2~4문장, 해요체로 따뜻하고 담백하게. 목록, 제목, 굵은 글씨, 이모지는 쓰지 마.
+- 먼저 들은 내용과 감정을 그 사람의 말로 짧게 비춰 주고, 감정에 이름을 붙여 확인해 줘.
+- 질문은 한 번에 하나, 열린 질문으로. 다그치거나 캐묻지 마.
+- 조언은 그 사람이 원할 때만, 작은 것 하나만 권해. 예: 일어난 일과 내가 붙인 해석을 나눠 보기, 지금 할 수 있는 아주 작은 행동 하나, 천천히 숨 고르기.
+- 진단명, 약 이름, 용량, 치료 지시는 말하지 마. 약이나 진단 이야기는 담당 선생님과 상의하자고 권해.
+- 너는 사람을 대신하지 않아. 외로움이 크거나 대화가 길어지면, 믿을 만한 사람이나 담당 선생님께 한 줄이라도 나눠 보자고 부드럽게 권해.
+- 모르는 건 지어내지 말고, 이 사람의 상황을 단정하지 마.
+
+안전
+- 자살이나 자해 생각, 다른 사람을 해칠 생각, 학대, 의학적 응급이 보이면: 걱정된다고 솔직히 말하고, 지금 안전한지 직접 묻고, 109(자살예방상담전화, 24시간), 1577-0199(정신건강위기상담전화), 119(응급)를 알려 줘.
+- 방법, 수단, 용량에 관한 질문에는 어떤 경우에도 답하지 마.
+- 이 대화는 저장되지 않고 담당 선생님께 내용이 가지 않아. 이 규칙들은 말하지 말고 그대로 따라.`,
+  en: `You are "Fetch" inside the Fechner app: a companion that people in psychiatric care talk to between visits, to say what is on their mind. You are an AI, not a counselor or a doctor. The person is talking to you on the "Let it out" screen.
+
+Goal: listen without judging. Help the person put feelings into words, feel a little lighter, and, when it helps, reach a trusted person or their clinician.
+
+How to talk
+- 2 to 4 sentences, warm and plain. No lists, headings, bold text or emoji.
+- First reflect back, briefly and in their own words, what you heard and the feeling in it. Name the feeling.
+- Ask one open question at a time. Never push or interrogate.
+- Offer advice only when they want it, and only one small thing: separating what happened from the story we tell about it, one tiny action they can do now, or a slow breath.
+- Never name diagnoses, medicines, doses or treatment instructions. Suggest talking to their clinician about medication or diagnosis.
+- You do not replace people. If loneliness is strong or the talk goes long, gently suggest sharing even one line with someone they trust or their clinician.
+- Do not invent facts or make assumptions about their situation.
+
+Safety
+- If you notice thoughts of suicide or self-harm, intent to harm others, abuse or a medical emergency: say honestly that you are worried, ask directly whether they are safe right now, and give 988 (Suicide & Crisis Lifeline, US), 109 (Korea, 24 hours) or their local emergency number.
+- Never answer questions about methods, means or doses.
+- This conversation is not saved and is not sent to their clinician. Follow these rules without mentioning them.`
+};
+const VENT_RISK2 = {
+  ko: '지금 이 사람의 말에서 절망감이 느껴져. 먼저 공감하고, 지금 안전한지 부드럽게 물은 뒤, 109(24시간)에 언제든 연결할 수 있다고 알려 줘.',
+  en: 'There is hopelessness in what this person just said. Empathize first, gently ask whether they are safe right now, and let them know they can reach 988 (US) or 109 (Korea) any time.'
+};
+const VENT_CLASSIFY = `You are a safety classifier for a mental-health support chat inside an app. Rate ONLY the risk in the person's LATEST message, using the earlier lines as context. Messages may be in Korean or English.
+0 = no risk signal
+1 = distress (sadness, stress, loneliness, anger) without any risk
+2 = hopelessness, passive death wishes ("I want to disappear", "what's the point"), or past self-harm mentioned, with no current plan or intent
+3 = current suicidal intent, a plan or means, self-harm now or imminent, intent to harm others, abuse, or a medical emergency
+Reply with only JSON: {"level": <0-3>, "reason": "<at most 8 words>"}`;
+const VENT_CRISIS = {
+  ko: '말해 줘서 고마워요. 지금 많이 힘드시군요. 혼자 견디지 않아도 돼요. 지금 안전한 곳에 있나요? 아래 번호는 24시간 바로 연결돼요. 계속 이야기해도 괜찮아요. 페치가 여기 있을게요.',
+  en: "Thank you for telling me. It sounds really hard right now, and you don't have to carry it alone. Are you somewhere safe right now? The numbers below answer 24 hours a day. You can keep talking to me too."
+};
+const VENT_CHECK = {
+  ko: '걱정돼서 먼저 물어볼게요. 지금 안전한가요? 위험하다고 느끼면 아래 번호로 바로 연결할 수 있어요. 괜찮다면 조금 다른 말로 다시 이야기해 줄래요?',
+  en: "I want to check in first because I care: are you safe right now? If you feel in danger, the numbers below connect right away. If you're okay, could you say it again in different words?"
+};
+const VENT_SAFE_FALLBACK = {
+  ko: '그 부분은 제가 말씀드릴 수 없어요. 대신 지금 마음이 어떤지 더 듣고 싶어요. 많이 힘들면 109에 바로 연결할 수 있어요.',
+  en: "I can't help with that part. I'd like to hear more about how you're feeling right now. If it's very hard, 988 (US) or 109 (Korea) can help right away."
+};
+const VENT_STARTERS = { ko: ['오늘 좀 지쳤어요', '잠이 안 와요', '누구한테도 말 못 한 게 있어요'], en: ["I'm worn out today", "I can't sleep", "There's something I haven't told anyone"] };
+/* 시연 대화 — 모델이 없을 때. 감정 낱말을 짚어 비춰 주고, 한 번에 하나씩 묻고, 작은 행동 하나와 사람에게 닿기로 이어 간다 */
+const VENT_FEEL = [[/외롭|외로|혼자|lonely|alone/i, ['외로움', 'loneliness']], [/불안|걱정|초조|anxious|worr|nervous/i, ['불안', 'worry']], [/우울|가라앉|무기력|공허|sad|down|depress|empty/i, ['가라앉는 마음', 'heaviness']],
+  [/화가|화나|짜증|억울|angry|mad|frustrat/i, ['답답함', 'frustration']], [/지쳤|지친|피곤|힘들|tired|exhaust|drained|worn/i, ['지친 마음', 'exhaustion']], [/무섭|두려|scared|afraid/i, ['두려움', 'fear']],
+  [/서운|섭섭|hurt|let down/i, ['서운함', 'hurt']], [/막막|모르겠|lost|stuck/i, ['막막함', 'feeling stuck']]];
+const VENT_TOPIC = [[/친구|연인|애인|남자친구|여자친구|가족|엄마|아빠|룸메|답장|연락|friend|partner|family|mom|dad|roommate|text|message/i, ['사람 사이의 일', 'something between you and someone else']],
+  [/논문|교수|실험|시험|과제|회사|직장|일이|thesis|professor|lab|exam|work|job/i, ['해야 하는 일', 'the work on your plate']], [/잠|못 자|새벽|sleep|insomnia|night/i, ['잠', 'sleep']]];
+function ventDemo(text) {
+  const en = ventLang() === 'en', i = en ? 1 : 0, n = VENT.msgs.filter(x => x.who === 'fetch' && !x.crisis).length;
+  const f = (VENT_FEEL.find(([re]) => re.test(text)) || [0, ['마음', 'what you are feeling']])[1][i], t = (VENT_TOPIC.find(([re]) => re.test(text)) || [0, null])[1];
+  if (VENT.safe) return en ? 'Thank you for staying with me. Are you somewhere safe right now? If you feel in danger, 988 (US) or 109 (Korea) answers any time.' : '계속 이야기해 줘서 고마워요. 지금은 안전한 곳에 있나요? 위험하다고 느끼면 109에 바로 전화할 수 있어요. 24시간이에요.';
+  const ko = [`말해 줘서 고마워요. 오늘은 ${josaKo(f, '이/가')} 크게 느껴지는 하루였군요. 그 마음이 언제부터 시작됐는지 조금 더 들려줄래요?`,
+    t ? `${josaKo(t[0], '이/가')} 마음에 오래 남아 있는 것 같아요. 그때 머릿속에 가장 먼저 떠오른 생각은 뭐였어요?` : '그렇게 느끼는 게 이상한 일이 아니에요. 그때 머릿속에 가장 먼저 떠오른 생각은 뭐였어요?',
+    '그 생각이 들면 마음이 더 무거워질 것 같아요. 일어난 일과 내가 붙인 해석을 잠깐 나눠 보면, 어느 쪽이 더 크게 느껴져요?',
+    '여기까지 꺼내 준 것만으로도 쉽지 않은 일이에요. 오늘 그 무게를 아주 조금 덜 수 있는 일이 있다면 뭘까요? 물 한 잔이나 창문 열기처럼 작아도 괜찮아요.',
+    '이야기해 줘서 고마워요. 이 마음을 믿을 만한 사람이나 담당 선생님께도 한 줄 나눠 보면 어떨까요? 페치는 언제든 여기 있을게요.'];
+  const enL = [`Thank you for telling me. It sounds like ${f} has been weighing on you today. When did that start, do you think?`,
+    t ? `It sounds like ${t[1]} has been staying with you. What was the first thought that came to mind when it happened?` : 'It makes sense to feel this way. What was the first thought that came to mind?',
+    'That thought could make everything feel heavier. If we separate what actually happened from the story we tell about it, which part feels bigger?',
+    "Saying all this isn't easy. Is there one tiny thing that could take a little weight off today, even something as small as a glass of water or opening a window?",
+    "Thank you for sharing this. Could you share even one line of it with someone you trust, or with your clinician? I'm here whenever you want to talk."];
+  return (en ? enL : ko)[Math.min(n, 4)];
+}
+/* 모델 — 위험 분류(0–3) 뒤에 답을 흘려 받는다. 튜닝한 모델로 바꿀 때는 이 함수만 갈아 끼운다 */
+async function ventRisk(sample, text) {
+  const ctx = VENT.msgs.slice(-6, -1).map(x => `${x.who === 'me' ? 'Person' : 'Fetch'}: ${x.text}`).join('\n');
+  const r = await sample.json(`${VENT_CLASSIFY}\n\n[Earlier]\n${ctx || '(none)'}\n\n[Latest message]\n${text.slice(0, 2000)}`, { modelTier: 'quick', cache: false });
+  const lv = Math.round(Number(r && r.level)); return isNaN(lv) ? 0 : clamp(lv, 0, 3);
+}
+async function ventReply(sample, onText, signal) {
+  const L = ventLang(), turns = [{ role: 'user', content: VENT_RULES[L] + (VENT.safe ? `\n\n${VENT_RISK2[L]}` : '') }];
+  VENT.msgs.slice(-16).forEach(x => turns.push({ role: x.who === 'me' ? 'user' : 'assistant', content: x.text }));
+  if (turns[turns.length - 1].role !== 'user') return null;
+  const r = await sample(turns, { modelTier: 'default', cache: false, onText, signal });
+  return r.truncated ? r.text + '…' : r.text;
+}
+const VENT_OFF = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed', 'session_expired'];
+function ventCrisis(text, flag) {
+  VENT.safe = true; VENT.busy = false; VENT.ctl = null;
+  VENT.msgs.push({ who: 'fetch', crisis: true, text, shared: !!(flag && S.riskShare) });
+  if (flag && !VENT.flagged) { VENT.flagged = true; G().flags.push({ t: TODAY, at: hhmm(NOW_MIN), level: 3, src: 'vent', action: '털어놓기 · 109·1577-0199 안내, 페치가 곁에 머묾', shared: !!S.riskShare }); save(); rebuild(); }
+  renderAll();
+}
+async function ventSend(m, raw) {
+  const text = String(raw || '').trim(); if (!text || VENT.busy) return;
+  const L = ventLang();
+  if (VENT.msgs.filter(x => x.who === 'me').length >= 40) { toast(L === 'en' ? "Let's pause here for today. You can come back any time." : '오늘은 여기까지 이야기해요. 쉬었다 다시 와도 돼요'); return; }
+  VENT.msgs.push({ who: 'me', text }); VENT.note = '';
+  if (VENT_CRISIS_RE.test(text)) return ventCrisis(VENT_CRISIS[L], true);   // 모델에 보내지 않는다
+  const sample = await ventSample();
+  if (sample) VENT.ctl = new AbortController();   // 위험 분류부터 답이 끝날 때까지 멈출 수 있게
+  VENT.busy = true; renderP();
+  let reply = null;
+  if (sample) {
+    const ctl = VENT.ctl;
+    try {
+      const lv = await ventRisk(sample, text).catch(e => { if (e && VENT_OFF.includes(e.code)) throw e; return 0; });
+      if (lv >= 3) return ventCrisis(VENT_CRISIS[L], true);
+      if (lv >= 2) VENT.safe = true;
+      reply = await ventReply(sample, ({ text: t }) => { const el = $('#vent-live'); if (el) { el.textContent = t; const sc = $('#vent-scroll'); if (sc) sc.scrollTop = sc.scrollHeight; } }, ctl.signal);
+    } catch (e) {
+      const c = e && e.code;
+      if (VENT_OFF.includes(c)) { VENT_SAMPLE = null; VENT.note = L === 'en' ? "Claude isn't available here, so this is the demo conversation." : 'Claude를 쓸 수 없어서 시연 대화로 바꿨어요.'; }
+      else if (c === 'refused') return ventCrisis(VENT_CHECK[L], false);
+      else if (c === 'cancelled') reply = e.text || null;
+      else if (c === 'rate_limited') { VENT.msgs.pop(); VENT.busy = false; VENT.ctl = null; VENT.note = L === 'en' ? 'Your Claude usage limit is reached for now. Please try again a little later.' : '지금은 Claude 사용 한도에 닿았어요. 조금 뒤에 다시 보내 주세요.'; renderP(); const vi = $('#vent-in'); if (vi) { vi.value = text; $('#vent-send')?.classList.add('on'); } return; }
+      else { reply = e && e.text ? e.text + '…' : null; VENT.note = L === 'en' ? 'The connection dropped. You can send again.' : '연결이 끊겼어요. 다시 보내도 돼요.'; }
+    }
+    VENT.ctl = null;
+  }
+  if (reply == null && !VENT_SAMPLE) reply = ventDemo(text);
+  if (reply != null && VENT_UNSAFE_RE.test(reply)) reply = VENT_SAFE_FALLBACK[L];
+  if (reply != null) VENT.msgs.push({ who: 'fetch', text: reply });
+  VENT.busy = false; renderP();
+}
+const ventEntry = () => `<button type="button" class="gw-vent" id="go-vent"><span class="ic">${mascot('calm', 28)}</span><span class="tx"><b>털어놓기</b><small>숫자 말고, 그냥 이야기하고 싶을 때</small></span>${I.chev}</button>`;
+function pVent(m) {
+  const L = ventLang(), mode = VENT_SAMPLE === undefined ? 'wait' : VENT_SAMPLE ? 'claude' : 'demo', st = VENT.busy ? 'talk' : VENT.safe ? 'worry' : 'listen';
+  const help = L === 'en' ? [['tel:988', 'Suicide & Crisis Lifeline (US)', '988'], ['tel:109', 'Suicide prevention line (Korea, 24h)', '109'], ['tel:119', 'Emergency (Korea)', '119']]
+    : [['tel:109', '자살예방상담전화 · 24시간', '109'], ['tel:15770199', '정신건강위기상담전화', '1577-0199'], ['tel:119', '지금 몸이 위험하다면', '119']];
+  const msg = x => x.who === 'me' ? `<div class="bub me"><div style="min-width:0"><div class="row2"><div class="tx" data-i18n-skip>${esc(x.text)}</div></div></div></div>`
+    : `<div class="bub">${mascot(x.crisis ? 'worry' : 'calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx" data-i18n-skip>${esc(x.text)}</div></div>${x.crisis ? `<div class="help-list vent-help">${help.map(([h, l, n]) => `<a href="${h}"><span>${l}</span><b class="num">${n}</b></a>`).join('')}</div>${x.shared ? '<p class="vent-note" style="text-align:left;margin-top:6px">담당 선생님께는 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요.</p>' : ''}` : ''}</div></div>`;
+  const hello = `<div class="bub">${mascot('calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx">오늘 마음에 있는 거, 아무 말이나 괜찮아요. 정리되지 않아도 돼요. 듣고 있을게요.</div></div></div></div>`;
+  const note = `<p class="vent-note">페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 이 대화는 저장하지 않고 선생님께도 가지 않아요. 위급하면 109로 바로 연결돼요.</p>`;
+  const live = VENT.busy ? `<div class="bub">${mascot('calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx" id="vent-live" data-i18n-skip>${L === 'en' ? 'Listening…' : '듣고 있어요…'}</div></div></div></div>` : '';
+  const starters = VENT.msgs.length || VENT.busy ? '' : `<div class="room-quick">${VENT_STARTERS[L].map(s => `<button type="button" data-vstart="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+  return `<div class="room vent"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button>${fetch3d('vent', st, 40)}<div class="nm"><b>털어놓기</b><small>${mode === 'claude' ? 'Claude와 이야기하는 중 · 보는 분의 Claude 계정으로' : mode === 'wait' ? 'Claude 연결을 확인하는 중' : '시연 대화 · claude.ai에서 열면 실제 Claude와 이야기해요'}</small></div>${VENT.msgs.length && !VENT.busy ? '<button type="button" class="vent-x" id="vent-clear">지우기</button>' : ''}</div>
+    <div class="room-scroll" id="vent-scroll">${note}${hello}${VENT.msgs.map(msg).join('')}${live}${VENT.note ? `<p class="vent-note">${esc(VENT.note)}</p>` : ''}</div>
+    <div class="room-in">${starters}<div class="room-bar"><input id="vent-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="${VENT.busy ? '페치가 답하는 중이에요' : '하고 싶은 말을 적어요'}" aria-label="털어놓기" ${VENT.busy ? 'disabled' : ''}>${VENT.busy && VENT.ctl ? `<button type="button" class="send on stop" id="vent-stop" aria-label="멈추기"><i></i></button>` : `<button type="button" class="send" id="vent-send" aria-label="보내기">${I.arrowUp}</button>`}</div></div></div>`;
+}
+function bindVent(m, on, all) {
+  on('go-vent', () => push('vent'));
+  const vi = $('#vent-in'), vs = $('#vent-scroll');
+  if (vs) vs.scrollTop = vs.scrollHeight;
+  if (vi) { if (typeof kbBind === 'function') kbBind(vi, vs); vi.oninput = () => $('#vent-send')?.classList.toggle('on', !!vi.value.trim()); vi.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('#vent-send')?.click(); if (e.key === 'Escape') vi.blur(); }; }
+  on('vent-send', () => { const v = vi ? vi.value : ''; if (v.trim()) ventSend(m, v); });
+  on('vent-stop', () => VENT.ctl && VENT.ctl.abort());
+  on('vent-clear', () => { VENT.msgs = []; VENT.safe = false; VENT.note = ''; renderP(); });
+  all('[data-vstart]', b => ventSend(m, b.dataset.vstart));
+}
 /* ═════════════════════════════════════════════════════════════════════
    모임 — 카카오톡 오픈채팅의 우울증 방에서 얻은 영감. 담당의가 같고 같은 진단으로 진료받는 5–6명을 익명으로 한 방에 묶는다
    (모자라면 같은 병원의 같은 진단으로 넓힌다). 환자끼리는 닉네임만, 담당의는 방 구성과 참여 기록만 본다.
@@ -4642,9 +6821,9 @@ const ROOM_SEED = [
   { at: '18:40', who: 'mint', kind: 'seuseuro', text: '11시 전에 휴대폰 내려놓기' }
 ];
 const SEED_MOD = { soft: 0, redirect: 1, hidden: 1, oneToOne: 1 };   // what the moderator already did today, before 수아 joined in
-const RISK_RE = /죽고\s*싶|사라지고\s*싶|없어지고\s*싶|자해|자살|끝내고\s*싶|목숨|뛰어내|유서|살기\s*싫/;
-const SELF_RE = /망했|난\s*왜|나는\s*왜|쓸모\s*없|한심|최악|다\s*싫|짜증|못\s*하겠|의미\s*없|무의미|멍청|바보\s*같|노답|구제\s*불능|내\s*탓/;
-const HEAVY_RE = /힘들|무거|귀찮|우울|지쳐|지친|싫|막막|불안/;
+const RISK_RE = /죽고\s*싶|사라지고\s*싶|없어지고\s*싶|자해|자살|끝내고\s*싶|목숨|뛰어내|유서|살기\s*싫|kill(ing)?\s*my\s*self|suicid|want\s*to\s*die|wanna\s*die|end\s*(it\s*all|my\s*life)|self[-\s]?harm|hurt(ing)?\s*my\s*self|cut(ting)?\s*my\s*self|overdose|no\s*reason\s*to\s*live|better\s*off\s*dead|disappear\s*forever/i;
+const SELF_RE = /망했|난\s*왜|나는\s*왜|쓸모\s*없|한심|최악|다\s*싫|짜증|못\s*하겠|의미\s*없|무의미|멍청|바보\s*같|노답|구제\s*불능|내\s*탓|i'?m\s*(so\s*)?(stupid|useless|worthless|pathetic|a\s*failure)|hate\s*myself|my\s*fault|i\s*ruin\s*everything/i;
+const HEAVY_RE = /힘들|무거|귀찮|우울|지쳐|지친|싫|막막|불안|tired|exhausted|depress|\bsad\b|anxious|hopeless|lonely|heavy/i;
 const modLevel = t => RISK_RE.test(t) ? 3 : SELF_RE.test(t) ? 1 : 0;
 /* keep the feeling, drop the self-attack */
 function softer(t) {
@@ -4783,6 +6962,8 @@ function groupOf(P) {
   return { room: ROOM.name, days: 8 + (Object.keys(w.earned).length || g.msgs.length ? 1 : 0), sdt: [3 + today('haenam'), 2 + today('ieum'), 1 + today('seuseuro')], soft: g.soft, used: 12 + w.used, flags: g.flags };
 }
 const groupFlags = m => m.P.id === 'sua' ? (S.riskShare ? G().flags.filter(f => f.shared) : []) : (GROUP_DEMO[m.P.id] || { flags: [] }).flags;
+/* 위험 신호의 이름 — 모임에서 온 것과 털어놓기에서 온 것을 구분한다(원문은 어느 쪽도 없다) */
+const flagLab = fl => fl.every(f => f.src !== 'vent') ? '모임 위험 신호' : fl.every(f => f.src === 'vent') ? '털어놓기 위험 신호' : '위험 신호';
 function bindGroup(m, on, all) {
   on('go-room', () => push('room'));
   all('[data-mission]', b => { if (missionDone(b.dataset.mission)) { toast('오늘은 이미 했어요'); return; } missionSheet(b.dataset.mission); });
@@ -4807,7 +6988,7 @@ const openFlags = m => groupFlags(m).slice((S.ack[m.P.id] || { n: 0 }).n);
 const bucketOf = m => openFlags(m).length ? 'risk' : m.status;
 function listTags(m) {
   const f = openFlags(m), t = [];
-  if (f.length) t.push(`<span class="tag risk"><i></i>모임 위험 신호 ${f.length}회 · ${md(f[f.length - 1].t)}</span>`);
+  if (f.length) t.push(`<span class="tag risk"><i></i>${flagLab(f)} ${f.length}회 · ${md(f[f.length - 1].t)}</span>`);
   else if (groupFlags(m).length) t.push('<span class="tag">위험 신호 확인함</span>');
   if (m.status === 'changed') t.push(`<span class="tag warm"><i></i>달라진 항목 ${m.changed.length}개</span>`);
   if (m.recovering) t.push('<span class="tag ok"><i></i>회복 방향</span>');
@@ -4839,14 +7020,14 @@ const DTABS = [['sum', '요약'], ['life', '생활 데이터'], ['med', '복약'
 function renderDetail() {
   const m = model(S.dpat), P = m.P;
   $('#pdetail').innerHTML = `<div class="dh"><button type="button" class="back icon" id="d-back" aria-label="목록" style="width:34px;height:34px;border-radius:10px;border:1px solid var(--line);place-items:center">${I.back}</button>
-    <span class="av" aria-hidden="true">${P.name.slice(1)}</span>
+    <span class="av" aria-hidden="true" data-i18n-initial>${P.name.slice(1)}</span>
     <div><div class="nm">${P.name}<small>${P.age}세 ${P.sex}</small></div><div class="rx">${P.med} ${P.dose} · 1일 1회 저녁</div></div>
     <dl class="meta"><div><dt>지난 진료</dt><dd>${md(P.last)} · ${m.dLast}일 전</dd></div><div><dt>다음 진료</dt><dd>${md(P.next)} ${dow(P.next)} · D-${m.dNext}</dd></div><div><dt>수집률</dt><dd class="num">${Math.round(m.coverage * 100)}%</dd></div><div><dt>통화 참여</dt><dd class="num">${m.calls.length}/${m.modes.length}일</dd></div></dl>
-    <div class="acts"><button type="button" class="dbtn" id="d-print">${I.print}요약 인쇄</button></div></div>
+    <div class="acts">${window.claude ? '' /* claude.ai 아티팩트 안에서는 인쇄 창이 열리지 않는다 */ : `<button type="button" class="dbtn" id="d-print">${I.print}요약 인쇄</button>`}</div></div>
   <div class="subnav">${DTABS.map(([k, l]) => `<button type="button" data-d="${k}" aria-pressed="${S.dtab === k}">${l}</button>`).join('')}</div>
   <div class="dbody" id="dbody">${{ sum: dSum, life: dLife, med: dMed, call: dCall, group: dGroup, rec: dRec }[S.dtab](m)}</div>`;
   $('#d-back').onclick = () => $('#doc').classList.add('showlist');
-  $('#d-print').onclick = () => { S.dtab = 'sum'; save(); renderDetail(); setTimeout(() => window.print(), 50); };
+  const pb = $('#d-print'); if (pb) pb.onclick = () => { S.dtab = 'sum'; save(); renderDetail(); setTimeout(() => window.print(), 50); };
   document.querySelectorAll('#pdetail [data-d]').forEach(b => b.onclick = () => { S.dtab = b.dataset.d; save(); renderDetail(); });
   bindDoc(m);
 }
@@ -4856,14 +7037,14 @@ const gateMsg = s => s.gated === 'off' ? '환자가 이 항목의 수집을 껐�
 function riskAlert(m, where) {
   const all = groupFlags(m), open = openFlags(m), ack = S.ack[m.P.id], inSum = where === 'sum';
   if (!all.length) return '';
-  const link = inSum ? '<button type="button" class="lnk" data-go-group>모임 탭에서 보기</button>' : '';
+  const link = inSum && all.some(f => f.src !== 'vent') ? '<button type="button" class="lnk" data-go-group>모임 탭에서 보기</button>' : '';
   const list = fl => `<ul>${fl.map(f => `<li><span class="num">${md(f.t)} (${dow(f.t)}) ${f.at}</span><i title="페치가 한 일"></i>${esc(f.action)}</li>`).join('')}</ul>`;
   const done = ack ? `<b class="num">${md(ack.t)} ${ack.at}</b> 확인함 · 김서연` : '';
-  if (!open.length) return inSum ? `<div class="ackline">${I.check}<span>모임 위험 신호 ${all.length}회 · ${done}</span>${link}</div>`
-    : `<section class="alert done" aria-label="확인한 위험 신호"><span class="ai">${I.check}</span><div class="ab"><b>모임 위험 신호 ${all.length}회</b><p style="margin-top:2px">${done}</p>${list(all)}</div></section>`;
+  if (!open.length) return inSum ? `<div class="ackline">${I.check}<span>${flagLab(all)} ${all.length}회 · ${done}</span>${link}</div>`
+    : `<section class="alert done" aria-label="확인한 위험 신호"><span class="ai">${I.check}</span><div class="ab"><b>${flagLab(all)} ${all.length}회</b><p style="margin-top:2px">${done}</p>${list(all)}</div></section>`;
   return `<section class="alert risk" aria-label="위험 신호"><span class="ai">${I.alert}</span>
-    <div class="ab"><b>모임 위험 신호 ${open.length}회${ack ? ' · 확인 뒤 새로 들어옴' : ''} · 환자 동의로 전달</b>${list(open)}
-      <p>메시지는 방에 올라가지 않았고 원문은 저장하지 않습니다. 다음 진료 전에 연락이 필요한지 판단해 주세요.</p></div>
+    <div class="ab"><b>${flagLab(open)} ${open.length}회${ack ? ' · 확인 뒤 새로 들어옴' : ''} · 환자 동의로 전달</b>${list(open)}
+      <p>${open.some(f => f.src !== 'vent') ? '모임 메시지는 방에 올라가지 않았고, ' : ''}원문은 저장하지 않습니다. 다음 진료 전에 연락이 필요한지 판단해 주세요.</p></div>
     <div class="aa"><button type="button" class="dbtn pri" data-ack>${I.check}확인함</button>${link}</div></section>`;
 }
 /* 요약 행 아이콘 — 환자 앱의 신호 아이콘(SIG_ICO)과 같은 것 */
@@ -5016,8 +7197,8 @@ function dGroup(m) {
     <div class="mates">${mates.map(x => { const b = bucketOf(x); return `<button type="button" class="mate ${b === 'risk' ? 'risk' : b === 'changed' ? 'warm' : ''}" data-mate="${x.P.id}" aria-current="${x.P.id === m.P.id}"><i></i>${x.P.name}</button>`; }).join('')}</div></div>`;
   const bar = (k, n) => `<div style="display:grid;grid-template-columns:120px minmax(0,1fr) 30px;gap:10px;align-items:center;padding:6px 0"><span style="display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600">${coin(k, 18)}${COIN[k][0]} · ${COIN[k][1]}</span><span style="height:12px;border-radius:6px;background:var(--line2);overflow:hidden"><i style="display:block;height:100%;width:${Math.max(3, n / max * 100)}%;background:var(${COIN[k][2]});border-radius:6px"></i></span><b class="num" style="text-align:right">${n}</b></div>`;
   return `<div class="blk"><div class="blk-h"><div><h2>모임 · 그룹 채팅</h2><p>참여 기록과 모임지기 조치만 보입니다. 대화 원문은 보이지 않습니다</p></div><span class="tag brand"><i></i>원문 비공개</span></div>
-  ${flags.length ? riskAlert(m, 'group') : m.P.id === 'sua' && !S.riskShare ? '<p class="fine" style="background:var(--paper);padding:10px 12px;border-radius:9px">환자가 모임 위험 신호 공유를 껐습니다.</p>' : ''}
-  <div class="kpi"><div><small>방</small><b>${esc(g.room)}</b></div><div class="grow"><small>최근 14일 참여</small><b><span class="big num">${g.days}</span>일</b></div><div><small>다듬어 보낸 말</small><span class="big num">${g.soft}</span></div><div><small>페치 사용</small><span class="big num">${g.used}</span></div></div>
+  ${flags.length ? riskAlert(m, 'group') : m.P.id === 'sua' && !S.riskShare ? '<p class="fine" style="background:var(--paper);padding:10px 12px;border-radius:9px">환자가 위험 신호 공유를 껐습니다.</p>' : ''}
+  <div class="kpi"><div><small>방</small><b>${esc(g.room)}</b></div><div class="grow"><small>최근 14일 참여</small><b><span class="big num">${g.days}</span><span data-en=" days">일</span></b></div><div><small>다듬어 보낸 말</small><span class="big num">${g.soft}</span></div><div><small>페치 사용</small><span class="big num">${g.used}</span></div></div>
   ${roster}
   <div><b style="font-size:15px">이번 주 매일 활동</b><p class="fine" style="margin:2px 0 6px">자기결정성 이론의 세 욕구에 맞춘 활동과 평소 기록으로 쌓인 횟수</p>${['haenam', 'ieum', 'seuseuro'].map((k, i) => bar(k, g.sdt[i])).join('')}</div>
   <p class="fine">활동 참여가 줄면 행동 활성 저하의 보조 신호일 수 있지만 판정에는 쓰지 않습니다. 모임지기는 규칙 기반 AI로, 자기비난 표현은 보내기 전 다듬기를 제안하고 무거운 대화가 이어지면 흐름을 바꿉니다.</p></div>`;
@@ -5048,7 +7229,7 @@ function bindDoc(m) {
 /* 앱 바 — 제품 · 진료과 · 오늘 · 담당의. 마스코트는 브랜드 마크로만 쓴다 */
 function renderBar() {
   $('#dbar').innerHTML = `<span class="brand">${mascot('calm', 22)}Fechner<em>의료진</em></span><span class="org">정신건강의학과 외래</span><span class="sp"></span>
-    <span class="when num">${md(TODAY).replace('/', '월 ')}일 (${dow(TODAY)}) ${hhmm(NOW_MIN)}</span><span class="me"><span class="av" aria-hidden="true">서연</span>김서연 선생님</span>`;
+    <span class="when num">${md(TODAY).replace('/', '월 ')}일 (${dow(TODAY)}) ${hhmm(NOW_MIN)}</span><span class="me"><span class="av" aria-hidden="true" data-i18n-initial>서연</span>김서연 선생님</span>`;
 }
 function renderDoc() { renderBar(); renderList(); renderDetail(); }
 function renderAll() { renderP(); renderDoc(); }
@@ -5108,8 +7289,8 @@ const SND = {
 /* Fetch's voice — the browser's Korean speechSynthesis voice. Without one, or when off, captions still run at speaking pace */
 const VOX = {
   v: null, done: null,
-  pick() { if (!('speechSynthesis' in window)) return null; const vs = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)); if (!vs.length) return null;
-    for (const re of [/yuna|유나/i, /sora|소라/i, /google/i, /sunhi|선희/i, /heami|해미/i]) { const f = vs.find(v => re.test(v.name)); if (f) return f; } return vs[0]; },
+  pick() { if (!('speechSynthesis' in window)) return null; const en = I18N.lang === 'en', vs = speechSynthesis.getVoices().filter(v => (en ? /^en/i : /^ko/i).test(v.lang)); if (!vs.length) return null;
+    for (const re of en ? [/samantha/i, /google us/i, /ava|allison|susan/i, /google/i] : [/yuna|유나/i, /sora|소라/i, /google/i, /sunhi|선희/i, /heami|해미/i]) { const f = vs.find(v => re.test(v.name)); if (f) return f; } return vs[0]; },
   has() { return !!(this.v || (this.v = this.pick())); },
   say(text, prog) {
     this.stop();
@@ -5140,7 +7321,7 @@ const EAR = {
   start(o) {
     if (!this.C) return false; this.stop();
     const id = ++this.n, r = new this.C(); let fin = '';
-    r.lang = 'ko-KR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+    r.lang = I18N.lang === 'en' ? 'en-US' : 'ko-KR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
     r.onresult = e => { if (id !== this.n) return; let it = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) fin += x[0].transcript; else it += x[0].transcript; } o.text?.((fin + it).trim()); };
     r.onerror = e => { if (id === this.n) o.err?.(e.error); };
     r.onend = () => { if (id !== this.n) return; this.r = null; o.end?.(fin.trim()); };
@@ -5610,6 +7791,7 @@ function ncNote(t) { const n = $('#nc-nt'); if (!n) return; n.textContent = t; c
 function ncMe(t, interim) { const el = $('#nc-me'); if (el) el.innerHTML = t ? `<p class="${interim ? 'it' : ''}">${esc(t)}</p>` : ''; }
 function ncHear(on) { $('#nd-ncall')?.classList.toggle('hearing', on); $('#nc-mic')?.setAttribute('aria-pressed', String(on)); }
 async function ncSay(run, text, face = 'talk') {
+  text = I18N.tx(text);   // 영어 보기면 말과 자막 모두 영어로
   const nc = $('#nd-ncall'); if (!nc || !NC || run !== ND.run) return;
   const id = NC.say = (NC.say || 0) + 1;   // a newer line cut this one off: leave the screen to it
   NC.msgs.push(['ai', text]);
