@@ -4,15 +4,21 @@
 <meta name="description" content="Fechner — 진료 사이의 시간을 그 사람의 평소와 견줘 기록하고, 오늘 할 일 하나를 대신 끝내 주는 환자 앱과 의사 진료 도구">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Serif+KR:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Serif+KR:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
 /* ─────────────────────────────────────────────────────────────────────
    토큰. Pretendard 와 같은 뿌리: 라틴·숫자는 Inter, 한글은 Noto Sans KR(본고딕).
    ───────────────────────────────────────────────────────────────────── */
+/* rounded face for the interventions view — Nanum Square Round (OFL). Naver's CSS names each weight separately, so bind the weights under one family here */
+@font-face{font-family:"Nanum Round";src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundR.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nanum Round";src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundB.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Nanum Round";src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundEB.woff2) format("woff2");font-weight:800;font-display:swap}
 :root{
   --sans:"Inter","Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --display:"Fraunces","Noto Serif KR",ui-serif,Georgia,serif;
+  --round:"Nanum Round","Nunito","Noto Sans KR",-apple-system,sans-serif;   /* surfaces Fechner draws — where Duolingo uses its rounded face */
+  --round-num:"Nunito","Nanum Round",-apple-system,sans-serif;              /* times and numbers */
   /* Palette = Duolingo brand colours, used as-is (design.duolingo.com/identity/color).
        core       Feather Green #58CC02 · Mask Green #89E219 · Eel #4B4B4B · Snow #FFFFFF
        secondary  Macaw #1CB0F6 · Cardinal #FF4B4B · Bee #FFC800 · Fox #FF9600 · Beetle #CE82FF · Humpback #2B70C9
@@ -40,7 +46,8 @@
   --sh-bg:var(--polar); --sh-ink:var(--eel); --sh-sub:var(--wolf); --sh-line:var(--swan); --sh-card:var(--snow);
   /* iOS system chrome and the device itself: Apple's colours, not the app palette */
   --ios-green:#34C759; --ios-red:#FF3B30; --ios-kbd:#D1D4DA; --ios-key:#FFFFFF; --ios-fn:#ABB0BA; --ios-ink:#000000;
-  --device-rim:#D5D7DB; --bezel:#000000;
+  --device-rim:#D5D7DB; --bezel:#000000; --ios-blue:#007AFF;
+  --wall-sky:#87CEEB;   /* sky of the wallpaper the user picked (sun picture) */
   --spring:cubic-bezier(.2,1.2,.3,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -131,85 +138,282 @@ html.gray .stage{filter:grayscale(1)}
 .kbd .bot{height:62px;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 26px 0;color:var(--ios-ink)}
 .kbd .bot svg{width:26px;height:26px}
 
-/* ── 개입 보기 — 시나리오 목록 + iPhone 한 대(잠금 화면 · 홈 화면 · 전화 · 다이내믹 아일랜드) ───────── */
-.nudge-col{flex-direction:row;gap:28px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
-.nd-list{flex:0 1 380px;min-width:300px;display:flex;flex-direction:column;gap:8px;max-height:calc(902px * var(--fit,1) + 30px);overflow-y:auto;padding:2px 4px 8px 2px}
-.nd-list h2{font-size:18px;font-weight:800;margin:2px 2px 0}
-.nd-list .lead{font-size:13px;color:var(--sh-sub);line-height:1.55;margin:0 2px 6px}
-.nd-sc{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:11px 12px;color:var(--ink)}
-.nd-sc[aria-pressed="true"]{border-color:var(--link);background:var(--link-tint)}
-.nd-sc .n{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--fetch-tint);color:var(--ink);font-weight:800}
-.nd-sc b{display:block;font-size:14px}
-.nd-sc small{display:block;font-size:12.5px;color:var(--ink2);line-height:1.45;margin-top:2px}
-.nd-sc .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
-.nd-sc .tags span{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--paper);color:var(--ink2)}
+/* ── Interventions view — the day's path (Duolingo learning path) + one iPhone (lock screen, home screen, calls, Dynamic Island) ─────
+   Type: surfaces Fechner draws (path, Live Activities, widgets, the call) use the rounded face (--round); surfaces iOS draws (clock, notifications, incoming call) use the system font.
+   Button lips are the same hue darkened with color-mix, like Tree Frog under Feather — no new colours */
+.nudge-col{flex-direction:row;gap:36px;align-items:flex-start;justify-content:center;flex-wrap:wrap;font-family:var(--round)}
+.nd-list{flex:0 1 400px;min-width:300px;display:flex;flex-direction:column;gap:10px;max-height:calc(902px * var(--fit,1) + 30px);overflow-y:auto;padding:4px 8px 24px 2px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.nd-hd{display:flex;gap:12px;align-items:center}
+.nd-hd h2{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
+.nd-hd p{font-size:13px;color:var(--ink2);line-height:1.55;margin-top:4px}
+/* what really switches on — Duolingo toggle chips (border + bottom lip) */
+.nd-tg{display:flex;gap:6px;flex-wrap:wrap}
+.nd-tg button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 10px;border-radius:14px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;color:var(--ink2);font:800 12.5px var(--round);transition:transform .08s}
+.nd-tg button svg{width:16px;height:16px;flex:0 0 auto}
+.nd-tg button[aria-pressed="true"]{background:var(--link-tint);border-color:var(--link);color:var(--ink)}
+.nd-tg button[aria-pressed="true"] svg{color:var(--link)}
+.nd-tg button:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+.nd-tgn{font-size:12px;color:var(--ink2);line-height:1.5;margin:-2px 2px 0}
+.nd-tgn:empty{display:none}
+/* the path — unit headers + zigzag nodes, with a popover under the picked node */
+.nd-path{display:flex;flex-direction:column}
+.nd-unit{margin:16px 0 6px;border-radius:18px;padding:12px 16px 13px;background:var(--uc);color:var(--on);box-shadow:0 4px 0 color-mix(in srgb,var(--uc) 76%,#000)}
+.nd-unit:first-child{margin-top:4px}
+.nd-unit small{display:block;font-size:11.5px;font-weight:800;opacity:.85;letter-spacing:.04em}
+.nd-unit b{display:block;font-size:18px;font-weight:800;margin-top:2px}
+.nd-unit span{display:block;font-size:12.5px;font-weight:700;opacity:.92;margin-top:2px}
+.nd-row{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:6px;min-height:88px}
+.nd-node{position:relative;margin-left:var(--x,36px);width:70px;height:62px;border-radius:50%;background:var(--c);color:var(--fg,var(--on));display:grid;place-items:center;
+  box-shadow:0 7px 0 color-mix(in srgb,var(--c) 74%,#000);transition:transform .12s,box-shadow .12s,filter .12s}
+.nd-node svg{width:30px;height:30px}
+.nd-node:hover{filter:brightness(1.05)}
+.nd-node:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 74%,#000)}
+.nd-node[aria-pressed="true"]::before{content:"";position:absolute;inset:-10px -10px -17px;border-radius:50%;border:4px solid color-mix(in srgb,var(--c) 32%,transparent)}
+.nd-row .lbl{min-width:0}
+.nd-row time{display:block;font-family:var(--round-num);font-size:13px;font-weight:900;color:var(--ink3);letter-spacing:.02em}
+.nd-row b{display:block;font-size:15px;font-weight:800;line-height:1.3;margin-top:1px;color:var(--ink)}
+.nd-row em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;margin-top:5px;padding:2px 8px;border-radius:999px;background:var(--primary-tint);color:var(--ink)}
+.nd-row em.rest{background:var(--track);color:var(--ink2)}
+.nd-now{display:flex;align-items:center;gap:8px;margin:2px 0 4px;color:var(--ink3);font-size:12px;font-weight:800}
+.nd-now::before,.nd-now::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px)}
+.nd-now span{padding:4px 10px;border-radius:999px;background:var(--card);border:2px solid var(--line);white-space:nowrap}
+.nd-now b{font-family:var(--round-num);font-weight:900;color:var(--ink)}
+.nd-pop{position:relative;margin:6px 0 14px;border-radius:18px;padding:14px;background:var(--card);border:2px solid var(--c);border-bottom-width:5px;animation:ndpop .32s var(--spring) both}
+.nd-pop::before{content:"";position:absolute;top:-10px;left:var(--ax,60px);width:16px;height:16px;background:var(--card);border-left:2px solid var(--c);border-top:2px solid var(--c);transform:rotate(45deg);border-top-left-radius:3px}
+@keyframes ndpop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.nd-pop .d{font-size:13px;line-height:1.55;color:var(--ink2)}
+.nd-pop .ck{margin-top:10px;background:var(--paper);border-radius:12px;padding:9px 11px}
+.nd-pop .ck small{display:block;font-size:11.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em;margin-bottom:3px}
+.nd-pop ul{list-style:none}
+.nd-pop li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;font-weight:700;line-height:1.45;padding:3px 0;color:var(--ink)}
+.nd-pop li i{flex:0 0 18px;height:18px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on)}
+.nd-pop li i svg{width:11px;height:11px}
+.nd-pop li.no i{background:var(--hare)}
+.nd-pop li.no span{color:var(--ink2)}
+.nd-pop .no{font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:8px;line-height:1.5}
+.nd-go{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin-top:12px;border-radius:14px;background:var(--c);color:var(--fg,var(--on));font:800 15px var(--round);letter-spacing:.02em;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 74%,#000);transition:transform .08s,box-shadow .08s}
+.nd-go:active{transform:translateY(4px);box-shadow:0 0 0 transparent}
+.nd-note{font-size:12.5px;color:var(--ink2);background:var(--card);border-radius:14px;padding:10px 12px;line-height:1.55;border:2px solid var(--line);margin-top:6px}
 .nd-dev{display:flex;flex-direction:column;align-items:center;gap:10px}
-.nd-note{font-size:12.5px;color:var(--ink2);background:var(--card);border-radius:14px;padding:10px 12px;line-height:1.5;border:2px solid var(--line)}
-/* iOS 화면 — 배경은 듀오링고 색 도형 */
-.screen.ios{background:var(--humpback);color:var(--on)}
-.ios-wall{position:absolute;inset:0;overflow:hidden;background:var(--humpback)}
-.ios-wall i{position:absolute;display:block;border-radius:50%}
+/* vibration — the device rattles like a phone on a desk. Uses translate so it never fights the fit transform */
+.device.buzz{animation:buzz .9s linear}
+@keyframes buzz{0%,46%,100%{translate:0 0}4%,12%,20%,28%,36%{translate:-1.6px 0}8%,16%,24%,32%,40%{translate:1.6px 0}}
+.side-hit{position:absolute;right:-14px;top:284px;width:18px;height:108px;border-radius:5px;z-index:3;cursor:pointer}
+.side-hit:hover{background:rgba(0,0,0,.07)}
+/* iOS screens — the wallpaper is the sun picture the user picked (sky background) */
+#nscreen{word-break:keep-all}
+.screen.ios{background:var(--wall-sky);color:var(--on)}
+.ios-wall{position:absolute;inset:0;overflow:hidden;background:var(--wall-sky) no-repeat 50% 50%/305px auto;transition:filter .6s}
+.screen.aod .ios-wall{filter:brightness(.3) saturate(.7)}
 .ios-layer{position:absolute;inset:0;z-index:2}
-.screen.ios .sbar{position:absolute;left:0;right:0;top:0;color:var(--on)}
-.lock .date{position:absolute;left:0;right:0;top:74px;text-align:center;font:600 20px -apple-system,"SF Pro Display",system-ui,var(--sans);opacity:.9}
-.lock .clock{position:absolute;left:0;right:0;top:92px;text-align:center;font:700 104px/1 -apple-system,"SF Pro Rounded","SF Pro Display",system-ui,var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.screen.ios .sbar{position:absolute;left:0;right:0;top:0;color:var(--on);text-shadow:0 1px 3px rgba(0,0,0,.12)}
+.screen.aod .sbar{opacity:.45}
+#nscreen[data-surf="done"] .sbar{color:var(--ios-ink);text-shadow:none}
+#nscreen[data-surf="done"] .home-ind{background:var(--ios-ink)}
+.screen.aod .home-ind{opacity:0}
+.lock{position:absolute;inset:0;transition:transform .32s cubic-bezier(.3,.7,.2,1),opacity .32s}
+.lock.out{transform:translateY(-60px);opacity:0}
+.lock .date{position:absolute;left:0;right:0;top:74px;text-align:center;font:600 20px -apple-system,"SF Pro Display",system-ui,var(--sans);opacity:.92;text-shadow:0 1px 10px rgba(0,0,0,.1)}
+.lock .clock{position:absolute;left:0;right:0;top:92px;text-align:center;font:700 104px/1 -apple-system,"SF Pro Rounded","SF Pro Display",system-ui,var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 2px 24px rgba(0,0,0,.1)}
+.screen.aod .lock .date,.screen.aod .lock .clock{opacity:.5}
 .lock .qa{position:absolute;bottom:46px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:grid;place-items:center}
 .lock .qa svg{width:22px;height:22px}
 .lock .qa.l{left:46px}.lock .qa.r{right:46px}
-.lock .stack{position:absolute;left:12px;right:12px;bottom:128px;display:flex;flex-direction:column;gap:8px}
-.noti{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 13px;border-radius:24px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);color:var(--ios-ink);box-shadow:0 8px 24px -12px rgba(0,0,0,.35);animation:notin .5s var(--spring) both}
+.screen.aod .lock .qa{opacity:.35}
+.lock .unlock{position:absolute;left:110px;right:110px;bottom:0;height:46px;display:grid;place-items:center;font:600 13px -apple-system,system-ui,var(--sans);color:rgba(255,255,255,0);cursor:grab;touch-action:none;transition:color .2s}
+.lock .unlock:hover,.lock .unlock:focus-visible{color:rgba(255,255,255,.85)}
+.lk-bottom{position:absolute;left:12px;right:12px;bottom:118px;display:flex;flex-direction:column;gap:8px}
+.lk-bottom .stack{display:flex;flex-direction:column;gap:8px}
+.aod-n{position:absolute;left:0;right:0;bottom:122px;text-align:center;font:600 13px -apple-system,system-ui,var(--sans);color:rgba(255,255,255,.6);animation:fade .6s}
+/* lock screen widgets — white on frosted glass like iOS. Fetch's face follows the time of day (morning awake, day calm, night asleep) */
+.lw{position:absolute;left:0;right:0;top:206px;display:flex;justify-content:center;gap:12px;color:var(--on);font-family:var(--round)}
+.lw>div{height:70px;border-radius:20px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+.lw-r{width:166px;display:flex;align-items:center;gap:8px;padding:0 12px 0 10px;text-align:left}
+.lw-r>div{min-width:0}
+.lw-r b{display:block;font-size:12.5px;font-weight:800}
+.lw-r span{font-size:12px;font-weight:700;opacity:.9;line-height:1.3;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lw-c{width:70px;border-radius:50%!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+.lw-c>svg.rg{position:absolute;inset:0;width:70px;height:70px}
+.lw-c b{position:relative;font-family:var(--round-num);font-size:20px;font-weight:900;line-height:1}
+.lw-c small{position:relative;font-size:10.5px;font-weight:800;opacity:.92;max-width:58px;text-align:center;line-height:1.15}
+.lw-c>svg:not(.rg){width:19px;height:19px}
+/* notifications — iOS 18 shape. Swipe to clear, tap or long-press to expand */
+.noti{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 13px;border-radius:24px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);color:var(--ios-ink);box-shadow:0 8px 24px -12px rgba(0,0,0,.35);animation:notin .5s var(--spring) both;font-family:-apple-system,system-ui,var(--sans);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
 .noti .nic{width:38px;height:38px;border-radius:10px;overflow:hidden;display:grid;place-items:center}
 .noti b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
 .noti p{font-size:14px;line-height:1.35;margin-top:1px}
 .noti time{font-size:12.5px;color:rgba(0,0,0,.45);white-space:nowrap}
+.sys-ic{width:100%;height:100%;display:grid;place-items:center;background:var(--ios-green);color:var(--on)}
+.sys-ic svg{width:22px;height:22px}
 @keyframes notin{from{opacity:0;transform:translateY(-14px) scale(.97)}}
 .ios-banner{position:absolute;left:10px;right:10px;top:58px;z-index:90;animation:notin .45s var(--spring) both}
 .ios-banner.out{animation:banout .3s forwards}
 @keyframes banout{to{opacity:0;transform:translateY(-20px)}}
-/* 홈 화면 */
+.rich{position:absolute;inset:0;z-index:95;background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 14px;animation:fade .2s}
+.rich-card{background:rgba(255,255,255,.88);border-radius:26px;overflow:hidden;color:var(--ios-ink);animation:richin .35s var(--spring) both}
+@keyframes richin{from{transform:scale(.92);opacity:0}}
+.rich-card .rh{display:flex;align-items:center;gap:8px;padding:12px 14px 0;font:600 14px -apple-system,system-ui,var(--sans)}
+.rich-card .rh .nic{width:26px;height:26px;border-radius:7px;overflow:hidden;display:grid;place-items:center}
+.rich-card .rh time{margin-left:auto;font-weight:400;color:rgba(0,0,0,.45);font-size:13px}
+.rich-card .rb{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 20px 20px;text-align:center;font-family:var(--round)}
+.rich-card .rb p{font-size:16.5px;font-weight:800;line-height:1.45;color:var(--ink)}
+.rich-acts{background:rgba(255,255,255,.88);border-radius:18px;overflow:hidden;animation:richin .35s .05s var(--spring) both}
+.rich-acts button{display:block;width:100%;text-align:left;padding:14px 16px;font:400 16px -apple-system,system-ui,var(--sans);color:var(--ios-ink)}
+.rich-acts button+button{border-top:1px solid rgba(0,0,0,.1)}
+.rich-acts button:active{background:rgba(0,0,0,.06)}
+/* morning summary (Scheduled Summary) — what arrived in quiet hours, delivered at 08:00 */
+.summ{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border-radius:24px;color:var(--ios-ink);padding:14px 14px 8px;animation:notin .55s var(--spring) both;font-family:-apple-system,system-ui,var(--sans)}
+.summ .sh b{display:block;font:700 22px -apple-system,"SF Pro Display",system-ui,var(--sans);letter-spacing:-.01em}
+.summ .sh small{display:block;font-size:13px;color:rgba(0,0,0,.5);margin-top:1px}
+.summ .si{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0 6px;border-top:1px solid rgba(0,0,0,.08);margin-top:10px}
+.summ .si .nic{width:32px;height:32px;border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.summ .si b{display:block;font-size:14px;font-weight:600}
+.summ .si p{font-size:14px;line-height:1.35;margin-top:1px}
+/* lock screen Live Activity — during the walk */
+.la-card{background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-radius:24px;padding:12px 14px;color:var(--on);font-family:var(--round);animation:notin .5s var(--spring) both}
+.la-card .lh{display:flex;align-items:center;gap:10px}
+.la-card .lh>div{flex:1;min-width:0}
+.la-card b{display:block;font-size:15px;font-weight:800}
+.la-card small{display:block;font-size:12.5px;font-weight:700;opacity:.78;margin-top:1px}
+.la-card .tnum{font-family:var(--round-num);font-weight:900;font-variant-numeric:tabular-nums}
+.la-card .lbar{height:10px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden}
+.la-card .lbar i{display:block;height:100%;border-radius:999px;background:var(--seuseuro);transition:width 1s linear}
+.la-card .lbtn{display:flex;gap:8px;margin-top:10px}
+.la-card .lbtn button{flex:1;height:38px;border-radius:12px;font:800 14px var(--round);color:var(--on);background:rgba(255,255,255,.16);transition:transform .08s,box-shadow .08s}
+.la-card .lbtn button.go{background:var(--primary);box-shadow:0 3px 0 var(--primary-lip)}
+.la-card .lbtn button:active{transform:translateY(3px);box-shadow:none}
+.la-card .glyph{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.la-card .glyph svg{width:17px;height:17px}
+/* home screen */
 .home .grid{position:absolute;left:0;right:0;top:78px;display:grid;grid-template-columns:repeat(4,62px);justify-content:space-between;padding:0 27px;row-gap:22px}
+.home.enter .grid,.home.enter .dock{animation:homein .42s var(--spring) both}
+@keyframes homein{from{transform:scale(1.1);opacity:0}}
 .home .app{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 12px -apple-system,system-ui,var(--sans);color:var(--on);text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .home .app .ic{width:62px;height:62px;border-radius:14px;overflow:hidden;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .15s}
 .home .app .ic img{width:100%;height:100%;object-fit:cover;display:block}
 .home .app.press .ic{transform:scale(.88)}
 .home .dots{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);display:flex;gap:7px}
 .home .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}.home .dots i.on{background:var(--on)}
-.home .dock{position:absolute;left:12px;right:12px;bottom:14px;height:92px;border-radius:38px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);display:flex;justify-content:space-around;align-items:center;padding:0 12px}
+.home .dock{position:absolute;left:12px;right:12px;bottom:14px;height:92px;border-radius:38px;background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);display:flex;justify-content:space-around;align-items:center;padding:0 12px}
 .home .dock .app>span:last-child{display:none}
 .fx-ic{background:var(--snow)}
 .ph-ic{background:var(--ios-green);color:var(--on)}
 .ph-ic svg{width:34px;height:34px}
-/* 전화 — 잠금 화면 수신 (Contact Poster) */
+/* incoming call on the lock screen (Contact Poster), with ripples while it rings */
 .callx{position:absolute;inset:0;z-index:5;background:var(--fetch);display:flex;flex-direction:column;align-items:center;animation:fade .35s ease-out;font-family:-apple-system,"SF Pro Display",system-ui,var(--sans)}
-.callx .poster{position:absolute;left:50%;top:250px;transform:translateX(-50%)}
+.callx .poster{position:absolute;left:50%;top:250px;transform:translateX(-50%);display:grid;place-items:center}
 .callx .poster::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:rgba(255,255,255,.3)}
 .callx .poster svg,.callx .poster .f3d{position:relative}
+.callx .rip{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.callx .rip i{position:absolute;width:262px;height:262px;border-radius:50%;border:3px solid rgba(255,255,255,.45);animation:rip 2.6s ease-out infinite}
+.callx .rip i:nth-child(2){animation-delay:.86s}.callx .rip i:nth-child(3){animation-delay:1.72s}
+.callx.hush .rip i{animation-play-state:paused;opacity:0}
+@keyframes rip{from{transform:scale(.92);opacity:.9}to{transform:scale(1.42);opacity:0}}
 .callx .sub{margin-top:112px;font-size:16px;color:rgba(255,255,255,.85)}
 .callx .nm{font-size:64px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-top:4px}
-.callx .mini{position:absolute;bottom:170px;left:0;right:0;display:flex;justify-content:space-between;padding:0 64px}
-.callx .mini div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500}
-.callx .mini i{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.callx .mini{position:absolute;bottom:170px;left:0;right:0;display:flex;justify-content:space-between;padding:0 58px}
+.callx .mini button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--on)}
+.callx .mini i{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;transition:transform .1s}
+.callx .mini button:active i{transform:scale(.9)}
 .callx .mini svg{width:22px;height:22px}
 .slide{position:absolute;bottom:62px;left:50%;width:300px;height:76px;margin-left:-150px;border-radius:38px;background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);touch-action:none}
-.slide .txt{position:absolute;inset:0;display:grid;place-items:center;padding-left:60px;font-size:19px;font-weight:500;color:transparent;background:linear-gradient(90deg,rgba(255,255,255,.45) 0,rgba(255,255,255,1) 50%,rgba(255,255,255,.45) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 2.4s linear infinite}
+.slide .txt{position:absolute;inset:0;display:grid;place-items:center;padding-left:60px;font-size:19px;font-weight:500;color:transparent;background:linear-gradient(90deg,rgba(255,255,255,.45) 0,rgba(255,255,255,1) 50%,rgba(255,255,255,.45) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 2.4s linear infinite;transition:opacity .15s}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
 .slide .knob{position:absolute;left:6px;top:6px;width:64px;height:64px;border-radius:50%;background:var(--snow);display:grid;place-items:center;color:var(--ios-green);cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .slide .knob svg{width:30px;height:30px}
-/* 전화 — 통화 중 */
-.incall{position:absolute;inset:0;z-index:6;background:var(--eel);display:flex;flex-direction:column;align-items:center;font-family:-apple-system,"SF Pro Display",system-ui,var(--sans);animation:fade .3s ease-out}
-.incall .who{margin-top:96px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.incall .who b{font-size:30px;font-weight:600}
-.incall .who span{font-size:17px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
-.incall .grid{position:absolute;top:430px;left:0;right:0;display:grid;grid-template-columns:repeat(3,78px);justify-content:space-between;padding:0 48px;row-gap:26px}
-.incall .grid button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;color:var(--on)}
-.incall .grid i{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
-.incall .grid svg{width:30px;height:30px}
-.incall .grid .app i{background:var(--snow);overflow:hidden}
-.incall .endc{position:absolute;bottom:70px;left:50%;margin-left:-39px;width:78px;height:78px;border-radius:50%;background:var(--ios-red);display:grid;place-items:center}
-.incall .endc svg{width:34px;height:34px}
+/* Respond with Text — iOS action sheet */
+.ios-sheet{position:absolute;inset:0;z-index:96;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:0 10px 34px;background:rgba(0,0,0,.22);animation:fade .2s}
+.ios-sheet .grp{background:rgba(250,250,250,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:14px;overflow:hidden;animation:up .3s var(--spring)}
+.ios-sheet small{display:block;padding:12px 16px 10px;font:400 13px -apple-system,system-ui,var(--sans);color:rgba(0,0,0,.5);text-align:center}
+.ios-sheet button{display:block;width:100%;padding:16px;font:400 18px -apple-system,system-ui,var(--sans);color:var(--ios-blue);border-top:1px solid rgba(0,0,0,.1)}
+.ios-sheet .grp.c button{border-top:0;font-weight:600}
+.ios-sheet button:active{background:rgba(0,0,0,.06)}
+/* the daily call — answering opens Fechner and Fetch asks out loud. Character centre stage like Duolingo's video call, captions in a bubble */
+.ncall{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;background:var(--fetch);color:var(--on);font-family:var(--round);animation:fade .3s ease-out;overflow:hidden}
+.nc-bg i{position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}
+.nc-bg i:nth-child(1){width:300px;height:300px;left:-170px;top:540px}
+.nc-bg i:nth-child(2){width:240px;height:240px;right:-130px;top:610px}
+.nc-bg i:nth-child(3){width:64px;height:64px;right:30px;top:150px;background:rgba(255,255,255,.14)}
+.nc-bg i:nth-child(4){width:36px;height:36px;left:36px;top:262px;background:rgba(255,255,255,.16)}
+.nc-top{position:relative;width:100%;padding:68px 22px 0}
+.nc-prog{height:16px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden}
+.nc-prog i{position:relative;display:block;height:100%;width:6%;border-radius:999px;background:var(--feather);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);transition:width .6s var(--spring)}
+.nc-prog i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:4px;background:rgba(255,255,255,.4)}
+.nc-meta{display:flex;align-items:baseline;gap:6px;margin-top:10px;font-size:13px;font-weight:700;opacity:.95}
+.nc-meta b{font-size:15px;font-weight:800}
+.nc-meta .num{font-family:var(--round-num);font-weight:900;font-variant-numeric:tabular-nums}
+.nc-stage{position:relative;height:222px;width:100%;display:grid;place-items:center;margin-top:2px}
+.nc-rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+/* white disc behind Fetch so the purple stone reads on the purple screen */
+.nc-stage::before{content:"";position:absolute;left:50%;top:50%;width:206px;height:206px;margin:-103px 0 0 -103px;border-radius:50%;background:rgba(255,255,255,.26)}
+.nc-rings i{position:absolute;width:206px;height:206px;border-radius:50%;border:3px solid rgba(255,255,255,.55);opacity:0}
+.ncall.speaking .nc-rings i{animation:ncring 1.7s ease-out infinite}
+.ncall.speaking .nc-rings i:nth-child(2){animation-delay:.56s}.ncall.speaking .nc-rings i:nth-child(3){animation-delay:1.12s}
+.ncall.hearing .nc-rings i{border-color:var(--snow);animation:ncring 1.1s ease-out infinite}
+.ncall.hearing .nc-rings i:nth-child(2){animation-delay:.36s}.ncall.hearing .nc-rings i:nth-child(3){animation-delay:.72s}
+@keyframes ncring{from{transform:scale(.86);opacity:.85}to{transform:scale(1.34);opacity:0}}
+.nc-stage .f3d{position:relative}
+.nc-stage .f3d:not(.on) svg{animation:ncbob 2.8s ease-in-out infinite}
+.ncall.speaking .nc-stage .f3d:not(.on) svg{animation:ncbob .45s ease-in-out infinite alternate}
+@keyframes ncbob{50%{transform:translateY(-4px)}}
+.nc-cap{position:relative;width:calc(100% - 36px);min-height:78px;background:var(--card);color:var(--ink);border-radius:20px;padding:13px 16px;box-shadow:0 4px 0 rgba(0,0,0,.14)}
+.nc-cap::before{content:"";position:absolute;top:-8px;left:50%;margin-left:-8px;width:16px;height:16px;background:var(--card);transform:rotate(45deg);border-radius:3px}
+.nc-cap p{position:relative;font-size:16px;font-weight:800;line-height:1.5;word-break:keep-all}
+.nc-cap .rest{color:var(--hare)}
+.nc-cap .nt{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-top:6px}
+.nc-cap .nt:empty{display:none}
+.ncall.nocc .nc-cap p{visibility:hidden}
+.ncall.nocc .nc-cap::after{content:"자막 꺼짐";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink3)}
+.nc-me{width:calc(100% - 36px);display:flex;justify-content:flex-end;margin-top:8px}
+.nc-me p{max-width:84%;background:var(--feather-15);color:var(--ink);font-size:14px;font-weight:800;line-height:1.45;padding:8px 12px;border-radius:16px;border-top-right-radius:5px;animation:msgin .2s var(--spring)}
+.nc-me p.it{opacity:.75}
+.nc-qr{width:calc(100% - 36px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.nc-qr button{background:var(--card);color:var(--ink);font:800 14px var(--round);padding:10px 14px;border-radius:14px;border:2px solid var(--swan);border-bottom-width:4px;transition:transform .08s}
+.nc-qr button:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+.nc-left{width:calc(100% - 36px);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.nc-left i{font-style:normal;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.24)}
+.nc-left i.w{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.nc-bar{position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:center;align-items:center;gap:34px}
+.nc-b{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--on)}
+.nc-b svg{width:26px;height:26px;padding:15px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.2);transition:transform .1s}
+.nc-b:active svg{transform:scale(.92)}
+.nc-b[aria-pressed="false"] svg{opacity:.55}
+.nc-b.end svg{background:var(--ios-red)}
+.nc-mic{width:84px;height:84px;border-radius:50%;background:var(--snow);color:var(--fetch);display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .1s,box-shadow .1s}
+.nc-mic svg{width:34px;height:34px}
+.nc-mic:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.nc-mic[aria-pressed="true"]{background:var(--macaw);color:var(--on);animation:micp 1.2s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 12px rgba(255,255,255,.2)}}
+.nc-mic[aria-disabled="true"]{opacity:.55}
+.nc-lk{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:11.5px;font-weight:700;opacity:.85;display:flex;justify-content:center;align-items:center;gap:4px}
+.nc-lk svg{width:12px;height:12px}
+.nc-care{display:flex;flex-direction:column;gap:8px;width:100%}
+.nc-care .duo-btn{height:48px;font-size:15px;background:var(--snow);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.nc-care .duo-btn svg{width:18px;height:18px;color:var(--danger)}
+.nc-qr .nc-care .stay{background:none;border:0;font:800 13.5px var(--round);color:var(--on);padding:8px;opacity:.92}
+/* call done — three tiles like Duolingo's lesson complete. The celebration is one hop from Fetch (no sound, no confetti) */
+.nc-done{position:absolute;inset:0;z-index:3;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:92px 22px 0;animation:fadeUp .35s cubic-bezier(.23,1,.32,1)}
+.nc-done h3{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-top:6px}
+.nc-done>p{font-size:13.5px;color:var(--ink2);text-align:center;line-height:1.5;margin-top:6px}
+.nc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:18px}
+.tile{border-radius:16px;border:2px solid var(--c);background:var(--c);overflow:hidden;animation:tilein .45s var(--spring) both}
+.tile:nth-child(2){animation-delay:.1s}.tile:nth-child(3){animation-delay:.2s}
+@keyframes tilein{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.tile b{display:block;text-align:center;font-size:11.5px;font-weight:800;color:var(--on);padding:4px 0 3px;letter-spacing:.04em}
+.tile span{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--card);border-radius:13px;height:52px;color:var(--c)}
+.tile span svg{width:19px;height:19px}
+.tile em{font-style:normal;font-family:var(--round-num);font-size:19px;font-weight:900;color:var(--ink)}
+.nc-sent{width:100%;margin-top:16px;background:var(--paper);border-radius:16px;padding:12px}
+.nc-sent small{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--ink3)}
+.nc-sent small svg{width:12px;height:12px}
+.nc-sent div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nc-sent span{font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:10px;background:var(--card);border:2px solid var(--line)}
+.duo-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:16px;background:var(--primary);color:var(--on);font:800 16px var(--round);letter-spacing:.03em;box-shadow:0 4px 0 var(--primary-lip);transition:transform .08s,box-shadow .08s;text-decoration:none}
+.duo-btn:active{transform:translateY(4px);box-shadow:none}
+.nc-done>.duo-btn{position:absolute;left:22px;right:22px;width:auto;bottom:60px}
 .wv{display:flex;align-items:center;gap:3px;height:22px;margin-top:8px}
 .wv i{width:4px;height:6px;border-radius:2px;background:var(--fetch);animation:wv .9s ease-in-out infinite}
-/* 아일랜드 안 내용 */
+/* island content — Fechner's Live Activities get the rounded face and lipped buttons; calls stay stock iOS */
 .di .row{display:flex;align-items:center;gap:12px}
 .di .ex b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .di .ex small{display:block;font-size:13px;color:rgba(255,255,255,.62);margin-top:2px;line-height:1.35}
@@ -224,9 +428,25 @@ html.gray .stage{filter:grayscale(1)}
 .screen[data-min] .sbar .sb-r{opacity:0}
 .di .tnum{font:600 15px -apple-system,system-ui,var(--sans);font-variant-numeric:tabular-nums}
 .di .ring{position:relative;width:54px;height:54px;flex:0 0 auto}
-.burst{position:absolute;inset:0;pointer-events:none;z-index:101}
-.burst i{position:absolute;left:50%;top:38px;width:7px;height:7px;border-radius:2px;animation:burst .9s cubic-bezier(.2,.8,.3,1) forwards}
-@keyframes burst{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(160deg) scale(.6);opacity:0}}
+#nscreen .di{cursor:pointer}
+#nscreen .di .la,#nscreen .di .la b,#nscreen .di .la small{font-family:var(--round)}
+#nscreen .di .la b{font-weight:800}
+#nscreen .di .la .tnum{font-family:var(--round-num);font-weight:900}
+#nscreen .di .la-t{font:800 13px var(--round);color:var(--haenam)}
+#nscreen .di .btns button{height:42px;border-radius:14px;font:800 14.5px var(--round);box-shadow:0 3px 0 rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s,box-shadow .08s}
+#nscreen .di .btns button svg{width:16px;height:16px}
+#nscreen .di .btns button.go{box-shadow:0 3px 0 var(--primary-lip)}
+#nscreen .di .btns button.red{background:var(--ieum);box-shadow:0 3px 0 color-mix(in srgb,var(--ieum) 74%,#000)}
+#nscreen .di .btns button.blue{background:var(--seuseuro);box-shadow:0 3px 0 color-mix(in srgb,var(--seuseuro) 74%,#000)}
+#nscreen .di .btns button:active{transform:translateY(3px);box-shadow:none}
+#nscreen .di .glyph.big{width:46px;height:46px}
+#nscreen .di .glyph.big svg{width:24px;height:24px}
+#nscreen .di .ex.cheer{align-items:center;justify-content:center;text-align:center;gap:2px}
+#nscreen .di .ex.cheer small{display:flex;gap:5px;align-items:center;justify-content:center}
+#nscreen .di .who{flex:1;min-width:0}
+#nscreen .di .ini{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--wolf);color:var(--on);font:600 18px -apple-system,system-ui,var(--sans);flex:0 0 auto}
+#nscreen .coin-pop{top:58px}
+/* ── end of interventions view ── */
 
 /* ── 팔레트 시트 (셸) ─────────────────────────────────────────── */
 dialog.pal{margin:auto;border:0;border-radius:24px;padding:22px 24px;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.35)}
@@ -4573,184 +4793,757 @@ function renderAll() { renderP(); renderDoc(); }
 </script>
 <script>
 /* ═════════════════════════════════════════════════════════════════════
-   개입 — 앱 밖에서 페치가 먼저 다가가는 방식. iPhone 17 Pro의 잠금 화면 · 홈 화면 · 전화 · 다이내믹 아일랜드.
-   듀오링고(매일 같은 시각, 스트릭 위젯, AI 영상 통화) · 말해보카(한 입 크기) · 토스(짧은 문장, 즉시 보상)에서 영감.
-   원칙: 먼저 부르는 건 하루 한 번 · 밤 10시–아침 8시 조용히 · 쉬기를 같은 무게로 · 위기 연결은 무료
+   Interventions — Fetch reaches out first, outside the app: lock screen, home screen, calls and the Dynamic Island of an iPhone 17 Pro.
+   Taken from Duolingo: the same time every day, a path through the day, bite-size lines, an instant reward, a ring and buzz that feel real.
+   Left out: guilt copy, streaks that drop to zero, loud celebrations (character sheet: no sound, no confetti).
+   Rules: Fetch calls first at most once a day, stays quiet 22:00–08:00, resting weighs the same as doing, crisis help is always free.
+   Real, not mocked: Web Audio ringtone, speechSynthesis voice, SpeechRecognition answers, Notification API, vibration where supported.
    ═════════════════════════════════════════════════════════════════════ */
-const ND_SC = [
-  ['lockcall', '잠금 화면 · 페치가 전화해요', '밤 9시 30분, 데일리콜이 진짜 전화처럼 걸려 와요. 밀어서 받으면 앱의 통화로 이어져요.', ['듀오링고 Video Call', '매일 같은 시각']],
-  ['callisland', '다른 앱을 쓰는 중에 온 전화', '화면을 가리지 않고 다이내믹 아일랜드가 펼쳐져요. 거절해도 괜찮아요.', ['다이내믹 아일랜드', 'iOS 전화']],
-  ['med', '복약 시간 · Live Activity', '21:00, 아일랜드에 알약이 떠요. 펼쳐서 한 번에 기록하면 해냄 +1.', ['듀오링고 스트릭 위젯', '해냄 +1']],
-  ['walk', '한 걸음 · 10분 걷기', '걷는 동안 남은 시간이 아일랜드에 남아요. 끝내면 작게 축하해요.', ['Live Activity', '해냄 +1']],
-  ['habit', '습관 개입 · 인스타그램을 열 때', '스크롤 전에 페치가 한 가지를 먼저 권해요. 그대로 봐도 괜찮아요.', ['기기 안에서만', '말해보카식 한 입 크기']],
-  ['group', '모임 알림 · 응원이 왔어요', '방 친구의 응원이 아일랜드로 도착해요. 바로 답하면 이음 +1.', ['토스식 즉시 보상', '이음 +1']],
-  ['stack', '잠금 화면 알림 · 말투', '짧고 다정하게, 한 줄에 한 가지. 코인이나 사람 이름으로 끝나요.', ['듀오링고', '말해보카', '토스']],
-  ['two', '두 활동이 겹칠 때', '걷는 중에 전화가 오면 걷기는 작은 원(minimal)으로 비켜서요.', ['HIG minimal']]
-];
-const ND = { id: null, run: 0, island: null, screen: null, timers: [], tick: null };
+const ND_SUN = "data:image/webp;base64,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";   // the wallpaper the user picked: just the sun, centred on the sky colour
+const ND_KEY = 'fechner-nd';
+const NDP = (() => { const d = { snd: true, vox: true, rn: false }; try { return Object.assign(d, JSON.parse(localStorage.getItem(ND_KEY) || '{}')); } catch (e) { return d; } })();
+const ndSaveP = () => { try { localStorage.setItem(ND_KEY, JSON.stringify(NDP)); } catch (e) {} };
+
+/* Sound — synthesised with Web Audio, no files. Marimba ringtone, small bell for notifications, short tones for connect and hang-up.
+   No celebration sound (character sheet). The context wakes on the first click (browser autoplay rules) */
+const SND = {
+  ctx: null, out: null,
+  boot() {
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return this.ctx; }
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try { this.ctx = new C(); } catch (e) { return null; }
+    const comp = this.ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+    this.out = this.ctx.createGain(); this.out.gain.value = .55; this.out.connect(comp); comp.connect(this.ctx.destination);
+    return this.ctx;
+  },
+  /* one struck note = partials of [multiple, gain, decay seconds] */
+  hit(f, at, parts, vol) {
+    const c = this.ctx;
+    for (const [m, g, d] of parts) {
+      const o = c.createOscillator(), e = c.createGain();
+      o.type = 'sine'; o.frequency.value = f * m;
+      e.gain.setValueAtTime(0, at); e.gain.linearRampToValueAtTime(vol * g, at + .006); e.gain.exponentialRampToValueAtTime(.0001, at + d);
+      o.connect(e); e.connect(this.out); o.start(at); o.stop(at + d + .05);
+    }
+  },
+  play(k) {
+    if (!NDP.snd || !this.boot()) return;
+    const MAR = [[1, 1, .6], [4, .26, .09], [9.9, .05, .03]], BELL = [[1, 1, 1.1], [2.76, .3, .5], [5.4, .1, .22]], TONE = [[1, 1, .22]];
+    const S_ = {
+      ring: [MAR, .3, [[0, 784], [.15, 1047], [.3, 1319], [.45, 1568], [.75, 1319], [.9, 1568], [1.05, 2093]]],
+      ring2: [TONE, .12, [[0, 1319], [.1, 1175], [.2, 1319], [.3, 1175], [.4, 1319], [.5, 1175]]],
+      noti: [BELL, .15, [[0, 1568], [.12, 2093]]],
+      connect: [TONE, .13, [[0, 880], [.12, 1319]]],
+      hang: [TONE, .13, [[0, 659], [.17, 494]]]
+    }[k];
+    if (!S_) return;
+    const t = this.ctx.currentTime + .02;
+    S_[2].forEach(([dt, f]) => this.hit(f, t + dt, S_[0], S_[1]));
+  }
+};
+
+/* Fetch's voice — the browser's Korean speechSynthesis voice. Without one, or when off, captions still run at speaking pace */
+const VOX = {
+  v: null, done: null,
+  pick() { if (!('speechSynthesis' in window)) return null; const vs = speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)); if (!vs.length) return null;
+    for (const re of [/yuna|유나/i, /sora|소라/i, /google/i, /sunhi|선희/i, /heami|해미/i]) { const f = vs.find(v => re.test(v.name)); if (f) return f; } return vs[0]; },
+  has() { return !!(this.v || (this.v = this.pick())); },
+  say(text, prog) {
+    this.stop();
+    return new Promise(res => {
+      const n = text.length, est = Math.max(900, n * 112);
+      let t0 = performance.now(), at = 0, fin = false;
+      const step = p => { if (p > at) { at = p; prog?.(p); } };
+      const tk = setInterval(() => step(Math.min(n, Math.floor((performance.now() - t0) / est * n))), 70);
+      const end = () => { if (fin) return; fin = true; clearInterval(tk); clearTimeout(safety); if (this.done === end) this.done = null; prog?.(n); res(); };
+      const safety = setTimeout(end, est * 2.5 + 3000);
+      this.done = end;
+      if (!NDP.vox || !this.has()) { setTimeout(end, est); return; }
+      const u = new SpeechSynthesisUtterance(text); u.voice = this.v; u.lang = this.v.lang; u.rate = 1.02; u.pitch = 1.1;
+      u.onstart = () => { t0 = performance.now(); };
+      u.onboundary = e => step(Math.min(n, (e.charIndex || 0) + (e.charLength || 1)));
+      u.onend = end; u.onerror = end;
+      setTimeout(() => { if (fin) return; try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { setTimeout(end, est); } }, 40);
+    });
+  },
+  stop() { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {} const d = this.done; this.done = null; d?.(); }
+};
+if ('speechSynthesis' in window) { try { speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged', () => { VOX.v = VOX.pick(); }); } catch (e) {} }
+
+/* Listening — browser SpeechRecognition (ko-KR), only after the mic is tapped. Without it, answers are buttons */
+const EAR = {
+  C: window.SpeechRecognition || window.webkitSpeechRecognition, r: null, n: 0,
+  get ok() { return !!this.C; },
+  start(o) {
+    if (!this.C) return false; this.stop();
+    const id = ++this.n, r = new this.C(); let fin = '';
+    r.lang = 'ko-KR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+    r.onresult = e => { if (id !== this.n) return; let it = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) fin += x[0].transcript; else it += x[0].transcript; } o.text?.((fin + it).trim()); };
+    r.onerror = e => { if (id === this.n) o.err?.(e.error); };
+    r.onend = () => { if (id !== this.n) return; this.r = null; o.end?.(fin.trim()); };
+    try { r.start(); this.r = r; return true; } catch (e) { return false; }
+  },
+  stop() { this.n++; try { this.r?.abort(); } catch (e) {} this.r = null; }
+};
+
+/* Notifications on this device — Notification API. While the tab is open, every banner on the mock iPhone also reaches this device */
+const RN = {
+  icon: null,
+  sup: () => 'Notification' in window && window.isSecureContext !== false,
+  get on() { return NDP.rn && this.sup() && Notification.permission === 'granted'; },
+  async toggle() {
+    if (NDP.rn) { NDP.rn = false; ndSaveP(); return 'off'; }
+    if (!this.sup()) return 'unsupported';
+    let p = Notification.permission; if (p === 'default') { try { p = await Notification.requestPermission(); } catch (e) { p = 'denied'; } }
+    NDP.rn = p === 'granted'; ndSaveP(); return p;
+  },
+  send(title, body) { if (!this.on) return; try { const n = new Notification(title, { body, icon: this.icon || undefined, tag: 'fechner-' + (++ND.nid), silent: NDP.snd }); n.onclick = () => { window.focus(); n.close(); }; } catch (e) {} }
+};
+/* notification icon — bake the 2D Fetch to PNG, resolving the CSS variables inside the SVG */
+function ndIconPng() {
+  if (RN.icon) return;
+  const cs = getComputedStyle(document.documentElement);
+  const svg = mascot('calm', 96).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => cs.getPropertyValue(v).trim() || '#000');
+  const img = new Image();
+  img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 192; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 192, 192); g.drawImage(img, 16, 16, 160, 160); try { RN.icon = c.toDataURL('image/png'); } catch (e) {} };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+/* ── state ─────────────────────────────────────────────────────── */
+const ND = { id: null, sel: null, run: 0, island: null, screen: null, dev: null, timers: [], ticks: [], min: NOW_MIN, day: 0, surf: 'lock', ringT: null, act: null, nid: 0, onIsland: null, onSide: null, summary: [], tgNote: '' };
 const nw = ms => new Promise(r => ND.timers.push(setTimeout(r, ms)));
-function ndStop() { ND.timers.forEach(clearTimeout); ND.timers = []; clearInterval(ND.tick); ND.tick = null; }
+const ndEvery = (ms, fn) => { const t = setInterval(fn, ms); ND.ticks.push(t); return t; };
+function ndStop() { ND.timers.forEach(clearTimeout); ND.timers = []; ND.ticks.forEach(clearInterval); ND.ticks = []; ndRing(false); VOX.stop(); EAR.stop(); ND.act = null; ND.onIsland = null; ND.onSide = null; }
+const toMin = s => { const [h, m] = String(s || '0:0').split(':').map(Number); return h * 60 + (m || 0); };
+const inQuiet = m => { const x = ((m % 1440) + 1440) % 1440; return x >= 22 * 60 || x < 8 * 60; };
+const ndFit = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fit')) || 1;
+const f3 = (name, st, size, extra = '') => typeof fetch3d === 'function' ? fetch3d(name, st, size, extra) : mascot(st, size);
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
 const ND_BUBBLE = sv('<path d="M4 5h16v11H9.5L4 20z"/>'), ND_SPK = sv('<path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/>');
-const ND_MUTE = sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 11.6 5.3M19 11a7 7 0 0 1-.4 2.3M12 18v3M3.5 3.5l17 17"/>');
-const ND_KEYS = `<svg viewBox="0 0 24 24" fill="currentColor">${[5, 12, 19].flatMap(y => [5, 12, 19].map(x => `<circle cx="${x}" cy="${y}" r="2"/>`)).join('')}</svg>`;
+const ND_VOICE = sv('<path d="M12 4v16M8 8v8M16 8v8M4 11v2M20 11v2"/>'), ND_CC = sv('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.4 2.4 0 1 0 0 3.6M17 10.2a2.4 2.4 0 1 0 0 3.6"/>');
 const ND_TORCH = sv('<path d="M8 3h8l-1.2 5H9.2z"/><path d="M9.2 8h5.6v11.5a1.5 1.5 0 0 1-1.5 1.5h-2.6a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M12 12v3"/>');
 const ND_CAM = sv('<path d="M4 8h3.2L9 5h6l1.8 3H20v11H4z"/><circle cx="12" cy="13" r="3.4"/>');
-/* wallpaper: flat Duolingo shapes on Humpback, kept clear of the clock */
-const ND_WALL = '<i style="width:300px;height:300px;right:-140px;top:250px;background:var(--macaw)"></i><i style="width:250px;height:250px;left:-110px;top:470px;background:var(--beetle)"></i>' +
-  '<i style="width:170px;height:170px;right:-30px;bottom:70px;background:var(--feather)"></i><i style="width:84px;height:84px;left:88px;bottom:150px;background:var(--bee)"></i><i style="width:40px;height:40px;right:150px;top:410px;background:var(--fox)"></i>';
 const fxIcon = (s = 62) => `<span class="ic fx-ic" style="width:${s}px;height:${s}px">${mascot('calm', Math.round(s * .84))}</span>`;
 const ND_GRID = ['naver', 'gmail', 'insta', 'youtube', 'baemin', 'linkedin', 'albamon', 'alarmy', 'routine', 'lms'];
+const glyph = (ic, c, cls = '') => `<span class="glyph ${cls}" style="background:var(${c})">${ic}</span>`;
+/* island buttons bind to the content that just arrived (last .di-c) right away, so a quick tap works before the shape settles */
+const diBtn = (id, fn) => { const c = [...ND.island.el.querySelectorAll('.di-c')].pop(), b = c?.querySelector('#' + id); if (b) b.onclick = e => { e.stopPropagation(); fn(); }; };
+const ringSVG = (frac, color) => { const c = 2 * Math.PI * 23; return `<svg viewBox="0 0 54 54" width="54" height="54"><circle cx="27" cy="27" r="23" stroke="rgba(255,255,255,.18)" stroke-width="6" fill="none"/><circle cx="27" cy="27" r="23" stroke="var(${color})" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${(c * frac).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 27 27)"/></svg>`; };
+/* white Fetch for lock screen widgets — the same 2D shape without colour */
+const mascotMono = (st, z) => mascot(st, z).replace(/var\(--fetch-tint\)/g, 'rgba(0,0,0,.07)').replace(/var\(--fetch\)/g, '#fff').replace(/var\(--ieum\)/g, 'transparent');
+
+/* ── the day's path, in time order. Times come from the app settings (S.medTime, S.callTime) ── */
+const ND_SC = [
+  { id: 'stack', u: 'day', at: () => 11 * 60 + 48, c: '--humpback', ic: I.bell, t: '잠금 화면 알림 · 말투', s: '짧고 다정하게, 한 줄에 한 가지. 코인이나 사람 이름으로 끝나요. 누르면 바로 할 수 있는 버튼이 펼쳐지고, 왼쪽으로 밀면 지워져요.' },
+  { id: 'walk', u: 'day', at: () => 11 * 60 + 50, c: '--seuseuro', ic: I.walk, t: '점심 전 10분 걷기', s: '걷는 동안 남은 시간이 아일랜드에 남아요. 옆 버튼을 누르면 잠금 화면에서도 보여요. 끝내면 해냄 +1.' },
+  { id: 'two', u: 'day', at: () => 11 * 60 + 56, c: '--seuseuro', ic: I.phone, t: '걷는 중에 전화가 오면', s: '걷기는 작은 원(minimal)으로 비켜서고, 통화가 끝나면 다시 돌아와요.' },
+  { id: 'habit', u: 'day', at: () => 13 * 60 + 20, c: '--fox', ic: I.spark, t: '인스타그램을 열 때', s: '스크롤 전에 페치가 한 가지를 먼저 권해요. 그대로 봐도 괜찮아요.' },
+  { id: 'group', u: 'day', at: () => 15 * 60 + 10, c: '--ieum', ic: I.heart, t: '모임 · 응원이 왔어요', s: '방 친구의 응원이 아일랜드로 도착해요. 바로 답하면 이음 +1.' },
+  { id: 'med', u: 'eve', at: () => toMin(S.medTime), c: '--haenam', fg: '--eel', ic: I.pill, t: '저녁 약 · Live Activity', s: '아일랜드에 알약이 떠요. 펼쳐서 한 번에 적으면 해냄 +1. 못 챙긴 날도 괜찮다고 말해요.' },
+  { id: 'lockcall', u: 'eve', at: () => toMin(S.callTime), c: '--fetch', ic: I.tCall, t: '데일리콜 · 잠금 화면 전화', s: '매일 같은 시각, 진짜 전화처럼 울려요. 밀어서 받으면 페치가 목소리로 물어요. 말로 답해도, 눌러서 답해도 돼요.' },
+  { id: 'callisland', u: 'eve', at: () => toMin(S.callTime), c: '--fetch', ic: I.call, t: '다른 앱을 쓰는 중에 온 전화', s: '화면을 가리지 않고 아일랜드가 펼쳐져요. 거절해도 괜찮아요.' },
+  { id: 'quiet', u: 'night', at: () => 22 * 60 + 40, c: '--eel', ic: I.moon, t: '밤 10시 이후 · 조용한 시간', s: '응원이 와도 화면을 켜지 않고 소리도 내지 않아요. 아침 8시 요약으로 모아 둬요.' }
+];
+const SC = id => ND_SC.find(s => s.id === id);
+const ND_UNITS = { day: ['낮', '한 걸음 · 습관 · 모임', '--seuseuro'], eve: ['저녁', '복약 · 데일리콜', '--fetch'], night: ['밤', '조용한 시간', '--eel'] };
+const ZIG = [36, 60, 72, 60, 36, 12, 2, 12];
+const ND_STACK = [['Fechner', '1시간 전', '+1 이음 · 민트초코 님이 응원을 보냈어요.'], ['페치', '9분 전', '오늘의 단어 대신 오늘의 한 걸음 — 창문 열기. 5초면 돼요.'], ['페치', '지금', '점심 전 10분만 걸어 볼까요? 해냄 코인 하나가 기다려요.']];
+
+function ndState(id) {
+  if (id === 'walk') return S.step === 'done' ? 'done' : S.step === 'rest' ? 'rest' : '';
+  if (id === 'med') return S.med === true ? 'done' : '';
+  if (id === 'lockcall' || id === 'callisland') return S.call ? 'done' : (S.skipToday || []).includes('call') ? 'rest' : '';
+  if (id === 'group') return missionDone('ieum') ? 'done' : '';
+  return '';
+}
+/* checks before sending — decided from the live app state. If any check fails, the iPhone stays quiet */
+function ndChecks(id) {
+  const at = SC(id).at(), L = [], add = (ok, t) => L.push([ok, t]);
+  let go = true;
+  if (id === 'quiet') {
+    add(true, `${hhmm(at)} · 조용한 시간(22:00–08:00)이에요`); add(true, '화면을 켜지 않고 소리 · 진동도 없어요');
+    add(true, '아침 8시 「아침 요약」에 모아 둬요'); add(true, '위기 연결은 시간과 상관없이 언제나 바로');
+    return { L, go };
+  }
+  const q = inQuiet(at); add(!q, q ? `${hhmm(at)} · 조용한 시간이라 아침 요약으로` : `${hhmm(at)} · 조용한 시간(22:00–08:00) 밖`); if (q) go = false;
+  if (id === 'lockcall' || id === 'callisland') {
+    const rest = (S.skipToday || []).includes('call');
+    add(!rest, rest ? '「오늘은 쉬어요」를 골랐어요 → 내일 같은 시각에' : '「오늘은 쉬어요」 고르지 않음');
+    add(!S.call, S.call ? '오늘은 이미 이야기했어요 → 다시 걸지 않아요' : '오늘 페치가 먼저 거는 전화 0/1');
+    add(true, '안 받으면 30분 뒤 한 번만 다시 · 그다음은 내일');
+    if (rest || S.call) go = false;
+  } else if (id === 'med') {
+    add(S.med !== true, S.med === true ? '이미 먹었다고 적었어요 → 띄우지 않아요' : '오늘 저녁 약 기록 아직');
+    add(true, '「30분 뒤에」는 한 번만 · 못 챙긴 날도 괜찮다고 말해요');
+    if (S.med === true) go = false;
+  } else if (id === 'walk' || id === 'two') {
+    const st = S.step;
+    add(st !== 'done' && st !== 'rest', st === 'done' ? '오늘 한 걸음은 이미 했어요' : st === 'rest' ? '오늘은 쉬기로 골랐어요' : '오늘의 한 걸음 아직');
+    add(true, id === 'two' ? '두 활동이 겹치면 하나는 작은 원(minimal)으로' : '해가 있는 낮 · 걷는 동안은 다른 알림을 미뤄요');
+    if (st === 'done' || st === 'rest') go = false;
+  } else if (id === 'habit') {
+    const on = (S.habits || []).includes('insta');
+    add(on, on ? '습관 개입을 켠 앱 · 인스타그램' : '인스타그램은 습관 개입을 껐어요');
+    add(true, '판단은 기기 안에서만 · 무엇을 봤는지는 남기지 않아요'); add(true, '「계속 볼게요」를 누르면 10분 동안 다시 묻지 않아요');
+    if (!on) go = false;
+  } else if (id === 'group') {
+    const d = missionDone('ieum');
+    add(true, '방 친구가 보낸 응원 · 이름은 닉네임만');
+    add(!d, d ? '오늘 이음 +1은 이미 받았어요 · 응원은 그대로 전해요' : '바로 답하면 이음 +1 (하루 한 번)');
+    add(true, '방 대화 원문은 선생님께 가지 않아요');
+  } else if (id === 'stack') {
+    ND_STACK.forEach(([, , b]) => add(b.length <= 40, `${b.length}자 · 「${b.slice(0, 13)}…」`));
+    add(true, '한 줄에 한 가지 · 끝은 코인이나 사람 이름');
+  }
+  return { L, go };
+}
+
+/* ── device ─────────────────────────────────────────────────────── */
 function ndMount() {
   if (ND.screen) return;
   const sc = $('#nscreen');
-  sc.innerHTML = `<div class="ios-wall" aria-hidden="true">${ND_WALL}</div><div class="ios-layer" id="nd-layer"></div><div class="sbar" id="nd-sbar">${sbarHTML('20:48')}</div><i class="home-ind on-dark" aria-hidden="true"></i>`;
-  ND.screen = sc; ND.island = island(sc);
+  sc.innerHTML = `<div class="ios-wall" aria-hidden="true" style="background-image:url(${ND_SUN})"></div><div class="ios-layer" id="nd-layer"></div><div class="sbar" id="nd-sbar">${sbarHTML(hhmm(ND.min))}</div><i class="home-ind on-dark" aria-hidden="true"></i>`;
+  ND.screen = sc; ND.dev = sc.closest('.device'); ND.island = island(sc);
+  ND.island.el.addEventListener('click', () => ND.onIsland?.());
+  ND.dev.insertAdjacentHTML('beforeend', '<button type="button" class="side-hit" id="nd-side" aria-label="측면 버튼 · 잠그기, 벨소리 끄기"></button>');
+  $('#nd-side').onclick = ndSide;
+  ndIconPng();
 }
-function ndLock(extra = '') {
-  $('#nd-layer').innerHTML = `<div class="lock"><div class="date">9월 17일 목요일</div><div class="clock num">20:48</div>${extra}<span class="qa l" aria-hidden="true">${ND_TORCH}</span><span class="qa r" aria-hidden="true">${ND_CAM}</span></div>`;
+const ndDate = () => { const d = new Date(TODAY + ND.day * DAY); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${'일월화수목금토'[d.getUTCDay()]}요일`; };
+function ndSet(min) { ND.min = ((Math.round(min) % 1440) + 1440) % 1440; ndSb(); }
+function ndSb() { const t = $('#nd-sbar .sb-t'); if (t) t.textContent = hhmm(ND.min); const c = $('#nd-clock'); if (c) c.textContent = hhmm(ND.min); if (ND.screen) ND.screen.dataset.surf = ND.surf; }
+/* ring — one marimba phrase + vibration (where supported) + the device shaking, every 2.6 s */
+function ndRing(on, k = 'ring') {
+  clearInterval(ND.ringT); ND.ringT = null; ND.dev?.classList.remove('buzz');
+  try { navigator.vibrate?.(0); } catch (e) {}
+  if (!on) return;
+  const once = () => { SND.play(k); const d = ND.dev; if (d) { d.classList.remove('buzz'); void d.offsetWidth; d.classList.add('buzz'); } try { navigator.vibrate?.([400, 200, 400]); } catch (e) {} };
+  once(); ND.ringT = setInterval(once, 2600);
 }
-function ndHome() {
-  const app = k => `<button type="button" class="app" data-app="${k}"><span class="ic"><img src="${ICON[k]}" alt=""></span><span>${APPS[k][2]}</span></button>`;
-  $('#nd-layer').innerHTML = `<div class="home"><div class="grid">${ND_GRID.map(app).join('')}</div><div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
-    <div class="dock"><button type="button" class="app"><span class="ic ph-ic">${I.tCall}</span><span>전화</span></button>${app('msg')}<button type="button" class="app" id="nd-fx">${fxIcon()}<span>Fechner</span></button>${app('gcal')}</div></div>`;
-  $('#nd-layer').querySelector('[data-app="insta"]').onclick = () => playNudge('habit');
-  $('#nd-fx').onclick = () => setView('app');
+/* side button — while ringing: first press silences, second declines. Otherwise lock / screen off */
+function ndSide() {
+  SND.boot();
+  if (ND.onSide) return ND.onSide();
+  if (ND.surf === 'home') { ND.island.rest(); ndLock(); }
+  else if (ND.surf === 'lock') ndLock({ aod: true });
+  else if (ND.surf === 'aod') ndLock();
 }
-function ndBanner(title, body, when = '지금') {
-  ND.screen.querySelector('.ios-banner')?.remove();
-  const b = document.createElement('div'); b.className = 'ios-banner';
-  b.innerHTML = `<div class="noti"><span class="nic">${fxIcon(38)}</span><div><b>${esc(title)}</b><p>${esc(body)}</p></div><time>${when}</time></div>`;
-  ND.screen.appendChild(b); ND.timers.push(setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 320); }, 3200));
-}
-function ndBurst() {
-  const b = document.createElement('div'); b.className = 'burst'; const C = ['--feather', '--bee', '--macaw', '--cardinal', '--beetle', '--fox'];
-  b.innerHTML = Array.from({ length: 16 }, (_, i) => { const a = i / 16 * Math.PI * 2, d = 60 + (i % 3) * 22; return `<i style="background:var(${C[i % 6]});--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d * .7 + 30).toFixed(0)}px"></i>`; }).join('');
-  ND.screen.appendChild(b); setTimeout(() => b.remove(), 1000);
-}
-const diBtn = (id, fn) => { const b = ND.island.el.querySelector('#' + id); if (b) b.onclick = e => { e.stopPropagation(); fn(); }; };
-const walkLeft = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-const walkCompact = s => `<span class="lead"><span class="glyph" style="background:var(--seuseuro)">${I.walk}</span></span><span class="trail tnum" id="di-left">${walkLeft(s)}</span>`;
-const ringSVG = (frac, color) => { const c = 2 * Math.PI * 23; return `<svg viewBox="0 0 54 54" width="54" height="54"><circle cx="27" cy="27" r="23" stroke="rgba(255,255,255,.18)" stroke-width="6" fill="none"/><circle cx="27" cy="27" r="23" stroke="var(${color})" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${(c * frac).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 27 27)"/></svg>`; };
 
-/* ① 잠금 화면에서 페치가 전화한다 — Contact Poster + 밀어서 응답하기, 받으면 통화 중 화면 → 앱으로 */
-async function ndLockCall(run) {
-  ndLock(); await nw(700); if (run !== ND.run) return;
-  $('#nd-layer').insertAdjacentHTML('beforeend', `<div class="callx" id="nd-callx"><div class="sub">Fechner 오디오</div><div class="nm">페치</div><div class="poster" aria-hidden="true">${fetch3d('poster', 'call', 250)}</div>
-    <div class="mini"><div><i>${I.alarm}</i>리마인더</div><div><i>${ND_BUBBLE}</i>메시지</div></div>
-    <div class="slide" id="nd-slide" role="slider" aria-label="밀어서 응답하기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="txt">밀어서 응답하기</span><span class="knob">${I.tCall}</span></div></div>`);
-  const sl = $('#nd-slide'), kn = sl.querySelector('.knob'), max = 300 - 76;
-  let x0 = null, dx = 0;
-  const done = () => { kn.style.transition = 'transform .18s ease-out'; kn.style.transform = `translateX(${max}px)`; setTimeout(() => ndAnswer(run), 200); };
-  kn.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; kn.setPointerCapture(e.pointerId); kn.style.transition = 'none'; });
-  kn.addEventListener('pointermove', e => { if (x0 == null) return; const f = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fit')) || 1; dx = clamp((e.clientX - x0) / f, 0, max); kn.style.transform = `translateX(${dx}px)`; });
-  kn.addEventListener('pointerup', () => { if (x0 == null) return; x0 = null; if (dx > max * .7 || dx < 4) done(); else { kn.style.transition = 'transform .3s var(--spring)'; kn.style.transform = ''; } });
-  sl.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') done(); };
+/* lock screen — date, clock, widgets, Live Activity, notifications. Swipe up from the bottom (or tap) to open */
+function ndLock(o = {}) {
+  ND.surf = o.aod ? 'aod' : 'lock'; ND.screen.classList.toggle('aod', !!o.aod); ndSb();
+  $('#nd-layer').innerHTML = `<div class="lock" id="nd-lock"><div class="date">${ndDate()}</div><div class="clock num" id="nd-clock">${hhmm(ND.min)}</div>${o.aod ? '' : ndWidgets()}
+    <div class="lk-bottom"><div id="nd-la"></div><div class="stack" id="nd-stack"></div></div>
+    <span class="qa l" aria-hidden="true">${ND_TORCH}</span><span class="qa r" aria-hidden="true">${ND_CAM}</span>
+    <div class="unlock" id="nd-unlock" role="button" tabindex="0" aria-label="위로 밀어서 열기">위로 밀어서 열기</div></div>`;
+  const u = $('#nd-unlock'); let y0 = null;
+  u.onpointerdown = e => { y0 = e.clientY; u.setPointerCapture(e.pointerId); };
+  u.onpointermove = e => { if (y0 == null) return; const dy = Math.min(0, (e.clientY - y0) / ndFit()); $('#nd-lock').style.transform = `translateY(${dy * .6}px)`; };
+  u.onpointerup = e => { if (y0 == null) return; const dy = (e.clientY - y0) / ndFit(); y0 = null; if (dy < -50 || Math.abs(dy) < 4) ndUnlock(); else $('#nd-lock').style.transform = ''; };
+  u.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') ndUnlock(); };
+  ndLA();
 }
-function ndAnswer(run) {
-  if (run !== ND.run) return;
-  $('#nd-callx')?.remove();
-  $('#nd-layer').insertAdjacentHTML('beforeend', `<div class="incall" id="nd-incall"><div class="who">${fetch3d('incall', 'talk', 96)}<b>페치</b><span id="nd-ct">00:00</span><div class="wv" aria-hidden="true">${[6, 12, 18, 10, 20, 14, 8].map((h, i) => `<i style="animation-delay:${i * 90}ms"></i>`).join('')}</div></div>
-    <div class="grid"><button type="button"><i>${ND_SPK}</i>스피커</button><button type="button" class="app" id="nd-toapp"><i>${mascot('calm', 62)}</i>Fechner</button><button type="button"><i>${ND_MUTE}</i>소리 끔</button>
-      <button type="button"><i>${I.plus}</i>추가</button><button type="button"><i>${ND_KEYS}</i>키패드</button><button type="button"><i>${ND_BUBBLE}</i>메시지</button></div>
-    <button type="button" class="endc" id="nd-end" aria-label="통화 종료">${I.end}</button></div>`);
-  let t = 0; ND.tick = setInterval(() => { t++; const e = $('#nd-ct'); if (e) e.textContent = `00:${String(t % 60).padStart(2, '0')}`; }, 1000);
-  $('#nd-toapp').onclick = () => { ndStop(); setView('app'); goTab('today'); openCall('voice'); };
-  $('#nd-end').onclick = () => { ndStop(); ndLock(); ndBanner('페치', '오늘 이야기 고마워요. 정리된 항목만 선생님께 가요.'); };
+function ndUnlock() {
+  if (ND.onSide) return;   // not while a call is ringing
+  const l = $('#nd-lock'); if (l) { l.style.transform = ''; l.classList.add('out'); }
+  ND.timers.push(setTimeout(() => { ndHome({ enter: true }); if (ND.act?.k === 'walk') walkCollapse(ND.run); }, 220));
 }
-/* ② 다른 앱을 쓰는 중 — 아일랜드가 전화로 펼쳐진다 */
-async function ndCallIsland(run) {
-  ndHome(); await nw(600); if (run !== ND.run) return;
-  await ND.island.show('expanded', `<div class="ex" style="padding:0 14px 0 14px;justify-content:center"><div class="row">${mascot('calm', 48)}<div style="flex:1;min-width:0"><b>페치</b><small>Fechner 오디오 · 데일리콜</small></div><button type="button" class="cbtn no" id="di-no" aria-label="거절">${I.end}</button><button type="button" class="cbtn yes" id="di-yes" aria-label="수락">${I.tCall}</button></div></div>`, { h: 84 });
-  diBtn('di-no', () => { ND.island.rest(); ndBanner('페치', '괜찮아요. 30분 뒤에 한 번만 다시 걸게요.'); });
-  diBtn('di-yes', async () => {
-    let t = 0;
-    await ND.island.show('compact', `<span class="lead"><span class="glyph" style="background:var(--ios-green)">${I.tCall}</span></span><span class="trail"><span class="wv" style="margin:0">${[1, 2, 3, 4].map(i => `<i style="animation-delay:${i * 90}ms;width:3px"></i>`).join('')}</span><span class="tnum" id="di-ct" style="color:var(--ios-green)">0:00</span></span>`);
-    ND.tick = setInterval(() => { t++; const e = $('#di-ct'); if (e) e.textContent = `0:${String(t).padStart(2, '0')}`; }, 1000);
-    await nw(6000); clearInterval(ND.tick); ND.island.rest();
-  });
+function ndWidgets() {
+  const m = ND.min, face = m >= 21 * 60 + 40 || m < 6 * 60 ? 'sleepy' : m < 10 * 60 ? 'cheer' : 'calm', w = W(), fresh = ND.day > 0;   // next morning is a new day
+  const list = STEPS(M0()), pick = list[Math.min(S.stepPick, list.length - 1)];
+  const st = fresh ? pick.t : S.step === 'done' ? '오늘 한 걸음 했어요' : S.step === 'rest' ? '오늘은 쉬어 가요' : pick.t;
+  const call = fresh ? S.callTime : S.call ? '이야기함' : (S.skipToday || []).includes('call') ? '오늘 쉼' : S.callTime;
+  const got = fresh ? 0 : Object.keys(w.earned).filter(k => k !== 'bonus').length, c = 2 * Math.PI * 31, fr = Math.min(1, got / 3);
+  return `<div class="lw" aria-label="잠금 화면 위젯"><div class="lw-r"><span aria-hidden="true">${mascotMono(face, 34)}</span><div><b>오늘의 한 걸음</b><span>${esc(st)}</span></div></div>
+    <div class="lw-c" aria-label="오늘 모은 코인 ${got}개"><svg class="rg" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="31" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4"/><circle cx="35" cy="35" r="31" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(c * fr).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 35 35)"/></svg><b class="num">${got}</b><small>오늘 코인</small></div>
+    <div class="lw-c" aria-label="데일리콜 ${esc(call)}">${I.tCall}<small class="num">${esc(call)}</small></div></div>`;
 }
-/* ③ 복약 — compact(알약 21:00) → expanded에서 한 번에 기록 → +1 해냄 */
-async function ndMed(run) {
-  ndHome(); await nw(400); if (run !== ND.run) return;
-  await ND.island.show('compact', `<span class="lead"><span class="glyph" style="background:var(--haenam)">${I.pill}</span></span><span class="trail tnum">21:00</span>`);
-  await nw(1300); if (run !== ND.run) return;
-  await ND.island.show('expanded', `<div class="ex"><div class="row"><span class="glyph" style="width:46px;height:46px;background:var(--haenam)">${I.pill}</span><div><b>저녁 약 · ${PATIENTS[0].med} ${PATIENTS[0].dose}</b><small>먹었는지만 알려 주세요. 못 챙기는 날도 있어요.</small></div></div><div class="btns"><button type="button" class="go" id="di-med">먹었어요</button><button type="button" id="di-later">30분 뒤에</button></div></div>`, { h: 156 });
-  diBtn('di-med', async () => {
-    if (S.med !== true) { S.med = true; save(); rebuild(); renderAll(); earn('med'); }
-    await ND.island.show('compact', `<span class="lead"><span class="glyph" style="background:var(--primary)">${I.check}</span></span><span class="trail" style="gap:5px">${coin('haenam', 20)}<span class="tnum">+1 해냄</span></span>`); ndBurst();
-    await nw(2000); ND.island.rest();
-  });
-  diBtn('di-later', async () => { await ND.island.show('compact', `<span class="lead"><span class="glyph" style="background:var(--haenam)">${I.pill}</span></span><span class="trail tnum">21:30</span>`); await nw(1800); ND.island.rest(); });
+/* home screen */
+function ndHome(o = {}) {
+  ND.surf = 'home'; ND.screen.classList.remove('aod'); ndSb();
+  const app = k => `<button type="button" class="app" data-app="${k}"><span class="ic"><img src="${ICON[k]}" alt=""></span><span>${APPS[k][2]}</span></button>`;
+  $('#nd-layer').innerHTML = `<div class="home${o.enter ? ' enter' : ''}"><div class="grid">${ND_GRID.map(app).join('')}</div><div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
+    <div class="dock"><button type="button" class="app"><span class="ic ph-ic">${I.tCall}</span><span>전화</span></button>${app('msg')}<button type="button" class="app" id="nd-fx">${fxIcon()}<span>Fechner</span></button>${app('gcal')}</div></div>`;
+  $('#nd-layer [data-app="insta"]').onclick = () => playNudge('habit', true);
+  $('#nd-fx').onclick = () => { ndStop(); setView('app'); };
 }
-/* ④ 걷기 — 남은 시간 compact, 펼치면 진행 링과 마스코트, 끝내면 축하 */
+
+/* notifications — stack on the lock screen, drop in as a banner when unlocked; sound and the device notification go along.
+   o: when · open (on tap) · acts ([[label, fn]]) · quiet (quiet hours) · sys (Phone app) */
+const ndNotiHTML = (t, b, when, o = {}) => `<div class="noti" role="button" tabindex="0" aria-label="${esc(t)}: ${esc(b)}"><span class="nic">${o.sys ? `<span class="sys-ic">${I.tCall}</span>` : fxIcon(38)}</span><div><b>${esc(t)}</b><p>${esc(b)}</p></div><time>${esc(when)}</time></div>`;
+function ndNotify(title, body, o = {}) {
+  o = { title, body, ...o };
+  if (o.quiet) { ND.summary.push([title, body]); const n = $('#nd-lock .aod-n'); const txt = `알림 ${ND.summary.length}개 · 아침 요약에 모아 둬요`; if (n) n.textContent = txt; else $('#nd-lock')?.insertAdjacentHTML('beforeend', `<div class="aod-n">${txt}</div>`); return; }
+  SND.play('noti'); RN.send(title, body);
+  if (ND.surf === 'aod') ndLock();
+  if (ND.surf === 'lock') {
+    const st = $('#nd-stack'); if (!st) return;
+    st.insertAdjacentHTML('afterbegin', ndNotiHTML(title, body, o.when || '지금', o)); ndBindNoti(st.firstElementChild, o);
+    return;
+  }
+  ND.screen.querySelector('.ios-banner')?.remove();
+  const b = document.createElement('div'); b.className = 'ios-banner'; b.innerHTML = ndNotiHTML(title, body, o.when || '지금', o);
+  ND.screen.appendChild(b); ndBindNoti(b.firstElementChild, { ...o, banner: b });
+  ND.timers.push(setTimeout(() => { if (!b.isConnected) return; b.classList.add('out'); setTimeout(() => b.remove(), 320); }, 3600));
+}
+/* tap expands (or runs open), long-press expands, swipe left clears */
+function ndBindNoti(el, o) {
+  let x0 = null, y0 = 0, dx = 0, lp = null, moved = false;
+  const act = () => { if (o.open) { o.banner?.remove(); o.open(); } else ndRich(o); };
+  el.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; dx = 0; moved = false; el.setPointerCapture(e.pointerId); lp = setTimeout(() => { lp = null; x0 = null; ndRich(o); }, 480); });
+  el.addEventListener('pointermove', e => { if (x0 == null) return; const f = ndFit(); dx = (e.clientX - x0) / f; const dy = (e.clientY - y0) / f;
+    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) { moved = true; clearTimeout(lp); lp = null; }
+    if (moved && dx < 0) el.style.transform = `translateX(${dx}px)`; });
+  el.addEventListener('pointerup', () => { if (x0 == null) return; clearTimeout(lp); x0 = null;
+    if (moved && dx < -90) { el.style.transition = 'transform .2s ease-in,opacity .2s'; el.style.transform = 'translateX(-110%)'; el.style.opacity = '0'; setTimeout(() => (o.banner || el).remove(), 210); }
+    else if (moved) { el.style.transition = 'transform .3s var(--spring)'; el.style.transform = ''; setTimeout(() => { el.style.transition = ''; }, 300); }
+    else act(); });
+  el.addEventListener('pointercancel', () => { clearTimeout(lp); x0 = null; el.style.transform = ''; });
+  el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } };
+}
+/* expanded notification — Fetch says one line, with the actions right below */
+function ndRich(o) {
+  ND.screen.querySelector('.rich')?.remove(); o.banner?.remove();
+  const r = document.createElement('div'); r.className = 'rich'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', o.title);
+  r.innerHTML = `<div class="rich-card"><div class="rh"><span class="nic">${fxIcon(26)}</span>${esc(o.title)}<time>${esc(o.when || '지금')}</time></div><div class="rb">${f3('nd-rich', o.face || 'calm', 80)}<p>${esc(o.body)}</p></div></div>
+    ${(o.acts || []).length ? `<div class="rich-acts">${o.acts.map(([l], i) => `<button type="button" data-a="${i}">${esc(l)}</button>`).join('')}</div>` : ''}`;
+  ND.screen.appendChild(r);
+  r.onclick = e => { if (e.target === r) r.remove(); };
+  r.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { r.remove(); o.acts[+b.dataset.a][1](); });
+}
+function ndCoin(k, text) { ND.screen.querySelector('.coin-pop')?.remove(); const el = document.createElement('div'); el.className = 'coin-pop'; el.setAttribute('role', 'status'); el.innerHTML = `${coin(k, 20)}${esc(text)}`; ND.screen.appendChild(el); setTimeout(() => el.remove(), 2100); }
+/* after a state change, redraw the patient app, the doctor dashboard, the path and the lock screen widgets together */
+const ndSync = () => { save(); rebuild(); renderAll(); if (S.view === 'nudge') renderNudge(); const w = $('#nd-lock .lw'); if (w) w.outerHTML = ndWidgets(); };
+function stepRest() { if (S.step) return false; S.step = 'rest'; S.feel = null; earn('rest'); ndSync(); return true; }
+
+/* ① lock screen notifications — the voice. Tap to expand and act right there */
+async function ndStack(run) {
+  ndSet(SC('stack').at()); ndLock();
+  const acts = [
+    [['고마워요 보내기', () => { if (!missionDone('ieum')) { roomPost({ kind: 'ieum', to: 'mint', text: '고마워요, 덕분에 힘나요!' }); earn('g-ieum'); ndSync(); ndCoin('ieum', '+1 이음 · 응원 한 줄'); } ndNotify('새벽 산책방', '민트초코 님에게 고마움을 전했어요.'); }], ['방 열기', () => { ndStop(); setView('app'); goTab('group'); push('room'); }]],
+    [['지금 할게요 · 창문 열기', () => ndNotify('페치', '좋아요. 바람 한 번이면 충분해요.')], ['오늘은 쉬어요', () => { stepRest(); ndNotify('페치', '오늘은 쉬어 가요. 그것도 오늘 할 일이에요.'); }]],
+    [['지금 걸을게요', () => playNudge('walk', true)], ['30분 뒤에', () => ndNotify('페치', '좋아요. 12:20에 한 번만 다시 물을게요.')], ['오늘은 쉬어요', () => { stepRest(); ndNotify('페치', '오늘은 쉬어 가요. 그것도 오늘 할 일이에요.'); }]]];
+  for (const [i, [t, w, b]] of ND_STACK.entries()) { await nw(650); if (run !== ND.run) return; ndNotify(t, b, { when: w, acts: acts[i], face: i === 0 ? 'cheer' : 'calm' }); }
+}
+
+/* ② walk — notification → Live Activity (compact) → expanded (progress ring, buttons) → done */
+const walkCompact = () => `<span class="lead">${glyph(I.walk, '--seuseuro')}</span><span class="trail la"><span class="tnum" id="di-left">${mmss(ND.act.left)}</span></span>`;
+const walkRing = () => `${ringSVG(1 - ND.act.left / ND.act.total, '--seuseuro')}<span style="position:absolute;inset:0;display:grid;place-items:center">${I.walk}</span>`;
 async function ndWalk(run) {
-  ndHome(); let left = 600; await nw(300); if (run !== ND.run) return;
-  await ND.island.show('compact', walkCompact(left));
-  ND.tick = setInterval(() => { left = Math.max(0, left - 7); const e = $('#di-left'); if (e) e.textContent = walkLeft(left); const r = ND.island.el.querySelector('.ring'); if (r) r.innerHTML = ringSVG(1 - left / 600, '--seuseuro') + `<span style="position:absolute;inset:0;display:grid;place-items:center">${I.walk}</span>`; }, 1000);
-  await nw(1600); if (run !== ND.run) return;
-  await ND.island.show('expanded', `<div class="ex"><div class="row"><span class="ring">${ringSVG(1 - left / 600, '--seuseuro')}<span style="position:absolute;inset:0;display:grid;place-items:center">${I.walk}</span></span><div style="flex:1"><b>점심 전 10분 걷기</b><small><span class="tnum" id="di-left">${walkLeft(left)}</span> 남았어요 · 해가 있을 때 잠깐</small></div>${mascot('calm', 40)}</div><div class="btns"><button type="button" class="go" id="di-walked">끝냈어요</button><button type="button" id="di-stop">그만할래요</button></div></div>`, { h: 156 });
-  diBtn('di-walked', async () => {
-    clearInterval(ND.tick);
-    if (S.step !== 'done') { S.step = 'done'; S.feel = '가벼워요'; save(); rebuild(); renderAll(); earn('step'); }
-    await ND.island.show('expanded', `<div class="ex" style="align-items:center;justify-content:center;text-align:center">${mascot('cheer', 58)}<b style="margin-top:4px">해냈어요!</b><small style="display:flex;gap:5px;align-items:center;justify-content:center">${coin('haenam', 18)}+1 해냄 · 오늘의 한 걸음</small></div>`, { h: 150 }); ndBurst();
-    await nw(2200); ND.island.rest();
-  });
-  diBtn('di-stop', async () => { clearInterval(ND.tick); ND.island.rest(); ndBanner('페치', '여기까지도 충분해요. 나간 것만으로 한 걸음이에요.'); });
-}
-/* ⑤ 습관 — 인스타그램을 누르면 스크롤 전에 한 가지를 먼저 권한다(기기 안에서만) */
-async function ndHabit(run) {
-  ndHome(); await nw(500); if (run !== ND.run) return;
-  const ic = $('#nd-layer [data-app="insta"]'); ic.classList.add('press'); await nw(260); ic.classList.remove('press');
-  await ND.island.show('expanded', `<div class="ex"><div class="row">${mascot('calm', 46)}<div><b>스크롤 전에, 잠깐</b><small>보는 건 자유예요. 먼저 할 수 있는 게 하나 있어요.</small></div></div><div class="btns"><button type="button" class="go" id="di-h1">안부 한 줄</button><button type="button" id="di-h2">5분 산책</button><button type="button" id="di-h3">계속 볼게요</button></div></div>`, { h: 156 });
-  diBtn('di-h1', () => { ND.island.rest(); ndBanner('페치', '민서에게 보낼 한 줄을 써 뒀어요. 이름만 확인해요.'); });
-  diBtn('di-h2', () => { ND.island.rest(); playNudge('walk'); });
-  diBtn('di-h3', () => { ND.island.rest(); ndBanner('페치', '좋아요. 10분 뒤에 한 번만 다시 물을게요.'); });
-}
-/* ⑥ 모임 — 응원이 아일랜드로 도착, 바로 답하면 이음 +1 */
-async function ndGroup(run) {
-  ndHome(); await nw(400); if (run !== ND.run) return;
-  await ND.island.show('compact', `<span class="lead" style="gap:0">${avatar('mint', 24)}<span style="margin-left:-6px">${avatar('turtle', 24)}</span></span><span class="trail" style="gap:5px">${coin('ieum', 20)}<span class="tnum">응원 2</span></span>`);
+  ndSet(SC('walk').at()); ndHome(); await nw(500); if (run !== ND.run) return;
+  ndNotify('페치', '점심 전 10분만 걸어 볼까요? 해냄 코인 하나가 기다려요.', { open: () => walkStart(run) });
   await nw(1400); if (run !== ND.run) return;
-  await ND.island.show('expanded', `<div class="ex"><div class="row">${avatar('mint', 46)}<div style="min-width:0"><b>새벽 산책방 · 민트초코</b><small>새벽수영 님 메일 보낸 거 진짜 해냄이에요! 오늘도 와 줘서 고마워요.</small></div></div><div class="btns"><button type="button" class="go" id="di-rep">고마워요 보내기</button><button type="button" id="di-open">방 열기</button></div></div>`, { h: 156 });
+  if (!ND.act) walkStart(run);
+}
+async function walkStart(run, left = 600) {
+  if (ND.act?.k === 'walk') return;
+  ND.screen.querySelector('.ios-banner')?.remove();
+  ND.act = { k: 'walk', left, total: 600 };
+  ndEvery(1000, () => walkTick(run));
+  await ND.island.show('compact', walkCompact()); ND.onIsland = () => walkExpand(run);
+  ND.timers.push(setTimeout(() => { if (run === ND.run && ND.act?.k === 'walk' && ND.surf === 'home' && ND.island.el.dataset.s === 'compact') walkExpand(run); }, 1100));
+}
+function walkTick(run) {
+  const a = ND.act; if (!a || a.k !== 'walk') return;
+  a.left = Math.max(0, a.left - 7);
+  const l = ND.island.el.querySelector('#di-left'); if (l) l.textContent = mmss(a.left);
+  const r = ND.island.el.querySelector('.ring'); if (r) r.innerHTML = walkRing();
+  const ll = $('#la-left'); if (ll) ll.textContent = mmss(a.left);
+  const lb = $('#la-bar'); if (lb) lb.style.width = ((1 - a.left / a.total) * 100).toFixed(1) + '%';
+  if (a.left === 0) walkDone(run);
+}
+async function walkExpand(run) {
+  if (ND.act?.k !== 'walk') return;
+  ND.onIsland = () => walkCollapse(run);
+  ND.island.show('expanded', `<div class="ex la"><div class="row"><span class="ring">${walkRing()}</span><div style="flex:1;min-width:0"><b>점심 전 10분 걷기</b><small><span class="tnum" id="di-left">${mmss(ND.act.left)}</span> 남았어요 · 해가 있을 때 잠깐</small></div>${f3('nd-di-walk', 'calm', 44)}</div>
+    <div class="btns"><button type="button" class="go" id="di-walked">${I.check}끝냈어요</button><button type="button" id="di-stop">그만할래요</button></div></div>`, { h: 160 });
+  diBtn('di-walked', () => walkDone(run)); diBtn('di-stop', () => walkStop(run));
+}
+function walkCollapse(run) { if (ND.act?.k !== 'walk') return; ND.island.show('compact', walkCompact()); ND.onIsland = () => walkExpand(run); }
+async function walkDone(run) {
+  if (ND.act?.k !== 'walk') return;
+  ND.act = null; ND.ticks.forEach(clearInterval); ND.ticks = []; ND.onIsland = null; ndLA();
+  const first = S.step !== 'done';
+  if (first) { S.step = 'done'; S.feel = '가벼워요'; earn('step'); ndSync(); }
+  if (ND.surf !== 'home') { ndNotify('페치', first ? '해냈어요. 오늘의 한 걸음 · +1 해냄' : '오늘의 한 걸음 · 이미 적어 뒀어요'); return; }
+  await ND.island.show('expanded', `<div class="ex la cheer">${f3('nd-cheer', 'cheer', 64)}<b>해냈어요</b><small>${coin('haenam', 18)}${first ? '+1 해냄 · 오늘의 한 걸음' : '오늘의 한 걸음 · 이미 적어 뒀어요'}</small></div>`, { h: 150 });
+  await nw(2400); if (run === ND.run) ND.island.rest();
+}
+function walkStop(run) {
+  ND.act = null; ND.ticks.forEach(clearInterval); ND.ticks = []; ND.onIsland = null; ndLA();
+  ND.island.rest(); ndNotify('페치', '여기까지도 충분해요. 나간 것만으로 한 걸음이에요.');
+}
+/* lock screen Live Activity */
+function ndLA() {
+  const el = $('#nd-la'); if (!el) return; const a = ND.act;
+  if (!a || a.k !== 'walk' || ND.surf !== 'lock') { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="la-card"><div class="lh">${f3('nd-la-walk', 'calm', 40)}<div><b>점심 전 10분 걷기</b><small><span class="tnum" id="la-left">${mmss(a.left)}</span> 남았어요</small></div>${glyph(I.walk, '--seuseuro')}</div>
+    <div class="lbar"><i id="la-bar" style="width:${((1 - a.left / a.total) * 100).toFixed(1)}%"></i></div><div class="lbtn"><button type="button" class="go" id="la-done">끝냈어요</button><button type="button" id="la-stop">그만할래요</button></div></div>`;
+  $('#la-done').onclick = () => walkDone(ND.run); $('#la-stop').onclick = () => walkStop(ND.run);
+}
+
+/* ③ two activities — a call during the walk pushes the walk into the minimal circle */
+async function ndTwo(run) {
+  ndSet(SC('two').at()); ndHome(); ND.act = { k: 'walk', left: 432, total: 600 };
+  ndEvery(1000, () => walkTick(run));
+  await ND.island.show('compact', walkCompact()); ND.onIsland = () => walkExpand(run);
+  await nw(1500); if (run !== ND.run) return;
+  ND.island.minimal(glyph(I.walk, '--seuseuro')); ndRing(true, 'ring2'); ND.onIsland = null;
+  ND.island.show('expanded', `<div class="ex" style="padding:0 14px;justify-content:center"><div class="row"><span class="ini">엄</span><div class="who"><b>엄마</b><small>휴대전화</small></div><button type="button" class="cbtn no" id="di-no" aria-label="거절">${I.end}</button><button type="button" class="cbtn yes" id="di-yes" aria-label="수락">${I.tCall}</button></div></div>`, { h: 84 });
+  const back = async () => { ND.onSide = null; ND.island.minimal(null); if (ND.act?.k !== 'walk') return ND.island.rest(); await ND.island.show('compact', walkCompact()); ND.onIsland = () => walkExpand(run); };
+  const take = async () => {
+    ndRing(false); ND.onSide = null; SND.play('connect'); let t = 0;
+    await ND.island.show('compact', `<span class="lead">${glyph(I.tCall, '--ios-green')}</span><span class="trail tnum" id="di-ct" style="color:var(--ios-green)">0:00</span>`);
+    const tk = ndEvery(1000, () => { t++; const e = ND.island.el.querySelector('#di-ct'); if (e) e.textContent = mmss(t); });
+    await nw(4800); if (run !== ND.run) return; clearInterval(tk); SND.play('hang'); back();
+  };
+  ND.onSide = () => { if (ND.ringT) ndRing(false); else { ndRing(false); back(); } };
+  diBtn('di-yes', take); diBtn('di-no', () => { ndRing(false); back(); });
+  ND.timers.push(setTimeout(() => { if (run === ND.run && ND.ringT) take(); }, 4200));
+}
+
+/* ④ habit — opening Instagram, Fetch offers one thing before the scroll (decided on device only) */
+async function ndHabit(run) {
+  ndSet(SC('habit').at()); ndHome(); await nw(600); if (run !== ND.run) return;
+  const ic = $('#nd-layer [data-app="insta"]'); ic?.classList.add('press'); await nw(240); ic?.classList.remove('press'); if (run !== ND.run) return;
+  ND.island.show('expanded', `<div class="ex la"><div class="row">${f3('nd-di-habit', 'listen', 48)}<div><b>스크롤 전에, 잠깐</b><small>보는 건 자유예요. 먼저 할 수 있는 게 하나 있어요.</small></div></div>
+    <div class="btns"><button type="button" class="go" id="di-h1">안부 한 줄</button><button type="button" class="blue" id="di-h2">5분 산책</button><button type="button" id="di-h3">계속 볼게요</button></div></div>`, { h: 160 });
+  diBtn('di-h1', () => { ND.island.rest(); ndNotify('페치', '민서에게 보낼 한 줄을 써 뒀어요. 이름만 확인해요.'); });
+  diBtn('di-h2', () => { ND.island.rest(); playNudge('walk', true); });
+  diBtn('di-h3', () => { ND.island.rest(); ndNotify('페치', '좋아요. 10분 동안은 다시 묻지 않을게요.'); });
+}
+
+/* ⑤ group — a cheer arrives in the island; reply right away for +1 이음 */
+async function ndGroup(run) {
+  ndSet(SC('group').at()); ndHome(); await nw(500); if (run !== ND.run) return;
+  SND.play('noti'); RN.send('새벽 산책방', '민트초코 님이 응원을 보냈어요.');
+  await ND.island.show('compact', `<span class="lead" style="gap:0">${avatar('mint', 24)}<span style="margin-left:-6px">${avatar('turtle', 24)}</span></span><span class="trail la" style="gap:5px">${coin('ieum', 20)}<span class="tnum">응원 2</span></span>`);
+  ND.onIsland = () => grpExpand(run);
+  await nw(1400); if (run !== ND.run) return; grpExpand(run);
+}
+async function grpExpand(run) {
+  ND.onIsland = null;
+  ND.island.show('expanded', `<div class="ex la"><div class="row">${avatar('mint', 46)}<div style="min-width:0"><b>새벽 산책방 · 민트초코</b><small>새벽수영 님 메일 보낸 거 진짜 해냄이에요! 오늘도 와 줘서 고마워요.</small></div></div>
+    <div class="btns"><button type="button" class="red" id="di-rep">${I.heart}고마워요 보내기</button><button type="button" id="di-open">방 열기</button></div></div>`, { h: 160 });
   diBtn('di-rep', async () => {
-    if (!missionDone('ieum')) { roomPost({ kind: 'ieum', to: 'mint', text: '고마워요, 덕분에 힘나요!' }); earn('g-ieum'); renderAll(); }
-    await ND.island.show('compact', `<span class="lead"><span class="glyph" style="background:var(--ieum)">${I.check}</span></span><span class="trail" style="gap:5px">${coin('ieum', 20)}<span class="tnum">+1 이음</span></span>`); ndBurst();
-    await nw(1900); ND.island.rest();
+    const first = !missionDone('ieum');
+    if (first) { roomPost({ kind: 'ieum', to: 'mint', text: '고마워요, 덕분에 힘나요!' }); earn('g-ieum'); ndSync(); }
+    await ND.island.show('compact', `<span class="lead">${glyph(I.check, '--ieum')}</span><span class="trail la" style="gap:5px">${coin('ieum', 20)}<span class="tnum">${first ? '+1 이음' : '보냈어요'}</span></span>`);
+    await nw(1900); if (run === ND.run) ND.island.rest();
   });
   diBtn('di-open', () => { ndStop(); ND.island.rest(); setView('app'); goTab('group'); push('room'); });
 }
-/* ⑦ 잠금 화면 알림 — 짧고 다정하게, 코인이나 사람 이름으로 끝난다 */
-async function ndStack(run) {
-  ndLock('<div class="stack" id="nd-stack"></div>');
-  const N = [['Fechner', '1시간 전', '+1 이음 · 민트초코 님이 응원을 보냈어요.'], ['페치', '9분 전', '오늘의 단어 대신 오늘의 한 걸음 — 창문 열기. 5초면 돼요.'], ['페치', '지금', '점심 전 10분만 걸어 볼까요? 해냄 코인 하나가 기다려요.']];
-  for (const [t, w, b] of N) { await nw(650); if (run !== ND.run) return; $('#nd-stack').insertAdjacentHTML('afterbegin', `<div class="noti"><span class="nic">${fxIcon(38)}</span><div><b>${t}</b><p>${esc(b)}</p></div><time>${w}</time></div>`); }
+
+/* ⑥ medication — compact (pill 21:00) → expanded, one tap → +1 해냄 */
+const medCompact = (m = SC('med').at()) => `<span class="lead la">${glyph(I.pill, '--haenam')}<span class="la-t">저녁 약</span></span><span class="trail la"><span class="tnum">${hhmm(m)}</span></span>`;
+async function ndMed(run) {
+  ndSet(SC('med').at()); ndHome(); await nw(500); if (run !== ND.run) return;
+  SND.play('noti'); RN.send('페치', '저녁 약 시간이에요. 먹었는지만 알려 주세요.');
+  await ND.island.show('compact', medCompact()); ND.onIsland = () => medExpand(run);
+  await nw(1300); if (run !== ND.run) return; medExpand(run);
 }
-/* ⑧ 두 활동 — 걷기 중 전화가 오면 걷기는 분리된 원(minimal)으로 */
-async function ndTwo(run) {
-  ndHome(); let left = 432, t = 0; await nw(300); if (run !== ND.run) return;
-  await ND.island.show('compact', walkCompact(left)); await nw(1500); if (run !== ND.run) return;
-  ND.island.minimal(`<span class="glyph" style="background:var(--seuseuro)">${I.walk}</span>`);
-  await ND.island.show('compact', `<span class="lead"><span class="glyph" style="background:var(--ios-green)">${I.tCall}</span></span><span class="trail tnum" id="di-ct" style="color:var(--ios-green)">0:00</span>`);
-  ND.tick = setInterval(() => { t++; const e = $('#di-ct'); if (e) e.textContent = `0:${String(t).padStart(2, '0')}`; }, 1000);
-  await nw(4200); if (run !== ND.run) return; clearInterval(ND.tick);
-  ND.island.minimal(null); await ND.island.show('compact', walkCompact(left - 4)); await nw(2200); ND.island.rest();
+async function medExpand(run) {
+  ND.onIsland = () => { ND.island.show('compact', medCompact()); ND.onIsland = () => medExpand(run); };
+  ND.island.show('expanded', `<div class="ex la"><div class="row">${glyph(I.pill, '--haenam', 'big')}<div><b>저녁 약 · ${esc(PATIENTS[0].med)} ${esc(PATIENTS[0].dose)}</b><small>먹었는지만 알려 주세요. 못 챙기는 날도 있어요.</small></div></div>
+    <div class="btns"><button type="button" class="go" id="di-med">${I.check}먹었어요</button><button type="button" id="di-later">30분 뒤에</button></div></div>`, { h: 160 });
+  diBtn('di-med', async () => {
+    ND.onIsland = null; const first = S.med !== true;
+    if (first) { S.med = true; earn('med'); ndSync(); }
+    await ND.island.show('compact', `<span class="lead">${glyph(I.check, '--primary')}</span><span class="trail la" style="gap:5px">${coin('haenam', 20)}<span class="tnum">${first ? '+1 해냄' : '적어 뒀어요'}</span></span>`);
+    await nw(2000); if (run === ND.run) ND.island.rest();
+  });
+  diBtn('di-later', async () => { ND.onIsland = null; await ND.island.show('compact', medCompact(SC('med').at() + 30)); await nw(1800); if (run === ND.run) ND.island.rest(); });
 }
-const ND_RUN = { lockcall: ndLockCall, callisland: ndCallIsland, med: ndMed, walk: ndWalk, habit: ndHabit, group: ndGroup, stack: ndStack, two: ndTwo };
-function playNudge(id) {
-  ndMount(); ndStop(); const run = ++ND.run; ND.id = id;
-  document.querySelectorAll('#nd-list [data-nd]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.nd === id)));
-  ND.screen.querySelectorAll('.ios-banner,.burst').forEach(x => x.remove());
-  ND.island.rest(); ND_RUN[id](run);
+
+/* ⑦ daily call — incoming on the lock screen (Contact Poster) → slide to answer → call with Fetch */
+async function ndLockCall(run) {
+  ndSet(SC('lockcall').at()); ndLock(); await nw(800); if (run !== ND.run) return;
+  ND.surf = 'ring'; ndSb();
+  $('#nd-layer').insertAdjacentHTML('beforeend', `<div class="callx" id="nd-callx" role="dialog" aria-label="페치에게서 전화가 와요"><div class="sub">Fechner 오디오 · 데일리콜</div><div class="nm">페치</div>
+    <div class="poster" aria-hidden="true"><span class="rip"><i></i><i></i><i></i></span>${f3('poster', 'call', 250)}</div>
+    <div class="mini"><button type="button" id="cx-rem"><i>${I.alarm}</i>리마인더</button><button type="button" id="cx-msg"><i>${ND_BUBBLE}</i>메시지</button></div>
+    <div class="slide" id="nd-slide" role="slider" aria-label="밀어서 응답하기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="txt">밀어서 응답하기</span><span class="knob">${I.tCall}</span></div></div>`);
+  ndRing(true);
+  const sl = $('#nd-slide'), kn = sl.querySelector('.knob'), tx = sl.querySelector('.txt'), max = 300 - 76;
+  let x0 = null, dx = 0;
+  const done = () => { kn.style.transition = 'transform .18s ease-out'; kn.style.transform = `translateX(${max}px)`; setTimeout(() => ndAnswer(run), 200); };
+  kn.addEventListener('pointerdown', e => { SND.boot(); x0 = e.clientX; dx = 0; kn.setPointerCapture(e.pointerId); kn.style.transition = 'none'; });
+  kn.addEventListener('pointermove', e => { if (x0 == null) return; dx = clamp((e.clientX - x0) / ndFit(), 0, max); kn.style.transform = `translateX(${dx}px)`; tx.style.opacity = String(1 - dx / max); sl.setAttribute('aria-valuenow', String(Math.round(dx / max * 100))); });
+  kn.addEventListener('pointerup', () => { if (x0 == null) return; x0 = null; if (dx > max * .7 || dx < 4) done(); else { kn.style.transition = 'transform .3s var(--spring)'; kn.style.transform = ''; tx.style.opacity = ''; } });
+  sl.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') done(); };
+  $('#cx-rem').onclick = () => ndDecline(run, '괜찮아요. 30분 뒤에 한 번만 다시 걸게요.');
+  $('#cx-msg').onclick = () => ndReplySheet(run);
+  let hushed = false;
+  ND.onSide = () => { if (!hushed) { hushed = true; ndRing(false); $('#nd-callx')?.classList.add('hush'); } else ndMissed(run); };
+  ND.timers.push(setTimeout(() => { if (run === ND.run && $('#nd-callx')) ndMissed(run); }, 30000));
+}
+function ndCallGone() { ndRing(false); ND.onSide = null; $('#nd-callx')?.remove(); ND.screen.querySelector('.ios-sheet')?.remove(); }
+function ndDecline(run, line) { ndCallGone(); ndLock(); ndNotify('페치', line); }
+function ndMissed(run) {
+  ndCallGone(); ndLock(); ndNotify('부재중 전화', '페치 · Fechner 오디오', { sys: true });
+  ND.timers.push(setTimeout(() => { if (run === ND.run) ndNotify('페치', '바쁜가 봐요. 30분 뒤에 한 번만 다시 걸게요.'); }, 1100));
+}
+/* Respond with Text — three Fechner choices in the iOS slot */
+function ndReplySheet(run) {
+  const opts = [['지금은 채팅으로 할게요', () => ndDecline(run, '좋아요. 앱을 열면 채팅으로 이어서 해요.')],
+    ['오늘은 쉬어요', () => { S.skipToday = [...new Set([...(S.skipToday || []), 'call'])]; earn('rest'); ndSync(); ndDecline(run, `오늘은 쉬어 가요. 내일 ${S.callTime}에 다시 걸게요.`); }],
+    ['30분 뒤에 다시 걸어 줘요', () => ndDecline(run, '좋아요. 30분 뒤에 한 번만 다시 걸게요.')]];
+  const s = document.createElement('div'); s.className = 'ios-sheet'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', '메시지로 응답');
+  s.innerHTML = `<div class="grp"><small>페치에게 메시지로 응답</small>${opts.map(([l], i) => `<button type="button" data-i="${i}">${esc(l)}</button>`).join('')}</div><div class="grp c"><button type="button" data-x="1">취소</button></div>`;
+  ND.screen.appendChild(s);
+  s.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { s.remove(); opts[+b.dataset.i][1](); });
+  s.querySelector('[data-x]').onclick = () => s.remove();
+}
+function ndAnswer(run) { if (run !== ND.run) return; ndCallGone(); SND.play('connect'); ndCallScreen(run); }
+
+/* ⑧ while using another app — the island opens into the call */
+async function ndCallIsland(run) {
+  ndSet(SC('callisland').at()); ndHome(); await nw(700); if (run !== ND.run) return;
+  ndRing(true);
+  ND.island.show('expanded', `<div class="ex" style="padding:0 14px;justify-content:center"><div class="row">${f3('nd-di-call', 'call', 50)}<div class="who"><b>페치</b><small>Fechner 오디오 · 데일리콜</small></div><button type="button" class="cbtn no" id="di-no" aria-label="거절">${I.end}</button><button type="button" class="cbtn yes" id="di-yes" aria-label="수락">${I.tCall}</button></div></div>`, { h: 84 });
+  const no = () => { ndRing(false); ND.onSide = null; ND.island.rest(); ndNotify('페치', '괜찮아요. 30분 뒤에 한 번만 다시 걸게요.'); };
+  ND.onSide = () => { if (ND.ringT) ndRing(false); else no(); };
+  diBtn('di-no', no);
+  diBtn('di-yes', () => { ndRing(false); ND.onSide = null; SND.play('connect'); ND.island.rest(); ndCallScreen(run); });
+  ND.timers.push(setTimeout(() => { if (run === ND.run && ND.ringT) { ndRing(false); ND.onSide = null; ND.island.rest(); ndNotify('부재중 전화', '페치 · Fechner 오디오', { sys: true }); } }, 30000));
+}
+
+/* ── the call — Fetch asks out loud (with captions); answer by voice (speech recognition) or by tapping.
+   Questions, options and the summary are the app's daily call (QA, leftChips, endCall), so the result lands in the app state ── */
+let NC = null;
+const ncFace = st => { const el = $('#nd-ncall .nc-stage .f3d'); if (el && el.dataset.state !== st) el.dataset.state = st; };
+function ndCallScreen(run) {
+  NC = { mode: 'voice', i: 0, msgs: [], kw: [], fx: [], sec: 0, over: false, auto: false, miss: 0, ack: null, turn: 0, saved: false, got: false };
+  ND.surf = 'call'; ndSb();
+  $('#nd-layer').insertAdjacentHTML('beforeend', `<div class="ncall" id="nd-ncall" role="dialog" aria-label="페치와 데일리콜">
+    <div class="nc-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="nc-top"><div class="nc-prog" aria-hidden="true"><i id="nc-pg"></i></div><div class="nc-meta"><b>데일리콜</b><span class="num" id="nc-t">0:00</span><span>· 길어야 5분</span></div></div>
+    <div class="nc-stage"><div class="nc-rings" aria-hidden="true"><i></i><i></i><i></i></div>${f3('nd-call', 'talk', 196)}</div>
+    <div class="nc-cap" id="nc-cap" aria-live="polite"><p></p><span class="nt" id="nc-nt" role="status"></span></div>
+    <div class="nc-me" id="nc-me"></div><div class="nc-qr" id="nc-qr"></div><div class="nc-left" id="nc-left"></div>
+    <div class="nc-bar"><button type="button" class="nc-b" id="nc-cc" aria-pressed="true">${ND_CC}<span>자막</span></button>
+      <button type="button" class="nc-mic" id="nc-mic" aria-pressed="false" aria-label="말해서 답하기"${EAR.ok ? '' : ' aria-disabled="true"'}>${I.mic2}</button>
+      <button type="button" class="nc-b end" id="nc-end">${I.end}<span>마치기</span></button></div>
+    <p class="nc-lk">${I.lock}대화 원문은 선생님께 가지 않아요</p></div>`);
+  ND.island.show('compact', `<span class="lead">${glyph(I.tCall, '--ios-green')}</span><span class="trail tnum" id="di-ct" style="color:var(--ios-green)">0:00</span>`);
+  ndEvery(1000, () => { if (!NC) return; NC.sec++; const t = mmss(NC.sec), a = $('#nc-t'), b = ND.island.el.querySelector('#di-ct'); if (a) a.textContent = t; if (b) b.textContent = t; });
+  $('#nc-cc').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); $('#nd-ncall').classList.toggle('nocc', !on); };
+  $('#nc-mic').onclick = () => {
+    if (!EAR.ok) return ncNote('이 브라우저는 음성 인식이 없어요. 아래 버튼으로 답해 주세요.');
+    if ($('#nd-ncall').classList.contains('hearing')) { NC.auto = false; EAR.stop(); ncHear(false); return; }
+    NC.auto = true; NC.miss = 0; ncListen(run);
+  };
+  $('#nc-end').onclick = () => ncEnd(run);
+  ncLeft(); ncTurn(run, true);
+}
+function ncCaption(text) {
+  const p = $('#nc-cap p'); if (!p) return () => {};
+  p.innerHTML = '<span class="said"></span><span class="rest"></span>';
+  const a = p.firstChild, b = p.lastChild; b.textContent = text;
+  return n => { a.textContent = text.slice(0, n); b.textContent = text.slice(n); };
+}
+function ncNote(t) { const n = $('#nc-nt'); if (!n) return; n.textContent = t; clearTimeout(ncNote.t); ncNote.t = setTimeout(() => { if (n.textContent === t) n.textContent = ''; }, 5000); }
+function ncMe(t, interim) { const el = $('#nc-me'); if (el) el.innerHTML = t ? `<p class="${interim ? 'it' : ''}">${esc(t)}</p>` : ''; }
+function ncHear(on) { $('#nd-ncall')?.classList.toggle('hearing', on); $('#nc-mic')?.setAttribute('aria-pressed', String(on)); }
+async function ncSay(run, text, face = 'talk') {
+  const nc = $('#nd-ncall'); if (!nc || !NC || run !== ND.run) return;
+  const id = NC.say = (NC.say || 0) + 1;   // a newer line cut this one off: leave the screen to it
+  NC.msgs.push(['ai', text]);
+  const prog = ncCaption(text); ncFace(face); nc.classList.add('speaking');
+  await VOX.say(text, prog);
+  if (run !== ND.run || !NC || id !== NC.say || !$('#nd-ncall')) return;
+  nc.classList.remove('speaking'); if (face === 'talk') ncFace('listen');
+}
+async function ncTurn(run, first) {
+  if (run !== ND.run || !NC || NC.over) return;
+  const Q = QA(), k = Q.findIndex((q, i) => i >= NC.i && (!q.when || q.when(NC))), t = ++NC.turn;
+  if (k < 0) {
+    NC.over = true; ncQR(null); ncProg();
+    await ncSay(run, '고마워요. 오늘 이야기는 여기까지 정리해 둘게요. 내일 한 걸음은 오늘 들은 것에 맞춰 골라 둘게요.');
+    if (run === ND.run && NC && t === NC.turn) ncDone(run); return;
+  }
+  NC.i = k; const q = Q[k]; ncQR(q); ncProg();
+  const line = (first ? '안녕하세요, 페치예요. ' : NC.ack ? NC.ack + ' ' : '') + q.ask(NC); NC.ack = null;
+  await ncSay(run, line);
+  if (run !== ND.run || !NC || t !== NC.turn) return;
+  if (NC.auto && !$('#nd-ncall')?.classList.contains('hearing')) ncListen(run);   // mic tapped mid-line: already listening
+}
+function ncQR(q) {
+  const el = $('#nc-qr'); if (!el) return;
+  el.innerHTML = q ? q.opts.map(([l], i) => `<button type="button" data-o="${i}">${esc(l)}</button>`).join('') : '';
+  el.querySelectorAll('[data-o]').forEach(b => b.onclick = () => ncPick(ND.run, q, +b.dataset.o));
+}
+const ncAck = (k, c) => k === 'med' ? (c.med === true ? '고마워요.' : c.med === 'later' ? '좋아요.' : null)
+  : k === 'mood' ? (c.mood != null && c.mood <= 4 ? '알려 줘서 고마워요.' : '알겠어요.')
+  : k === 'energy' || k.startsWith('ask:') ? '그랬군요.' : k === 'stress' ? (c.stress === '없음' ? '다행이에요.' : '그 이야기도 남겨 둘게요.') : k === 'why' ? '알겠어요.' : null;
+function ncPick(run, q, i, heard) {
+  if (!NC || NC.over || run !== ND.run) return;
+  const [l, fn] = q.opts[i]; ncAnswer(run, q, heard || l, fn);
+}
+function ncAnswer(run, q, said, fn) {
+  EAR.stop(); ncHear(false);
+  ncMe(said); NC.msgs.push(['me', said]); fn(NC);
+  NC.ack = ncAck(q.k, NC); NC.i++; NC.miss = 0;
+  ncLeft(); ncProg(); ncTurn(run);
+}
+/* map a spoken answer to an option — 「아직」 first, then negation (「안 먹었어요」 also contains 「먹었」) */
+const NUMK = { 영: 0, 일: 1, 하나: 1, 한: 1, 이: 2, 둘: 2, 두: 2, 삼: 3, 셋: 3, 세: 3, 사: 4, 넷: 4, 네: 4, 오: 5, 다섯: 5, 육: 6, 여섯: 6, 칠: 7, 일곱: 7, 팔: 8, 여덟: 8, 구: 9, 아홉: 9, 십: 10, 열: 10 };
+function ncMatch(q, s) {
+  const k = q.k.startsWith('ask:') ? 'ask' : q.k;
+  if (k === 'mood') {
+    const m = s.match(/(10|[0-9])\s*점?/) || s.match(/(열|아홉|여덟|일곱|여섯|다섯|넷|셋|둘|하나|십|구|팔|칠|육|오|사|삼|이|일|영|네|세|두|한)\s*점/);
+    if (!m) return null; const n = /\d/.test(m[1]) ? +m[1] : NUMK[m[1]]; if (n == null) return null;
+    const i = q.opts.findIndex(([l]) => l === `${n}점`);
+    return i >= 0 ? { i } : { fn: c => { c.mood = clamp(n, 0, 10); }, label: `${n}점` };
+  }
+  const R = {
+    med: [[1, /아직|이따|자기\s?전|나중|조금\s?있다/], [2, /안\s?먹|못\s?먹|건너|깜빡|잊|빼먹/], [0, /먹었|먹음|챙겼|^네|^응|^예|그럼/], [2, /아니/]],
+    why: [[3, /말하기\s?싫|싫어|패스|비밀/], [0, /실험|늦게|바빠|바빴/], [1, /잊|깜빡|까먹/], [2, /속|메스꺼|울렁|불편/]],
+    ask: [[3, /말하기\s?싫|싫어|패스/], [2, /모르|글쎄/], [1, /기운|힘이\s?없|피곤|지쳤|지쳐|무기력/], [0, /많았|바빴|바빠|일이|할\s?일/]],
+    energy: [[0, /안\s?좋|별로|처졌|처져|힘들|피곤|지쳤|지쳐|무거|없었/], [2, /괜찮|좋았|가벼|개운/], [1, /보통|그냥|그럭저럭|평범/]],
+    stress: [[3, /없었|없어|없음|딱히|특별히/], [0, /논문/], [1, /교수/], [2, /룸메/]],
+    sleep: [[0, /못\s?잤|거의|한숨도|안\s?잤/], [2, /잘\s?잤|푹|개운/], [1, /뒤척|그냥|보통|깼/]]
+  }[k];
+  if (!R) return null;
+  for (const [i, re] of R) if (re.test(s) && q.opts[i]) return { i };
+  return null;
+}
+function ncHeard(run, s) {
+  if (!NC || NC.over || run !== ND.run) return;
+  if (RISK_RE.test(s)) return ncCrisis(run, s);
+  const q = QA()[NC.i]; if (!q) return;
+  const m = ncMatch(q, s);
+  if (m) return m.fn ? ncAnswer(run, q, s, m.fn) : ncPick(run, q, m.i, s);
+  const f = SYN.filter(([re]) => re.test(s)).map(([, w]) => w); f.forEach(w => addKw(NC, w));
+  ncMe(s); NC.msgs.push(['me', s]); if (++NC.miss >= 2) NC.auto = false; ncLeft();
+  ncSay(run, f.length ? '그 이야기도 남겨 둘게요. 아래에서 하나 골라 줘도 돼요.' : '음, 잘 못 알아들었어요. 아래에서 골라 줘도 괜찮아요.').then(() => { if (run === ND.run && NC?.auto) ncListen(run); });
+}
+function ncListen(run) {
+  if (!NC || NC.over || run !== ND.run || !EAR.ok) return;
+  VOX.stop(); ncHear(true); ncFace('listen'); ncMe('');
+  let failed = false;
+  const ok = EAR.start({
+    text: s => ncMe(s, true),
+    err: e => { failed = true; ncHear(false);
+      if (e === 'not-allowed' || e === 'service-not-allowed') { NC.auto = false; ncNote('마이크를 쓸 수 없어요. 아래 버튼으로 답해 주세요.'); }
+      else if (e === 'no-speech') { if (++NC.miss >= 2) NC.auto = false; ncNote('잘 안 들렸어요. 마이크를 다시 누르거나 버튼으로 답해요.'); }
+      else if (e !== 'aborted') { NC.auto = false; ncNote('음성 인식이 잠시 안 돼요. 버튼으로 답해 주세요.'); } },
+    end: s => { if (failed || run !== ND.run || !NC) return; ncHear(false); if (s) ncHeard(run, s); else ncMe(''); }
+  });
+  if (!ok) { ncHear(false); ncNote('음성 인식을 시작하지 못했어요. 버튼으로 답해 주세요.'); }
+}
+function ncLeft() {
+  const el = $('#nc-left'); if (!el || !NC) return;
+  const pend = ['med', 'mood', 'energy', 'stress', 'sleep'].filter(k => NC[k] == null).map(k => ({ med: '복약', mood: '기분', energy: '에너지', stress: '마음에 걸린 일', sleep: '잠' }[k])).slice(0, 2);
+  el.innerHTML = leftChips(NC).map(c => `<i>${esc(c)}</i>`).join('') + pend.map(p => `<i class="w">${p}</i>`).join('');
+}
+function ncProg() { const el = $('#nc-pg'); if (!el || !NC) return; const n = QA().filter(q => !q.when || q.when(NC)).length; el.style.width = (NC.over ? 100 : Math.max(6, NC.i / n * 100)).toFixed(0) + '%'; }
+/* crisis wording — pause the call and offer help now. Opening this is not logged (same as the app's 「지금 힘들어요」) */
+async function ncCrisis(run, s) {
+  EAR.stop(); ncHear(false); NC.auto = false; ncMe(s);
+  const el = $('#nc-qr');
+  el.innerHTML = `<div class="nc-care"><a class="duo-btn" href="tel:109">${I.tCall}109 · 자살예방상담전화 · 24시간</a><a class="duo-btn" href="tel:15770199">${I.tCall}1577-0199 · 정신건강위기상담</a><button type="button" class="stay" id="nc-stay">페치와 조금 더 있을래요</button></div>`;
+  $('#nc-stay').onclick = () => { ncQR(QA()[NC.i]); ncSay(run, '좋아요, 여기 같이 있을게요. 천천히 숨 쉬어요. 들이쉬고, 내쉬고.', 'breathe'); };
+  await ncSay(run, '지금 많이 힘드시군요. 말해 줘서 고마워요. 혼자 견디지 않아도 돼요. 109에 바로 연결할 수 있어요. 24시간 언제든요.', 'breathe');
+}
+/* end — saved with the same rules as the app's endCall; with no answers it just hangs up */
+function ncSave() {
+  if (!NC || NC.saved || !['med', 'mood', 'energy', 'stress', 'sleep'].some(k => NC[k] != null)) return false;
+  S.call = { mode: 'voice', med: NC.med === true ? true : NC.med === false ? false : null, why: NC.why, mood: NC.mood, energy: NC.energy, stress: NC.stress, sleep: NC.sleep, kw: NC.kw, fx: NC.fx, dur: Math.max(NC.sec, 60) };
+  if (S.call.med != null) S.med = S.call.med; S.callAsk = [];
+  NC.saved = true; NC.got = earn('call'); ndSync(); return true;
+}
+function ncEnd(run) {
+  VOX.stop(); EAR.stop();
+  if (ncSave()) return ncDone(run);
+  ND.run++; SND.play('hang'); ndStop(); ND.island.rest(); NC = null; ndLock(); ndNotify('페치', '괜찮아요. 오늘은 여기까지. 편할 때 앱에서 이어서 해요.');
+}
+function ncDone(run) {
+  if (!NC || run !== ND.run) return;
+  ncSave(); VOX.stop(); EAR.stop(); SND.play('hang');
+  ND.ticks.forEach(clearInterval); ND.ticks = []; ND.island.rest(); ND.surf = 'done'; ndSb();
+  const chips = leftChips(S.call || NC), dur = mmss(NC.sec), sec = NC.sec;
+  $('#nd-ncall').insertAdjacentHTML('beforeend', `<div class="nc-done" role="status">${f3('nd-done', 'cheer', 132)}<h3>오늘 이야기, 잘 들었어요</h3><p>정리된 것만 선생님께 가요. 대화 원문은 남지 않아요.</p>
+    <div class="nc-tiles"><div class="tile" style="--c:var(--macaw)"><b>통화</b><span>${I.call}<em class="num">${dur}</em></span></div><div class="tile" style="--c:var(--feather)"><b>정리됨</b><span>${I.check}<em class="num">${chips.length}개</em></span></div><div class="tile" style="--c:var(--ieum)"><b>이음</b><span>${coin('ieum', 22)}<em class="num">${NC.got ? '+1' : '받음'}</em></span></div></div>
+    <div class="nc-sent"><small>${I.lock}선생님께 가는 것</small><div>${chips.map(c => `<span>${esc(c)}</span>`).join('') || '<span>없음</span>'}</div></div>
+    <button type="button" class="duo-btn" id="nc-ok">계속</button></div>`);
+  NC = null;
+  $('#nc-ok').onclick = () => { ndSet(ND.min + Math.max(1, Math.round(sec / 60))); ndLock(); ndNotify('페치', '오늘 이야기 고마워요. 정리된 항목만 선생님께 가요.'); };
+}
+
+/* ⑨ quiet hours — at night nothing lights the screen; it all arrives in the 08:00 summary */
+async function ndQuiet(run) {
+  ND.summary = []; ndSet(SC('quiet').at()); ndLock({ aod: true });
+  await nw(1500); if (run !== ND.run) return;
+  ndNotify('새벽 산책방 · 민트초코', '수아 님 오늘도 와 줘서 고마워요. 푹 자요.', { quiet: true });
+  await nw(1700); if (run !== ND.run) return;
+  ndNotify('페치', '오늘 하루도 수고했어요. 내일 아침에 봐요.', { quiet: true });
+  await nw(1900); if (run !== ND.run) return;
+  /* fast-forward the night: 22:40 → 08:00 next day */
+  const from = ND.min, to = 24 * 60 + 8 * 60, t0 = performance.now();
+  await new Promise(res => { const f = now => { if (run !== ND.run) return res(); const u = Math.min(1, (now - t0) / 1600), e = 1 - (1 - u) ** 3; ndSet(from + (to - from) * e); if (u < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+  if (run !== ND.run) return;
+  ND.day = 1; ndSet(8 * 60); ndLock();
+  $('#nd-stack').innerHTML = `<div class="summ"><div class="sh"><b>아침 요약</b><small>오전 8:00 · 알림 ${ND.summary.length}개</small></div>${ND.summary.map(([t, b]) => `<div class="si"><span class="nic">${fxIcon(32)}</span><div><b>${esc(t)}</b><p>${esc(b)}</p></div></div>`).join('')}</div>`;
+  SND.play('noti');
+}
+
+const ND_RUN = { stack: ndStack, walk: ndWalk, two: ndTwo, habit: ndHabit, group: ndGroup, med: ndMed, lockcall: ndLockCall, callisland: ndCallIsland, quiet: ndQuiet };
+function playNudge(id, force) {
+  if (!ND_RUN[id]) return;
+  ndMount(); ndStop(); const run = ++ND.run; NC = null;
+  ND.id = id; ND.sel = id; ND.day = 0; SND.boot();
+  ND.screen.querySelectorAll('.ios-banner,.rich,.ios-sheet,.coin-pop').forEach(x => x.remove());
+  ND.island.rest(); ND.screen.classList.remove('aod');
+  if (S.view === 'nudge') { renderNudge(); $('#nd-list .nd-pop')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  ndEvery(60000, () => ndSet(ND.min + 1));
+  if (!ndChecks(id).go && !force) { const at = SC(id).at(); ndSet(at); inQuiet(at) ? ndLock({ aod: true }) : id === 'lockcall' || id === 'stack' ? ndLock() : ndHome(); return; }
+  ND_RUN[id](run);
+}
+
+/* ── left panel — the day's path ─────────────────────────────────── */
+function ndPop(sc, x) {
+  const { L, go } = ndChecks(sc.id);
+  return `<div class="nd-pop" style="--c:var(${sc.c});${sc.fg ? `--fg:var(${sc.fg});` : ''}--ax:${x + 27}px">
+    <p class="d">${esc(sc.s)}</p>
+    <div class="ck"><small>보내기 전에 확인한 것</small><ul>${L.map(([ok, t]) => `<li class="${ok ? 'ok' : 'no'}"><i>${ok ? I.check : I.x}</i><span>${esc(t)}</span></li>`).join('')}</ul></div>
+    ${go ? '' : '<p class="no">그래서 지금은 아무것도 보내지 않아요. 오른쪽 iPhone도 조용해요.</p>'}
+    <button type="button" class="nd-go" data-replay="${sc.id}"${go ? '' : ' data-force="1"'}>${go ? '다시 재생' : '그래도 미리 보기'}</button></div>`;
 }
 function renderNudge() {
   ndMount();
-  $('#nd-list').innerHTML = `<h2>개입 · 알림과 전화</h2><p class="lead">앱 밖에서 페치가 먼저 다가가는 모습이에요. 매일 같은 시각에, 짧게, 끝나면 바로 보상해요. 누르면 오른쪽 iPhone 17 Pro에서 재생돼요.</p>
-    ${ND_SC.map(([id, t, s, tags], i) => `<button type="button" class="nd-sc" data-nd="${id}" aria-pressed="${ND.id === id}"><span class="n">${i + 1}</span><span><b>${t}</b><small>${s}</small><span class="tags">${tags.map(x => `<span>${x}</span>`).join('')}</span></span></button>`).join('')}
-    <p class="nd-note">개입 원칙 — 먼저 부르는 건 하루 한 번 · 밤 10시부터 아침 8시는 조용히 · 언제든 「오늘은 쉬어요」 · 위기 연결은 사용권 없이 무료. 다이내믹 아일랜드 크기는 Apple HIG(Live Activities) 기준이에요.</p>`;
-  document.querySelectorAll('#nd-list [data-nd]').forEach(b => b.onclick = () => playNudge(b.dataset.nd));
-  if (!ND.id) ndLock();
+  const L = $('#nd-list'), top = L.scrollTop;
+  const tg = [['snd', NDP.snd, ND_SPK, '벨소리 · 알림음'], ['vox', NDP.vox, ND_VOICE, '페치 목소리'], ['rn', RN.on, I.bell, '내 기기에도 알림']];
+  let html = `<header class="nd-hd">${f3('nd-hd', 'calm', 56)}<div><h2>개입 · 알림과 전화</h2><p>앱 밖에서 페치가 먼저 다가가는 수아 님의 하루예요. 동그라미를 누르면 오른쪽 iPhone에서 그 시각 그대로 일어나요.</p></div></header>
+    <div class="nd-tg" role="group" aria-label="실제로 켜지는 기능">${tg.map(([k, on, ic, l]) => `<button type="button" data-tg="${k}" aria-pressed="${on}">${ic}<span>${l}</span></button>`).join('')}</div><p class="nd-tgn" role="status">${esc(ND.tgNote)}</p><div class="nd-path">`;
+  let k = 0, nowShown = false;
+  for (const u of ['day', 'eve', 'night']) {
+    const [nm, sub, c] = ND_UNITS[u];
+    html += `<div class="nd-unit" style="--uc:var(${c})"><small>9월 17일 목요일</small><b>${nm}</b><span>${sub}</span></div>`;
+    for (const sc of ND_SC.filter(s => s.u === u).sort((a, b) => a.at() - b.at())) {
+      const at = sc.at();
+      if (!nowShown && at > NOW_MIN) { nowShown = true; html += `<div class="nd-now"><span>지금 <b>${hhmm(NOW_MIN)}</b> · 수아 님은 앱을 보는 중</span></div>`; }
+      const st = ndState(sc.id), x = ZIG[k++ % ZIG.length], on = ND.sel === sc.id;
+      html += `<div class="nd-row"><button type="button" class="nd-node${st ? ' ' + st : ''}" style="--c:var(${st === 'rest' ? '--hare' : sc.c});${sc.fg && st !== 'rest' ? `--fg:var(${sc.fg});` : ''}--x:${x}px" data-nd="${sc.id}" aria-pressed="${on}" aria-label="${hhmm(at)} ${esc(sc.t)}">${st === 'done' ? I.check : st === 'rest' ? I.moon : sc.ic}</button>
+        <div class="lbl"><time>${hhmm(at)}</time><b>${esc(sc.t)}</b>${st ? `<em class="${st}">${st === 'done' ? '오늘 했어요' : '오늘은 쉬어 가요'}</em>` : ''}</div></div>`;
+      if (on) html += ndPop(sc, x);
+    }
+  }
+  html += `</div><p class="nd-note">개입 원칙 — 먼저 부르는 건 하루 한 번 · 밤 10시부터 아침 8시는 조용히 · 언제든 「오늘은 쉬어요」 · 위기 연결은 사용권 없이 무료. 기기 오른쪽 옆 버튼은 진짜처럼 잠그고, 울릴 때 누르면 소리를 꺼요. 다이내믹 아일랜드 크기는 Apple HIG(Live Activities) 기준이에요.</p>`;
+  L.innerHTML = html; L.scrollTop = top;
+  L.querySelectorAll('[data-nd]').forEach(b => b.onclick = () => playNudge(b.dataset.nd));
+  L.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => playNudge(b.dataset.replay, !!b.dataset.force));
+  L.querySelectorAll('[data-tg]').forEach(b => b.onclick = async () => {
+    const t = b.dataset.tg;
+    if (t === 'snd') { NDP.snd = !NDP.snd; ndSaveP(); if (NDP.snd) { SND.boot(); SND.play('noti'); } else ndRing(false); ND.tgNote = NDP.snd ? '벨소리와 알림음이 켜졌어요. 컴퓨터 소리를 켜 두세요.' : '소리 없이 화면과 진동만 움직여요.'; }
+    else if (t === 'vox') { NDP.vox = !NDP.vox; ndSaveP(); if (!NDP.vox) VOX.stop(); ND.tgNote = !NDP.vox ? '페치가 자막으로만 이야기해요.' : VOX.has() ? `페치 목소리 · ${VOX.v.name}` : '이 브라우저에는 한국어 목소리가 없어 자막으로만 나와요.'; }
+    else { const r = await RN.toggle(); ND.tgNote = { granted: '이제 iPhone 화면의 알림이 이 기기에도 떠요. 이 탭이 열려 있는 동안만이에요.', denied: '알림 권한이 꺼져 있어요. 주소창 옆 사이트 설정에서 켤 수 있어요.', unsupported: '이 브라우저는 웹 알림을 못 써요. iPhone은 홈 화면에 추가한 앱에서만 돼요.', off: '내 기기 알림을 껐어요.', default: '알림 권한 창을 닫았어요.' }[r] || ''; if (r === 'granted') RN.send('Fechner', '이렇게 와요. 페치가 먼저 부르는 건 하루 한 번이에요.'); }
+    renderNudge();
+  });
+  if (!ND.id) { ndSet(NOW_MIN); ndLock(); }
 }
-function nudgeReset() { ndStop(); ND.id = null; ND.run++; if (ND.screen) { ND.island.rest(); ND.screen.querySelectorAll('.ios-banner,.burst').forEach(x => x.remove()); ndLock(); } if (S.view === 'nudge') renderNudge(); }
+function nudgeReset() { ndStop(); ND.id = null; ND.sel = null; ND.run++; NC = null; ND.day = 0; if (ND.screen) { ND.island.rest(); ND.screen.querySelectorAll('.ios-banner,.rich,.ios-sheet,.coin-pop').forEach(x => x.remove()); ndSet(NOW_MIN); ndLock(); } if (S.view === 'nudge') renderNudge(); }
 </script>
 <script>
 /* ═════════════════════════════════════════════════════════════════════
@@ -4828,7 +5621,7 @@ const PALETTE = [
   ['Eel', '--eel', '본문 · 흐림(달라짐)'], ['Wolf', '--wolf', '보조 텍스트'], ['Hare', '--hare', '캡션 · 평소'], ['Swan', '--swan', '선 · 보조 버튼 테두리'],
   ['Polar', '--polar', '앱 배경'], ['Snow', '--snow', '카드']];
 const PAL_TINT = [['Feather 15%', '--feather-15'], ['Macaw 15%', '--macaw-15'], ['Bee 15%', '--bee-15'], ['Cardinal 15%', '--cardinal-15'], ['Fox 15%', '--fox-15'], ['Beetle 15%', '--beetle-15'], ['Humpback 15%', '--humpback-15'], ['Humpback 30%', '--humpback-30']];
-const PAL_SYS = [['iOS 수락', '--ios-green'], ['iOS 거절', '--ios-red'], ['iOS 키보드', '--ios-kbd'], ['iOS 기능 키', '--ios-fn'], ['iOS 글자', '--ios-ink'], ['기기 테두리 · 실버', '--device-rim'], ['베젤', '--bezel']];
+const PAL_SYS = [['iOS 수락', '--ios-green'], ['iOS 거절', '--ios-red'], ['iOS 키보드', '--ios-kbd'], ['iOS 기능 키', '--ios-fn'], ['iOS 글자', '--ios-ink'], ['기기 테두리 · 실버', '--device-rim'], ['베젤', '--bezel'], ['iOS 시트 버튼', '--ios-blue'], ['배경화면 · 하늘색(사용자 사진)', '--wall-sky']];
 function openPalette() {
   const cs = getComputedStyle(document.documentElement), hex = v => cs.getPropertyValue(v).trim().toUpperCase();
   const sw = ([n, v, r]) => `<div class="sw"><i style="background:var(${v})"></i><div><b>${n}</b><code>${hex(v)}</code>${r ? `<small>${r}</small>` : ''}</div></div>`;
