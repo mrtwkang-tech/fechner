@@ -4188,6 +4188,8 @@ function summaryRowsKeyed(m) { const rows = [], add = (k, r) => rows.push({ k, r
   if (m.share.med && m.med.fx.length) { const c = {}; m.med.fx.forEach(x => c[x.f] = (c[x.f] || 0) + 1); add('med:fx', { src: '복약', w: false, tx: '불편 보고', sm: '환자가 적은 것만', a: '', b: Object.entries(c).map(([f, n]) => `${f} ${n}회`).join(' · ') }); }
   if (m.share.call) { const nw = (m.kw.issue || []).filter(x => x.isNew); if (nw.length) add('call:kw', { src: '통화', w: true, tx: `${nw.map(x => `‘${x.w}’`).join(', ')} 최근 반복 언급`, sm: '반복 횟수만 · 원문 없음', a: '', b: `${nw.reduce((a, x) => a + x.n, 0)}회` });
     if (m.mood.lo != null && (m.mood.last7 < m.mood.lo || m.mood.last7 > m.mood.hi)) add('call:mood', { src: '통화', w: true, tx: '통화 속 기분 점수', sm: `평소 ${Math.max(0, Math.round(m.mood.lo))}–${Math.min(10, Math.round(m.mood.hi))}점`, a: `${m.mood.m}`, b: m.mood.last7.toFixed(1) }); }
+  const ac = m.am && m.am.cur, ap = m.am && m.am.prev;   // 하루 곡선 — 환자가 켠 2주 관찰. 칸 분류에는 넣지 않는다
+  if (m.share.am !== false && ac && ac.len != null) add('am:trough', { src: '아침 기록', w: !!ap && ap.len != null && ac.len - ap.len >= 20, tx: '깬 뒤 기분이 낮은 시간', sm: `${md(ac.from)}–${md(ac.to)} · ${ac.n}일 중 ${ac.k}일 · 환자가 직접 누른 점수${ac.shape === 'fall' ? ' · 저녁이 더 낮은 편' : ac.shape === 'flat' ? ' · 하루 내내 비슷' : ''}`, a: ap && ap.len != null ? amLenKo(ap.len) : '', b: amLenKo(ac.len) });
   if (m.share.step) add('step', { src: '한 걸음', w: false, tx: '제안한 걸음 실행', sm: '최근 7일 · 했는지만', a: '', b: `${m.steps.week}/7일` });
   return rows; }
 function summaryRows(m) { const hide = m.P.id === 'sua' ? new Set(S.visitHide || []) : null;
@@ -4210,6 +4212,8 @@ function visitLines(m) {
     else if (k === 'call:kw') { const nw = (m.kw.issue || []).filter(x => x.isNew); out.push({ k, pri: 12, text: `통화에서 ${nw.map(x => `‘${x.w}’`).join(', ')} 이야기가 자주 나왔어요` }); }
     else if (k === 'call:mood') out.push({ k, pri: 13, tone: m.mood.last7 < m.mood.lo ? 'worse' : 'better', arrow: m.mood.last7 < m.mood.lo ? '▼' : '▲', text: `통화에서 답한 기분이 평소보다 ${m.mood.last7 < m.mood.lo ? '낮았어요' : '높았어요'}` });
     else if (k === 'step') out.push({ k, pri: 14, text: m.steps.week ? '제안한 한 걸음을 해 본 날이 있었어요' : '한 걸음은 쉬어 간 주였어요' });
+    else if (k === 'am:trough') { const c = m.am.cur, p = m.am.prev, df = p && p.len != null ? c.len - p.len : 0, up = df >= 20 ? true : df <= -20 ? false : null;
+      out.push({ k, pri: 9, arrow: up == null ? '' : up ? '▲' : '▼', tone: up == null ? '' : up ? 'worse' : 'better', text: up == null ? `깬 뒤 기분이 낮은 시간은 ${amLenKo(c.len)}쯤이었어요` : `깬 뒤 기분이 낮은 시간이 ${up ? '길어졌어요' : '짧아졌어요'}`, sub: p && p.len != null ? `지난 관찰 ${amLenKo(p.len)} → 요즘 ${amLenKo(c.len)}` : `${c.n}일 중 ${c.k}일 기록` }); }
   });
   return out.sort((a, b) => a.pri - b.pri);
 }
@@ -4774,7 +4778,7 @@ function riskAlert(m, where) {
     <div class="aa"><button type="button" class="dbtn pri" data-ack>${I.check}확인함</button>${link}</div></section>`;
 }
 /* 요약 행 아이콘 — 환자 앱의 신호 아이콘(SIG_ICO)과 같은 것 */
-const rowIco = k => k.startsWith('life:') ? I[SIG_ICO[k.slice(5)][0]] : k.startsWith('med') ? I.pill : k.startsWith('call') ? I.call : I.foot;
+const rowIco = k => k.startsWith('life:') ? I[SIG_ICO[k.slice(5)][0]] : k.startsWith('med') ? I.pill : k.startsWith('call') ? I.call : k.startsWith('am') ? I.alarm : I.foot;
 /* 요약 행의 최근 4주 — 한 칸이 한 주(왼쪽이 오래된 주). Mirah의 회차별 칸처럼, 그 주에도 이 줄의 말이 맞았는지를 칠한다.
    맞으면 행 아이콘과 같은 색(주의 Fox · 참고 Humpback), 아니면 옅은 칸, 판단할 기록이 모자라면 점선. 지난 진료 전의 주는 흐리게 */
 function weekCells(m, r) {
@@ -4793,6 +4797,9 @@ function weekCells(m, r) {
     else if (k === 'call:kw') { if (calls.length >= 2) { const n = wk.reduce((a, d) => a + (d.kw ? d.kw.filter(x => nw.includes(x)).length : 0), 0); st = n >= 2 ? 'y' : 'n'; tip = `${nw.map(x => `‘${x}’`).join(', ')} ${n}회`; } }
     else if (k === 'call:mood') { const a = wk.filter(d => d.mood != null); if (a.length >= 2) { const v = mean(a.map(d => d.mood)), yes = v < m.mood.lo || v > m.mood.hi; st = yes ? 'y' : 'n'; tip = `평균 ${v.toFixed(1)}점 · ${yes ? '평소 밖' : '평소 범위'}`; } }
     else if (k === 'step') { const a = wk.filter(d => d.step); if (a.length >= 3) { const n = a.filter(d => d.step === 'done').length; st = n >= 3 ? 'y' : 'n'; tip = `${a.length}일 중 ${n}일 실행`; } }
+    else if (k === 'am:trough') { const c = m.am.cur, ref = m.am.prev && m.am.prev.len, rs = m.am.obs.flatMap(o => o.rows).filter(x => x.t >= t0 && x.t <= t1 && x.ok && x.len != null);
+      if (rs.length >= 3) { const v = median(rs.map(x => x.len)), dir = ref != null ? Math.sign(c.len - ref) : 0, yes = dir !== 0 && (v - ref) * dir >= 15; st = yes ? 'y' : 'n'; tip = `중앙값 ${amLenKo(v)}${ref != null ? ` · 지난 관찰 ${amLenKo(ref)}` : ''}`; }
+      else if (!m.am.obs.some(o => o.from <= t1 && o.to >= t0)) tip = '관찰하지 않은 주예요'; }
     const pre = t1 < m.P.last;
     cells.push(`<i class="${st}${pre ? ' pre' : ''}" title="${md(t0)}–${md(t1)} · ${esc(tip)}${pre ? ' · 지난 진료 전' : ''}"></i>`);
   }
@@ -4883,7 +4890,7 @@ function dMed(m) {
   <div>${mm.fx.slice(-6).reverse().map(x => `<div class="evt"><span class="d">${md(x.t)}</span><span><b>${x.f}</b> — 환자 보고</span></div>`).join('') || '<div class="fine">기간 내 보고된 불편이 없습니다</div>'}</div></div>`;
 }
 function dCall(m) {
-  if (!m.share.call) return `<div class="blk"><div class="blk-h"><h2>통화</h2></div><p class="fine" style="background:var(--paper);padding:12px;border-radius:9px">환자가 통화 기록 공유를 껐습니다.</p></div>`;
+  if (!m.share.call) return `<div class="blk"><div class="blk-h"><h2>통화</h2></div><p class="fine" style="background:var(--paper);padding:12px;border-radius:9px">환자가 통화 기록 공유를 껐습니다.</p>${amBlock(m)}</div>`;
   const all = Object.values(m.kw).flat(), max = Math.max(1, ...all.map(x => x.n)), W = 220, G = [['issue', '반복된 주제'], ['emo', '감정 표현'], ['like', '관심사']];
   const bars = G.map(([g, l]) => m.kw[g] && m.kw[g].length ? `<div class="g">${l}</div>` + m.kw[g].map(x => `<b style="font-weight:600">${x.w}</b><div class="bars"><i style="width:${x.a / max * W}px;background:var(--doc-tint2)"></i><i style="width:${x.b / max * W}px;background:var(--doc);margin-left:-6px"></i><span class="num" style="font-weight:600">${x.n}</span>${x.isNew ? '<span class="new">최근 새로 등장</span>' : ''}</div>`).join('') : '').join('');
   const mo = m.mood, cnt = k => m.modes.filter(x => x.mode === k).length, out7 = mo.lo != null && (mo.last7 < mo.lo || mo.last7 > mo.hi);
@@ -4895,7 +4902,20 @@ function dCall(m) {
     ${lineChart(ser, mo.lo, mo.hi, { w: 560, h: 110, floor: 0 })}${ticks(ser, 560, 8, 4)}
     <b style="font-size:15px;font-weight:600;display:block;margin-top:14px">참여 방식</b><div class="strip" style="margin-top:8px">${m.modes.map(x => `<i class="${x.mode === 'voice' ? 'v' : x.mode === 'chat' ? 'c' : x.mode === 'none' ? 'n' : ''}" title="${md(x.t)}"></i>`).join('')}</div>
     <div class="legend" style="margin-top:6px"><span><i style="width:10px;height:10px;border-radius:3px;background:var(--doc)"></i>음성 ${cnt('voice')}</span><span><i style="width:10px;height:10px;border-radius:3px;border:2px solid var(--doc)"></i>채팅 ${cnt('chat')}</span><span><i style="width:10px;height:10px;border-radius:3px;background:var(--line)"></i>미참여 ${cnt('none')}</span></div></div></div>
-  <p class="fine">개별 발화와 녹음은 의사에게 공유되지 않습니다. 반복해서 언급된 단어와 횟수, 환자가 직접 답한 점수만 표시합니다.</p></div>`;
+  ${amBlock(m)}<p class="fine">개별 발화와 녹음은 의사에게 공유되지 않습니다. 반복해서 언급된 단어와 횟수, 환자가 직접 답한 점수만 표시합니다.</p></div>`;
+}
+/* 하루 곡선 — 환자가 2주 관찰로 직접 누른 점수. 통화 공유와 따로 켜고 끈다. 진단 기준이 아니라 이 환자의 하루 모양 */
+function amBlock(m) {
+  const A = m.am; if (!A || !A.cur) return '';
+  const line = '<div style="border-top:1px solid var(--line)"></div>';
+  if (m.share.am === false) return `${line}<div class="blk-h"><h2 style="font-size:15px">하루 곡선</h2></div><p class="fine" style="background:var(--paper);padding:12px;border-radius:9px">환자가 하루 곡선 공유를 껐습니다.</p>`;
+  const c = A.cur, p = A.prev, warn = !!p && p.len != null && c.len != null && c.len - p.len >= 20;
+  const shape = { rise: '깬 직후가 가장 낮고 올라옴', fall: '저녁이 더 낮음', flat: '하루 내내 비슷' }[c.shape];
+  return `${line}<div class="blk-h"><div><h2 style="font-size:15px">하루 곡선 · 깬 뒤 두 시간과 저녁</h2><p>${md(c.from)}–${md(c.to)} 관찰 · ${c.n}일 중 ${c.k}일 · 환자가 직접 누른 4단계 점수(2·4·6·8)와 통화 점수(0–10)</p></div>
+    <div class="legend"><span><i style="width:16px;height:3px;border-radius:2px;background:var(--doc)"></i>이번 관찰 중앙값</span>${p ? `<span><i style="width:16px;border-top:2px dashed var(--ink3)"></i>지난 관찰 ${md(p.from)}–${md(p.to)}</span>` : ''}<span><i style="width:16px;height:1px;background:var(--ink3)"></i>날마다</span><span><i style="width:12px;height:10px;border-radius:2px;background:${warn ? 'var(--attn-tint)' : 'var(--doc-tint)'}"></i>기준 5 아래에 머문 시간</span></div></div>
+    <div class="kpi"><div><small>깬 뒤 기분이 낮은 시간</small><span class="big num" style="color:${warn ? 'var(--attn)' : 'inherit'}">${amLenKo(c.len)}</span></div>${p ? `<div><small>지난 관찰 ${md(p.from)}–${md(p.to)}</small><b class="num">${amLenKo(p.len)}</b></div>` : ''}<div><small>모양</small><b>${shape} · ${c.k}일 중 ${c.agree}일</b></div><div><small>깬 직후 ‘많이 낮아요’</small><b class="num">${c.low}일</b></div></div>
+    <div class="scroll-x"><div style="min-width:480px;max-width:640px">${amChart(m, { doc: true, warn })}</div></div>
+    <p class="fine">진단 기준이 아니라 이 환자의 하루 모양입니다. 깬 시각은 수면 기록(잠든 시각 + 수면 시간)에서 계산하고, 수면 기록이 없는 아침은 그리지 않습니다. 환자에게는 알림 없이 잠금 화면 타일로만 묻습니다.</p>`;
 }
 /* 모임 — 참여와 모임지기 조치, 그리고 같은 방의 담당 환자. 대화 원문은 보이지 않는다.
    방은 담당의 · 진단이 같은 환자끼리 묶으니, 같은 방 명단은 이 선생님의 환자다(환자끼리는 닉네임만) */
