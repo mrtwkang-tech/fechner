@@ -3138,6 +3138,7 @@ const I18N_EN = {
 "시연": "Demo",
 "시연 · #분 건너뛰기": "Demo · skip # min",
 "시연 대화 · claude.ai에서 열면 실제 Claude와 이야기해요": "Demo conversation · open it in claude.ai to talk with the real Claude",
+"시연 대화 · 이 보기에서는 Claude를 쓸 수 없어요": "Demo conversation · Claude isn't available in this view",
 "시작하기": "Start",
 "시차": "Jet lag",
 "시험": "Exams",
@@ -6771,7 +6772,7 @@ function pVent(m) {
   const note = `<p class="vent-note">페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 이 대화는 저장하지 않고 선생님께도 가지 않아요. 위급하면 109로 바로 연결돼요.</p>`;
   const live = VENT.busy ? `<div class="bub">${mascot('calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx" id="vent-live" data-i18n-skip>${L === 'en' ? 'Listening…' : '듣고 있어요…'}</div></div></div></div>` : '';
   const starters = VENT.msgs.length || VENT.busy ? '' : `<div class="room-quick">${VENT_STARTERS[L].map(s => `<button type="button" data-vstart="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
-  return `<div class="room vent"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button>${fetch3d('vent', st, 40)}<div class="nm"><b>털어놓기</b><small>${mode === 'claude' ? 'Claude와 이야기하는 중 · 보는 분의 Claude 계정으로' : mode === 'wait' ? 'Claude 연결을 확인하는 중' : '시연 대화 · claude.ai에서 열면 실제 Claude와 이야기해요'}</small></div>${VENT.msgs.length && !VENT.busy ? '<button type="button" class="vent-x" id="vent-clear">지우기</button>' : ''}</div>
+  return `<div class="room vent"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button>${fetch3d('vent', st, 40)}<div class="nm"><b>털어놓기</b><small>${mode === 'claude' ? 'Claude와 이야기하는 중 · 보는 분의 Claude 계정으로' : mode === 'wait' ? 'Claude 연결을 확인하는 중' : window.claude ? '시연 대화 · 이 보기에서는 Claude를 쓸 수 없어요' : '시연 대화 · claude.ai에서 열면 실제 Claude와 이야기해요'}</small></div>${VENT.msgs.length && !VENT.busy ? '<button type="button" class="vent-x" id="vent-clear">지우기</button>' : ''}</div>
     <div class="room-scroll" id="vent-scroll">${note}${hello}${VENT.msgs.map(msg).join('')}${live}${VENT.note ? `<p class="vent-note">${esc(VENT.note)}</p>` : ''}</div>
     <div class="room-in">${starters}<div class="room-bar"><input id="vent-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="${VENT.busy ? '페치가 답하는 중이에요' : '하고 싶은 말을 적어요'}" aria-label="털어놓기" ${VENT.busy ? 'disabled' : ''}>${VENT.busy && VENT.ctl ? `<button type="button" class="send on stop" id="vent-stop" aria-label="멈추기"><i></i></button>` : `<button type="button" class="send" id="vent-send" aria-label="보내기">${I.arrowUp}</button>`}</div></div></div>`;
 }
