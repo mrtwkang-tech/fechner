@@ -183,7 +183,7 @@ html.gray .stage{filter:grayscale(1)}
 .callx{position:absolute;inset:0;z-index:5;background:var(--fetch);display:flex;flex-direction:column;align-items:center;animation:fade .35s ease-out;font-family:-apple-system,"SF Pro Display",system-ui,var(--sans)}
 .callx .poster{position:absolute;left:50%;top:250px;transform:translateX(-50%)}
 .callx .poster::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:rgba(255,255,255,.3)}
-.callx .poster svg{position:relative}
+.callx .poster svg,.callx .poster .f3d{position:relative}
 .callx .sub{margin-top:112px;font-size:16px;color:rgba(255,255,255,.85)}
 .callx .nm{font-size:64px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-top:4px}
 .callx .mini{position:absolute;bottom:170px;left:0;right:0;display:flex;justify-content:space-between;padding:0 64px}
@@ -238,6 +238,32 @@ dialog.pal::backdrop{background:rgba(0,0,0,.35)}
 .pal .sw b{display:block;font-size:13px}.pal .sw code{font-family:var(--mono);font-size:12px;color:var(--ink2)}.pal .sw small{display:block;font-size:12px;color:var(--ink2);margin-top:1px}
 .pal h3{font-size:14px;font-weight:800;margin-top:18px}
 .pal .x{float:right;font-size:13px;font-weight:700;color:var(--link)}
+/* ── 페치 3D 자리 — Fetch3D 모듈이 붙기 전·실패 시에는 안의 2D SVG가 보이고, 첫 프레임이 그려지면 캔버스로 바뀐다 ── */
+.f3d{display:inline-grid;place-items:center;line-height:0;flex:0 0 auto;vertical-align:middle}
+.f3d>canvas{display:none;touch-action:none}
+.f3d.on>canvas{display:block}
+.f3d.on>svg{display:none}
+.f3d[data-rub]>canvas,.f3d[data-orbit]>canvas{cursor:grab}
+/* ── 페치 캐릭터 시트 (셸) — 걱정돌 ── */
+dialog.fsheet{width:min(940px,calc(100vw - 32px))}
+.fs-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;margin-top:14px;align-items:start}
+@media (max-width:760px){.fs-grid{grid-template-columns:1fr}}
+.fs-stage{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--paper);border-radius:20px;padding:14px 12px 16px}
+.fs-stage .fine{font-size:12.5px;color:var(--ink2);text-align:center}
+.fs-states{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.fs-states button{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;color:var(--ink2)}
+.fs-states button[aria-pressed="true"]{background:var(--link-tint);border-color:var(--link);color:var(--ink)}
+.fs-cap{font-size:13px;color:var(--ink);text-align:center;min-height:2.6em;line-height:1.45}
+.fs-bible h3{font-size:14px;font-weight:800;margin-top:14px}.fs-bible h3:first-child{margin-top:0}
+.fs-bible p,.fs-bible li{font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.fs-bible ul{padding-left:18px;margin-top:4px}
+.fs-bible b{color:var(--ink)}
+.fs-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}
+.fs-sw div{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:6px 8px;font-size:12.5px}
+.fs-sw i{flex:0 0 28px;height:28px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.fs-sw code{display:block;font-family:var(--mono);font-size:11.5px;color:var(--ink2)}
+.fs-2d{display:flex;align-items:flex-end;gap:14px;margin-top:6px}
+.fs-2d span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:var(--ink3);font-family:var(--mono)}
 .view{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;padding-bottom:112px;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14px);mask-image:linear-gradient(to bottom,transparent 0,#000 14px)}
 .view::-webkit-scrollbar{display:none}
@@ -610,10 +636,7 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .call .tm{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink3)}
 .call .tm .tr{width:110px;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
 .call .tm .tr i{display:block;height:100%;background:var(--primary);width:0}
-.pulse{width:56px;height:56px;border-radius:50%;margin:14px 0 0;background:var(--fetch-tint);display:grid;place-items:center;color:var(--fetch)}
-.pulse svg{width:24px;height:24px}
-.call.live .pulse{animation:orb 2.2s ease-in-out infinite}
-@keyframes orb{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--primary) 14%,transparent)}}
+.call .f3d{margin-top:4px}
 .wave{display:flex;align-items:center;gap:3px;height:20px;margin-top:10px}
 .wave i{width:3px;height:6px;border-radius:2px;background:var(--primary)}
 .call.live .wave i{animation:wv .9s ease-in-out infinite}
@@ -1347,6 +1370,7 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
       <button type="button" id="vw-doctor" aria-pressed="false">의사 대시보드</button>
     </div>
     <button type="button" class="tbtn" id="gray" aria-pressed="false" title="1단계: 색을 모두 뺀 상태">무채색</button>
+    <button type="button" class="tbtn" id="fetch-open">페치</button>
     <button type="button" class="tbtn" id="pal-open">팔레트</button>
     <button type="button" class="tbtn" id="reset">처음 상태로</button>
   </header>
@@ -1381,6 +1405,7 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
     </section>
   </main>
   <dialog class="pal" id="pal" aria-label="팔레트"></dialog>
+  <dialog class="pal fsheet" id="fsheet" aria-label="페치 캐릭터"></dialog>
 </div>
 <script>
 /* ═════════════════════════════════════════════════════════════════════
@@ -2515,19 +2540,26 @@ const APPS = {
 };
 /* 실제 앱 아이콘. 페치·진료는 우리 것이라 SVG */
 const appIcon = (k, cls = '') => ICON[k] ? `<img class="ai ${cls}" src="${ICON[k]}" alt="${APPS[k][2]}">` : `<span class="ai own ${cls}" style="background:${APPS[k][1]}" role="img" aria-label="${APPS[k][2]}">${k === 'visit' ? I.visit : I.spark}</span>`;
-/* 마스코트 페치 — 조약돌. 표정은 상태에서 온다 */
+/* 마스코트 페치 — 걱정돌. 위가 좁고 바닥이 평평한 보라 조약돌, 배 아래쪽에 엄지 홈. 표정은 상태에서 온다.
+   3D 상태(듣기 · 말하기 · 숨쉬기 · 전화 걸기 · 가져오기)는 2D에서 가장 가까운 얼굴로 그린다 */
+const MASCOT_2D = { listen: 'calm', talk: 'calm', breathe: 'calm', call: 'cheer', fetch: 'cheer' };
 function mascot(state = 'calm', size = 84) {
-  const eyes = state === 'sleepy' ? '<path d="M31 44q5 3 10 0M55 44q5 3 10 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>'
-    : `<circle cx="36" cy="44" r="4" fill="var(--ink)"/><circle cx="60" cy="44" r="4" fill="var(--ink)"/><circle cx="37.5" cy="42.5" r="1.3" fill="var(--on)"/><circle cx="61.5" cy="42.5" r="1.3" fill="var(--on)"/>`;
-  const brow = state === 'worry' ? '<path d="M30 36l10 3M66 36l-10 3" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>' : '';
-  const mouth = state === 'cheer' ? '<path d="M38 56q10 12 20 0z" fill="var(--ink)"/><path d="M42 60q6 5 12 0z" fill="var(--ieum)"/>'
-    : state === 'worry' ? '<path d="M41 60q7-5 14 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>'
-    : state === 'sleepy' ? '<circle cx="48" cy="58" r="3.5" fill="var(--ink)"/>' : '<path d="M40 56q8 7 16 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>';
-  const arms = state === 'cheer' ? '<path d="M14 40L4 26M82 40l10-14" stroke="var(--fetch)" stroke-width="7" stroke-linecap="round"/>' : '<path d="M14 54L6 62M82 54l8 8" stroke="var(--fetch)" stroke-width="7" stroke-linecap="round"/>';
-  const zz = state === 'sleepy' ? '<text x="70" y="26" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="var(--fetch)">z</text><text x="80" y="16" font-family="Nunito,sans-serif" font-weight="900" font-size="10" fill="var(--fetch)">z</text>' : '';
-  return `<svg width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true">${arms}<path d="M48 10c22 0 38 14 38 36s-14 40-38 40S10 68 10 46 26 10 48 10z" fill="var(--fetch)"/><ellipse cx="34" cy="24" rx="9" ry="5" fill="var(--on)" opacity=".35" transform="rotate(-24 34 24)"/>
-    <circle cx="27" cy="54" r="5" fill="var(--ieum)" opacity=".28"/><circle cx="69" cy="54" r="5" fill="var(--ieum)" opacity=".28"/>${brow}${eyes}${mouth}${zz}</svg>`;
+  state = MASCOT_2D[state] || state;
+  const eyes = state === 'sleepy' ? '<path d="M30 47q5 3 10 0M56 47q5 3 10 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : `<circle cx="35" cy="47" r="4" fill="var(--ink)"/><circle cx="61" cy="47" r="4" fill="var(--ink)"/><circle cx="36.5" cy="45.5" r="1.3" fill="var(--on)"/><circle cx="62.5" cy="45.5" r="1.3" fill="var(--on)"/>`;
+  const brow = state === 'worry' ? '<path d="M29 41l10-3.5M67 41l-10-3.5" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>' : '';
+  const mouth = state === 'cheer' ? '<path d="M38 57q10 12 20 0z" fill="var(--ink)"/><path d="M42 61q6 5 12 0z" fill="var(--ieum)"/>'
+    : state === 'worry' ? '<path d="M41 61q7-4 14 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : state === 'sleepy' ? '<circle cx="48" cy="59" r="3.5" fill="var(--ink)"/>' : '<path d="M40 57q8 7 16 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  const arms = state === 'cheer' ? '<path d="M15 46L5 32M81 46l10-14" stroke="var(--fetch)" stroke-width="7" stroke-linecap="round"/>' : '<path d="M14 58L6 66M82 58l8 8" stroke="var(--fetch)" stroke-width="7" stroke-linecap="round"/>';
+  const zz = state === 'sleepy' ? '<text x="70" y="27" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="var(--fetch)">z</text><text x="80" y="17" font-family="Nunito,sans-serif" font-weight="900" font-size="10" fill="var(--fetch)">z</text>' : '';
+  /* 엄지 홈 — 밝은 타원(Beetle 15%) 위쪽 가장자리에 얇은 그늘 호를 둬서 오목하게 읽힌다. 24px 미만에서는 생략 */
+  const dent = size >= 24 ? '<ellipse cx="48" cy="73" rx="9.5" ry="5" fill="var(--fetch-tint)" opacity=".55"/><path d="M39 71.5q9-4.5 18 0" stroke="var(--ink)" stroke-opacity=".15" stroke-width="2" fill="none" stroke-linecap="round"/>' : '';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true">${arms}<path d="M47 17C67 16 81 27 85 45C88 59 87 72 80 79C72 86 24 86 16 79C9 72 8 58 11 45C15 27 29 18 47 17Z" fill="var(--fetch)"/><ellipse cx="33" cy="29" rx="9" ry="4.5" fill="var(--on)" opacity=".35" transform="rotate(-22 33 29)"/>
+    <circle cx="26" cy="57" r="5" fill="var(--ieum)" opacity=".28"/><circle cx="70" cy="57" r="5" fill="var(--ieum)" opacity=".28"/>${dent}${brow}${eyes}${mouth}${zz}</svg>`;
 }
+/* 페치 3D 자리 — Fetch3D 모듈(파일 끝)이 캔버스로 바꾼다. 붙기 전 · 실패 시에는 같은 크기의 2D가 보인다 */
+const fetch3d = (name, state, size, extra = '') => `<span class="f3d" data-f3d="${name}" data-state="${state}" data-size="${size}" ${extra} aria-hidden="true">${mascot(state, size)}</span>`;
 /* 레일 · 선 차트 · 눈금 — 의사 도구도 같은 함수를 쓴다 */
 function rail(lo, hi, v, o = {}) {
   const a0 = Math.min(lo, v), b0 = Math.max(hi, v), pad = (b0 - a0) * .2 || 1, x0 = a0 - pad, x1 = b0 + pad;
@@ -3585,7 +3617,7 @@ function rhythmWeather(m, sigs, pickId) {
   const [title, face, line] = w >= 2 ? ['구름 많음', 'sleepy', nm.length >= 3 ? `${josaKo(nm[0], '을/를')} 비롯해 ${['', '한', '두', '세', '네'][nm.length]} 가지가 평소와 달라요. 하나씩 같이 되돌려요.` : `${joined} 평소와 달라요. 하나씩 같이 되돌려요.`]
     : w === 1 ? ['구름 조금', 'calm', `${agHeadName(moods.find(x => x[1] === 'worse')[0])}만 평소와 달라요. 나머지는 잘 버티고 있어요.`]
     : b ? ['맑음', 'cheer', '평소보다 좋아진 게 있어요. 무엇이 도왔는지 적어 둘까요?'] : ['맑음', 'calm', '평소 리듬 안이에요. 이대로도 충분해요.'];
-  return `<div class="card"><div class="wx">${mascot(face, 56)}<div><span class="t">이번 주 리듬 날씨</span><b>${title}</b><p>${esc(line)}</p></div></div>
+  return `<div class="card"><div class="wx">${fetch3d('wx', face, 64)}<div><span class="t">이번 주 리듬 날씨</span><b>${title}</b><p>${esc(line)}</p></div></div>
     <div class="wx-row">${moods.map(([g, md_]) => `<button type="button" data-rsig="${g.id}" aria-pressed="${g.id === pickId}">${pebble(md_, 30)}${esc(g.short)}<em>${MOOD_WORD[md_]}</em></button>`).join('')}</div></div>`;
 }
 function confSheet(m, id) { const ax = m.axes.find(a => a.id === id); if (!ax) return; const p = ax.parts || {};
@@ -3702,7 +3734,7 @@ function drawCall() {
   el.className = 'call' + (voice ? ' live' : '');
   el.innerHTML = `<div class="sbar">${sbarHTML(S.callTime)}</div>
   <div class="cb" id="cb"><div class="ttl"><small>Fechner 데일리콜</small><b>오늘 하루 정리하기</b></div><div class="tm num"><span id="ctime">00:00</span><span class="tr"><i id="cbar"></i></span><span>5:00</span></div>
-    ${voice ? `<div class="pulse" aria-hidden="true">${I.mic2}</div><div class="wave" aria-hidden="true">${[6, 12, 18, 10, 20, 14, 8, 18, 12, 6].map((h, i) => `<i style="animation-delay:${i * 80}ms"></i>`).join('')}</div><div class="cap">수아 님 이야기를 듣고 있어요</div>` : `<div class="cap" style="margin-top:12px">채팅으로 이야기하는 중</div>`}
+    ${voice ? `${fetch3d('call', 'talk', 112, 'data-then="listen" data-hold="1600"')}<div class="wave" aria-hidden="true">${[6, 12, 18, 10, 20, 14, 8, 18, 12, 6].map((h, i) => `<i style="animation-delay:${i * 80}ms"></i>`).join('')}</div><div class="cap">수아 님 이야기를 듣고 있어요</div>` : `<div class="cap" style="margin-top:12px">채팅으로 이야기하는 중</div>`}
     <div class="msgs">${CS.msgs.map(([w, t]) => `<div class="msg ${w}">${esc(t)}</div>`).join('')}</div>
     ${q ? `<div class="qr">${q.opts.map(([l], i) => `<button type="button" data-o="${i}">${esc(l)}</button>`).join('')}</div>` : ''}
     <div class="cin"><input id="cin" type="text" autocomplete="off" placeholder="${voice ? '말하는 대신 적어도 돼요' : '하고 싶은 말을 적어요'}" aria-label="직접 입력"><button type="button" id="cgo">보내기</button></div>
@@ -4221,7 +4253,7 @@ function roomSend(text, asIs) {
   setTimeout(() => { const r = $('#room-scroll'); if (r) r.scrollTop = r.scrollHeight; }, 30);
 }
 function careSheet() {
-  sheet(`<div class="care"><div class="lead">${mascot('worry', 52)}<div><h2>지금 많이 힘든 것 같아요</h2><p class="p">방금 쓴 말은 방에 올리지 않았어요. 페치가 여기 같이 있을게요.</p></div></div>
+  sheet(`<div class="care"><div class="lead">${fetch3d('care', 'breathe', 84, 'data-rub="1"')}<div><h2>지금 많이 힘든 것 같아요</h2><p class="p">방금 쓴 말은 방에 올리지 않았어요. 페치가 여기 같이 있을게요.</p><p class="fine" style="margin-top:4px">페치를 엄지로 문질러도 돼요. 같이 천천히 숨 쉬어요.</p></div></div>
     <div class="help-list"><a href="tel:109"><span>자살예방상담전화 · 24시간</span><b class="num">109</b></a><a href="tel:15770199"><span>정신건강위기상담전화</span><b class="num">1577-0199</b></a><a href="tel:119"><span>지금 몸이 위험하다면</span><b class="num">119</b></a></div>
     <button type="button" class="btn" id="care-fetch" style="margin-top:14px">페치와 1:1로 이야기하기 · 무료</button>
     <div class="note">${S.riskShare ? '담당 선생님께는 「오늘 위험한 표현이 있었고 페치가 1:1로 연결했다」는 사실만 전해져요. 쓴 말은 전해지지 않아요.' : '선생님께 알리지 않도록 설정되어 있어요. 설정에서 바꿀 수 있어요.'}</div>
@@ -4256,7 +4288,7 @@ function findRoom() {
   const Q = [['언제 주로 깨어 있어요?', ['아침형', '낮', '밤이 편해요']], ['어떤 방이 편해요?', ['조용히 보기만', '가끔 말하기', '수다도 좋아요']], ['요즘 되찾고 싶은 것', ['잠', '움직임', '사람']]];
   const pick = [];
   const step = () => { const i = pick.length;
-    if (i === Q.length) { sheet(`<div style="text-align:center">${mascot('cheer', 72)}<h2 style="margin-top:8px">같은 선생님 환자 중 비슷한 다섯 명을 찾았어요</h2><p class="p">${pick.join(' · ')} · 모두 익명 닉네임이에요. <span class="demo">시연</span></p><button type="button" class="btn" id="fr-ok" style="margin-top:14px">지금 방에 있을게요</button></div>`, bg => { $('#fr-ok', bg).onclick = () => bg.remove(); }); return; }
+    if (i === Q.length) { sheet(`<div style="text-align:center">${fetch3d('cheer', 'cheer', 96)}<h2 style="margin-top:8px">같은 선생님 환자 중 비슷한 다섯 명을 찾았어요</h2><p class="p">${pick.join(' · ')} · 모두 익명 닉네임이에요. <span class="demo">시연</span></p><button type="button" class="btn" id="fr-ok" style="margin-top:14px">지금 방에 있을게요</button></div>`, bg => { $('#fr-ok', bg).onclick = () => bg.remove(); }); return; }
     sheet(`<p class="fine">${i + 1} / ${Q.length}</p><h2>${Q[i][0]}</h2><div class="pick">${Q[i][1].map(o => `<button type="button" data-o="${o}">${o}</button>`).join('')}</div>`, bg => bg.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { bg.remove(); pick.push(b.dataset.o); step(); })); };
   /* 묶는 순서 — 같은 담당의 · 같은 진단이 먼저, 다섯 명이 안 되면 같은 병원의 같은 진단. 질문 셋은 그 안에서 고른다 */
   sheet(`<h2>방은 이렇게 찾아요</h2><ul class="agenda" style="margin-top:10px">${['담당 선생님이 같고, 같은 이유로 진료받는 분', '다섯 명이 안 되면 같은 병원에서 같은 이유로 진료받는 분까지', '그 안에서 깨어 있는 시간과 이야기 방식이 비슷한 분'].map((r, i) => `<li><i>${i + 1}</i><span>${r}</span></li>`).join('')}</ul><p class="fine" style="margin-top:10px">어느 쪽이든 서로는 닉네임만 알아요. 질문 세 개로 비슷한 분을 골라요.</p><button type="button" class="btn" id="fr-go" style="margin-top:12px">시작하기</button>`,
@@ -4603,7 +4635,7 @@ const ringSVG = (frac, color) => { const c = 2 * Math.PI * 23; return `<svg view
 /* ① 잠금 화면에서 페치가 전화한다 — Contact Poster + 밀어서 응답하기, 받으면 통화 중 화면 → 앱으로 */
 async function ndLockCall(run) {
   ndLock(); await nw(700); if (run !== ND.run) return;
-  $('#nd-layer').insertAdjacentHTML('beforeend', `<div class="callx" id="nd-callx"><div class="sub">Fechner 오디오</div><div class="nm">페치</div><div class="poster" aria-hidden="true">${mascot('cheer', 250)}</div>
+  $('#nd-layer').insertAdjacentHTML('beforeend', `<div class="callx" id="nd-callx"><div class="sub">Fechner 오디오</div><div class="nm">페치</div><div class="poster" aria-hidden="true">${fetch3d('poster', 'call', 250)}</div>
     <div class="mini"><div><i>${I.alarm}</i>리마인더</div><div><i>${ND_BUBBLE}</i>메시지</div></div>
     <div class="slide" id="nd-slide" role="slider" aria-label="밀어서 응답하기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="txt">밀어서 응답하기</span><span class="knob">${I.tCall}</span></div></div>`);
   const sl = $('#nd-slide'), kn = sl.querySelector('.knob'), max = 300 - 76;
@@ -4617,7 +4649,7 @@ async function ndLockCall(run) {
 function ndAnswer(run) {
   if (run !== ND.run) return;
   $('#nd-callx')?.remove();
-  $('#nd-layer').insertAdjacentHTML('beforeend', `<div class="incall" id="nd-incall"><div class="who">${mascot('calm', 84)}<b>페치</b><span id="nd-ct">00:00</span><div class="wv" aria-hidden="true">${[6, 12, 18, 10, 20, 14, 8].map((h, i) => `<i style="animation-delay:${i * 90}ms"></i>`).join('')}</div></div>
+  $('#nd-layer').insertAdjacentHTML('beforeend', `<div class="incall" id="nd-incall"><div class="who">${fetch3d('incall', 'talk', 96)}<b>페치</b><span id="nd-ct">00:00</span><div class="wv" aria-hidden="true">${[6, 12, 18, 10, 20, 14, 8].map((h, i) => `<i style="animation-delay:${i * 90}ms"></i>`).join('')}</div></div>
     <div class="grid"><button type="button"><i>${ND_SPK}</i>스피커</button><button type="button" class="app" id="nd-toapp"><i>${mascot('calm', 62)}</i>Fechner</button><button type="button"><i>${ND_MUTE}</i>소리 끔</button>
       <button type="button"><i>${I.plus}</i>추가</button><button type="button"><i>${ND_KEYS}</i>키패드</button><button type="button"><i>${ND_BUBBLE}</i>메시지</button></div>
     <button type="button" class="endc" id="nd-end" aria-label="통화 종료">${I.end}</button></div>`);
@@ -4811,6 +4843,35 @@ function openPalette() {
   d.onclick = e => { if (e.target === d) d.close(); };
   d.showModal();
 }
+/* 페치 캐릭터 시트 — 걱정돌. 3D는 파일 끝의 Fetch3D가 붙인다(옆으로 끌면 돌고, 엄지 홈을 문지르면 반응) */
+const FETCH_STATES = [['calm', '쉼', '4초 들숨 · 6초 날숨으로 천천히 부풀어요. 가끔 눈을 깜빡여요'], ['listen', '듣기', '갸웃 기울고 작게 끄덕여요 · 데일리콜'], ['talk', '말하기', '입을 열었다 닫아요 · 통화 중'],
+  ['call', '전화 걸기', '통통 두 번 튀고 한 팔을 흔들어요 · 잠금 화면 전화'], ['fetch', '가져오기', '데굴 굴러 들어와 두 팔로 봉투를 내밀어요 · 할 일을 끝냈을 때'], ['cheer', '축하', '통 한 번, 두 팔 들고 초승달 눈 · 소리도 색종이도 없어요'],
+  ['worry', '걱정', '앞으로 기울어 다가와요 · 울거나 실망하지 않아요'], ['breathe', '같이 숨쉬기', '크게 부풀었다 가라앉고 엄지 홈이 밝아져요 · 위기 시트'], ['sleepy', '잠', '옆으로 기울어 눈을 감고 아주 느리게 숨 쉬어요 · 쉬는 날 · 밤']];
+function openFetchSheet() {
+  const cs = getComputedStyle(document.documentElement), hex = v => cs.getPropertyValue(v).trim().toUpperCase(), d = $('#fsheet');
+  const sw = (n, v, note, o) => `<div><i style="background:var(${v})${o ? `;opacity:${o}` : ''}"></i><span><b>${n}</b><code>${hex(v)}${o ? ` · ${Math.round(o * 100)}%` : ''}</code>${note}</span></div>`;
+  d.innerHTML = `<button type="button" class="x" id="fs-x">닫기</button><h2>페치 · 걱정돌</h2>
+    <p class="sub">불안할 때 엄지로 문지르는 걱정돌이 살아난 모습이에요. 앱 안의 큰 자리(데일리콜 · 전화 · 위기 시트 · 리듬 날씨 · 축하)에서는 3D로, 작은 아이콘에서는 같은 모양의 2D로 나와요.</p>
+    <div class="fs-grid"><div class="fs-stage">${fetch3d('sheet', 'calm', 300, 'data-orbit="1" data-rub="1"')}
+      <p class="fine">옆으로 끌면 돌아가요 · 배의 엄지 홈을 문질러 보세요</p>
+      <div class="fs-states" role="group" aria-label="상태">${FETCH_STATES.map(([k, l]) => `<button type="button" data-fst="${k}" aria-pressed="${k === 'calm'}">${l}</button>`).join('')}</div>
+      <p class="fs-cap" id="fs-cap">${FETCH_STATES[0][2]}</p></div>
+    <div class="fs-bible">
+      <h3>정체</h3><p>물살에 오래 깎여 매끈해진 보라 조약돌이에요. 배 아래쪽에 엄지가 쏙 들어가는 얕은 홈이 있어요. 사람들이 걱정을 문지르고 간 자리예요.</p>
+      <h3>이름</h3><p><b>페치(Fetch)</b> — 걱정은 가져가고, 할 일은 가져다줘요.</p>
+      <h3>성격</h3><p>조용하고 느리고 묵직해서 곁에 머물러요. 재촉하지 않아요. 축하는 작게 통 한 번, 걱정되면 다가와 기대요.</p>
+      <h3>하지 않는 것</h3><ul><li>죄책감 주기 — 듀오링고 부엉이와 반대예요</li><li>울거나 실망한 표정</li><li>큰 소리로 하는 축하</li><li>재촉하는 손짓</li></ul>
+      <h3>형태</h3><p>몸이 곧 얼굴이에요. 위가 조금 좁고 바닥이 평평한 납작 조약돌(가로 1 : 세로 0.9 : 깊이 0.72)에 짧은 둥근 팔 둘. 귀 · 다리 · 꼬리는 없어요. 움직일 땐 구르거나 통통 튀어요.</p>
+      <h3>색 — 듀오링고 색 그대로</h3><div class="fs-sw">${sw('몸', '--beetle', '')}${sw('엄지 홈', '--beetle-15', '')}${sw('볼', '--cardinal', '', .28)}${sw('눈 · 입', '--eel', '')}${sw('하이라이트', '--snow', '')}${sw('봉투 덮개', '--macaw', '')}</div>
+      <p style="margin-top:6px">3D는 부드러운 셀 셰이딩이에요. 그늘은 같은 Beetle의 밝고 어두운 단계라 새 색이 없어요.</p>
+      <h3>2D 아이콘 — 같은 걱정돌</h3><div class="fs-2d">${[16, 24, 40, 84].map(z => `<span>${mascot('calm', z)}${z}px</span>`).join('')}</div>
+    </div></div>`;
+  d.querySelectorAll('[data-fst]').forEach(b => b.onclick = () => { const k = b.dataset.fst; d.querySelector('.f3d').dataset.state = k;
+    d.querySelectorAll('[data-fst]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#fs-cap').textContent = FETCH_STATES.find(x => x[0] === k)[2]; });
+  $('#fs-x', d).onclick = () => d.close();
+  d.onclick = e => { if (e.target === d) d.close(); };
+  d.showModal();
+}
 
 /* ── 셸 ─────────────────────────────────────────────────────────── */
 const VIEWS = ['app', 'nudge', 'doctor'];
@@ -4824,6 +4885,7 @@ function setView(v) {
 VIEWS.forEach(k => $('#vw-' + k).onclick = () => setView(k));
 $('#gray').onclick = e => { const on = document.documentElement.classList.toggle('gray'); e.currentTarget.setAttribute('aria-pressed', String(on)); };
 $('#pal-open').onclick = openPalette;
+$('#fetch-open').onclick = openFetchSheet;
 $('#logo').insertAdjacentHTML('afterbegin', mascot('calm', 24));
 $('#sbar-app').innerHTML = sbarHTML('20:48');
 $('#screen').insertAdjacentHTML('beforeend', kbdHTML());
@@ -4832,6 +4894,217 @@ const APP_DI = island($('#screen'));
 $('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; try { localStorage.removeItem(KEY); } catch (e) {} S = FRESH(); rebuild(); APP_DI.rest(); setView('app'); renderAll(); if (typeof nudgeReset === 'function') nudgeReset(); };
 window.addEventListener('resize', fitDevices);
 setView(S.view); renderAll();
+</script>
+<script type="module">
+/* ═════════════════════════════════════════════════════════════════════
+   페치 3D — 걱정돌. 불안할 때 엄지로 문지르는 조약돌이 살아난 모습.
+   three.js 0.180.0(jsDelivr, 버전 고정) · 코드로 만든 모델 · 부드러운 셀 셰이딩 · 상태 9개.
+   WebGL 컨텍스트는 하나: 자리(.f3d)마다 렌더한 뒤 그 자리의 2D 캔버스로 복사한다.
+   불러오기나 WebGL이 실패하면 아무것도 하지 않는다 — 자리 안의 2D SVG가 그대로 남는다.
+   ═════════════════════════════════════════════════════════════════════ */
+let T = null;
+try { T = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js'); } catch (e) { T = null; }
+if (T) boot(T);
+
+function boot(T) {
+  /* WebGL이 없는 환경(일부 헤드리스 · 막힌 GPU)에서는 렌더러를 만들기 전에 조용히 빠진다 — three.js가 에러를 찍지 않게 */
+  const probe = document.createElement('canvas');
+  if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
+  let R;
+  try { R = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  R.setPixelRatio(1); R.setClearAlpha(0);
+  const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const col = n => new T.Color(tok(n));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* 장면 · 빛 — 정면은 Beetle 그대로(앰비언트 + 방향광 = π), 그늘은 같은 Beetle의 어두운 단계 */
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 50);
+  cam.position.set(0, 1.05, 6.3); cam.lookAt(0, .74, 0);
+  const key = new T.DirectionalLight(col('--snow'), 2.05); key.position.set(-2.4, 4, 4.4);
+  scene.add(new T.AmbientLight(col('--snow'), 1.1), key);
+  /* 부드러운 셀: 그늘 · 중간 · 빛 세 단계, 단계 사이에 짧은 램프(LinearFilter) */
+  const ramp = new T.DataTexture(new Uint8Array([.46, .46, .46, .8, .8, 1, 1, 1].flatMap(v => [v * 255, v * 255, v * 255, 255])), 8, 1);
+  ramp.minFilter = ramp.magFilter = T.LinearFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true;
+  const toon = n => new T.MeshToonMaterial({ color: col(n), gradientMap: ramp });
+  const flat = (n, o = 1) => new T.MeshBasicMaterial({ color: col(n), transparent: o < 1, opacity: o, depthWrite: o >= 1 });
+
+  /* 리그 — 돌려 보기 > 구르기(몸 중심 축) > 기울기(바닥 축) > 튀기 > 몸(숨 · 눌림, 바닥 기준) */
+  const OFF = .69;   // 몸 중심 높이. 바닥이 y = 0
+  const yawG = new T.Group(), rollG = new T.Group(), rollOff = new T.Group(), tiltG = new T.Group(), hopG = new T.Group(), body = new T.Group();
+  scene.add(yawG); yawG.add(rollG); rollG.position.y = OFF; rollG.add(rollOff); rollOff.position.y = -OFF;
+  rollOff.add(tiltG); tiltG.add(hopG); hopG.add(body);
+
+  /* 걱정돌 — 구를 납작하게(가로 1 : 세로 .9 : 깊이 .72), 위는 좁게, 바닥은 평평하게, 살짝 비대칭, 배 아래쪽에 엄지 홈.
+     구의 이음매는 등 뒤로 돌려 두고, 같은 자리 꼭짓점의 법선을 평균해 셀 그늘에 줄이 생기지 않게 한다 */
+  const geo = new T.SphereGeometry(1, 96, 64); geo.rotateY(-Math.PI / 2);
+  const P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) {
+    let x = P.getX(i), y = P.getY(i) * .9, z = P.getZ(i) * .72;
+    const tp = 1 - .12 * Math.max(0, y) / .9; x *= tp; z *= tp;
+    if (y < -.6) y = -.6 + (y + .6) * .3;
+    x += .022 * Math.sin(y * 2.3 + .7); y += .018 * Math.sin(x * 1.9 + 1.3); z *= 1 + .03 * Math.sin(x * 2.2);
+    if (z > 0) { const dx = x / .27, dy = (y + .37) / .16; z -= .13 * Math.exp(-(dx * dx + dy * dy) * 1.3) * Math.min(1, z / .45); }
+    P.setXYZ(i, x, y + OFF, z);
+  }
+  geo.computeVertexNormals();
+  { const N = geo.attributes.normal, same = new Map(), v = new T.Vector3(), w = new T.Vector3();
+    for (let i = 0; i < P.count; i++) { const k = `${P.getX(i).toFixed(4)},${P.getY(i).toFixed(4)},${P.getZ(i).toFixed(4)}`; if (!same.has(k)) same.set(k, []); same.get(k).push(i); }
+    for (const ids of same.values()) if (ids.length > 1) { v.set(0, 0, 0); ids.forEach(i => v.add(w.fromBufferAttribute(N, i))); v.normalize(); ids.forEach(i => N.setXYZ(i, v.x, v.y, v.z)); } }
+  const stone = new T.Mesh(geo, toon('--beetle')); body.add(stone);
+
+  /* 얼굴 — 몸 표면에 광선을 쏘아 자리와 방향을 잡는다 */
+  scene.updateMatrixWorld(true);
+  const rc = new T.Raycaster(), back = new T.Vector3(0, 0, -1);
+  const hit = (x, y) => { rc.set(new T.Vector3(x, y, 5), back); const h = rc.intersectObject(stone)[0]; return h ? [h.point, h.face.normal.clone()] : [new T.Vector3(x, y, .7), new T.Vector3(0, 0, 1)]; };
+  const put = (o, x, y, lift = .012) => { const [p, n] = hit(x, y); o.position.copy(p).addScaledVector(n, lift); o.lookAt(o.position.clone().add(n)); body.add(o); return o; };
+  const ink = flat('--eel'), shine = flat('--snow');
+  const eye = () => { const g = new T.Group(), b = new T.Mesh(new T.SphereGeometry(.075, 24, 16), ink), h = new T.Mesh(new T.SphereGeometry(.024, 12, 8), shine);
+    b.scale.set(1, 1.15, .45); h.position.set(.024, .036, .03); g.add(b, h); return g; };
+  const arc = (w, hgt, up, r = .017) => { const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12; pts.push(new T.Vector3((u - .5) * w, (up ? 1 : -1) * hgt * (1 - (2 * u - 1) ** 2), 0)); }
+    return new T.TubeGeometry(new T.CatmullRomCurve3(pts), 20, r, 8, false); };
+  const EY = OFF + .12, MY = OFF - .07;
+  const eyeL = put(eye(), -.31, EY), eyeR = put(eye(), .31, EY);
+  const smL = put(new T.Mesh(arc(.17, .05, true), ink), -.31, EY), smR = put(new T.Mesh(arc(.17, .05, true), ink), .31, EY);         // 초승달 눈
+  const shL = put(new T.Mesh(arc(.17, .045, false), ink), -.31, EY - .01), shR = put(new T.Mesh(arc(.17, .045, false), ink), .31, EY - .01);  // 감은 눈
+  const mSmile = put(new T.Mesh(arc(.2, .06, false, .018), ink), 0, MY);
+  const half = (r, y0) => { const sh = new T.Shape(); sh.moveTo(-r, y0); sh.lineTo(r, y0); sh.absarc(0, y0, r, 0, Math.PI, true); return new T.ShapeGeometry(sh, 16); };
+  const mOpen = new T.Group(), tongue = new T.Mesh(half(.04, -.035), flat('--cardinal')); tongue.position.z = .002;
+  mOpen.add(new T.Mesh(half(.075, 0), ink), tongue); put(mOpen, 0, MY + .015, .006);   // 웃으며 벌린 입 — 2D 축하 얼굴과 같은 D자
+  const mFlat = put(new T.Mesh(arc(.15, .022, true, .016), ink), 0, MY - .02);
+  const mDot = put(new T.Mesh(new T.SphereGeometry(.035, 12, 8), ink), 0, MY - .01); mDot.scale.z = .4;
+  const brow = side => { const g = new T.Group(), m = new T.Mesh(new T.CapsuleGeometry(.014, .1, 4, 8), ink); m.rotation.z = Math.PI / 2 - side * .32; g.add(m); return g; };  // 안쪽 끝이 올라간 걱정 눈썹
+  const bwL = put(brow(-1), -.31, EY + .17), bwR = put(brow(1), .31, EY + .17);
+  put(new T.Mesh(new T.CircleGeometry(.085, 24), flat('--cardinal', .28)), -.52, OFF - .06, .006);
+  put(new T.Mesh(new T.CircleGeometry(.085, 24), flat('--cardinal', .28)), .52, OFF - .06, .006);
+  const glow = put(new T.Mesh(new T.CircleGeometry(1, 40), flat('--snow', .16)), 0, OFF - .4, .004); glow.scale.set(.2, .09, 1);   // 엄지 홈의 밝은 면
+
+  /* 짧은 둥근 팔 둘 — 어깨에 피벗 */
+  const arm = side => { const pv = new T.Group(), a = new T.Mesh(new T.CapsuleGeometry(.095, .2, 6, 14), toon('--beetle')); pv.position.set(side * .9, OFF - .2, .2); a.position.y = -.17; pv.add(a); body.add(pv); return pv; };
+  const armL = arm(-1), armR = arm(1);
+
+  /* 소품 — 봉투(가져오기) · z 둘(잠) · 바닥 그림자 */
+  const env = new T.Group(), fs = new T.Shape(); fs.moveTo(-.23, .15); fs.lineTo(.23, .15); fs.lineTo(0, -.03); fs.closePath();
+  const flap = new T.Mesh(new T.ShapeGeometry(fs), flat('--macaw')); flap.position.z = .019;
+  env.add(new T.Mesh(new T.BoxGeometry(.46, .3, .035), toon('--snow')), flap); env.position.set(0, OFF - .26, .86); env.rotation.x = -.12; body.add(env);
+  const zc = document.createElement('canvas'); zc.width = zc.height = 64;
+  { const g = zc.getContext('2d'); g.fillStyle = tok('--beetle'); g.font = '900 54px Nunito, Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('z', 32, 36); }
+  const zt = new T.CanvasTexture(zc); zt.colorSpace = T.SRGBColorSpace;
+  const zz = [0, 1].map(i => { const sp = new T.Sprite(new T.SpriteMaterial({ map: zt, transparent: true, depthWrite: false })); sp.scale.setScalar(i ? .2 : .27); tiltG.add(sp); return sp; });
+  const sc = document.createElement('canvas'); sc.width = sc.height = 64;
+  { const g = sc.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, tok('--snow')); gr.addColorStop(1, 'transparent'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+  const shadow = new T.Mesh(new T.CircleGeometry(1, 48), new T.MeshBasicMaterial({ color: col('--eel'), alphaMap: new T.CanvasTexture(sc), transparent: true, opacity: .2, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .004; yawG.add(shadow);
+
+  /* 상태 9개 — 목표 파라미터. 매 프레임 지수 평활로 따라가서 바뀔 때도 부드럽다 */
+  const BASE = { br: .035, inh: 4, exh: 6, tilt: 0, lean: 0, nod: 0, hop: 0, aL: 0, aR: 0, fwd: 0, wave: 0, brow: 0, glow: .1, env: 0, zz: 0, talk: 0, eyes: 'open', mouth: 'smile', hopN: 0, hopP: 3 };
+  const ST = {
+    calm: {},                                                                       // 4초 들숨 · 6초 날숨
+    listen: { tilt: .14, nod: 1 },                                                  // 갸웃, 작게 끄덕임
+    talk: { inh: 2, exh: 2.6, nod: .4, mouth: 'open', talk: 1 },                    // 입을 열었다 닫음
+    call: { hop: .16, hopN: 2, hopP: 1.8, aR: 1.6, wave: 1, mouth: 'open' },        // 통통 두 번, 한 팔 흔들기
+    fetch: { fwd: 1, aL: .1, aR: .1, env: 1, eyes: 'smile' },                       // 굴러 들어와 봉투를 내밈
+    cheer: { hop: .2, hopN: 1, hopP: 3.2, aL: 1.5, aR: 1.5, eyes: 'smile', mouth: 'open' },  // 통 한 번, 두 팔
+    worry: { lean: .2, br: .025, inh: 5, exh: 7, brow: 1, mouth: 'flat' },          // 앞으로 기울어 다가옴
+    breathe: { br: .085, glow: .42, eyes: 'soft' },                                 // 크게 부풀고 엄지 홈이 밝아짐
+    sleepy: { tilt: -.3, br: .03, inh: 5, exh: 7, aL: -.45, aR: -.45, fwd: 1.25, eyes: 'shut', mouth: 'dot', zz: 1, glow: .1 }   // 두 팔을 앞으로 모아 안고 잔다
+  };
+  for (const k in ST) ST[k] = { ...BASE, ...ST[k] };
+  const NUM = ['br', 'inh', 'exh', 'tilt', 'lean', 'nod', 'hop', 'aL', 'aR', 'fwd', 'wave', 'brow', 'glow', 'env', 'zz', 'talk'];
+  const easeIO = u => u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2, easeOut = u => 1 - (1 - u) ** 3;
+
+  /* 자리 — 이름마다 캔버스 하나. 화면이 다시 그려져도 같은 이름이면 캔버스를 옮겨 붙여 이어서 움직인다 */
+  const slots = new Map(); let RW = 0, RH = 0;
+  function mkSlot(name) {
+    const cv = document.createElement('canvas');
+    const s = { name, cv, ctx: cv.getContext('2d'), el: null, state: 'calm', p: { ...ST.calm }, t: Math.random() * 10, t0: 0, enter: reduce.matches ? 1 : 0, blinkAt: 2 + Math.random() * 3, blink: 0,
+      rubE: 0, rubbing: false, yaw: 0, yawV: 0, idle: 0, dragging: false, px: 0, then: null, thenAt: 0, dirty: true };
+    /* 문지르기(엄지 홈) · 돌려 보기 — 자리에 data-rub / data-orbit이 있을 때만 */
+    cv.addEventListener('pointerdown', e => { const el = s.el; if (!el) return;
+      const r = cv.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height, onDent = Math.abs(nx - .5) < .22 && ny > .5 && ny < .82;
+      if (el.dataset.rub && (onDent || !el.dataset.orbit)) s.rubbing = true; else if (el.dataset.orbit) { s.dragging = true; s.px = e.clientX; } else return;
+      cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; e.preventDefault(); });
+    cv.addEventListener('pointermove', e => {
+      if (s.dragging) { const dx = e.clientX - s.px; s.px = e.clientX; s.yawV = dx * .012; s.yaw += s.yawV; s.idle = 0; s.dirty = true; }
+      if (s.rubbing) { s.rubE = Math.min(1, s.rubE + (Math.abs(e.movementX) + Math.abs(e.movementY)) / 90); s.dirty = true; } });
+    const up = () => { s.rubbing = s.dragging = false; cv.style.cursor = ''; };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+    return s;
+  }
+  function setState(s, st, then, hold) {
+    if (!ST[st]) st = 'calm';
+    if (st !== s.state) { s.state = st; s.t0 = s.t; s.dirty = true; if (st === 'fetch' && !reduce.matches) s.enter = 0; }
+    s.then = then && ST[then] && then !== st ? then : null; s.thenAt = performance.now() + (hold || 0);
+  }
+  function update(s, dt) {
+    if (s.then && performance.now() >= s.thenAt) { const n = s.then; s.then = null; setState(s, n); }
+    const tg = ST[s.state], k = reduce.matches ? 1 : 1 - Math.exp(-dt * 5);
+    for (const key of NUM) s.p[key] += (tg[key] - s.p[key]) * k;
+    s.t += dt; s.enter = Math.min(1, s.enter + dt / .9);
+    if ((tg.eyes === 'open' || tg.eyes === 'soft') && s.t > s.blinkAt) { s.blink = .15; s.blinkAt = s.t + 3 + Math.random() * 3; }
+    s.blink = Math.max(0, s.blink - dt);
+    s.rubE = Math.max(0, s.rubE - dt * (s.rubbing ? .3 : .8));
+    if (!s.dragging) { s.yaw += s.yawV; s.yawV *= Math.exp(-dt * 6); s.idle += dt;
+      if (s.idle > 2.5) { const home = Math.round(s.yaw / (2 * Math.PI)) * 2 * Math.PI; s.yaw += (home - s.yaw) * (1 - Math.exp(-dt * 2)); } }
+  }
+  function apply(s) {
+    const p = s.p, tg = ST[s.state], still = reduce.matches, t = still ? 0 : s.t;
+    const per = p.inh + p.exh, ph = t % per, f = still ? 0 : ph < p.inh ? easeIO(ph / p.inh) : 1 - easeIO((ph - p.inh) / p.exh);
+    let hop = 0, land = 0;
+    if (!still && tg.hopN) { const q = (t - s.t0) % tg.hopP;
+      for (let i = 0; i < tg.hopN; i++) { const u = (q - i * .36) / .34; if (u > 0 && u < 1) hop = Math.max(hop, Math.sin(u * Math.PI)); else if (u >= 1 && u < 1.3) land = Math.max(land, 1 - (u - 1) / .3); } }
+    const e = still ? 1 : easeOut(s.enter), rub = s.rubE, lift = hop * p.hop * 5;
+    yawG.rotation.y = s.yaw;
+    rollG.position.x = -2.4 * (1 - e); rollG.rotation.z = 2 * Math.PI * (1 - e); shadow.position.x = rollG.position.x;   // 데굴 한 바퀴 굴러 들어오기
+    tiltG.rotation.z = p.tilt + (still ? 0 : .02 * Math.sin(t * .7));
+    const nu = (t % 2.6) / 2.6; tiltG.rotation.x = p.lean + (still ? 0 : p.nod * .09 * (nu < .2 ? Math.sin(nu / .2 * Math.PI) : 0));
+    hopG.position.y = p.hop * hop;
+    const br = p.br * f, sq = .07 * land + .07 * rub;
+    body.scale.set(1 + br * .8 + sq * .5, 1 + br - sq, 1 + br * .8 + sq * .5);
+    const wave = still ? 0 : p.wave * .35 * Math.sin(t * 9);
+    armL.rotation.set(-p.fwd * 1.15, 0, -(.6 + p.aL)); armR.rotation.set(-p.fwd * 1.15, 0, .6 + p.aR + wave);
+    const eyes = rub > .12 ? 'smile' : tg.eyes, bl = s.blink > 0 ? .12 : 1;
+    eyeL.visible = eyeR.visible = eyes === 'open' || eyes === 'soft'; eyeL.scale.y = eyeR.scale.y = (eyes === 'soft' ? .55 : 1) * bl;
+    smL.visible = smR.visible = eyes === 'smile'; shL.visible = shR.visible = eyes === 'shut';
+    const mouth = rub > .12 ? 'smile' : tg.mouth;
+    mSmile.visible = mouth === 'smile'; mOpen.visible = mouth === 'open'; mFlat.visible = mouth === 'flat'; mDot.visible = mouth === 'dot';
+    mOpen.scale.y = p.talk > .5 && !still ? .35 + .65 * Math.abs(Math.sin(t * 7.3) * Math.sin(t * 3.1 + 1)) : 1;
+    bwL.visible = bwR.visible = p.brow > .5;
+    glow.material.opacity = Math.min(.75, p.glow * (s.state === 'breathe' ? .45 + .55 * f : 1) + rub * .4);
+    env.visible = p.env > .05; env.scale.setScalar(Math.max(.001, p.env));
+    zz.forEach((z, i) => { const u = still ? .4 : (t * .32 + i * .5) % 1; z.visible = p.zz > .5; z.position.set(.62 + i * .2 + u * .12, 1.5 + i * .2 + u * .45, 0); z.material.opacity = (1 - u) * Math.min(1, p.zz); });
+    shadow.scale.set(1 - .3 * lift, .58 * (1 - .3 * lift), 1); shadow.material.opacity = .2 * (1 - .4 * lift);
+  }
+  function draw(s) {
+    const w = s.cv.width, h = s.cv.height; if (!w) return;
+    if (w > RW || h > RH) { RW = Math.max(RW, w); RH = Math.max(RH, h); R.setSize(RW, RH, false); }
+    apply(s); cam.aspect = w / h; cam.updateProjectionMatrix();
+    R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.render(scene, cam);
+    s.ctx.clearRect(0, 0, w, h); s.ctx.drawImage(R.domElement, 0, RH - h, w, h, 0, 0, w, h);
+    s.dirty = false;
+  }
+  function hydrate(el) {
+    const name = el.dataset.f3d; if (!name) return;
+    let s = slots.get(name); if (!s) slots.set(name, s = mkSlot(name));
+    const size = +el.dataset.size || 96, px = Math.round(size * Math.min(2, devicePixelRatio || 1));
+    if (s.cv.width !== px || s.cv.height !== px) { s.cv.width = px; s.cv.height = px; }   // 새 캔버스는 300×150에서 시작한다
+    s.cv.style.width = s.cv.style.height = size + 'px';
+    if (s.el !== el || s.cv.parentNode !== el) { s.el = el; el.appendChild(s.cv); }
+    setState(s, el.dataset.state || 'calm', el.dataset.then, +el.dataset.hold || 0);
+    draw(s); el.classList.add('on');
+  }
+  /* 보이는 자리만 그린다 — 닫힌 시트 · 다른 보기 · 화면 밖 · 숨은 탭은 멈춤. 줄인 움직임이면 바뀔 때만 */
+  const shown = el => { if (!el.isConnected || (el.checkVisibility && !el.checkVisibility())) return false;
+    const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth; };
+  let last = performance.now();
+  const loop = now => { requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000); last = now; if (document.hidden) return;
+    for (const s of slots.values()) { if (!s.el || !shown(s.el)) continue; update(s, dt); if (reduce.matches && !s.dirty) continue; draw(s); } };
+  requestAnimationFrame(loop);
+  const scan = n => { if (n.nodeType !== 1) return; if (n.matches('.f3d[data-f3d]')) hydrate(n); n.querySelectorAll('.f3d[data-f3d]').forEach(hydrate); };
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === 'attributes') { if (m.target.matches('.f3d[data-f3d]')) hydrate(m.target); } else m.addedNodes.forEach(scan); } })
+    .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-state'] });
+  scan(document.body);
+  window.Fetch3D = { set: (name, st) => { const s = slots.get(name); if (s) setState(s, st); }, states: Object.keys(ST) };
+}
 </script>
 
 </body></html>
