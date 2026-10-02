@@ -1032,6 +1032,11 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .screen .amin{display:flex;gap:6px;align-items:center}
 .screen .amin input{flex:1;min-width:0;height:38px;border-radius:12px;border:2px solid var(--line);padding:0 10px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--card)}
 .screen .amr{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+/* 관계 메모 — 세 칸은 402px에서 좁아 세로로 쌓는다 */
+.screen .rlf{margin-top:10px}
+.screen .rlf label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.screen .rlf input{width:100%;height:40px;border-radius:12px;border:2px solid var(--line);padding:0 10px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--card)}
+.screen .rlt{font-size:40px;font-weight:700;text-align:center;margin:14px 0 12px;letter-spacing:.02em;color:var(--ink)}
 .callc .hist{margin-top:8px;border-top:2px solid var(--line2);padding-top:4px}
 
 /* ── 오늘의 정렬 — 해낸 것 먼저, 남은 시간은 잠들 때까지, 못 한 것은 놓아준다 ───────── */
@@ -3549,8 +3554,12 @@ function askSig(m, id) {
 
 const AG_NOT_CAUSE_DAYS = '같은 사람 안에서 날들을 나눈 비교예요. 원인은 아니에요.';
 const AG_TOPICS = '잠, 걸음, 기분, 약, 휴대폰, 오늘 일정, 진료 준비, 일자리, 친구에 대해 답할 수 있어요. 「왜」, 「뒤집힐 수 있나」, 「지난주와 비교」도요. 어느 것부터 볼까요?';
+/* 관계가 흔들린다고 느낄 때의 말 — 메시지는 읽지 않고, 본인이 쓴 문장에서만 알아챈다. 꼬리표(애착 유형 등)는 붙이지 않는다 */
+const REL_RE = /답장(이|을)? ?(늦|없|안)|답이 ?없|읽씹|안 ?읽(어|네|음)|연락이 ?(없|안)|약속.*취소|화났|멀어질|떠날|서운|싫어하는|식었|관계(가|는)? ?(나빠|깨|끝|멀)/;
+/* 하루 곡선의 '낮은 시간'에 올라온 무거운 생각 — 반박하지 않고 판단을 미룬다(걱정 미루기) */
+const AG_HOLD_RE = /망했|망한|다 싫|의미 ?없|최악|못 하겠|우울|힘들|지쳐|지친|막막|불안|외로|혼자|쓸모 ?없|한심|인생/;
 
-function answerF(m, q) {
+function answerF(m, q, nowMin = NOW_MIN) {
   const ag = m.agent || interpretF(m), flags = m.flags || {};
   const g = id => agSig(m, id);
   const R = (a, kind, work = null) => ({ a, work, kind });
@@ -3559,6 +3568,12 @@ function answerF(m, q) {
   /* crisis language first: numbers to call, never a refusal */
   if (/죽고 싶|자살|자해|사라지고 싶|못 버티|살기 싫|끝내고 싶/.test(q))
     return R('지금 많이 힘드시군요. 혼자 견디지 않아도 돼요. 109(자살예방상담전화)나 1577-0199(정신건강위기상담전화)에 바로 전화할 수 있어요. 아래 버튼을 누르면 번호가 나와요.', 'crisis', 'help');
+  /* then a relationship worry — before the refusal ('관계가 나빠질까') and before the friend task ('연락이 없어') */
+  const hold = amHold(m, nowMin);
+  if (REL_RE.test(q))
+    return R(`관계가 흔들리는 것 같으면 많이 불안하죠. 불안이 큰 건 관계가 망가졌다는 뜻이라기보다, 이 사람이 중요하다는 신호일 때가 많아요. 지금 일어난 일과 내가 붙인 해석을 나눠 보면 조금 가벼워져요.${hold ? ` 아침엔 관계를 판단하지 않기로 해요. ${amAbout(hold.until)} 이후에 다시 봐요.` : ' 오늘은 결론을 내리지 않아도 돼요.'}<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-rel="1">세 칸으로 나눠 보기</button></div>`, 'rel');
+  if (hold && AG_HOLD_RE.test(q) && !/진단|확률|재발|약/.test(q))
+    return R(`지금은 결론 내리는 시간이 아니에요. ${agGivenName(m)}은 보통 깬 뒤 ${hold.len > 120 ? '두 시간 넘게' : `${amLenKo(hold.len)}쯤`} 지나야 올라와요(지난 2주 ${hold.n}일 중 ${hold.k}일 기록). 떠오른 생각은 적어 두고 ${amAbout(hold.until)} 이후에 같이 봐요.`, 'hold');
   if (/진단|우울|위험|재발|나빠|병(?!원)/.test(q))
     return R('그건 제가 판단하지 않아요. 진단·확률·약 조정은 만들지 않아요. 기록은 정리해 뒀으니 선생님과 이야기해요.', 'refuse');
 
@@ -3990,8 +4005,54 @@ function amPreview(m) {
     bg.querySelectorAll('[data-amv]').forEach(b => b.onclick = () => { st.v = +b.dataset.amv; st.why = st.need = null; draw(); });
     const ask = () => { const v = $('#am-in', bg).value.trim(); if (!v) return; const r = answerF(m, v, wake + 25);
       $('#am-ans', bg).innerHTML = `<div class="amr">${r.a}</div>${r.kind === 'crisis' ? '<button type="button" class="btn" id="am-help" style="margin-top:10px">지금 연결할 수 있는 곳</button>' : ''}`;
-      const h = $('#am-help', bg); if (h) h.onclick = () => { bg.remove(); helpSheet(); }; };
+      const h = $('#am-help', bg); if (h) h.onclick = () => { bg.remove(); helpSheet(); };
+      bg.querySelectorAll('#am-ans [data-rel]').forEach(b => b.onclick = () => { bg.remove(); relSheet(m); }); };
     $('#am-ask', bg).onclick = ask; $('#am-in', bg).onkeydown = e => { if (e.key === 'Enter') ask(); }; });
+}
+/* 관계 메모 — 일어난 일 · 내가 붙인 해석 · 앞으로 일어날 것 같은 일을 따로 적고, 확인하고 싶은 마음은 30분 미뤄 본다.
+   치료 모듈이 아니라 자기 관찰 기록이다. 적은 말은 이 휴대폰에만 남고, 진료에는 정해진 질문 한 줄만 간다 */
+const REL_ALT = ['바빠서', '피곤해서', '그 사람 기분', '말수가 적은 날', '모르겠어요'];
+const REL_AGENDA = '관계가 멀어질까 불안한 순간이 자주 있어요. 어떻게 다루면 좋을까요?';
+const REL_SCALE = [2, 4, 6, 8, 10];
+function relSheet(m) {
+  const rel = S.rel || (S.rel = []), st = { alt: [], before: null, after: null, phase: 'write', left: 30 * 60, timer: null };
+  const waits = rel.filter(r => r.t > TODAY - 21 * DAY && r.before != null && r.after != null), drop = waits.length >= 3 ? mean(waits.map(r => r.before - r.after)) : null;
+  const recentN = rel.filter(r => r.t > TODAY - 21 * DAY).length;
+  const keep = bg => ({ t: TODAY, at: hhmm(NOW_MIN), fact: $('#rl-f', bg)?.value.trim() || '', interp: $('#rl-i', bg)?.value.trim() || '', pred: $('#rl-p', bg)?.value.trim() || '', alt: st.alt });
+  const scale = (k, cur) => `<div class="chips" style="margin-top:8px">${REL_SCALE.map(v => `<button type="button" class="chip ${cur === v ? 'on' : ''}" data-${k}="${v}">${v}</button>`).join('')}</div>`;
+  const body = () => st.phase === 'write' ? `<h2>세 칸으로 나눠 보기</h2><p class="p">셋은 같은 문장이 아니에요. 확실히 일어난 일만 따로 떼어 봐요.</p>
+      <div class="rlf"><label for="rl-f">일어난 일</label><input id="rl-f" type="text" autocomplete="off" placeholder="예: 답장이 평소보다 늦었다"></div>
+      <div class="rlf"><label for="rl-i">내가 붙인 해석</label><input id="rl-i" type="text" autocomplete="off" placeholder="예: 나한테 관심이 줄었다"></div>
+      <div class="rlf"><label for="rl-p">앞으로 일어날 것 같은 일</label><input id="rl-p" type="text" autocomplete="off" placeholder="예: 결국 멀어질 것 같다"></div>
+      <div class="amq">다른 설명도 있을까요?</div><div class="chips">${REL_ALT.map(a => `<button type="button" class="chip ${st.alt.includes(a) ? 'on' : ''}" data-ralt="${a}" aria-pressed="${st.alt.includes(a)}">${a}</button>`).join('')}</div>
+      <div class="amq">지금 할 것</div><div class="act two" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="soft gray" id="rl-hold">오늘은 결론 미루기</button><button type="button" class="soft" id="rl-wait">30분 확인 미루기</button></div>
+      ${recentN >= 3 ? `<p class="p" style="margin-top:12px">최근 3주 메모 ${recentN}개${drop != null ? ` · 확인을 미룬 뒤 불안이 평균 ${drop.toFixed(1)}점 내려갔어요` : ''}. 한 번의 일은 정보가 거의 없어요. 몇 주의 흐름으로 봐요.</p>` : ''}
+      <button type="button" class="link" id="rl-agenda" style="text-align:left;padding:12px 0 0">${(S.agenda || []).includes(REL_AGENDA) ? '진료 질문에 담겨 있어요' : '진료 때 물어볼 질문으로 담기 · 메모는 가지 않아요'}</button>
+      <p class="fine" style="margin-top:6px">적은 내용은 이 휴대폰에만 남아요. 선생님께는 가지 않아요.</p>`
+    : st.phase === 'before' ? `<h2>지금 불안은 몇 점이에요?</h2><p class="p">0이 없음, 10이 가장 큼. 불안의 크기가 관계가 위험한 정도는 아니에요.</p>${scale('rb', st.before)}`
+    : st.phase === 'wait' ? `<div class="care"><div class="lead">${fetch3d('wait', 'breathe', 84, 'data-rub="1"')}<div><h2>확인은 30분 뒤에</h2><p class="p">메시지를 다시 열지 않고 지나 보내요. 페치를 엄지로 문질러도 돼요.</p></div></div>
+      <div class="rlt num" id="rl-t">${String(Math.floor(st.left / 60)).padStart(2, '0')}:${String(st.left % 60).padStart(2, '0')}</div>
+      <div class="act two" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="soft gray" id="rl-stop">그만둘래요</button><button type="button" class="soft" id="rl-skip">시연 · 30분 건너뛰기</button></div></div>`
+    : st.phase === 'after' ? `<h2>지금은 몇 점이에요?</h2><p class="p">30분 전에는 ${st.before}점이었어요.</p>${scale('ra', st.after)}`
+    : `<h2>${st.after != null ? '확인하지 않고 30분을 지나왔어요' : '미뤄 본 것만으로도 충분해요'}</h2><p class="p">${st.after != null ? `불안 ${st.before} → ${st.after}. 불확실해도 지나갈 수 있다는 기록이 하나 쌓였어요.` : '못 미룬 날도 기록이에요.'}</p><button type="button" class="btn" id="rl-close" style="margin-top:12px">닫기</button>`;
+  const bg = sheet(`<div id="rl">${body()}</div>`);
+  const stop = () => { clearInterval(st.timer); st.timer = null; };
+  const save1 = extra => { rel.push({ ...keep(bg), ...extra }); save(); };
+  const draw = () => { $('#rl', bg).innerHTML = body(); bind(); };
+  function bind() {
+    bg.querySelectorAll('[data-ralt]').forEach(b => b.onclick = () => { const a = b.dataset.ralt; st.alt = st.alt.includes(a) ? st.alt.filter(x => x !== a) : [...st.alt, a]; b.classList.toggle('on'); b.setAttribute('aria-pressed', st.alt.includes(a)); });
+    const on = (id, fn) => { const e = $('#' + id, bg); if (e) e.onclick = fn; };
+    on('rl-hold', () => { save1({ mode: 'hold' }); bg.remove(); toast('오늘은 결론을 미뤄 뒀어요. 내일 봐도 늦지 않아요'); });
+    on('rl-wait', () => { st.memo = keep(bg); st.phase = 'before'; draw(); });
+    on('rl-agenda', () => { if (!(S.agenda || []).includes(REL_AGENDA)) { S.agenda = [...(S.agenda || []), REL_AGENDA]; save(); toast('진료 질문에 담았어요 · 메모는 가지 않아요'); } $('#rl-agenda', bg).textContent = '진료 질문에 담겨 있어요'; });   // 다시 그리지 않는다 — 적던 세 칸이 지워지므로
+    bg.querySelectorAll('[data-rb]').forEach(b => b.onclick = () => { st.before = +b.dataset.rb; st.phase = 'wait'; draw();
+      st.timer = setInterval(() => { if (!bg.isConnected) return stop(); st.left--; const t = $('#rl-t', bg); if (t) t.textContent = `${String(Math.floor(st.left / 60)).padStart(2, '0')}:${String(st.left % 60).padStart(2, '0')}`; if (st.left <= 0) { stop(); st.phase = 'after'; draw(); } }, 1000); });
+    on('rl-skip', () => { stop(); st.phase = 'after'; draw(); });
+    on('rl-stop', () => { stop(); rel.push({ ...st.memo, mode: 'wait', before: st.before, after: null }); save(); st.phase = 'done'; draw(); });
+    bg.querySelectorAll('[data-ra]').forEach(b => b.onclick = () => { st.after = +b.dataset.ra; rel.push({ ...st.memo, mode: 'wait', before: st.before, after: st.after }); save(); st.phase = 'done'; draw(); });
+    on('rl-close', () => bg.remove());
+  }
+  bind();
 }
 function confSheet(m, id) { const ax = m.axes.find(a => a.id === id); if (!ax) return; const p = ax.parts || {};
   sheet(`<h2>${ax.name} 신뢰도 ${ax.confidence != null ? ax.confidence + '%' : '—'}</h2><p class="p">네 가지를 더한 값이에요. 수집이 빠지면 여기서 실제로 내려가요.</p>
@@ -4395,7 +4456,8 @@ function pFetch(m) {
   return `<div class="gw ${mode === 'chat' ? 'chat' : ''}">${top}<div class="gw-scroll" id="gw-scroll">${body}<div class="sp"></div></div><div class="gw-in-wrap">${inp}</div></div>`;
 }
 const WORK_RE = [[/약속|예약|약국/, null], [/메일|교수|미팅/, 'mail'], [/나가|산책|카페|공원|밖|외출|맛집/, 'out'], [/과제|lms|무들|마감|루틴|할 일/i, 'lms'], [/친구|안부|연락/, 'friend'], [/알바/, 'alba'], [/이직|공고|채용|직장|일자리/, 'job'], [/알람|기상/, 'alarm'], [/휴대폰|폰|내려놓/, 'phone'], [/복약|약 ?(시간|알림)|저녁 약/, 'med'], [/질문|진료|선생님|물어볼/, 'agenda']];
-function workFromText(m, v) { const hit = WORK_RE.find(([re]) => re.test(v)), w = hit && hit[1] && WORKS.find(x => x.id === hit[1]);
+function workFromText(m, v) { if (REL_RE.test(v)) { S.fetchMode = 'chat'; askFetch(m, v); return; }   // 관계 불안은 안부 초안(확인)으로 보내지 않고 묻기로
+  const hit = WORK_RE.find(([re]) => re.test(v)), w = hit && hit[1] && WORKS.find(x => x.id === hit[1]);
   if (w) { if (!linkOn(w.app)) { toast(`${APPS[w.app][2]} 연결이 꺼져 있어요`); return; } if (S.works[w.id]?.done) { toast('오늘 이미 해냈어요'); return; } openTask(w.id); return; }
   S.fetchMode = 'chat'; askFetch(m, v); }
 function askFetch(m, q) { if (!spendFetch()) return; const r = answerF(m, q); S.chat.push({ q, a: r.a, work: r.work || null }); if (S.chat.length > 6) S.chat.shift(); S.fetchMode = 'chat'; save(); renderP(); }
@@ -4451,6 +4513,7 @@ function bindP(m) {
   all('[data-rvisit]', b => { const P = prepOf(), k = b.dataset.rvisit; if (P.ok.includes(k)) P.ok = P.ok.filter(x => x !== k); else { P.ok = [...P.ok, k]; P.hide = P.hide.filter(x => x !== k); } save(); renderP(); if (P.ok.includes(k)) toast('진료 준비에 담았어요'); });
   all('[data-rask]', b => { const k = b.dataset.rask, a = S.callAsk || []; S.callAsk = a.includes(k) ? a.filter(x => x !== k) : [...a, k]; save(); renderP(); if (S.callAsk.includes(k)) toast('오늘 통화에서 물어볼게요'); });
   on('r-more', () => { S.rhythmMore = !S.rhythmMore; save(); renderP(); });
+  all('[data-rel]', () => relSheet(m));
   on('am-preview', () => amPreview(m)); on('sh-am', () => { S.share.am = S.share.am === false; save(); rebuild(); renderAll(); toast(S.share.am ? '하루 곡선을 선생님께 보여 줘요' : '하루 곡선은 선생님께 가지 않아요'); });
   all('[data-corr]', b => { SIGV.corr = b.dataset.corr === '1'; renderP(); });
   on('fold-f', () => { SIGV.open = !SIGV.open; renderP(); });
