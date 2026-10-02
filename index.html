@@ -796,6 +796,16 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .gw-act button:active{transform:scale(.9)}
 .gw-act button svg{width:15px;height:15px}
 .gw-act2{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+/* 페치가 말한다 — 큰 자리는 3D 걱정돌, 말풍선은 테두리 + 아래 턱(듀오링고 말풍선). 지난 답은 2D 얼굴 */
+.gw-says{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end;margin:2px 0 4px}
+.gw-says.work{margin-top:18px;padding:0 4px}
+.gw-bub{position:relative;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:10px 14px;color:var(--ink);margin-bottom:6px}
+.gw-bub::before{content:"";position:absolute;left:-8px;bottom:14px;width:13px;height:13px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg);border-radius:0 0 0 3px}
+.gw-bub b{display:block;font-size:15px;font-weight:700;line-height:1.45}
+.gw-bub span{display:block;font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.5}
+.gw-turn{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start}
+.gw-turn.big{grid-template-columns:56px minmax(0,1fr);align-items:center}
+.gw-av{display:grid;justify-items:center;padding-top:2px;min-height:28px}
 .ask{background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
 .ask b{display:block;font-size:14px;font-weight:600}
 .ask .q{font-size:15px;font-weight:600;margin-top:6px}
@@ -4414,12 +4424,14 @@ function agendaDraft(m) { const q = []; if (m.med.fx.length) q.push('약을 늘�
 /* 스레드 안에서 실행 — 같은 화면에서 초안 → 실행 → 영수증 */
 function taskThread(m) { const T = S.task, w = WORKS.find(x => x.id === T.id); if (!w) return '';
   const pick = T.pick ?? (w.pick ?? null), act = (label, extra = '') => `<div class="gw-act2"><button type="button" class="soft" id="tk-go" ${extra}>${I.check}${label} <span class="demo">시연</span></button><button type="button" class="soft gray" id="tk-cancel">취소</button></div>`;
+  /* 페치가 한 단계씩 말한다 — 막 연 일은 말하다가 듣기로, 끝낸 일은 봉투를 내밀었다가 기뻐한다 */
+  const fresh = Date.now() - (T.at || 0) < 4000, say = (t, st = fresh ? 'talk' : 'listen', then = st === 'talk' ? 'listen' : '', hold = 1400, size = 44) => `<div class="gw-turn${size > 44 ? ' big' : ''}"><span class="gw-av">${fetch3d('work', st, size, then ? `data-then="${then}" data-hold="${hold}"` : '')}</span><div class="gw-a">${t}</div></div>`;
   let body;
-  if (T.done) body = `<div class="rcpt"><span class="okc">${I.check}</span>${esc(S.works[w.id]?.sub || '')} · ${S.works[w.id]?.at || ''}</div><p class="fine">${esc(w.cele[1])}</p><div class="gw-act2"><button type="button" class="soft gray" id="tk-back">돌아가기</button></div>`;
-  else if (w.one) body = `<div class="gw-a">${esc(wTitle(w))}. 지금 걸어 둘까요?</div>${act('걸어 두기')}`;
-  else if (w.draft) body = `<div class="gw-a">초안을 써 뒀어요. 고쳐도 되고, 그대로 보내도 돼요.</div><div class="draft"><div class="l">받는 사람</div>${w.draft.to}<div class="l" style="margin-top:8px">제목</div>${w.draft.subject}<div class="l" style="margin-top:8px">본문</div><textarea id="tk-body">${w.draft.body}</textarea></div>${act('보내기')}`;
-  else if (w.id === 'agenda') { const q = agendaDraft(m); body = `<div class="gw-a">이번 주 기록에서 질문 두 개를 뽑았어요.</div><div class="draft">${q.map((x, i) => `<div style="font-weight:600;margin-top:${i ? 6 : 0}px">${i + 1}. ${x}</div>`).join('')}</div>${act('진료 탭에 담기', `data-q="${esc(q.join('|'))}"`)}`; }
-  else body = `<div class="gw-a">${w.steps[0]}만 하면 돼요. 하나 골라 봐요.</div><div class="opt">${w.opts.map(([t, s], i) => `<button type="button" data-opt="${i}" aria-pressed="${pick === i}">${appIcon(w.app, 's30')}<div><b>${t}</b><span>${s}</span></div>${pick === i ? `<span class="r" style="color:var(--primary-ink)">${I.check}</span>` : ''}</button>`).join('')}</div>${w.draftOf && pick != null ? `<div class="draft"><div class="l">보낼 문장 · 고쳐도 돼요</div><textarea id="tk-body">${w.draftOf(w.opts[pick][0])}</textarea></div>` : ''}${act(w.steps[1], pick == null ? 'disabled' : '')}`;
+  if (T.done) body = `${say(`<b>${esc(w.cele[0])}</b>`, fresh ? 'fetch' : 'cheer', fresh ? 'cheer' : '', 2400, 56)}<div class="rcpt"><span class="okc">${I.check}</span>${esc(S.works[w.id]?.sub || '')} · ${S.works[w.id]?.at || ''}</div><p class="fine">${esc(w.cele[1])}</p><div class="gw-act2"><button type="button" class="soft gray" id="tk-back">돌아가기</button></div>`;
+  else if (w.one) body = `${say(`${esc(wTitle(w))}. 지금 걸어 둘까요?`)}${act('걸어 두기')}`;
+  else if (w.draft) body = `${say('초안을 써 뒀어요. 고쳐도 되고, 그대로 보내도 돼요.')}<div class="draft"><div class="l">받는 사람</div>${w.draft.to}<div class="l" style="margin-top:8px">제목</div>${w.draft.subject}<div class="l" style="margin-top:8px">본문</div><textarea id="tk-body">${w.draft.body}</textarea></div>${act('보내기')}`;
+  else if (w.id === 'agenda') { const q = agendaDraft(m); body = `${say('이번 주 기록에서 질문 두 개를 뽑았어요.')}<div class="draft">${q.map((x, i) => `<div style="font-weight:600;margin-top:${i ? 6 : 0}px">${i + 1}. ${x}</div>`).join('')}</div>${act('진료 탭에 담기', `data-q="${esc(q.join('|'))}"`)}`; }
+  else body = `${say(`${w.steps[0]}만 하면 돼요. 하나 골라 봐요.`)}<div class="opt">${w.opts.map(([t, s], i) => `<button type="button" data-opt="${i}" aria-pressed="${pick === i}">${appIcon(w.app, 's30')}<div><b>${t}</b><span>${s}</span></div>${pick === i ? `<span class="r" style="color:var(--primary-ink)">${I.check}</span>` : ''}</button>`).join('')}</div>${w.draftOf && pick != null ? `<div class="draft"><div class="l">보낼 문장 · 고쳐도 돼요</div><textarea id="tk-body">${w.draftOf(w.opts[pick][0])}</textarea></div>` : ''}${act(w.steps[1], pick == null ? 'disabled' : '')}`;
   return `<div class="gw-chat"><div class="gw-me">${appIcon(w.app, 's22')}${esc(SHORT[w.id] || wTitle(w))}</div>${body}<p class="fine">${josaKo(APPS[w.app][2], '과/와')} 이어진 일이에요. 보내기 전엔 항상 보여 줘요.</p></div>`; }
 function runTask(m, w, payload) { const sub = w.doneTxt(payload); S.works[w.id] = { done: true, at: hhmm(NOW_MIN), title: wTitle(w), sub, app: w.app };
   if (w.id === 'phone') S.phoneRem = true; if (w.id === 'med' && payload) S.medTime = payload; if (w.id === 'agenda' && payload) payload.split('|').forEach(q => { if (!S.agenda.includes(q)) S.agenda.push(q); });
@@ -4428,15 +4440,19 @@ function runTask(m, w, payload) { const sub = w.doneTxt(payload); S.works[w.id] 
   earn(w.id === 'friend' ? 'friend' : w.id === 'alarm' || w.id === 'lms' ? 'routine' : 'work'); }
 function openTask(id) { if (id === 'help') return helpSheet(); const w = WORKS.find(x => x.id === id); if (!w) return; if (!linkOn(w.app)) { toast(`${APPS[w.app][2]} 연결이 꺼져 있어요`); appsSheet(); return; }
   S.task = { id, at: Date.now(), payload: id === 'med' ? medSlot() : null }; S.fetchMode = 'work'; S.tab = 'fetch'; S.stack = []; save(); navDir = 'tab'; renderP(); }
-/* 묻기 — 페치가 먼저 말한다 */
-function agentCard(m) { const a = m.agent, s = a.suggestion;
-  return `<div class="gw-a"><div class="gw-hl">${esc(a.headline)}</div>${a.lines.length ? `<ol>${a.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}<p class="fine" style="margin-top:6px">${esc(a.selfReport.text)}</p>
+/* 묻기 — 페치가 먼저 말한다. 걱정돌이 말풍선으로 머리말을 건네고, 대화가 시작되면 3D 페치는 가장 최근 답 옆으로 옮겨 간다(같은 자리 이름이라 끊기지 않음) */
+const askFace = m => m.recovering ? 'cheer' : (m.changed || []).length ? 'worry' : 'calm';
+function agentCard(m, live) { const a = m.agent, s = a.suggestion, st = askFace(m);
+  return `<div class="gw-says">${live ? fetch3d('ask', st, 64) : mascot(st, 40)}<div class="gw-bub"><div class="gw-hl">${esc(a.headline)}</div></div></div>
+    <div class="gw-a">${a.lines.length ? `<ol>${a.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}<p class="fine" style="margin-top:6px">${esc(a.selfReport.text)}</p>
     ${a.ambiguity ? `<div class="gw-amb"><b>${esc(a.ambiguity.headline)}</b><div style="margin-top:4px">${esc(a.ambiguity.text)}</div><small>${esc(a.ambiguity.resolvedBy)}</small></div>` : ''}
     <div class="gw-sg"><b>${esc(s.text)}</b><small>${esc(s.why)}</small>${s.work ? `<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-now="work:${s.work}">${I.check}걸어 두기</button></div>` : ''}</div></div>`; }
 const CHIPS = [['why', '왜 이렇게 봤어요?'], ['flip', '뒤집을 수 있는 건?'], ['week', '지난주와 비교'], ['help', '도움이 된 것'], ['doc', '선생님께 뭘 말하죠?'], ['nope', '이렇게는 말하지 않아요']];
 const chipsRow = () => `<div class="gw-chips">${CHIPS.map(([k, l]) => `<button type="button" data-chip="${k}">${l}</button>`).join('')}</div>`;
 function askPanel(m) { const a = m.ask; if (!a || !a.ask || (S.ema && S.ema.t === TODAY)) return '';
   return `<div class="ask"><b>오늘 한 가지만 물을게요</b><div class="fine">${esc(a.reason)}</div><div class="q">${esc(a.item.q)}</div><div class="opts">${EMA_OPTS.map(([v, l]) => `<button type="button" class="soft gray" data-ema="${v}" data-ema-id="${a.item.id}">${l}</button>`).join('')}<button type="button" class="link" id="ema-skip" style="width:auto">지금은 말고</button></div><div class="fine" style="margin-top:8px">${esc(a.rule)}</div></div>`; }
+/* 일 — 빈 자리에 봉투를 든 페치가 이 모드가 하는 일을 건넨다. 처음 나타날 때 데굴 굴러 들어온다 */
+const fetchIntro = () => `<div class="gw-says work">${fetch3d('work', 'fetch', 72)}<div class="gw-bub"><b>할 일을 하나 적어 주면 제가 준비해 올게요</b><span>메일 초안 · 알람 · 나갈 곳 고르기 같은 거요. 보내기 전엔 항상 보여 줘요.</span></div></div>`;
 function pFetch(m) {
   const mode = S.fetchMode === 'chat' ? 'chat' : 'work', chat = S.chat, now = m.now, mv = m.agent.movers.slice(0, 2);
   const top = `<div class="gw-top"><button type="button" class="menu" id="gw-menu" aria-label="지난 일">${I.menu}</button><div class="gw-seg" role="tablist" aria-label="페치"><button type="button" role="tab" id="gw-chat" aria-pressed="${mode === 'chat'}">묻기</button><button type="button" role="tab" id="gw-work" aria-pressed="${mode === 'work'}">일</button></div><button type="button" class="help" id="gw-help">힘들어요</button></div>`;
@@ -4448,10 +4464,16 @@ function pFetch(m) {
   let body;
   if (mode === 'work') {
     if (S.task) body = taskThread(m);
-    else { const list = sugList(m); body = `${nextCard(m)}${S.dayOpen ? `${planCard(m)}<div class="gw-sug">${list.length ? list.map(({ w, d }) => `<button type="button" data-work="${w.id}" class="${d ? 'done' : ''}">${appIcon(w.app)}<span class="tx">${SHORT[w.id] || wTitle(w)}</span>${d ? `<span class="okc">${I.check}</span>` : ''}</button>`).join('') : '<div class="fine">오늘은 여기까지. 내일 아침에 다시 골라 둘게요.</div>'}</div>` : ''}`; }
+    else { const list = sugList(m); body = `${nextCard(m)}${S.dayOpen ? `${planCard(m)}<div class="gw-sug">${list.length ? list.map(({ w, d }) => `<button type="button" data-work="${w.id}" class="${d ? 'done' : ''}">${appIcon(w.app)}<span class="tx">${SHORT[w.id] || wTitle(w)}</span>${d ? `<span class="okc">${I.check}</span>` : ''}</button>`).join('') : '<div class="fine">오늘은 여기까지. 내일 아침에 다시 골라 둘게요.</div>'}</div>` : fetchIntro()}`; }
   } else {
-    const thread = chat.map((c, i) => `<div class="gw-me">${esc(c.q)}</div><div class="gw-a">${c.a}${c.work ? `<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-now="work:${c.work}">${I.check}${esc(SHORT[c.work] || '걸어 두기')}</button></div>` : ''}${i === chat.length - 1 ? `<div class="gw-act" style="margin-top:8px"><button type="button" data-act="copy" aria-label="복사">${I.copy}</button><button type="button" data-act="up" aria-label="도움이 됐어요">${I.thumbU}</button><button type="button" data-act="down" aria-label="아쉬워요">${I.thumbD}</button></div>` : ''}</div>`).join('');
-    body = `<div class="gw-chat">${agentCard(m)}${chipsRow()}${askPanel(m)}${thread}</div>`;
+    const last = chat.length - 1, fresh = last >= 0 && Date.now() - (chat[last].at || 0) < 4000;
+    /* 지난 답에는 2D 얼굴, 가장 최근 답에는 3D 페치 — 막 답했으면 말하다가 듣기로, 위기에는 같이 숨쉬기 */
+    const av = (c, i) => { const k = c.kind || '', heavy = k === 'crisis' || k === 'care';
+      if (i !== last) return mascot(heavy || k === 'rel' ? 'worry' : k === 'help' ? 'cheer' : 'calm', 28);
+      const rest = heavy ? 'breathe' : k === 'rel' ? 'worry' : 'listen';
+      return fresh && !heavy ? fetch3d('ask', 'talk', 44, `data-then="${rest}" data-hold="1600"`) : fetch3d('ask', rest, 44); };
+    const thread = chat.map((c, i) => `<div class="gw-me">${esc(c.q)}</div><div class="gw-turn"><span class="gw-av">${av(c, i)}</span><div class="gw-a">${c.a}${c.work ? `<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-now="work:${c.work}">${I.check}${esc(SHORT[c.work] || '걸어 두기')}</button></div>` : ''}${i === chat.length - 1 ? `<div class="gw-act" style="margin-top:8px"><button type="button" data-act="copy" aria-label="복사">${I.copy}</button><button type="button" data-act="up" aria-label="도움이 됐어요">${I.thumbU}</button><button type="button" data-act="down" aria-label="아쉬워요">${I.thumbD}</button></div>` : ''}</div></div>`).join('');
+    body = `<div class="gw-chat">${agentCard(m, !chat.length)}${chipsRow()}${askPanel(m)}${thread}</div>`;
   }
   return `<div class="gw ${mode === 'chat' ? 'chat' : ''}">${top}<div class="gw-scroll" id="gw-scroll">${body}<div class="sp"></div></div><div class="gw-in-wrap">${inp}</div></div>`;
 }
@@ -4460,11 +4482,11 @@ function workFromText(m, v) { if (REL_RE.test(v)) { S.fetchMode = 'chat'; askFet
   const hit = WORK_RE.find(([re]) => re.test(v)), w = hit && hit[1] && WORKS.find(x => x.id === hit[1]);
   if (w) { if (!linkOn(w.app)) { toast(`${APPS[w.app][2]} 연결이 꺼져 있어요`); return; } if (S.works[w.id]?.done) { toast('오늘 이미 해냈어요'); return; } openTask(w.id); return; }
   S.fetchMode = 'chat'; askFetch(m, v); }
-function askFetch(m, q) { if (!spendFetch()) return; const r = answerF(m, q); S.chat.push({ q, a: r.a, work: r.work || null }); if (S.chat.length > 6) S.chat.shift(); S.fetchMode = 'chat'; save(); renderP(); }
+function askFetch(m, q) { if (!spendFetch()) return; const r = answerF(m, q); S.chat.push({ q, a: r.a, work: r.work || null, kind: r.kind, at: Date.now() }); if (S.chat.length > 6) S.chat.shift(); S.fetchMode = 'chat'; save(); renderP(); }
 function askChip(m, chip) {
   if (!spendFetch()) return;
-  if (chip === 'nope') { const a = `<div style="font-weight:600;margin-bottom:6px">이렇게는 말하지 않아요</div>${FORBIDDEN_F.map(f => `<div class="forbid"><div class="bad">${esc(f.bad)}</div><div class="why">${esc(f.why)}</div><div class="good">${esc(f.good)}</div></div>`).join('')}`; S.chat.push({ q: '이렇게는 말하지 않아요', a, work: null }); }
-  else { const r = chipAnswer(m, chip); S.chat.push({ q: r.q, a: r.a, work: r.work || null }); }
+  if (chip === 'nope') { const a = `<div style="font-weight:600;margin-bottom:6px">이렇게는 말하지 않아요</div>${FORBIDDEN_F.map(f => `<div class="forbid"><div class="bad">${esc(f.bad)}</div><div class="why">${esc(f.why)}</div><div class="good">${esc(f.good)}</div></div>`).join('')}`; S.chat.push({ q: '이렇게는 말하지 않아요', a, work: null, kind: 'nope', at: Date.now() }); }
+  else { const r = chipAnswer(m, chip); S.chat.push({ q: r.q, a: r.a, work: r.work || null, kind: r.kind, at: Date.now() }); }
   if (S.chat.length > 6) S.chat.shift(); save(); renderP(); }
 function fetchHistory() { const done = Object.values(S.works).filter(w => w.done).sort((a, b) => b.at.localeCompare(a.at));
   sheet(`<h2>지난 일</h2><p class="p">페치가 오늘 대신 끝낸 일이에요. 보내기 전엔 항상 먼저 보여 드렸어요.</p><div style="margin-top:6px">${done.length ? done.map(w => `<div class="row"><div style="display:flex;align-items:center;gap:10px;min-width:0">${appIcon(w.app, 's30')}<div style="min-width:0"><div class="t">${esc(w.title)}</div><div class="s num">${w.at} · ${esc(w.sub)}</div></div></div><span class="pill good" style="flex:0 0 auto">${I.check}</span></div>`).join('') : '<div class="empty">아직 없어요. 정렬에서 하나를 골라 봐요</div>'}</div>${S.chat.length ? `<p class="fine" style="margin-top:10px">물어본 것 ${S.chat.length}개는 「묻기」에 남아 있어요.</p>` : ''}`); }
@@ -4704,7 +4726,7 @@ function careSheet() {
     <div class="note">${S.riskShare ? '담당 선생님께는 「오늘 위험한 표현이 있었고 페치가 1:1로 연결했다」는 사실만 전해져요. 쓴 말은 전해지지 않아요.' : '선생님께 알리지 않도록 설정되어 있어요. 설정에서 바꿀 수 있어요.'}</div>
     <button type="button" class="link" id="care-close">닫기</button></div>`,
     bg => { $('#care-close', bg).onclick = () => bg.remove();
-      $('#care-fetch', bg).onclick = () => { bg.remove(); S.chat.push({ q: '모임에서 이어서', a: '<div class="gw-hl">많이 힘들었죠. 천천히 이야기해도 돼요.</div><p style="margin-top:6px">지금 안전한 곳에 있는지만 먼저 알려 줄래요? 위험하다고 느끼면 <b>109</b>로 바로 연결돼요. 이 대화는 사용권 없이 무료예요.</p>', work: null }); S.fetchMode = 'chat'; save(); goTab('fetch'); }; });
+      $('#care-fetch', bg).onclick = () => { bg.remove(); S.chat.push({ q: '모임에서 이어서', kind: 'care', at: Date.now(), a: '<div class="gw-hl">많이 힘들었죠. 천천히 이야기해도 돼요.</div><p style="margin-top:6px">지금 안전한 곳에 있는지만 먼저 알려 줄래요? 위험하다고 느끼면 <b>109</b>로 바로 연결돼요. 이 대화는 사용권 없이 무료예요.</p>', work: null }); S.fetchMode = 'chat'; save(); goTab('fetch'); }; });
 }
 /* the three daily missions */
 function missionSheet(k) {
