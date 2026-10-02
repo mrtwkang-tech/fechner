@@ -4605,6 +4605,8 @@ const DAILY = {
 };
 const ROOM_SEED = [
   { at: '07:40', who: 'fetch', kind: 'mission' },
+  { at: '07:52', who: 'night', text: '나왔어요. 아직 좀 멍해요' },
+  { at: '08:05', who: 'window', kind: 'haenam', text: '문 밖까지만 나갔다 왔어요' },
   { at: '08:12', who: 'turtle', kind: 'haenam', text: '창문 열고 5분 앉아 있었어요' },
   { at: '09:31', who: 'mint', text: '출근 전에 도시락 쌌어요 ㅎㅎ 별거 아닌데 뿌듯' },
   { at: '12:05', who: 'night', text: '점심 먹고 회사 앞 한 바퀴 돌았어요' },
@@ -4649,6 +4651,7 @@ function msgHTML(x, i, all) {
 function pGroup(m) {
   const w = W(), [cl, face] = climate(), msgs = roomMsgs(), doneN = ['haenam', 'ieum', 'seuseuro'].filter(missionDone).length;
   const active = new Set(msgs.filter(x => MLAB[x.kind]).map(x => x.who)), members = Object.keys(MEMBERS).filter(k => k !== 'fetch');
+  const early = [...new Set(msgs.filter(x => x.who !== 'fetch' && x.kind !== 'hidden' && x.at < '10:00').map(x => x.who))];   // 아침 출석 — 외로운 아침에도 닿을 사람이 있다는 걸 미리 알게
   const mod = { soft: SEED_MOD.soft + G().soft, redirect: SEED_MOD.redirect + G().redirect, hidden: SEED_MOD.hidden, oneToOne: SEED_MOD.oneToOne + G().flags.length };
   const mis = k => { const d = DAILY[k], at = w.earned['g-' + k]; return `<div class="mis"><span class="ic" style="background:var(--${k === 'haenam' ? 'haenam' : k === 'ieum' ? 'ieum' : 'seuseuro'}-tint)">${coin(k, 26)}</span><div><b>${d.t}</b><small>${d.s}</small></div>${at ? `<span class="ok"><i>${I.check}</i>${at}</span>` : `<button type="button" class="soft" data-mission="${k}">${d.btn}</button>`}</div>`; };
   return `<div class="ph"><div><h1>모임</h1><p class="sub">같은 선생님께 같은 이유로 진료받는 여섯 명이 익명으로 모였어요. 매일 작은 걸 나눠요.</p></div><div class="ph-r">${walletChip()}</div></div>
@@ -4659,6 +4662,7 @@ function pGroup(m) {
       <div class="chest ${w.earned.bonus ? 'got' : ''}">${coin('ticket', 30)}<div>${w.earned.bonus ? `<b>세 가지를 다 모았어요.</b> 페치 사용권 +1을 받았어요.` : `세 가지를 다 모으면 <b>페치 사용권 +1</b> · 지금 ${doneN}/3`}<div class="prog"><i style="width:${Math.max(6, doneN / 3 * 100)}%"></i></div></div></div></div>
     <div class="card"><div class="ct" style="margin-bottom:6px"><h2>방 친구들 오늘</h2><span class="fine">${members.length}명 중 ${[...active, ...(doneN ? ['me'] : [])].filter((v, i, a) => a.indexOf(v) === i).length}명이 하나 이상</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">${members.map(k => { const did = k === 'me' ? doneN > 0 : active.has(k); return `<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--ink2);opacity:${did ? 1 : .45}">${avatar(k, 34)}${esc(MEMBERS[k].nick)}${k === 'me' ? ' (나)' : ''}</span>`; }).join('')}</div>
+      ${early.length ? `<div class="fine" style="margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center"><span style="display:inline-flex;gap:2px">${early.map(k => avatar(k, 20)).join('')}</span><span>아침 10시 전에 나온 사람 ${early.length}명 · 아침에도 이 방에 사람이 있어요</span></div>` : ''}
       <p class="fine" style="margin-top:8px">모두 하나씩 하면 방 보너스로 한 명당 사용권 +1이에요. 안 해도 괜찮아요, 누구도 재촉하지 않아요.</p></div>
     <div class="card"><div class="ct" style="margin-bottom:6px"><h2>모임지기 페치</h2><span class="pill mute">AI</span></div>
       <div class="who" style="display:flex;gap:10px;align-items:center">${mascot('calm', 40)}<p class="p" style="margin:0">자기를 몰아세우는 말은 보내기 전에 한 번 같이 다듬고, 무거운 말이 이어지면 흐름을 바꿔요. 위험한 말은 방에 올리지 않고 그분께 따로 연락해요.</p></div>
@@ -4706,7 +4710,7 @@ function careSheet() {
 function missionSheet(k) {
   const post = (x, msg) => { roomPost(x); earn('g-' + k); renderAll(); if (msg) toast(msg); };
   if (k === 'haenam') {
-    const opts = [S.works.mail?.done && '교수님께 미팅 메일 보냈어요', S.med === true && '저녁 약 챙겼어요', S.step === 'done' && '오늘의 한 걸음 했어요', '씻고 옷 갈아입었어요', '설거지 해 뒀어요', '창문 열고 환기했어요'].filter(Boolean).slice(0, 4);
+    const opts = [S.works.mail?.done && '교수님께 미팅 메일 보냈어요', S.med === true && '저녁 약 챙겼어요', S.step === 'done' && '오늘의 한 걸음 했어요', '아침에 문 밖까지 나왔어요', '씻고 옷 갈아입었어요', '설거지 해 뒀어요', '창문 열고 환기했어요'].filter(Boolean).slice(0, 4);
     sheet(`<h2>오늘 해낸 작은 일 하나</h2><p class="p">작아도 돼요. 방에 해냄 인증으로 올라가요.</p><div class="pick">${opts.map(o => `<button type="button" data-o="${esc(o)}">${coin('haenam', 24)}${esc(o)}</button>`).join('')}</div><input class="vinput" id="ms-own" type="text" autocomplete="off" placeholder="직접 적기 · 한 줄" aria-label="직접 적기"><button type="button" class="btn" id="ms-go" style="margin-top:10px">올리기</button>`,
       bg => { const go = v => { if (!v) return; bg.remove(); post({ kind: 'haenam', text: v }); }; bg.querySelectorAll('[data-o]').forEach(b => b.onclick = () => go(b.dataset.o)); $('#ms-go', bg).onclick = () => go($('#ms-own', bg).value.trim()); });
   } else if (k === 'ieum') {
