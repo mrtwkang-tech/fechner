@@ -1018,8 +1018,20 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .callc .who p b{color:var(--ink)}
 .callc .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .callc .acts .soft{justify-content:center}
-.callc .pv{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;padding:9px 0 2px;font-size:13px;font-weight:700;color:var(--link)}
-.callc .pv svg{width:15px;height:15px}
+.callc .pv,.screen .amc .pv{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;padding:9px 0 2px;font-size:13px;font-weight:700;color:var(--link)}
+.callc .pv svg,.screen .amc .pv svg{width:15px;height:15px}
+/* 하루 곡선 — 잠금 화면 타일 미리 보기 */
+.screen .amt{border:2px solid var(--line);border-radius:20px;padding:12px 14px;margin-top:12px;background:var(--paper)}
+.screen .amt .h{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink3)}
+.screen .amt .h span{display:inline-flex;align-items:center;gap:5px}.screen .amt .h svg{width:14px;height:14px}
+.screen .amt>b{display:block;font-size:15px;font-weight:700;margin-top:8px;color:var(--ink)}
+.screen .amt>small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.screen .amt .opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.screen .amt .soft.on{background:var(--link-tint);color:var(--ink);box-shadow:inset 0 0 0 2px var(--link),0 3px 0 var(--link)}
+.screen .amq{font-size:13.5px;font-weight:700;color:var(--ink);margin:12px 0 6px}
+.screen .amin{display:flex;gap:6px;align-items:center}
+.screen .amin input{flex:1;min-width:0;height:38px;border-radius:12px;border:2px solid var(--line);padding:0 10px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--card)}
+.screen .amr{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--ink)}
 .callc .hist{margin-top:8px;border-top:2px solid var(--line2);padding-top:4px}
 
 /* ── 오늘의 정렬 — 해낸 것 먼저, 남은 시간은 잠들 때까지, 못 한 것은 놓아준다 ───────── */
@@ -1796,12 +1808,12 @@ const PATIENTS = [
     lex: { issue: ['재수', '학원', '친구'], emo: ['귀찮다', '불안하다', '괜찮다'], like: ['축구', '유튜브'] }, android: true }
 ];
 
-/* 원자료 생성 — 결측 사유는 별도 난수열(G)에서 뽑아 원래 값의 난수열(R)을 건드리지 않는다 */
+/* 원자료 생성 — 결측 사유는 별도 난수열(G), 아침 기분 탭은 또 다른 난수열(A)에서 뽑아 원래 값의 난수열(R)을 건드리지 않는다 */
 const pickReason = (u, table) => { let acc = 0; for (const [code, p] of table) { acc += p; if (u < acc) return code; } return table[table.length - 1][0]; };
 const WATCH_GAP = [['no_wearable', .7], ['hc_sync_off', .15], ['locked_at_wake', .15]];
 const PHONE_GAP = [['standby_restricted', .5], ['force_quit', .3], ['permission_downgraded', .2]];
 function generate(P) {
-  const R = rng(P.seed), G = rng(P.seed ^ 0x5bd1e995), days = [];
+  const R = rng(P.seed), G = rng(P.seed ^ 0x5bd1e995), A = rng(P.seed ^ 0x2c1b3c6d), days = [];
   const sev = t => { if (!P.drift || t < P.drift.at) return 0;
     let s = clamp((t - P.drift.at) / (4 * DAY), 0, 1) * P.drift.mag;
     if (P.drift.kind === 'recover' && t >= P.drift.rec) s *= clamp(1 - (t - P.drift.rec) / (10 * DAY), .15, 1);
@@ -1837,6 +1849,7 @@ function generate(P) {
       d.step = R.p(.72 - .35 * s) ? 'done' : 'rest';
       d.feel = d.step === 'done' ? ['가벼워요', '차분해요', '뿌듯해요', '그저 그래요'][Math.floor(R.r() * 4)] : null;
     } else d.mode = null;
+    const ob = amObsAt(P.id, t); if (ob) d.am = amDay(A, ob.len, ob.top);
     days.push(d);
   }
   // 오늘 — 아직 저녁이다. 걸음·외출은 지금까지, 잠은 어젯밤
@@ -1845,12 +1858,72 @@ function generate(P) {
   return days;
 }
 
+/* 하루 곡선 2주 관찰 — 본인이 켜는 실험. 깬 직후 · 1시간 뒤 · 2시간 뒤에 한 번씩 누른 기분(4단계 2/4/6/8)과 저녁 통화 점수로
+   그 사람의 하루 모양을 잰다. 아침이 나쁘다고 가정하지 않는다 — 외래 우울증에서 아침이 더 나쁜 일중 변동은 소수다(STAR*D).
+   깬 시각 = 잠든 시각 + 수면 시간. 수면 기록이 없는 아침은 날수에는 세지만 곡선에는 넣지 않는다(대치 없음) */
+const AM_T = [0, 60, 120], AM_CUT = 5, AM_MIN = 8, AM_DAYS = 14;
+const AM_OPTS = [[2, '많이 낮아요'], [4, '낮아요'], [6, '보통'], [8, '괜찮아요']];
+const amWord = v => v == null ? '–' : (AM_OPTS.find(o => o[0] === v) || [0, '–'])[1];
+const AM_OBS = { sua: [{ from: U(8, 6), len: 50, top: 7 }, { from: U(9, 4), len: 100, top: 6 }],
+  jw: [{ from: U(8, 21), len: 140, top: 6 }, { from: U(9, 4), len: 45, top: 7 }] };
+const amObsAt = (id, t) => (AM_OBS[id] || []).find(o => t >= o.from && t < o.from + AM_DAYS * DAY);
+/* 한 아침의 탭 셋 — 저점에서 시작해 len분 무렵 기준선(5)을 넘어 top으로 올라간다. 뒤 탭일수록 잊기 쉽다 */
+function amDay(A, len, top) {
+  const L = A.g(len, 20), lo = A.p(.5) ? 2 : 4;
+  return AM_T.map((x, i) => A.p([.1, .18, .28][i]) ? null : clamp(2 * Math.round((lo + (top - lo) * clamp(.5 + (x - L) / 60, 0, 1) + A.g(0, .5)) / 2), 2, 8));
+}
+/* 깬 뒤 처음 기준선(5)을 넘는 분 — 탭 사이를 선형 보간. 두 시간이 지나도 낮으면 121(= 2시간 이상), 판단할 점이 모자라면 null */
+function amLen(p) {
+  const q = AM_T.map((t, i) => [t, p[i]]).filter(([, v]) => v != null);
+  if (q.length < 2) return null;
+  if (q[0][1] > AM_CUT) return q[0][0] === 0 ? 0 : null;
+  for (let i = 1; i < q.length; i++) { const [ta, va] = q[i - 1], [tb, vb] = q[i]; if (vb > AM_CUT) return Math.round(ta + (tb - ta) * (AM_CUT - va) / (vb - va)); }
+  return q[q.length - 1][0] === 120 ? 121 : null;
+}
+/* 하루 모양 — rise: 깬 직후가 낮고 올라옴 · fall: 저녁 통화가 아침보다 낮음 · flat: 비슷 */
+function amShape(p, e) {
+  const v = p.filter(x => x != null); if (v.length < 2) return null;
+  const hi = Math.max(...v);
+  return p[0] != null && p[0] <= 4 && hi - p[0] >= 2 ? 'rise' : e != null && hi - e >= 3 ? 'fall' : 'flat';
+}
+const amLenKo = v => v == null ? '—' : v > 120 ? '2시간 이상' : v < 5 ? '깨자마자' : durKo(Math.round(v / 5) * 5);
+/* 관찰마다 — 기록한 아침(깬 시각 + 탭 둘 이상)이 8일 이상이면 결과를 낸다. 길이는 위쪽 중앙값(121은 평균 내지 않는다), 모양은 다수결(동률이면 flat) */
+function amOf(m) {
+  const list = AM_OBS[m.P.id]; if (!list) return null;
+  const sleepOn = !m.perms || m.perms.sleep !== false;
+  const obs = list.filter(o => o.from <= TODAY).map(o => {
+    const to = Math.min(o.from + (AM_DAYS - 1) * DAY, TODAY);
+    const rows = m.days.filter(d => d.t >= o.from && d.t <= to).map(d => {
+      const p = d.am || [null, null, null], e = d.mood ?? null, wake = sleepOn && d.onset != null && d.dur != null ? Math.round(d.onset + d.dur * 60) : null;
+      const ok = wake != null && p.filter(v => v != null).length >= 2;
+      return { t: d.t, we: d.we, wake, p, e, ok, len: ok ? amLen(p) : null, cls: ok ? amShape(p, e) : null, why: wake == null ? (sleepOn ? d.gap.onset || 'cover' : 'module_off') : null };
+    });
+    const ok = rows.filter(r => r.ok), lens = ok.map(r => r.len).filter(v => v != null).sort((a, b) => a - b);
+    const cnt = { flat: 0, rise: 0, fall: 0 }; ok.forEach(r => cnt[r.cls]++);
+    const shape = ['rise', 'fall'].reduce((a, b) => cnt[b] > cnt[a] ? b : a, 'flat');
+    const at = i => { const v = ok.map(r => r.p[i]).filter(x => x != null); return v.length ? median(v) : null; };
+    const es = ok.map(r => r.e).filter(x => x != null), wk = we => ok.filter(r => r.we === we).map(r => r.wake);
+    return { from: o.from, to, n: rows.length, k: ok.length, ready: ok.length >= AM_MIN, done: to >= o.from + (AM_DAYS - 1) * DAY, rows,
+      len: lens.length >= 5 ? lens[Math.floor(lens.length / 2)] : null, lenN: lens.length, med: [0, 1, 2].map(at), medE: es.length ? median(es) : null,
+      shape, agree: cnt[shape], low: ok.filter(r => r.p[0] === 2).length, wakeWd: wk(false).length ? median(wk(false)) : null, wakeWe: wk(true).length ? median(wk(true)) : null };
+  });
+  const cur = [...obs].reverse().find(o => o.ready) || null, prev = cur ? [...obs].reverse().find(o => o.ready && o.to < cur.from) || null : null;
+  return { obs, cur, prev, live: obs.find(o => o.to === TODAY) || null };
+}
+/* 판단 보류 창 — 지금(분)이 그 요일 유형의 평소 깬 시각부터 '낮은 시간'(최대 두 시간) 안이면 그 창을 돌려준다 */
+function amHold(m, now, t = TODAY) {
+  const c = m.am && m.am.cur; if (!c || c.shape !== 'rise' || !c.len) return null;
+  const wake = (isWe(t) ? c.wakeWe : c.wakeWd) ?? c.wakeWd ?? c.wakeWe; if (wake == null) return null;
+  const until = wake + Math.min(c.len, 120);
+  return now >= wake && now < until ? { wake, until, len: c.len, k: c.k, n: c.n } : null;
+}
+
 /* 개인 상태 — localStorage. 환자 앱은 PATIENTS[0], 의사 메모는 환자별 */
 const KEY = 'fechner-v3';
 const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 'sua', range: 28, filter: 'all', q: '',
   call: null, step: null, stepPick: 0, feel: null, med: null, medTime: '21:00', fx: [], callTime: '21:30',
   perms: { sleep: true, activity: true, phone: true, place: true, heart: true },
-  share: { life: true, med: true, call: true, step: true }, agenda: ['약을 바꾸고 나서 아침에 머리가 무거운 게 계속 갈까요?'],
+  share: { life: true, med: true, call: true, step: true, am: true }, agenda: ['약을 바꾸고 나서 아침에 머리가 무거운 게 계속 갈까요?'],
   works: {}, chat: [], fetchMode: 'work', emo: null, ema: null, recDay: null, planDay: 'today', aligned: null, task: null, habits: ['baemin', 'insta', 'youtube'], links: {}, routines: [], saved: [], alarm: null, phoneRem: false, workPick: null,
   skipToday: [], restDay: null, nextPick: 0, dayOpen: false, hideNums: false,
   prep: { step: 1, ok: [], hide: [], topics: [], note: '', fx: [], skipWhy: null, approvedAt: null }, visitHide: [], visitFx: [], visitSkipWhy: null,
@@ -1858,7 +1931,7 @@ const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 
   wallet: { coins: { haenam: 3, ieum: 2, seuseuro: 1 }, bonus: 0, free: 3, used: 0, earned: {}, log: [] },
   carry: {}, letOpen: false, callHistOpen: false,
   group: { msgs: [], flags: [], soft: 0, redirect: 0, draft: null, cheer: null }, riskShare: true,
-  notes: {}, reminders: {}, toPatient: {}, ack: {} });
+  notes: {}, reminders: {}, toPatient: {}, ack: {}, rel: [] });
 let S = FRESH();
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(FRESH(), s); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -2968,6 +3041,9 @@ function enrichCore(m) {
   /* ── 관측 요약 — 몇 축이 살아 있는가, 빠진 축은 왜 빠졌는가 ── */
   const liveAxes = m.axes.filter(a => a.score != null);
   m.obs = { axesLive: liveAxes.length, axesTotal: AXES.length, missing: m.axes.filter(a => a.score == null).map(a => ({ axis: a.id, axisName: a.name, reason: a.locked[0] ? a.locked[0].reason : 'cover' })) };
+
+  /* ── 하루 곡선 — 자기보고라 신호 · 축 · 칸 분류에는 넣지 않는다 ── */
+  m.am = amOf(m);
   return m;
 }
 function enrich(m) { return typeof enrichAgent === 'function' ? enrichAgent(enrichCore(m)) : enrichCore(m); }
@@ -3189,6 +3265,8 @@ function agSelfReport(m) {
     return { has: true, text: `오늘 자기보고: ${AG_EMA_LABEL[S.ema.id] || S.ema.id} ${S.ema.v}점${opt ? ` (${opt[1]})` : ''}.` };
   }
   if (S.emo) return { has: true, text: `오늘 남긴 감정은 「${S.emo}」이에요. 점수는 아직 없어요.` };
+  const am = m.today && m.today.am;
+  if (am && am.some(v => v != null)) return { has: true, text: `오늘 아침 기분: ${am.map(amWord).join(' → ')} (깬 직후 → 1시간 뒤 → 2시간 뒤).` };
   return { has: false, text: `오늘 자기보고가 아직 없어요. 센서만으로는 이 변화가 ${who}께 어떤 의미인지 알 수 없어요.` };
 }
 
@@ -3330,7 +3408,7 @@ const AG_ITEM_FOR = { onset: 'energy', dur: 'energy', steps: 'motivation', out: 
 function agEmaItem(id) { return EMA_F.find(it => it.id === id) || EMA_F[0]; }
 
 function shouldAskF(m) {
-  const noSelf = !S.call && !S.ema && !S.emo;
+  const noSelf = !S.call && !S.ema && !S.emo && !(m.today && m.today.am && m.today.am.some(v => v != null));   // 하루 곡선 탭도 오늘의 자기보고
   if (noSelf) return { ask: true, reason: '오늘 자기보고가 아직 없어요.', rule: AG_ASK_RULE, item: agEmaItem('energy') };
   const live = (m.sig || []).filter(s => !s.gated && agHasNum(s.z7));
   const strong = live.filter(s => Math.abs(s.z7) >= 1.5).sort((a, b) => priOf(a.id) - priOf(b.id));
@@ -3724,7 +3802,8 @@ function pToday(m) {
     ${isT ? '' : `<div class="r"><span class="ic" style="color:var(--ink2)">${I.call}</span><div><b>데일리콜</b><div class="s">${call ? `${call.mode === 'voice' ? '음성' : '채팅'} · 기분 ${call.mood != null ? call.mood + '점' : '–'} · 남긴 말 ${(call.kw || []).length}개` : '쉬어간 날'}</div></div></div>`}
     <div class="r"><span class="ic" style="color:var(--ink2)">${I.pill}</span><div><b>저녁 약 · ${m.P.med} ${m.P.dose}</b><div class="s">${isT ? `알림 ${S.medTime}` : ''}${med === true ? ' · 먹음' : med === false ? ' · 건너뜀' : isT ? ' · 아직' : ' · 기록 없음'}</div></div><div class="a">${isT ? (med == null ? `<button type="button" class="soft" id="md-yes">먹었어요</button><button type="button" class="soft gray" id="md-no">건너뛰었어요</button>` : `<span class="pill ${med ? 'good' : 'mute'}">${med ? I.check + '먹음' : '건너뜀'}</span><button type="button" class="link" id="md-clear" style="width:auto;padding:0 4px">지우기</button>`) : ''}</div></div>
     <div class="r"><span class="ic" style="color:var(--ink2)">${I.foot}</span><div><b>한 걸음</b><div class="s">${isT ? esc(pick.t) : step === 'done' ? `했어요${feel ? ' · ' + esc(feel) : ''}` : step === 'rest' ? '쉬어간 날' : '기록 없음'}</div></div><div class="a">${isT ? (step === 'done' ? `<span class="pill good">${I.check}완료${feel ? ' · ' + esc(feel) : ''}</span><button type="button" class="link" id="st-undo" style="width:auto;padding:0 4px">되돌리기</button>` : step === 'rest' ? `<span class="pill mute">쉬어요</span><button type="button" class="link" id="st-undo" style="width:auto;padding:0 4px">되돌리기</button>` : `<button type="button" class="soft" id="st-done">했어요</button><button type="button" class="soft gray" id="st-rest">오늘은 쉬어요</button>`) : ''}</div></div>
-    <div class="r"><span class="ic" style="color:var(--ink2)">${I.smile}</span><div><b>감정 기록</b><div class="s">${emo ? esc(emo) : isT ? '지금 기분은요?' : '기록 없음'}</div></div><div class="a">${isT ? `<button type="button" class="soft gray" id="emo-go">${emo ? '고치기' : '기록'}</button>` : ''}</div></div></div>`;
+    <div class="r"><span class="ic" style="color:var(--ink2)">${I.smile}</span><div><b>감정 기록</b><div class="s">${emo ? esc(emo) : isT ? '지금 기분은요?' : '기록 없음'}</div></div><div class="a">${isT ? `<button type="button" class="soft gray" id="emo-go">${emo ? '고치기' : '기록'}</button>` : ''}</div></div>
+    ${d.am ? `<div class="r"><span class="ic" style="color:var(--ink2)">${I.alarm}</span><div><b>아침 기분 · 하루 곡선</b><div class="s">${d.am.map(amWord).join(' → ')}</div></div></div>` : ''}</div>`;
   const halves = `<div class="half" style="margin-top:12px">
     <button type="button" class="card tap" data-sig="onset"><div class="lab"><span style="color:var(--ink2);display:flex">${I.moon}</span>잠</div><div class="k2">잠든 시각</div><b class="v num">${d.onset != null && !on.gated ? hhmm(d.onset) : '–'}</b>${dayDev(on, d.onset)}<div class="k2">수면 ${d.dur != null && !du.gated ? durKo(d.dur * 60) : '–'}</div></button>
     <button type="button" class="card tap" data-sig="steps"><div class="lab"><span style="color:var(--ink2);display:flex">${I.walk}</span>활동</div><div class="k2">걸음</div><b class="v num">${d.steps != null && !st.gated ? Math.round(d.steps).toLocaleString() : '–'}</b>${dayDev(st, d.steps)}<div class="k2">집 밖 ${d.out != null && !ou.gated ? durKo(d.out) : '–'}</div></button></div>`;
@@ -3826,7 +3905,7 @@ function pRhythm(m) {
     ${ga.feels.length ? `<div class="fitb"><small>한 걸음 뒤 남긴 느낌</small><div class="chips">${ga.feels.map(([f, n]) => `<span class="chip">${esc(f)}<span class="tn"> ${n}번</span></span>`).join('')}</div></div>` : ''}
     ${ga.rows.length ? `<div class="fitb"><small>기분이 괜찮았던 날에 더 많았던 것</small>${ga.rows.map(x => `<div class="fr"><b>${x.label}</b><span class="tn">괜찮았던 날 ${x.na}일 중 ${x.a}일 · 다른 날 ${x.nb}일 중 ${x.b}일</span></div>`).join('')}</div>` : ''}
     ${ga.feels.length || ga.rows.length ? '<p class="fine" style="margin-top:8px">같은 사람 안에서 날을 나눠 본 것이고, 원인은 아니에요. 다음 한 걸음을 고를 때 참고할게요.</p>' : '<div class="empty">한 걸음 뒤에 느낌을 남기면 나에게 맞는 걸 여기서 찾아 드려요</div>'}</div>`;
-  return `${head}<div class="sec">${rhythmWeather(m, sigs, pickId)}${capture}${story}${rows}${fit}${mine}${medc}</div>`;
+  return `${head}<div class="sec">${rhythmWeather(m, sigs, pickId)}${capture}${story}${rows}${amCard(m)}${fit}${mine}${medc}</div>`;
 }
 /* ── 이번 주 리듬 날씨 — 네 지표를 페치 얼굴 넷으로. 좋아짐은 반짝, 달라짐은 구름, 그 사이는 평온 ── */
 const sigMood = g => g.gated || isNaN(g.recentVal) ? 'usual' : moodOfZ(g.out, goodSide(g) > 0);
@@ -3839,6 +3918,80 @@ function rhythmWeather(m, sigs, pickId) {
     : b ? ['맑음', 'cheer', '평소보다 좋아진 게 있어요. 무엇이 도왔는지 적어 둘까요?'] : ['맑음', 'calm', '평소 리듬 안이에요. 이대로도 충분해요.'];
   return `<div class="card"><div class="wx">${fetch3d('wx', face, 64)}<div><span class="t">이번 주 리듬 날씨</span><b>${title}</b><p>${esc(line)}</p></div></div>
     <div class="wx-row">${moods.map(([g, md_]) => `<button type="button" data-rsig="${g.id}" aria-pressed="${g.id === pickId}">${pebble(md_, 30)}${esc(g.short)}<em>${MOOD_WORD[md_]}</em></button>`).join('')}</div></div>`;
+}
+/* ── 하루 곡선 — 2주 관찰의 결과. 아침이 나쁘다고 가정하지 않고 그 사람의 하루 모양을 그대로 보여 준다 ── */
+const AM_WHY = [['dream', '꿈이 남았어요'], ['alone', '혼자라는 느낌'], ['body', '몸이 무거워요'], ['idk', '모르겠어요']];
+const AM_NEED = [['people', '사람'], ['out', '밖'], ['rest', '쉬기']];
+const amWake = (c, t) => { const w = (isWe(t) ? c.wakeWe : c.wakeWd) ?? c.wakeWd ?? c.wakeWe; return w == null ? null : Math.round(w / 5) * 5; };
+const amAbout = t => hhmm(Math.round(t / 10) * 10);   // 'HH:MM쯤' — 깬 시각 중앙값에 낮은 시간을 더한 어림값이라 10분 단위로
+/* 가로는 깬 뒤 0/60/120분과 따로 떨어진 저녁 통화 칸, 세로는 0–10. 기준선(5) 아래에 머문 구간을 '낮은 시간'으로 칠한다.
+   의사 화면(o.doc)은 날마다의 선과 눈금을 더하고 Humpback으로, 환자 화면은 중앙값만 잉크색으로 */
+function amChart(m, o = {}) {
+  const A = m.am, c = A && A.cur; if (!c) return '';
+  const doc = !!o.doc, W = doc ? 560 : 340, H = doc ? 170 : 136, padL = doc ? 34 : 12, padR = 14, padT = 12, padB = 26, f = n => n.toFixed(1);
+  const mw = (W - padL - padR) * .72, X = t => padL + mw * t / 120, XE = W - padR - 22, Y = v => H - padB - (clamp(v, 1, 9) - 1) / 8 * (H - padT - padB);
+  const ink = doc ? 'var(--doc)' : 'var(--ink)', lowC = doc && o.warn ? 'var(--attn)' : doc ? 'var(--doc)' : 'var(--ink2)', len = c.len == null ? null : Math.min(c.len, 120);
+  const path = p => { let d = '', pen = false; p.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${f(X(AM_T[i]))} ${f(Y(v))} `; pen = true; }); return d.trim(); };
+  let g = doc ? [2, 4, 6, 8].map(v => `<line x1="${padL}" x2="${f(XE + 12)}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="var(--line)"/><text x="${padL - 8}" y="${f(Y(v) + 3.5)}" font-size="10.5" text-anchor="end" fill="var(--ink3)" font-family="IBM Plex Mono,monospace">${v}</text>`).join('') : '';
+  if (len) g += `<rect x="${f(X(0))}" y="${f(Y(AM_CUT))}" width="${f(X(len) - X(0))}" height="${f(Y(1) - Y(AM_CUT))}" fill="${lowC}" opacity=".12"/>`
+    + `<text x="${f(X(0) + 6)}" y="${f(Y(1) - 6)}" font-size="11.5" font-weight="700" fill="${lowC}">${c.len > 120 ? '두 시간 넘게 낮음' : `낮은 시간 ${amLenKo(c.len)}`}</text>`;
+  g += `<line x1="${padL}" x2="${f(X(120))}" y1="${f(Y(AM_CUT))}" y2="${f(Y(AM_CUT))}" stroke="var(--ink3)" stroke-dasharray="4 4"/><text x="${f(X(120) + 5)}" y="${f(Y(AM_CUT) + 14)}" font-size="10.5" fill="var(--ink3)">보통</text>`
+    + `<line x1="${f((X(120) + XE) / 2 + 6)}" x2="${f((X(120) + XE) / 2 + 6)}" y1="${padT}" y2="${f(Y(1))}" stroke="var(--line)" stroke-dasharray="2 3"/>`;
+  if (doc) c.rows.filter(r => r.ok).forEach(r => { g += `<path d="${path(r.p)}" fill="none" stroke="var(--ink3)" stroke-width="1" opacity=".45"/>`; });
+  if (A.prev) g += `<path d="${path(A.prev.med)}" fill="none" stroke="var(--ink3)" stroke-width="1.8" stroke-dasharray="5 4"/>`
+    + (A.prev.medE != null ? `<circle cx="${f(XE)}" cy="${f(Y(A.prev.medE))}" r="4" fill="var(--card)" stroke="var(--ink3)" stroke-width="1.6"/>` : '');
+  g += `<path d="${path(c.med)}" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
+    + c.med.map((v, i) => v == null ? '' : `<circle cx="${f(X(AM_T[i]))}" cy="${f(Y(v))}" r="4.2" fill="${ink}"/>`).join('')
+    + (c.medE != null ? `<circle cx="${f(XE)}" cy="${f(Y(c.medE))}" r="4.2" fill="${ink}"/>` : '')
+    + [[X(0), '깬 직후', 'start'], [X(60), '1시간', 'middle'], [X(120), '2시간', 'middle'], [XE, '저녁 통화', 'middle']].map(([x, l, a]) => `<text x="${f(x)}" y="${H - 8}" font-size="11.5" text-anchor="${a}" fill="var(--ink3)">${l}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="하루 곡선 · 깬 뒤 두 시간과 저녁 통화" style="display:block;font-family:inherit">${g}</svg>`;
+}
+function amCard(m) {
+  const A = m.am; if (!A) return '';
+  const c = A.cur, live = A.live, prev = A.prev, on = S.share.am !== false;
+  const fine = '<p class="fine" style="margin-top:10px">알림 없이 잠금 화면 타일로만 물어요. 2주가 지나면 멈춰요. 진단이 아니라 내 하루의 모양이에요.</p>';
+  const head = `<div class="ct" style="margin-bottom:4px"><h2>하루 곡선<span class="en">2주 관찰</span></h2><span class="fine">${live ? (live.done ? `${md(live.from)}부터 · 오늘이 마지막 날` : `${md(live.from)}부터 · ${live.n}일째`) : '관찰 끝'}</span></div>`;
+  if (!c) return `<div class="card amc">${head}<p class="p">깬 직후 · 1시간 뒤 · 2시간 뒤에 한 번씩 누르면 저녁 통화 점수까지 이어 하루 모양을 그려요. ${AM_MIN}일 모이면 곡선이 나와요 · 지금 ${live ? live.k : 0}일</p>${fine}</div>`;
+  const low = c.len == null ? '시간이 지나며 올라와요' : c.len > 120 ? '두 시간이 지나도 낮은 편이에요' : `보통 깬 뒤 ${amLenKo(c.len)}쯤 지나 올라와요`;
+  const verdict = c.shape === 'rise' ? `깬 직후가 가장 낮고, ${low}` : c.shape === 'fall' ? '아침보다 저녁 통화 때가 더 낮은 편이에요' : '하루 중 크게 다르지 않아요';
+  const wake = amWake(c, TODAY + DAY);
+  return `<div class="card amc">${head}<div class="verdict" style="font-size:20px">${esc(verdict)}</div>
+    <div class="precise tn">${c.n}일 중 ${c.k}일 기록${prev && prev.len != null && c.len != null ? ` · 지난 관찰(${md(prev.from)}–${md(prev.to)})에는 ${amLenKo(prev.len)}` : ''}</div>
+    <div style="margin-top:10px">${amChart(m)}</div>
+    <p class="fine">진한 선 이번 2주${prev ? ' · 점선 지난 관찰' : ''} · 칠한 곳은 ‘보통’ 아래에 머문 시간</p>
+    ${c.shape === 'rise' && c.len ? `<p class="p" style="margin-top:8px">‘아침마다 우울하다’보다 ‘깬 뒤 ${c.len > 120 ? '두 시간 넘게' : `${amLenKo(c.len)}쯤`} 낮다’에 가까워요. ${c.k}일 중 ${c.agree}일이 이런 모양이었어요.</p>` : ''}
+    ${c.low >= 10 ? `<p class="p" style="margin-top:8px"><b>깬 직후 ‘많이 낮아요’인 아침이 ${c.n}일 중 ${c.low}일이었어요.</b> 다음 진료 때 꼭 이야기해요.</p>` : ''}
+    ${wake != null ? `<button type="button" class="pv" id="am-preview">${I.alarm}내일 아침 ${hhmm(wake)} · 잠금 화면 타일 미리 보기</button>` : ''}
+    <div class="ra" style="margin-top:8px"><button type="button" class="soft ${on ? '' : 'gray'}" id="sh-am" aria-pressed="${on}">${on ? I.check + '선생님께 보여 줘요' : '선생님께 보여 주지 않아요'}</button></div>${fine}</div>`;
+}
+/* 내일 아침 미리 보기 — 깬 뒤 처음 휴대폰을 열 때의 잠금 화면 타일. 알림을 보내지 않으니 시연은 여기서 하고, 누른 값은 저장하지 않는다.
+   낮게 누르면 '왜'와 '지금 필요한 것'을 칩으로 고르고(꿈은 해석하지 않고 분류만), 다음 행동은 하나만 */
+function amPreview(m) {
+  const c = m.am && m.am.cur; if (!c) return;
+  const wake = amWake(c, TODAY + DAY), hold = c.shape === 'rise' && c.len ? wake + Math.min(c.len, 120) : null, st = { v: null, why: null, need: null };
+  const NEED_GO = { people: ['방에 ‘나왔어요’ 남기러 가기', 'room'], out: ['신발 신고 문 밖까지 · 5분', 'out'], rest: ['오늘 아침은 쉬어 가요', 'rest'] };
+  const WHY_LINE = { dream: `꿈에서 묻어 온 감정일 수 있어요. 현실의 일인지는 ${hold ? amAbout(hold) : '조금'} 뒤에 봐도 늦지 않아요.`, alone: '외로움은 사람이 필요하다는 신호예요. 생각보다 닿는 쪽이 빨라요.', body: '몸이 먼저 깨야 하는 아침이에요.', idk: '' };
+  const next = () => { if (st.v == null || st.v > 4) return st.v == null ? '' : `<p class="p" style="margin-top:10px">${st.v > 0 ? '고마워요. 오늘 하루 곡선에 남겨 둘게요.' : '괜찮아요. 모르겠는 날도 있어요.'}</p>`;
+    return `<div class="amq">왜 그런 것 같아요?</div><div class="chips">${AM_WHY.map(([k, l]) => `<button type="button" class="chip ${st.why === k ? 'on' : ''}" data-amwhy="${k}" aria-pressed="${st.why === k}">${l}</button>`).join('')}</div>
+      ${st.why && WHY_LINE[st.why] ? `<p class="p" style="margin-top:8px">${esc(WHY_LINE[st.why])}</p>` : ''}
+      <div class="amq">지금 필요한 것</div><div class="chips">${AM_NEED.map(([k, l]) => `<button type="button" class="chip ${st.need === k ? 'on' : ''}" data-amneed="${k}" aria-pressed="${st.need === k}">${l}</button>`).join('')}</div>
+      ${st.need ? `<button type="button" class="btn" id="am-go" style="margin-top:12px">${esc(NEED_GO[st.need][0])}</button>` : ''}`; };
+  sheet(`<h2>내일 아침 ${hhmm(wake)} · 잠금 화면</h2><p class="p">깬 뒤 처음 휴대폰을 열 때 이 타일이 떠요. 소리와 진동은 없어요.</p>
+    <div class="amt"><div class="h"><span>${I.alarm}Fechner · 하루 곡선</span><span class="tn">${hhmm(wake)}</span></div>
+      ${hold ? `<b>지금은 결론 내리는 시간이 아니에요</b><small>보통 ${amAbout(hold)}쯤 올라와요 · 지난 2주 ${c.k}일 중 ${c.agree}일</small>` : ''}
+      <div class="amq">지금 기분은요?</div><div class="opts">${AM_OPTS.map(([v, l]) => `<button type="button" class="soft gray" data-amv="${v}">${l}</button>`).join('')}<button type="button" class="link" data-amv="0" style="width:auto;padding:8px 4px">모르겠어요</button></div></div>
+    <div id="am-next"></div>
+    <div class="amt" style="margin-top:12px"><div class="amq" style="margin-top:0">떠오르는 생각이 있으면</div><div class="amin"><input id="am-in" type="text" autocomplete="off" placeholder="예: 다 망한 것 같아" aria-label="떠오르는 생각"><button type="button" class="soft" id="am-ask">페치에게</button></div><div id="am-ans"></div></div>
+    <p class="fine" style="margin-top:10px">미리 보기라 누른 값은 저장하지 않아요. 위급할 때 연결은 시간과 상관없이 언제나 바로예요.</p>`, bg => {
+    const draw = () => { $('#am-next', bg).innerHTML = next(); bg.querySelectorAll('[data-amv]').forEach(b => b.classList.toggle('on', +b.dataset.amv === st.v));
+      bg.querySelectorAll('[data-amwhy]').forEach(b => b.onclick = () => { st.why = b.dataset.amwhy; draw(); });
+      bg.querySelectorAll('[data-amneed]').forEach(b => b.onclick = () => { st.need = b.dataset.amneed; draw(); });
+      const go = $('#am-go', bg); if (go) go.onclick = () => { const k = NEED_GO[st.need][1]; bg.remove(); if (k === 'room') { goTab('group'); push('room'); } else if (k === 'out') openTask('out'); else toast('내일 아침은 쉬어 가요. 그것도 괜찮아요'); }; };
+    bg.querySelectorAll('[data-amv]').forEach(b => b.onclick = () => { st.v = +b.dataset.amv; st.why = st.need = null; draw(); });
+    const ask = () => { const v = $('#am-in', bg).value.trim(); if (!v) return; const r = answerF(m, v, wake + 25);
+      $('#am-ans', bg).innerHTML = `<div class="amr">${r.a}</div>${r.kind === 'crisis' ? '<button type="button" class="btn" id="am-help" style="margin-top:10px">지금 연결할 수 있는 곳</button>' : ''}`;
+      const h = $('#am-help', bg); if (h) h.onclick = () => { bg.remove(); helpSheet(); }; };
+    $('#am-ask', bg).onclick = ask; $('#am-in', bg).onkeydown = e => { if (e.key === 'Enter') ask(); }; });
 }
 function confSheet(m, id) { const ax = m.axes.find(a => a.id === id); if (!ax) return; const p = ax.parts || {};
   sheet(`<h2>${ax.name} 신뢰도 ${ax.confidence != null ? ax.confidence + '%' : '—'}</h2><p class="p">네 가지를 더한 값이에요. 수집이 빠지면 여기서 실제로 내려가요.</p>
@@ -4294,6 +4447,7 @@ function bindP(m) {
   all('[data-rvisit]', b => { const P = prepOf(), k = b.dataset.rvisit; if (P.ok.includes(k)) P.ok = P.ok.filter(x => x !== k); else { P.ok = [...P.ok, k]; P.hide = P.hide.filter(x => x !== k); } save(); renderP(); if (P.ok.includes(k)) toast('진료 준비에 담았어요'); });
   all('[data-rask]', b => { const k = b.dataset.rask, a = S.callAsk || []; S.callAsk = a.includes(k) ? a.filter(x => x !== k) : [...a, k]; save(); renderP(); if (S.callAsk.includes(k)) toast('오늘 통화에서 물어볼게요'); });
   on('r-more', () => { S.rhythmMore = !S.rhythmMore; save(); renderP(); });
+  on('am-preview', () => amPreview(m)); on('sh-am', () => { S.share.am = S.share.am === false; save(); rebuild(); renderAll(); toast(S.share.am ? '하루 곡선을 선생님께 보여 줘요' : '하루 곡선은 선생님께 가지 않아요'); });
   all('[data-corr]', b => { SIGV.corr = b.dataset.corr === '1'; renderP(); });
   on('fold-f', () => { SIGV.open = !SIGV.open; renderP(); });
   on('st-done', feelSheet); on('st-rest', () => { S.step = 'rest'; S.feel = null; save(); rebuild(); renderAll(); earn('rest'); }); on('st-undo', () => { S.step = null; S.feel = null; save(); rebuild(); renderAll(); });
