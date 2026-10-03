@@ -31,6 +31,7 @@
   --feather-15:#E6F7D9; --macaw-15:#DDF3FE; --bee-15:#FFF7D9; --cardinal-15:#FFE4E4; --fox-15:#FFEFD9;
   --beetle-15:#F8ECFF; --humpback-15:#DFEAF7; --humpback-30:#BFD4EF;
   /* Roles. Text on a tint is always Eel; the hue sits in the dot or icon next to it. */
+  --bg:var(--snow);   /* app ground — white like Duolingo; cards get a Swan border instead of a gray ground */
   --paper:var(--polar); --card:var(--snow); --line:var(--swan); --line2:var(--polar); --track:var(--swan);
   --ink:var(--eel); --ink2:var(--wolf); --ink3:var(--hare); --on:var(--snow);
   --primary:var(--feather); --primary-lip:var(--tree-frog); --primary-tint:var(--feather-15); --primary-ink:var(--eel); --hi:var(--mask);
@@ -43,7 +44,7 @@
   --better:var(--feather); --better-tint:var(--feather-15); --usual:var(--hare); --worse:var(--eel); --worse-tint:var(--swan);
   --danger:var(--cardinal); --danger-tint:var(--cardinal-15);
   --doc:var(--humpback); --doc-tint:var(--humpback-15); --doc-tint2:var(--humpback-30); --attn:var(--fox); --attn-tint:var(--fox-15);
-  --sh-bg:var(--polar); --sh-ink:var(--eel); --sh-sub:var(--wolf); --sh-line:var(--swan); --sh-card:var(--snow);
+  --sh-bg:var(--snow); --sh-ink:var(--eel); --sh-sub:var(--wolf); --sh-line:var(--swan); --sh-card:var(--snow);
   /* iOS system chrome and the device itself: Apple's colours, not the app palette */
   --ios-green:#34C759; --ios-red:#FF3B30; --ios-kbd:#D1D4DA; --ios-key:#FFFFFF; --ios-fn:#ABB0BA; --ios-ink:#000000;
   --device-rim:#D5D7DB; --bezel:#000000; --ios-blue:#007AFF;
@@ -78,7 +79,6 @@ svg{display:block}
 .doc-col{flex:1 1 0;min-width:0;flex-direction:column}
 .caption{font-size:12px;color:var(--sh-sub)}
 /* 무채색 보기 — 1단계(색을 모두 뺀 상태)를 그대로 다시 본다 */
-html.gray .stage{filter:grayscale(1)}
 
 /* ── iPhone 17 Pro · 화면 402×874pt, 모서리 62, 상태바 54, safe area 위 62 · 아래 34 ───────
    기기 전체는 --fit 만큼 축소해 창 높이에 맞춘다(fitDevices). 좌표는 전부 pt=px 기준 */
@@ -92,7 +92,7 @@ html.gray .stage{filter:grayscale(1)}
 .device .b-pwr{right:-6px;top:290px;width:4px;height:96px}
 .device .b-cam{right:-6px;top:560px;width:4px;height:52px;border-radius:3px}
 /* overflow:clip, not just hidden: focus() and scrollIntoView must not scroll the display and reveal the parked keyboard */
-.screen{position:relative;width:402px;height:874px;border-radius:62px;overflow:hidden;overflow:clip;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;font-size:13px;isolation:isolate}
+.screen{position:relative;width:402px;height:874px;border-radius:62px;overflow:hidden;overflow:clip;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;font-size:13px;isolation:isolate}
 /* 상태바 — 시각과 아이콘이 아일랜드 중심(y 29.5)에 맞춰 선다. iOS 시스템 글꼴 */
 .sbar{position:relative;flex:0 0 62px;height:62px;display:grid;grid-template-columns:138px 1fr 138px;align-items:start;padding-top:18px;
   font:600 17px/22px -apple-system,"SF Pro Text",system-ui,var(--sans);letter-spacing:-.02em;color:var(--ios-ink);z-index:4}
@@ -504,8 +504,8 @@ dialog.fsheet{width:min(940px,calc(100vw - 32px))}
 .ph .icon{width:34px;height:34px;border-radius:50%;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05);display:grid;place-items:center;color:var(--ink2);flex:0 0 auto;margin-top:2px}
 .ph .icon svg{width:17px;height:17px}
 .ph-r{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.help-chip{font-size:13px;font-weight:500;color:var(--ink2);background:var(--card);border-radius:999px;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.05);white-space:nowrap}
-.help-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:12px;background:var(--card);border-radius:24px;padding:14px 16px;text-align:left;box-shadow:0 2px 12px rgba(0,0,0,.03)}
+.help-chip{font-size:13px;font-weight:500;color:var(--ink2);background:var(--card);border-radius:999px;padding:8px 12px;border:2px solid var(--line);white-space:nowrap}
+.help-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:12px;background:var(--card);border-radius:24px;padding:14px 16px;text-align:left;border:2px solid var(--line)}
 .help-row+.card{margin-top:12px}
 .help-row b{font-size:14px;font-weight:600;color:var(--ink)}.help-row span{font-size:13px;color:var(--ink3)}
 .help-list{margin-top:10px}.help-list a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
@@ -519,7 +519,7 @@ dialog.fsheet{width:min(940px,calc(100vw - 32px))}
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .sec-h b{font-size:15px;font-weight:600;color:var(--ink)}
 .sec-h span{font-size:13px;color:var(--ink3)}
-.card{background:var(--card);border-radius:24px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.03);color:var(--ink)}
+.card{background:var(--card);border-radius:24px;padding:16px;border:2px solid var(--line);color:var(--ink)}
 .card+.card{margin-top:12px}
 .card h2{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
 .card h2 .en{font-size:13px;font-weight:500;color:var(--ink3);margin-left:6px;letter-spacing:0}
@@ -740,7 +740,7 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 
 /* 페치 — ChatGPT Work 껍데기, 3단 열 */
 .gw{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--card)}
-.gw.chat{background:var(--paper)}
+.gw.chat{background:var(--bg)}
 .gw-top{position:relative;display:flex;align-items:center;justify-content:center;padding:10px 18px 0;min-height:52px;flex:0 0 auto}
 .gw-top .menu{position:absolute;left:16px;top:10px;width:40px;height:40px;border-radius:50%;background:var(--card);box-shadow:0 2px 12px rgba(0,0,0,.09),0 0 0 1px rgba(0,0,0,.03);display:grid;place-items:center;color:var(--ink);transition:transform .1s}
 .gw-top .menu:active{transform:scale(.92)}
@@ -857,7 +857,7 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .habit .go{font-size:13px;font-weight:700;color:var(--link);background:var(--card);box-shadow:inset 0 0 0 2px var(--line);padding:7px 10px;border-radius:999px;white-space:nowrap}
 
 /* 통화 — 앱 팔레트로 */
-.call{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;color:var(--ink);background:var(--paper);animation:fadeUp .3s cubic-bezier(.23,1,.32,1)}
+.call{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;color:var(--ink);background:var(--bg);animation:fadeUp .3s cubic-bezier(.23,1,.32,1)}
 .call .cb{flex:1 1 auto;overflow-y:auto;scrollbar-width:none;padding:6px 18px 12px}
 .call .cb::-webkit-scrollbar{display:none}
 .call .ttl{text-align:left;margin-top:6px}
@@ -971,7 +971,7 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 /* rarity sentence inside a card: sans value tier, never serif */
 .rare-v{font-size:17px;font-weight:620;color:var(--ink);letter-spacing:-.01em;line-height:1.35;margin-top:2px}
 /* 리듬 — 지난 진료 이후, 나의 평소 */
-.rcap{background:rgba(255,255,255,.62);border-radius:18px;padding:10px 14px;margin-bottom:12px}
+.rcap{background:var(--paper);border-radius:18px;padding:10px 14px;margin-bottom:12px}
 .rcap-h{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--ink3);flex-wrap:wrap}
 .rcap-h b{color:var(--ink);font-weight:600}
 .rcap-h .link{width:auto;padding:0;margin-left:auto;font-size:13px}
@@ -1006,7 +1006,7 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 /* ── 재화 · 페치 사용권 — 해냄(Bee) · 이음(Cardinal) · 스스로(Macaw) · 사용권(Beetle) ───────── */
 .coin{display:inline-grid;place-items:center;flex:0 0 auto}
 .coin svg{display:block}
-.wallet-chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--ink);background:var(--card);border-radius:999px;padding:6px 10px 6px 7px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.wallet-chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--ink);background:var(--card);border-radius:999px;padding:6px 10px 6px 7px;border:2px solid var(--line)}
 .coin-pop{position:absolute;left:50%;top:66px;z-index:30;display:flex;align-items:center;gap:6px;padding:7px 12px 7px 8px;border-radius:999px;background:var(--card);font-size:13px;font-weight:800;color:var(--ink);
   box-shadow:0 10px 30px -10px rgba(0,0,0,.35);transform:translateX(-50%);animation:coinin .5s var(--spring) both,coinout .35s 1.6s ease-in forwards}
 @keyframes coinin{0%{opacity:0;transform:translate(-50%,-14px) scale(.8)}}
@@ -1122,6 +1122,43 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .rrow .face{display:inline-flex;vertical-align:-5px;margin-right:4px}
 
 /* ── 모임 — 카카오톡 오픈채팅처럼, 색은 듀오링고 ────────────────────── */
+/* 모임 프로필 — 꾸민 얼굴 · 한 줄 소개 · 관심사 · 같은 방에 있었던 시간 */
+.gr-me{display:flex;gap:12px;align-items:center;width:100%;text-align:left}
+.gr-me .tx{flex:1;min-width:0}
+.gr-me b{display:block;font-size:16px}
+.gr-me small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr-me .pf-go{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--link);padding:6px 10px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px}
+.pf-me{font-style:normal;font-size:11.5px;font-weight:800;color:var(--ink2);background:var(--track);border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.pf-room{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:4px}
+.pf-room svg{width:14px;height:14px;color:var(--fox);flex:0 0 auto}
+.pf-tap{display:block;padding:0;line-height:0}
+.pf-mate{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--ink2)}
+.pf-mi{font-style:normal;margin-left:2px}
+.pf-head{display:flex;gap:14px;align-items:center}
+.pf-head h2{font-size:20px}
+.pf-bio{font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.5}
+.pf .pf-room{margin-top:12px;font-size:13px;background:var(--paper);border-radius:12px;padding:8px 10px}
+.pf-tags{margin-top:10px}
+.pf-kv{grid-template-columns:repeat(4,1fr)}
+.pf .btn,.pfe .btn{margin-top:14px}
+.pfe-prev{display:grid;place-items:center;padding:8px 0 2px}
+.pfe .lb{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);margin:12px 0 6px}
+.pfe input[type=text]{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;background:var(--card);color:var(--ink)}
+.pfe input[type=text]:focus{outline:0;border-color:var(--link)}
+.pfe-row{display:flex;gap:6px;flex-wrap:wrap}
+.pfe-o{border:2px solid var(--line);border-radius:14px;padding:3px;background:var(--card);display:grid;place-items:center;min-width:40px;min-height:40px}
+.pfe-o[aria-pressed="true"]{border-color:var(--link);background:var(--link-tint)}
+.pfe-o i{display:block;width:26px;height:26px;border-radius:50%}
+.pfe-err{color:var(--danger);font-size:13px;font-weight:700;margin-top:8px}
+.pfe-err:empty{display:none}
+.pf-team{display:flex;align-items:center;gap:5px;font-size:14px;background:var(--paper);border-radius:12px;padding:8px 10px;margin-top:10px;flex-wrap:wrap}
+.pf-team b{margin-right:6px}
+.pf-team span{font-size:12px;font-weight:600;color:var(--ink2);margin-left:auto}
+.pf-list{display:flex;flex-direction:column;margin-top:8px}
+.pf-li{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 2px;border-bottom:1px solid var(--line);color:var(--ink)}
+.pf-li .tx{flex:1;min-width:0}.pf-li b{display:block;font-size:14px}.pf-li small{display:block;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-li .d{font-size:12px;color:var(--ink3);flex:0 0 auto}
+.room-top button.nm{text-align:left;color:var(--ink)}
 .gr-room{display:flex;gap:12px;align-items:center}
 .gr-room .av{display:flex}
 .gr-room .av>span{margin-left:-8px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
@@ -1139,7 +1176,7 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .prog{height:14px;border-radius:7px;background:var(--track);overflow:hidden;margin-top:8px}
 .prog i{display:block;height:100%;border-radius:7px;background:var(--primary);box-shadow:inset 0 4px 0 rgba(255,255,255,.28)}
 .clim{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--ink);background:var(--paper);border-radius:999px;padding:3px 9px 3px 4px}
-.room{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--paper)}
+.room{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
 .room-top{display:flex;align-items:center;gap:10px;padding:4px 14px 8px;border-bottom:2px solid var(--line)}
 .room-top .back{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .room-top .nm{flex:1;min-width:0}.room-top .nm b{display:block;font-size:16px}.room-top .nm small{display:block;font-size:12px;color:var(--ink2)}
@@ -1149,7 +1186,7 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .bub{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:start;max-width:92%}
 .bub .nk{font-size:12px;color:var(--ink2);font-weight:700;margin-bottom:3px}
 .bub .row2{display:flex;align-items:flex-end;gap:5px}
-.bub .tx{background:var(--card);border-radius:4px 16px 16px 16px;padding:8px 11px;font-size:13.5px;line-height:1.5;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.bub .tx{background:var(--paper);border-radius:4px 16px 16px 16px;padding:8px 11px;font-size:13.5px;line-height:1.5;color:var(--ink)}
 .bub .tm{font-size:10.5px;color:var(--ink2);white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
 .bub .tm u{text-decoration:none;color:var(--bee);font-weight:800}
 .bub.me{align-self:flex-end;grid-template-columns:minmax(0,1fr)}
@@ -1174,10 +1211,78 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .room-bar .send.on{background:var(--primary)}
 .room-bar .send svg{width:18px;height:18px}
 /* 털어놓기 — 모임 방과 같은 대화 틀. 페치 말풍선은 연보라, 위기 카드 아래에는 바로 걸리는 번호 */
-.gw-vent{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--fetch-tint);border-radius:16px;padding:10px 12px;color:var(--ink);margin:0 0 4px}
-.gw-vent .ic{display:grid;place-items:center;flex:0 0 auto}
-.gw-vent .tx{flex:1;min-width:0}.gw-vent .tx b{display:block;font-size:14.5px;font-weight:800}.gw-vent .tx small{display:block;font-size:12.5px;color:var(--ink2);margin-top:1px}
-.gw-vent>svg{width:16px;height:16px;color:var(--ink3);flex:0 0 auto}
+/* 페치 탭 실험 — 서랍(GPT식) · 첫 화면(B) · 한 창(C) */
+.gw-top .menu.new{left:auto;right:16px}
+.gw-title{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;color:var(--ink);padding-top:10px}
+.gw-title svg{width:16px;height:16px;color:var(--ink2)}
+.fx-prep{background:var(--card);border-radius:18px;padding:10px 12px 4px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.fx-prep .h{font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:2px}
+.fx-prep .r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.fx-prep .h+.r{border-top:0}
+.fx-prep .r b{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.35}
+.fx-prep .r .soft{flex:0 0 auto}
+.fx-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fx-doors button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:10px 10px 9px;color:var(--ink);transition:transform .08s}
+.fx-doors button:active{transform:translateY(2px);border-bottom-width:2px}
+.fx-doors svg{width:18px;height:18px;color:var(--fetch)}
+.fx-doors b{font-size:14px;font-weight:700}.fx-doors small{font-size:11.5px;color:var(--ink3);line-height:1.35}
+.fx-recent{align-self:flex-start;font-size:13px;font-weight:600;color:var(--ink2);padding:2px 4px}
+.fx-tag{align-self:flex-end;display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--ink3);margin-top:-8px;padding:2px 4px}
+button.fx-tag{color:var(--link)}
+.fx-tag svg{width:12px;height:12px}
+.fx-soft{background:var(--fetch-tint);border-radius:4px 16px 16px 16px;padding:9px 12px;white-space:pre-wrap}
+.fx-wcard{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:9px 10px}
+.fx-wcard>div{flex:1;min-width:0}.fx-wcard b{display:block;font-size:14px}.fx-wcard small{display:block;font-size:12px;color:var(--ink3);line-height:1.4}
+.fx-wcard .okc{color:var(--primary);display:grid;place-items:center}
+.fx-lock{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2);padding:0 4px 8px}
+.fx-lock svg{width:14px;height:14px;color:var(--fetch)}
+.fx-lock button{margin-left:auto;color:var(--ink3);display:grid;place-items:center}
+.fx-starters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 8px}
+.fx-starters::-webkit-scrollbar{display:none}
+.fx-starters button{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--ink);background:var(--card);padding:8px 12px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px}
+.gw-in .gw-free{flex:1;min-width:0;font-size:12.5px;color:var(--ink3);padding-left:6px}
+.gw-in .send.stop i{width:12px;height:12px;border-radius:3px;background:var(--on);display:block}
+.gw.vent .vent-sos{flex:0 0 auto}
+.gw .vent-chat{gap:10px}
+/* 서랍 — 시트(z 15)보다 아래, 탭 막대(z 10)보다 위 */
+.dw-bg{position:absolute;inset:0;z-index:14;background:rgba(0,0,0,0);transition:background .28s ease}
+.dw-bg.on{background:rgba(0,0,0,.3)}
+.dw{position:absolute;top:0;bottom:0;left:0;width:84%;background:var(--card);transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;padding-top:58px;box-shadow:10px 0 30px rgba(0,0,0,.12)}
+.dw-bg.on .dw{transform:none}
+.dw-h{display:flex;gap:8px;align-items:center;padding:0 14px 10px}
+.dw-q{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:12px;padding:9px 10px;color:var(--ink3)}
+.dw-q input{flex:1;min-width:0;border:0;background:transparent;font-size:14px;color:var(--ink)}
+.dw-q input:focus{outline:0}
+.dw-new{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ink);background:var(--paper);flex:0 0 auto}
+.dw-new svg{width:19px;height:19px}
+.dw-f{display:flex;gap:6px;padding:0 14px 6px;overflow-x:auto;scrollbar-width:none}
+.dw-f::-webkit-scrollbar{display:none}
+.dw-f button{flex:0 0 auto;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--track);color:var(--ink)}
+.dw-f button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.dw-list{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 8px 12px}
+.dw-list::-webkit-scrollbar{display:none}
+.dw-sec{font-size:12px;font-weight:700;color:var(--ink3);padding:14px 8px 4px}
+.dw-row{display:flex;align-items:center;border-radius:12px}
+.dw-row.on{background:var(--paper)}
+.dw-go{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:9px 6px 9px 8px;color:var(--ink)}
+.dw-go .tx{flex:1;min-width:0}
+.dw-go .tx b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dw-go .tx small{display:block;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dw-go .tm{font-size:12px;color:var(--ink3);flex:0 0 auto}
+.dw-ic{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:0 0 auto;background:var(--paper);color:var(--ink2)}
+.dw-ic svg{width:13px;height:13px}
+.dw-ic.k-vent{background:var(--fetch-tint);color:var(--ink)}
+.dw-x{width:30px;height:30px;display:grid;place-items:center;color:var(--ink3);flex:0 0 auto}
+.dw-x svg{width:12px;height:12px}
+.dw-empty{padding:18px 8px;font-size:13px;color:var(--ink3)}
+.dw-foot{border-top:1px solid var(--line);padding:10px 14px 40px;display:flex;align-items:center;gap:10px;font-size:13px}
+.dw-foot button{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink2)}
+.dw-foot .sos{margin-left:auto;color:var(--link)}
+.dw-foot svg{width:15px;height:15px}
+.seg.fx-ui{align-items:center}.seg.fx-ui span{font-size:12px;font-weight:700;color:var(--sh-sub);padding:0 6px 0 8px}
+.vent .vent-sos{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 14px;background:var(--card);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.vent .vent-sos span{margin-right:auto}
+.vent .vent-sos a{font-size:13.5px;font-weight:700;color:var(--link);text-decoration:none;padding:4px 10px;border-radius:999px;background:var(--paper);user-select:text}
 .vent .room-top .vent-x{font-size:13px;font-weight:700;color:var(--ink2);padding:6px 2px}
 .vent .vent-note{align-self:center;max-width:92%;font-size:12px;color:var(--ink2);text-align:center;line-height:1.55}
 .vent .bub .tx{white-space:pre-wrap}
@@ -1631,9 +1736,9 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
       <button type="button" id="vw-doctor" aria-pressed="false">의사 대시보드</button>
     </div>
     <button type="button" class="tbtn" id="lang" data-i18n-skip>English</button>
-    <button type="button" class="tbtn" id="gray" aria-pressed="false" title="1단계: 색을 모두 뺀 상태">무채색</button>
     <button type="button" class="tbtn" id="fetch-open">페치</button>
     <button type="button" class="tbtn" id="pal-open">팔레트</button>
+    <div class="seg fx-ui" role="group" aria-label="페치 탭 실험"><span>페치 탭</span><button type="button" data-fxui="a" aria-pressed="false">A 세 칸</button><button type="button" data-fxui="b" aria-pressed="true">B 첫 화면</button><button type="button" data-fxui="c" aria-pressed="false">C 한 창</button></div>
     <button type="button" class="tbtn" id="reset">처음 상태로</button>
   </header>
   <main class="stage" id="stage" data-view="app">
@@ -1954,7 +2059,7 @@ const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 
   call: null, step: null, stepPick: 0, feel: null, med: null, medTime: '21:00', fx: [], callTime: '21:30',
   perms: { sleep: true, activity: true, phone: true, place: true, heart: true },
   share: { life: true, med: true, call: true, step: true, am: true }, agenda: ['약을 바꾸고 나서 아침에 머리가 무거운 게 계속 갈까요?'],
-  works: {}, chat: [], fetchMode: 'work', emo: null, ema: null, recDay: null, planDay: 'today', aligned: null, task: null, habits: ['baemin', 'insta', 'youtube'], links: {}, routines: [], saved: [], alarm: null, phoneRem: false, workPick: null,
+  works: {}, chat: [], fetchMode: 'work', fxui: 'b', fetchView: 'home', askId: null, threads: null, emo: null, ema: null, recDay: null, planDay: 'today', aligned: null, task: null, habits: ['baemin', 'insta', 'youtube'], links: {}, routines: [], saved: [], alarm: null, phoneRem: false, workPick: null,
   skipToday: [], restDay: null, nextPick: 0, dayOpen: false, hideNums: false,
   prep: { step: 1, ok: [], hide: [], topics: [], note: '', fx: [], skipWhy: null, approvedAt: null }, visitHide: [], visitFx: [], visitSkipWhy: null,
   rhythmSig: null, rhythmMore: false, callAsk: [],
@@ -2181,7 +2286,9 @@ const I18N_EN = {
 "#:# 데일리콜 · 잠금 화면 전화": "#:# Daily call · lock-screen call",
 "#:# 모임 · 응원이 왔어요": "#:# Group · someone cheered you on",
 "#:# 밤 #시 이후 · 조용한 시간": "#:# After # pm · quiet hours",
+"#:# 알람을 맞췄어요": "Alarm set for #:#",
 "#:# 알람을 맞췄어요 · #:#": "#:# alarm set · #:#",
+"#:# 알림을 걸었어요": "Reminder set for #:#",
 "#:# 알림을 걸었어요 · #:#": "#:# reminder set · #:#",
 "#:# 연결": "#:# connection",
 "#:# 인스타그램을 열 때": "#:# When you open Instagram",
@@ -2222,13 +2329,27 @@ const I18N_EN = {
 "#시간 이상": "# h or more",
 "#시간 전": "# h ago",
 "#시에 한 번만 부를게요.": "I'll call you just once at #.",
+"#월 #일 (금)": "#/# (Fri)",
+"#월 #일 (금) #:#": "#/# (Fri) #:#",
 "#월 #일 (목)": "#/# (Thu)",
 "#월 #일 (목) #:#": "#/# (Thu) #:#",
 "#월 #일 (수)": "#/# (Wed)",
+"#월 #일 (수) #:#": "#/# (Wed) #:#",
 "#월 #일 (월)": "#/# (Mon)",
+"#월 #일 (월) #:#": "#/# (Mon) #:#",
 "#월 #일 (일)": "#/# (Sun)",
+"#월 #일 (일) #:#": "#/# (Sun) #:#",
+"#월 #일 (토)": "#/# (Sat)",
+"#월 #일 (토) #:#": "#/# (Sat) #:#",
 "#월 #일 (화)": "#/# (Tue)",
+"#월 #일 (화) #:#": "#/# (Tue) #:#",
+"#월 #일 금요일": "Friday, #/#",
 "#월 #일 목요일": "Thursday, #/#",
+"#월 #일 수요일": "Wednesday, #/#",
+"#월 #일 월요일": "Monday, #/#",
+"#월 #일 일요일": "Sunday, #/#",
+"#월 #일 토요일": "Saturday, #/#",
+"#월 #일 화요일": "Tuesday, #/#",
 "#이 없음, #이 가장 큼. 불안의 크기가 관계가 위험한 정도는 아니에요.": "# is none, # is the most. How big the worry feels is not how dangerous the relationship is.",
 "#일": "# days",
 "#일 #회 저녁 · #/# 진료에서 조정 · #일째": "once a day, evening · adjusted at the {3}/{4} visit · day {5}",
@@ -2251,6 +2372,7 @@ const I18N_EN = {
 "#주 관찰": "#-week observation",
 "#초 들숨 · #초 날숨으로 천천히 부풀어요. 가끔 눈을 깜빡여요": "Swells slowly with a #-second in-breath and a #-second out-breath. Blinks now and then",
 "#회": "# times",
+"(나)": "(me)",
 "+# 사용권 · 세 가지를 다 모았어요": "+# Fetch pass · you collected all three",
 "+# 스스로 · 모임 · 스스로 선언": "+# My choice · Group · my own pledge",
 "+# 스스로 · 스스로 쉬기로 고름": "+# My choice · chose to rest",
@@ -2274,15 +2396,20 @@ const I18N_EN = {
 "@작은창문": "@LittleWindow",
 "A · V# 필수": "A · V# required",
 "A · 연구용": "A · research only",
+"A 세 칸": "A · three tabs",
 "B · 보조 · Android만": "B · secondary · Android only",
+"B 첫 화면": "B · home first",
+"C 한 창": "C · one window",
 "CU 편의점": "CU convenience store",
 "Claude 연결을 확인하는 중": "Checking the Claude connection",
 "Claude와 이야기하는 중 · 보는 분의 Claude 계정으로": "Talking with Claude · on the viewer's Claude account",
 "Core Location (CLVisit · 집 영역 #m) ◎": "Core Location (CLVisit · home zone # m) ◎",
 "DeviceActivity (반출 제한) ×": "DeviceActivity (export restricted) ×",
+"Fechner · 알림 #분 전": "Fechner · alert # min before",
 "Fechner · 하루 곡선": "Fechner · daily curve",
 "Fechner 데일리콜": "Fechner daily call",
 "Fechner 오디오 · 데일리콜": "Fechner audio · daily call",
+"Fechner 캘린더에 들어가요. 페치가 만든 일정은 초록 띠예요.": "It goes into the Fechner calendar. Events Fetch made have a green bar.",
 "Fechner: +# 이음 · 민트초코 님이 응원을 보냈어요.": "Fechner: +# Connect · MintChoco cheered you on.",
 "Fechner가 만들지 않는 것": "What Fechner does not make",
 "Fechner는 복약 여부를 추정하지 않아요. 여기 적은 것만 기록돼요.": "Fechner doesn't guess whether you took your medicine. Only what you log here is recorded.",
@@ -2314,6 +2441,13 @@ const I18N_EN = {
 "x = #분 median = #시간 #분 (평일 #일) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# 편차 = (x − median) / s = −#.# 평소 범위 = median ± #·s 이탈 = 범위 밖이 같은 방향으로 사흘 이상": "x = # min median = #h #m (# weekdays) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# deviation = (x − median) / s = −#.# usual range = median ± #·s out of range = outside the range in the same direction for 3+ days",
 "x = #시간 #분 median = #분 (평일 #일) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# 편차 = (x − median) / s = +#.# 평소 범위 = median ± #·s 이탈 = 범위 밖이 같은 방향으로 사흘 이상": "x = #h #m median = # min (# weekdays) Qn = #.# · c_n = #.# · s_min = # s = max(#.#·Qn·c_n, s_min) = #.# deviation = (x − median) / s = +#.# usual range = median ± #·s out of range = outside the range in the same direction for 3+ days",
 "x = #시간 #분 median = #시간 #분 (평일 #일) Qn = #.# · c_n = #.# · s_min = #.# s = max(#.#·Qn·c_n, s_min) = #.# 편차 = (x − median) / s = −#.# 평소 범위 = median ± #·s 이탈 = 범위 밖이 같은 방향으로 사흘 이상": "x = #h #m median = #h #m (# weekdays) Qn = #.# · c_n = #.# · s_min = #.# s = max(#.#·Qn·c_n, s_min) = #.# deviation = (x − median) / s = −#.# usual range = median ± #·s out of range = outside the range in the same direction for 3+ days",
+"· #월 #일 (금)": "· #/# (Fri)",
+"· #월 #일 (목)": "· #/# (Thu)",
+"· #월 #일 (수)": "· #/# (Wed)",
+"· #월 #일 (월)": "· #/# (Mon)",
+"· #월 #일 (일)": "· #/# (Sun)",
+"· #월 #일 (토)": "· #/# (Sat)",
+"· #월 #일 (화)": "· #/# (Tue)",
 "· #점": "· # pts",
 "· 건너뜀": "· skipped",
 "· 남은 것": "· still to do",
@@ -2478,12 +2612,15 @@ const I18N_EN = {
 "▼ 평소보다 짧아졌어요": "▼ shorter than usual",
 "「#분 뒤에」는 한 번만 · 못 챙긴 날도 괜찮다고 말해요": "“In # min” only once · says it's okay to miss a day",
 "「계속 볼게요」를 누르면 #분 동안 다시 묻지 않아요": "Tap “Keep watching” and I won't ask again for # minutes",
+"「신경과학특론 과제 # #분」 루틴을 만들었어요": "Made a routine “Neuroscience topics assignment # · # min”",
 "「신경과학특론 과제 # #분」 루틴을 만들었어요 · #:#": "Made a routine “Neuroscience topics assignment # · # min” · #:#",
 "「연락 안 한 친구에게 안부 한 줄」이 있어요. 이름만 고르면 문장은 제가 써요.": "There's “a line to a friend you haven't talked to.” Just pick a name and I'll write the message.",
 "「오늘은 쉬어요」 고르지 않음": "didn't pick “I'll rest today”",
 "「지금 힘들어요」와 위기 연결은 사용권 없이 언제나 무료예요.": "“I'm struggling” and crisis help are always free, no pass needed.",
 "「집 근처 단기 알바 #개」와 「이직 공고 #개 요약」을 할 수 있어요. 보기만 해도 완료예요.": "I can find “# short-term jobs nearby” or “summarize # job postings.” Just looking counts as done.",
+"「카페 주말 오전」을 관심 목록에 넣었어요": "Added “Café, weekend morning” to your list",
 "「카페 주말 오전」을 관심 목록에 넣었어요 · #:#": "Added “Café, weekend morning” to your list · #:#",
+"「헬스케어 데이터 분석 인턴」을 저장했어요": "Saved “Healthcare data analytics intern”",
 "「헬스케어 데이터 분석 인턴」을 저장했어요 · #:#": "Saved “Healthcare data analytics intern” · #:#",
 "ㄱ": "r",
 "ㄴ": "s",
@@ -2523,6 +2660,7 @@ const I18N_EN = {
 "감정 기록": "Mood note",
 "감정 기록 · 스스로 쉬기로 고름 · 진료 준비 · 모임 · 스스로 선언": "Mood note · chose to rest · visit prep · Group · my own pledge",
 "감정 표현": "Feelings mentioned",
+"강아지": "Dogs",
 "같은 기간 안의 단순 평균입니다. 어느 쪽이 원인인지는 뜻하지 않습니다.": "A simple average over the same period. It doesn't say which one causes the other.",
 "같은 방 · 선생님 담당 환자 #명": "Same room · # of your patients",
 "같은 사람 안에서 날들을 나눈 비교예요. 원인은 아니에요.": "A comparison of days within the same person. Not a cause.",
@@ -2590,6 +2728,7 @@ const I18N_EN = {
 "고마워요. 오늘 이야기는 여기까지 정리해 둘게요. 내일 한 걸음은 오늘 들은 것에 맞춰 골라 둘게요.": "Thank you. I'll wrap up today's talk here. I'll pick tomorrow's step based on what I heard today.",
 "고마워요. 오늘 하루 곡선에 남겨 둘게요.": "Thank you. I'll add it to today's curve.",
 "고맙다": "Grateful",
+"고양이": "Cats",
 "고치기": "Edit",
 "공고를 저장했어요": "Saved the posting",
 "과정: ① 색을 모두 뺀 무채색 단계(상단 「무채색」으로 다시 볼 수 있어요) → ② 역할마다 듀오링고 색을 채움. 실제 타사 앱 아이콘은 그 회사의 로고라 원래 색을 둡니다.": "Process: ① a gray stage with all color removed (see it again with “Grayscale” at the top) → ② each role filled with a Duolingo color. Real third-party app icons are those companies' logos, so they keep their own colors.",
@@ -2621,10 +2760,12 @@ const I18N_EN = {
 "그 사람 기분": "Their mood",
 "그 안에서 깨어 있는 시간과 이야기 방식이 비슷한 분": "Among them, people who are awake at similar times and talk in a similar way",
 "그 이야기도 남겨 둘게요.": "I'll keep that too.",
+"그 전": "Earlier",
 "그 주에도 해당 · 주황은 주의, 파랑은 참고": "true that week too · orange is caution, blue is for reference",
 "그거 진짜 해냄이에요!": "That totally counts as Did it!",
 "그건 제가 판단하지 않아요. 진단·확률·약 조정은 만들지 않아요. 기록은 정리해 뒀으니 선생님과 이야기해요.": "I don't make that call. I don't produce diagnoses, probabilities or medication changes. Your records are organized, so talk it over with your clinician.",
 "그날의 기록": "That day's record",
+"그냥 들어 줘": "Just listen",
 "그대로 보내기": "Send as is",
 "그림": "Drawing",
 "그만둘래요": "I'll stop",
@@ -2672,12 +2813,15 @@ const I18N_EN = {
 "깬 직후가 가장 낮고, 보통 깬 뒤 #시간 #분쯤 지나 올라와요": "Lowest right after waking, then it usually lifts about #h #m after waking",
 "꺼져 있어요": "Turned off",
 "꺼짐": "Off",
+"꽃": "Flower",
+"꾸미기": "Customize",
 "꿈에서 묻어 온 감정일 수 있어요. 현실의 일인지는 #:# 뒤에 봐도 늦지 않아요.": "It may be a feeling carried over from a dream. Checking whether it's real can wait until after #:#.",
 "꿈이 남았어요": "A dream stayed with me",
 "끄면 그 앱과 관련된 일은 제안에서 빠져요. 보내기 전엔 항상 보여 줘요.": "If you turn it off, tasks linked to that app drop out of suggestions. You always see it before anything is sent.",
 "끄면 신뢰도가 내려가요": "Turning it off lowers confidence",
 "끊고 싶은 습관": "Habits to break",
 "끔": "Off",
+"나": "Me",
 "나갈 곳 하나 고르기": "Pick a place to go",
 "나갈 곳을 정했어요": "Picked a place to go",
 "나에게 맞았던 것": "What worked for me",
@@ -2698,6 +2842,8 @@ const I18N_EN = {
 "낮은 시간 #분": "Low for # min",
 "낮은 시간 #시간 #분": "Low time #h #m",
 "내 기기에도 알림": "Notify my device too",
+"내 기록과 견줘요 · 사용권 #": "Compared with your records · # pass",
+"내 기록에 대해": "About your records",
 "내가 남긴 것": "What I logged",
 "내가 붙인 해석": "The meaning I gave it",
 "내일": "Tomorrow",
@@ -2708,6 +2854,7 @@ const I18N_EN = {
 "내일 미리 보기": "Preview tomorrow",
 "내일 아침 #:# · 잠금 화면": "Tomorrow morning #:# · lock screen",
 "내일 아침 #:# · 잠금 화면 타일 미리 보기": "Tomorrow morning #:# · lock-screen tile preview",
+"내일 아침 #시 알람": "Alarm for # am tomorrow",
 "내일 아침 같은 시각에 일어나기": "Wake up at the same time tomorrow",
 "내일 아침 창문 열기": "Open the window tomorrow morning",
 "내일 아침은 쉬어 가요. 그것도 괜찮아요": "Tomorrow morning is a rest. That's okay too",
@@ -2730,13 +2877,19 @@ const I18N_EN = {
 "누군가 나를 위험하게 한다면": "If someone is putting me in danger",
 "눈 · 입": "Eyes · mouth",
 "느낌 「가벼워요」까지 남겼어요": "Logged the feeling “Lighter” too",
+"느려도 매일 한 걸음": "Slow, but a step every day",
 "느린거북": "SlowTurtle",
 "늦게 잠들어서": "Fell asleep late",
+"닉네임": "Nickname",
+"닉네임과 꾸민 얼굴만 보여요. 실명·연락처·사진은 나누지 않아요.": "Only nicknames and faces are shown. No real names, contacts or photos.",
 "닉네임만 써요. 실명, 연락처, 사진, 진료 날짜와 시간은 나누지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요.": "Use nicknames only. Don't share real names, contacts, photos, or visit dates and times. You might run into each other in the same waiting room.",
+"닉네임은 두 글자 이상이에요": "Nicknames need at least two characters",
+"님이 프로필을 새로 꾸몄어요. 얼굴을 누르면 볼 수 있어요.": "updated their profile. Tap their face to see it.",
 "다 같이 #초만 쉬어 가요. 지금 창밖에 보이는 것 하나만 적어 볼까요?": "Let's all take a #-second pause. Want to write one thing you can see out the window right now?",
 "다 귀찮아": "I can't be bothered with anything",
 "다듬어 보낸 말": "Messages sent after softening",
 "다듬은 말": "Softened messages",
+"다르게 받기": "Answer differently",
 "다른 거": "Another",
 "다른 걸음으로 바꾸기": "Switch to another step",
 "다른 방 찾기": "Find another room",
@@ -2748,6 +2901,7 @@ const I18N_EN = {
 "다시 재생": "Play again",
 "다음": "Next",
 "다음 · #분 뒤": "Next · in # min",
+"다음 말은 털어놓기로 들을게요": "I'll take your next message as letting it out",
 "다음 진료": "Next visit",
 "다음 진료까지 확인할 것": "To check before the next visit",
 "다음 진료는 #/#, D-#. 질문 #개가 준비돼 있어요. 「선생님께 물어볼 것 정리」를 누르면 이번 주 기록에서 질문을 뽑아 드려요.": "Your next visit is #/#, D-#. You have # questions ready. Tap “Sort out what to ask my clinician” and I'll pull questions from this week's records.",
@@ -2768,6 +2922,7 @@ const I18N_EN = {
 "답이 없어도 괜찮아요. 보낸 것으로 완료예요.": "It's okay if they don't reply. Sending it counts as done.",
 "답이 오기 전까지는 할 일이 없어요. 여기서 잠깐 쉬어요.": "Nothing to do until they answer. Rest here for a moment.",
 "답장이 늦어서 불안해": "I'm anxious because the reply is late",
+"대화 검색": "Search conversations",
 "대화 원문 비공개": "Conversation text not shared",
 "대화 원문은 남지 않아요. 위 항목만 정리돼요.": "The conversation isn't kept. Only the items above are saved.",
 "대화 원문은 의료진에게 가지 않아요": "The conversation text never goes to your care team",
@@ -2788,6 +2943,7 @@ const I18N_EN = {
 "도보 #분 · 창가 자리 있어요": "# min walk · window seats",
 "도움이 됐어요": "That helped",
 "도움이 된 것": "What helped",
+"독서": "Reading",
 "돌아가기": "Go back",
 "동아리": "Club",
 "되돌리기": "Undo",
@@ -2801,6 +2957,7 @@ const I18N_EN = {
 "듀오링고 브랜드 가이드(design.duolingo.com/identity/color)의 코어·보조·중립 색을 새 색 없이 그대로 씁니다. 색이 뜻을 가질 때만 칠하고, 색 바탕 위 글자는 Eel로 둡니다. 좋아짐은 Feather, 평소는 Hare, 달라짐은 흐린 Eel이에요. 빨강으로 나빠짐을 표시하지 않아요. 의사 대시보드도 같은 색을 같은 뜻으로 쓰고, 앞장서는 색만 다릅니다 — 환자 앱은 Feather, 의사 대시보드는 Humpback. 의사 쪽의 달라짐은 주의(Fox)로, 빨강은 위험 신호에만 씁니다.": "We use the core, secondary and neutral colors of Duolingo's brand guide (design.duolingo.com/identity/color) as they are, with no new colors. Color is used only when it means something, and text on color is Eel. Better is Feather, usual is Hare, changed is a muted Eel. Red never marks getting worse. The doctor dashboard uses the same colors with the same meanings; only the lead color differs — Feather in the patient app, Humpback in the doctor dashboard. On the doctor side, changes are shown as caution (Fox), and red is only for risk flags.",
 "드라마": "TV dramas",
 "듣기": "Listening",
+"들어 주기 · 무료": "Listening · free",
 "등산": "Hiking",
 "따로 적지 않아도 남았어요": "Kept without you writing anything",
 "따로 확인": "Check separately",
@@ -2815,6 +2972,7 @@ const I18N_EN = {
 "룸메이트": "Roommate",
 "리듬": "Rhythm",
 "리마인더": "Reminders",
+"리본": "Bow",
 "리서치 어시스턴트": "Research assistant",
 "링크 · 선택 · 스스로(자율성)": "links · selection · My choice (autonomy)",
 "링크드인": "LinkedIn",
@@ -2841,6 +2999,7 @@ const I18N_EN = {
 "말하기": "Talking",
 "말하기 어려우면 채팅으로": "Chat instead if talking is hard",
 "말하는 대신 적어도 돼요": "You can type instead of talking",
+"말해 줘서 고마워요. 발표가 마음에 오래 남아 있는 것 같아요. 그때 머릿속에 가장 먼저 떠오른 생각은 뭐였어요?": "Thank you for telling me. It sounds like the presentation is still on your mind. What was the first thought that came up then?",
 "말해서 답하기": "Answer by voice",
 "맑음": "Clear",
 "맞아요": "Keep",
@@ -2884,12 +3043,14 @@ const I18N_EN = {
 "모임 위험 신호 알림": "Group risk flag alerts",
 "모임 탭에서 보기": "See it in the Group tab",
 "모임에 메시지 보내기": "Send a message to the group",
+"모임에서 하나 하기": "Do one thing in the group",
 "모임의 해냄·이음·스스로를 하루에 다 모으면 사용권 +# 보너스.": "Collect Did it, Connect and My choice in the group in one day for a +# pass bonus.",
 "모임지기 페치": "Host: Fetch",
 "모임지기 페치 · #:#": "Host Fetch · #:#",
 "모임지기 페치 · #:# · 흐름 바꾸기": "Host Fetch · #:# · changing the flow",
 "모임지기 페치 · 보내기 전에 한 번만": "Host Fetch · just once before you send",
 "모임지기 페치는 AI예요. 판단이 틀릴 수 있어서, 가린 말은 본인에게 먼저 알리고 다시 보낼 수 있게 해요.": "Host Fetch is an AI. It can be wrong, so hidden messages are shown to you first and you can send them again.",
+"모자": "Cap",
 "목록": "List",
 "목요일": "Thursday",
 "몸": "Body",
@@ -2903,8 +3064,12 @@ const I18N_EN = {
 "무거운 말이 이어졌어요. 다 같이 #초만 — 지금 손에 닿는 물건 하나를 적어 볼까요? 누구 탓도 아니에요.": "Heavy words kept coming. Let's all take # seconds — want to write one thing within reach? It's no one's fault.",
 "무기력하다": "Listless",
 "무들 · 마이루틴": "Moodle · My Routine",
+"무료 · 위기 번호도 함께": "Free · crisis numbers included",
+"무료 · 이 기기에만": "Free · only on this device",
+"무료 · 털어놓기와 위기 번호": "Free · let it out, or crisis numbers",
 "무엇을 적을까요?": "What would you like to log?",
 "무엇이든 물어보세요 · 숫자로 답해요": "Ask anything · I answer with numbers",
+"무엇이든 적어요. 숫자로 답할지, 들어 줄지, 대신 할지는 페치가 골라요. 말 아래 꼬리표를 누르면 바꿀 수 있어요.": "Write anything. Fetch decides whether to answer with numbers, listen, or do it for you. Tap the tag under your message to change it.",
 "무채색": "Grayscale",
 "문 밖까지만 나갔다 왔어요": "I just stepped outside the door and came back",
 "문을 여는 것까지가 오늘의 몫이에요. 길은 열어 뒀어요.": "Getting the door open is today's part. I've opened the way.",
@@ -2918,6 +3083,7 @@ const I18N_EN = {
 "미참여 #": "Missed #",
 "민감도": "Sensitivity",
 "민서": "Minseo",
+"민서에게 보냈어요": "Sent to Minseo",
 "민서에게 보냈어요 · #:#": "Sent to Minseo · #:#",
 "민지": "Minji",
 "민트초코": "MintChoco",
@@ -2931,16 +3097,19 @@ const I18N_EN = {
 "밖으로": "outside",
 "반복된 주제": "Recurring topics",
 "받는 사람": "To",
+"받은 응원": "Cheers received",
 "밤": "Night",
 "밤 #시 이후 · 조용한 시간": "After # pm · quiet hours",
 "밤 #시 휴대폰 내려놓기 알림": "Reminder to put the phone down at # pm",
 "밤 #시 휴대폰 내려놓기 알림. 지금 걸어 둘까요?": "Reminder to put the phone down at # pm. Set it now?",
 "밤 #시부터 아침 #시는 조용히": "Quiet from # pm to # am",
+"밤공기 마시며 걷기": "Walking in the night air",
 "밤산책": "NightWalk",
 "밤이 편해요": "Nights suit me",
 "방": "Room",
 "방 규칙": "Room rules",
 "방 대화 원문은 선생님께 가지 않아요": "Room conversations never go to your clinician",
+"방 분위기 · 구름 조금": "Room mood · a few clouds",
 "방 분위기 · 맑음": "Room mood · clear",
 "방 열기": "Open the room",
 "방 친구 한 명에게 응원 한 줄": "One line of cheer for someone in the room",
@@ -2950,11 +3119,13 @@ const I18N_EN = {
 "방금 쓴 말은 방에 올리지 않았어요. 페치가 여기 같이 있을게요.": "What you just wrote wasn't posted to the room. Fetch will stay here with you.",
 "방에 ‘나왔어요’ 남기러 가기": "Go to the room and say “I'm out”",
 "방에 올리지 않음 · 페치 #:# 연결 · # 안내": "Not posted to the room · Fetch reached out #:# · # shared",
+"방에 이미 있는 이름이에요. 다른 닉네임을 골라요": "That name is already in the room. Pick another nickname",
 "방은 이렇게 찾아요": "How rooms are found",
 "방향": "Direction",
 "배경화면 · 하늘색(사용자 사진)": "Wallpaper · sky blue (user's photo)",
 "배달의민족": "Baemin",
 "벅차다": "Stretched thin",
+"번호 보기": "See the numbers",
 "벌써 해낸 것": "Already done",
 "범위": "Range",
 "범위 초과": "Out of range",
@@ -2986,6 +3157,7 @@ const I18N_EN = {
 "복약 알림": "Medicine reminder",
 "복약 알림 시각": "Medicine reminder time",
 "복약 알림 옮기기": "Move the medicine reminder",
+"복약 알림을 #:#으로 옮겼어요": "Moved the medicine reminder to #:#",
 "복약 알림을 #:#으로 옮겼어요 · #:#": "Moved the medicine reminder to #:# · #:#",
 "복약 알림을 #:#으로 옮기기": "Move the medicine reminder to #:#",
 "복약 알림을 #:#으로 옮기기. 지금 걸어 둘까요?": "Move the medicine reminder to #:#. Set it now?",
@@ -3013,18 +3185,25 @@ const I18N_EN = {
 "불편 보고": "Side-effect reports",
 "불편했던 것": "What bothered me",
 "불편했던 것 · 오심, 두통": "What bothered me · nausea, headache",
+"비니": "Beanie",
 "빈 날은 채우지 않아요. 사유와 함께 남겨 두고, 최근 구간 기록이 #% 아래면 비교를 멈춰요.": "Empty days are never filled in. They're kept with a reason, and when the recent window has under #% data, comparisons stop.",
 "빼기": "Remove",
 "뿌듯해요": "Proud",
 "사람": "People",
+"사용권": "Passes",
+"사진": "Photos",
 "사흘 이상 벗어남": "Out for 3+ days",
 "삭제": "Delete",
+"산책": "Walks",
 "삼성헬스에서 Health Connect로 넘기는 동기화가 꺼져 있었어요": "Sync from Samsung Health to Health Connect was off",
 "상관 +#.#": "Correlation +#.#",
 "상관 −#.#": "Correlation −#.#",
 "상관 계산 불가": "Correlation can't be computed",
 "상태": "State",
+"새 대화": "New conversation",
 "새벽 산책방": "Dawn Walk Room",
+"새벽 산책방 · #명": "Dawn Walk Room · # people",
+"새벽 산책방 · #번째 멤버 · 함께한 지 #일": "Dawn Walk Room · member no. # · together for # days",
 "새벽 산책방 · 민트초코": "Dawn Walk Room · MintChoco",
 "새벽 산책방 규칙": "Dawn Walk Room rules",
 "새벽 휴대폰 사용": "Late-night phone use",
@@ -3036,8 +3215,11 @@ const I18N_EN = {
 "새벽 휴대폰은 이번 주": "Late-night phone use this week",
 "새벽 휴대폰이 길었던 날은 수면 시간이 평균적으로 짧았어요. 같은 사람 안의 비교이고, 원인은 아니에요.": "On days with long late-night phone use, sleep was shorter on average. A comparison within the same person, not a cause.",
 "새벽 휴대폰이 평소보다 늘었어요": "Late-night phone use went up from usual",
+"새벽수영": "DawnSwim",
 "새벽수영 (나)": "DawnSwim (me)",
 "새벽수영 님 메일 보낸 거 진짜 해냄이에요! 오늘도 와 줘서 고마워요.": "DawnSwim, sending that email really counts as Did it! Thanks for coming today too.",
+"새싹": "Sprout",
+"색": "Color",
 "색 — 듀오링고 색 그대로": "Color — Duolingo colors as they are",
 "생활 · 평소 #,#–#,#보 · #/#부터": "Life · usual #,#–#,# steps · since #/#",
 "생활 · 평소 #.#–#.#시간 · #/#부터": "Life · usual #.#–#.# h · since #/#",
@@ -3052,6 +3234,7 @@ const I18N_EN = {
 "서울 · #개월": "Seoul · # months",
 "서울 · 계약직": "Seoul · contract",
 "서점 재고 정리": "Bookstore stock-taking",
+"섞인 대화": "Mixed",
 "선 · 보조 버튼 테두리": "Lines · secondary button border",
 "선생님 화면에는 했는지와 느낌만 전해져요. 어떤 걸음이었는지는 전해지지 않아요.": "Your clinician sees only whether you did it and how it felt, not which step it was.",
 "선생님께 물어볼 건?": "What to ask my clinician?",
@@ -3081,6 +3264,7 @@ const I18N_EN = {
 "셋 중 하나를 고르거나 직접 적어요": "Pick one of three or write your own",
 "셋은 같은 문장이 아니에요. 확실히 일어난 일만 따로 떼어 봐요.": "These three are not the same sentence. Set aside only what definitely happened.",
 "소리 없이 화면과 진동만 움직여요.": "No sound — only the screen and vibration move.",
+"소품": "Accessory",
 "속이 불편해서": "My stomach was upset",
 "쇼츠 전에 페치가 먼저 나와요": "Fetch shows up before Shorts",
 "수": "Wed",
@@ -3116,15 +3300,22 @@ const I18N_EN = {
 "수아 님, 오늘 하루 정리해 볼까요. 저녁 약은 챙기셨어요?": "Sua, shall we wrap up your day? Did you take your evening medicine?",
 "수영": "Swimming",
 "수요일": "Wednesday",
+"수줍음": "Shy",
 "수집 끔": "Collection off",
 "수집률": "Data coverage",
 "숫자 말고, 그냥 이야기하고 싶을 때": "When you just want to talk, not numbers",
 "숫자 숨기기": "Hide numbers",
+"숫자 없이 · 무료": "No numbers · free",
+"숫자로 답함 · 사용권 #": "Answered with numbers · # pass",
+"숫자로 답해 줘": "Answer with numbers",
+"숫자로 묻기": "Ask with numbers",
+"숫자보다 이야기가 필요해 보여요. 「힘들어요」를 누르면 페치가 들을게요.": "It sounds like you need to talk more than you need numbers. Tap “I'm struggling” and Fetch will listen.",
 "쉬기": "Rest",
 "쉬어 가는 중": "Taking a break",
 "쉬어간 날": "A rest day",
 "쉬어요": "Resting",
 "쉼": "Calm",
+"스스로": "My choice",
 "스스로 · 자율성": "My choice · autonomy",
 "스스로 선언": "My own pledge",
 "스스로 쉬기로 고름": "Chose to rest",
@@ -3148,6 +3339,7 @@ const I18N_EN = {
 "신경과학특론 과제 #": "Neuroscience topics assignment #",
 "신뢰도 #%": "Confidence #%",
 "신발 신고 문 밖까지 · #분": "Put on shoes and step outside · # min",
+"실명·연락처·사진·SNS 아이디는 쓰지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요. 방 친구들은 닉네임과 꾸민 얼굴만 봐요.": "No real names, contacts, photos or social media IDs. You might run into each other in the same clinic's waiting room. Roommates only see your nickname and the face you made.",
 "실제로 켜지는 기능": "Features that really turn on",
 "실험": "Experiments",
 "심박": "Heart rate",
@@ -3160,6 +3352,9 @@ const I18N_EN = {
 "아이": "My kid",
 "아일랜드에 알약이 떠요. 펼쳐서 한 번에 적으면 해냄 +#. 못 챙긴 날도 괜찮다고 말해요.": "A pill floats on the Island. Expand it and log in one tap for Did it +#. It says it's okay to miss a day.",
 "아주 좋아요": "Very good",
+"아직 없어요": "Nothing yet",
+"아직 없어요. 정렬에서 하나를 골라 봐요": "Nothing yet. Pick one from the lineup",
+"아직 한 줄 소개가 없어요": "No intro yet",
 "아직이요, 자기 전에": "Not yet, before bed",
 "아침": "Morning",
 "아침 #시 「아침 요약」에 모아 둬요": "Gathered into the # am “Morning summary”",
@@ -3168,10 +3363,12 @@ const I18N_EN = {
 "아침 기록 · #/#–#/# · #일 중 #일 · 환자가 직접 누른 점수": "Morning log · {1}/{2}–{3}/{4} · {6} of {5} days · scores the patient tapped",
 "아침 기분 · 하루 곡선": "Morning mood · daily curve",
 "아침 햇빛 #분 · 창가에서": "# min of morning sun · by the window",
+"아침 햇빛 · 작은 성공 · 서로 응원": "Morning sun · small wins · cheering each other on",
 "아침에 문 밖까지 나왔어요": "I made it out the door this morning",
 "아침형": "Morning person",
 "아침형 · 조용히 보기만 · 잠 · 모두 익명 닉네임이에요.": "Morning person · just watching · sleep · all anonymous nicknames.",
 "안 받으면 #분 뒤 한 번만 다시 · 그다음은 내일": "If unanswered, once more in # min · after that, tomorrow",
+"안경": "Glasses",
 "안부 한 줄": "A line to say hi",
 "안부를 보냈어요": "Said hi",
 "안절부절": "Restlessness",
@@ -3180,6 +3377,7 @@ const I18N_EN = {
 "알람 설정": "Set alarm",
 "알람 하나": "One alarm",
 "알람을 맞췄어요": "Alarm set",
+"알람을 맞췄어요 · #:#": "Alarm set · #:#",
 "알려 줘서 고마워요": "Thanks for letting me know",
 "알림": "Notifications",
 "알림 #:# · 먹음": "Reminder #:# · taken",
@@ -3224,6 +3422,8 @@ const I18N_EN = {
 "약이 설명하는 부분": "What the medicine explains",
 "어느 쪽이든 서로는 닉네임만 알아요. 질문 세 개로 비슷한 분을 골라요.": "Either way, you only know each other's nicknames. Three questions find people like you.",
 "어떤 방이 편해요?": "What kind of room feels comfortable?",
+"어떤 일인지 조금만 더 알려 줄래요? 메일 · 알람 · 나갈 곳 · 친구 안부 같은 걸 준비할 수 있어요.": "Could you tell me a bit more about the task? I can prepare things like an email, an alarm, a place to go, or a note to a friend.",
+"어제": "Yesterday",
 "어젯밤 새벽까지 휴대폰을 봐서 오늘 잠이 부족해요.": "I was on my phone until dawn last night, so I didn't sleep enough today.",
 "어젯밤 잠 나쁨": "Slept badly last night",
 "어젯밤 잠은 어땠어요?": "How did you sleep last night?",
@@ -3248,14 +3448,18 @@ const I18N_EN = {
 "연구용": "Research only",
 "연락 안 한 친구에게 안부 한 줄": "A line to a friend you haven't talked to",
 "연락이 없어서 불안해": "I'm anxious because they haven't replied",
+"연락처나 SNS 아이디는 넣을 수 없어요": "You can't add contacts or social media IDs",
 "연속 기록 · 의사 대시보드 주의": "Streaks · doctor dashboard caution",
 "연한 바탕 — 같은 색을 Snow 위에 #%로": "Light background — the same color at #% over Snow",
+"열기": "Open",
 "열어 보기": "Open",
+"영화": "Movies",
 "옆으로 끌면 돌아가요 · 배의 엄지 홈을 문질러 보세요": "Drag sideways to turn it · try rubbing the thumb dent on its belly",
 "예: 결국 멀어질 것 같다": "e.g. we'll end up drifting apart",
 "예: 나한테 관심이 줄었다": "e.g. they care less about me",
 "예: 다 망한 것 같아": "e.g. everything is ruined",
 "예: 답장이 평소보다 늦었다": "e.g. the reply came later than usual",
+"예: 아침 햇빛 받기 연습 중": "e.g. practicing morning sunlight",
 "예: 증량 후 오심 지속 여부": "e.g. whether nausea continues after the dose increase",
 "예시 환자 #명의 기록은 생성한 데이터입니다. 환자 앱과 개입은 이수아 님의 iPhone # Pro, 의사 대시보드는 담당 외래의 화면. 앱 연결과 전송은 화면에서만 흉내 냅니다.": "The records of the # sample patients are generated data. The patient app and interventions are Sua Lee's iPhone # Pro; the doctor dashboard is the outpatient clinic's screen. App connections and sending are only simulated on screen.",
 "예진": "Yejin",
@@ -3267,6 +3471,7 @@ const I18N_EN = {
 "오늘 남은 하루": "The rest of today",
 "오늘 내가 고른 한 가지": "One thing I chose today",
 "오늘 내가 고른 한 가지 선언": "One pledge I chose today",
+"오늘 너무 지쳤어": "I'm so worn out today",
 "오늘 다시 받을래요": "I'll take it today after all",
 "오늘 마음에 걸린 일이 있었다면 하나만요.": "If something weighed on you today, just one thing.",
 "오늘 마음에 있는 거, 아무 말이나 괜찮아요. 정리되지 않아도 돼요. 듣고 있을게요.": "Whatever is on your mind today, anything is fine. It doesn't have to be sorted out. I'm listening.",
@@ -3274,11 +3479,14 @@ const I18N_EN = {
 "오늘 모은 코인 #개": "Coins earned today: #",
 "오늘 무료 #회 · 보너스 # · 코인 #개": "Free today # · bonus # · coins #",
 "오늘 뭐 해": "What's on today",
+"오늘 발표를 망친 것 같아요": "I think I blew my presentation today",
 "오늘 밤부터 새 시각에 울려요.": "It rings at the new time from tonight.",
 "오늘 불편한 것": "What's bothering me today",
+"오늘 사용권을 다 썼어요": "You've used all of today's passes",
 "오늘 쌓인 것": "Earned today",
 "오늘 아침 기분: 낮아요 → – → 보통 (깬 직후 → #시간 뒤 → #시간 뒤).": "This morning's mood: low → – → okay (right after waking → # hour later → # hours later).",
 "오늘 아침은 쉬어 가요": "Taking this morning off",
+"오늘 응원은 이미 보냈어요": "You've already sent today's cheer",
 "오늘 이미 해냈어요": "Already done today",
 "오늘 일정을 읽고 사이에 정렬": "Read today's schedule and fit things in between",
 "오늘 자기보고: 기운 #점 (거의 없어요).": "Today's self-report: energy # pts (almost none).",
@@ -3309,6 +3517,7 @@ const I18N_EN = {
 "오늘은 이미 했어요": "Already done today",
 "오늘은 좀 무거운 날이에요. 다 귀찮아요": "Today is a heavy day. I can't be bothered with anything",
 "오늘의 기록": "Today's record",
+"오늘의 기록 하나 남기기": "Log one thing today",
 "오늘의 단어 대신 오늘의 한 걸음 — 창문 열기. #초면 돼요.": "Today's step instead of today's word — open a window. Takes # seconds.",
 "오늘의 정렬": "Today's lineup",
 "오늘의 한 걸음": "Today's step",
@@ -3342,13 +3551,17 @@ const I18N_EN = {
 "요즘 #시간 #분": "Lately #h #m",
 "요즘 달라진 것": "What changed lately",
 "요즘 되찾고 싶은 것": "What I want back lately",
+"요즘 왜 이렇게 늦게 자지?": "Why am I going to bed so late lately?",
 "요즘 잠드는 시각·수면 시간 쪽이 평소와 달라서 한 번만 물어요.": "Your sleep onset and sleep duration have been off lately, so I'm asking just once.",
+"요즘 좋아하는 것 · 셋까지": "Things you like lately · up to three",
 "요즘의 나": "Me, lately",
 "우선순위": "Priority",
 "우울이 다시 심해질 확률 #%예요.": "There's a #% chance your depression gets worse again.",
 "우진": "Woojin",
+"운동": "Exercise",
 "울거나 실망한 표정": "Crying or disappointed faces",
 "움직임": "Movement",
+"웃음": "Smile",
 "워치 미착용": "Watch not worn",
 "워치를 차지 않아 수면·심박이 기록되지 않았어요": "The watch wasn't worn, so sleep and heart rate weren't recorded",
 "원값 · 비교 없음": "Raw value · no comparison",
@@ -3358,6 +3571,7 @@ const I18N_EN = {
 "원천 → 파생 → 축": "Source → derived → axis",
 "원천 데이터": "Source data",
 "월": "Mon",
+"위기 상담 # · #-#": "Crisis line # · #-#",
 "위기 연결은 시간과 상관없이 언제나 바로": "Crisis help is always right away, any time",
 "위로 밀어서 열기": "Swipe up to open",
 "위치 권한 없음": "No location permission",
@@ -3367,6 +3581,7 @@ const I18N_EN = {
 "위험 신호를 선생님께 알림 · 모임과 털어놓기": "Tell my clinician about risk flags · Group and Let it out",
 "위험 확률": "Risk probability",
 "위험한 방법이나 자해 이야기는 올라가지 않아요. 페치가 따로 연락해요.": "Dangerous methods or self-harm talk are never posted. Fetch reaches out separately.",
+"윙크": "Wink",
 "유지": "Unchanged",
 "유지. 복약 불규칙 논의": "Unchanged. Discussed irregular dosing",
 "유지. 워치 착용 불규칙": "Unchanged. Watch worn irregularly",
@@ -3382,16 +3597,20 @@ const I18N_EN = {
 "음성 인식이 잠시 안 돼요. 버튼으로 답해 주세요.": "Voice recognition isn't working right now. Please answer with the buttons.",
 "음성으로": "By voice",
 "음성으로 바꾸기": "Switch to voice",
+"음악": "Music",
 "음주": "Alcohol",
 "응원 #": "Cheers #",
 "응원 부탁": "Ask for cheers",
 "응원 한 줄": "A line of cheer",
+"응원 한 줄 보내기": "Send a line of cheer",
 "응원이 와도 화면을 켜지 않고 소리도 내지 않아요. 아침 #시 요약으로 모아 둬요.": "Even when cheers arrive, the screen stays off and silent. They're gathered into the # am summary.",
 "응원하기": "Cheer on",
 "의료진": "Care team",
 "의사 대시보드": "Doctor dashboard",
 "의사 대시보드 · 정신건강의학과 외래 · 진료 전 확인용": "Doctor dashboard · psychiatry outpatient · pre-visit check",
 "이 구간의 변화는 약의 초기 반응일 수 있어요. 뺀 값을 표시하되, 지금 판정에는 쓰지 않아요(설계 v# · 보정 계수 #).": "Changes in this period may be the medicine's early effect. The adjusted value is shown but not used for judgment now (design v# · correction factor #).",
+"이 기기에만": "Only on this device",
+"이 말은 프로필에 올리지 않아요. 힘들면 털어놓기에서 들을게요": "This can't go on your profile. If things are hard, I'll listen in Let it out",
 "이 메시지는 가려졌어요 · 페치가 보낸 분께 따로 연락했어요": "This message was hidden · Fetch reached out to the sender separately",
 "이 방은 담당 선생님이 같은 분들끼리만 묶여요. 선생님은 누가 이 방에 있는지와 참여 기록만 보고, 대화 원문은 보지 않아요. 위험 신호가 있던 날만 날짜와 페치가 한 일이 전해져요.": "This room only groups people with the same clinician. The clinician sees who is in the room and who took part, never the conversation. Only on days with a risk flag do the date and what Fetch did get passed on.",
 "이 브라우저는 음성 인식이 없어요. 아래 버튼으로 답해 주세요.": "This browser has no voice recognition. Please answer with the buttons below.",
@@ -3406,6 +3625,7 @@ const I18N_EN = {
 "이대로 가져갈게요": "I'll take it as is",
 "이동": "Movement",
 "이동이 줄었어요. 집 밖 시간 #분 (평소 #시간 #분). 신뢰도 #%.": "You've moved less. Time out of home # min (usual #h #m). Confidence #%.",
+"이렇게 말해 볼 수 있어요": "You can say things like",
 "이렇게 물어볼 수 있어요": "You can ask like this",
 "이렇게 바꿔 보낼까요? 마음은 그대로 두고, 나를 탓하는 말만 뺐어요.": "Send it like this instead? I kept the feeling and only took out the words blaming yourself.",
 "이렇게는 말하지 않아요": "What I don't say",
@@ -3426,13 +3646,17 @@ const I18N_EN = {
 "이번 주 기록에서 질문 두 개를 뽑았어요.": "I pulled two questions from this week's records.",
 "이번 주 리듬 날씨": "This week's rhythm weather",
 "이번 주 매일 활동": "Daily activities this week",
+"이번 주 우리 방이 함께 모은 것": "What our room collected together this week",
 "이번 주 집 밖에 있던 시간이 평소의 #% 정도라, 해가 있는 낮에 짧게 나가는 걸 먼저 골랐어요.": "This week your time out of home is about #% of usual, so I picked a short outing in daylight first.",
+"이번 주 해냄": "Did it this week",
 "이번 주, 잠드는 시각이 평소보다 훨씬 늦고 걸음 수가 훨씬 적어요. 평소 리듬에서 벗어나 있어요.": "This week you fall asleep much later than usual and walk far fewer steps. You're outside your usual rhythm.",
 "이사": "Moving",
 "이수아": "Sua Lee",
 "이야기하고 싶은 것": "What I want to talk about",
 "이야기해 줘서 고마워요": "Thanks for talking with me",
+"이어서": "Continue",
 "이에요. 먹은 날 잠든 시각": ". Sleep onset on days you took it",
+"이음": "Connect",
 "이음 · 관계성": "Connect · relatedness",
 "이음(관계성) · 하트 · 지우기 · 위험 신호(의사)": "Connect (relatedness) · hearts · delete · risk flags (doctor)",
 "이전": "Back",
@@ -3445,7 +3669,10 @@ const I18N_EN = {
 "인스타그램을 열 때": "When you open Instagram",
 "인증하기": "Share it",
 "일": "Sun",
+"일 맡기기": "Hand off a task",
 "일·학교": "Work · school",
+"일로 받음": "Taken as a task",
+"일로 해 줘": "Make it a task",
 "일어난 일": "What happened",
 "일정은 「일」에서 정렬해요. 캘린더에 있는 일정 사이에 약·통화·한 걸음을 놓아 둬요.": "Schedules are lined up in Tasks. Medicine, calls and steps go between the events in your calendar.",
 "임상 데이터 코디네이터": "Clinical data coordinator",
@@ -3461,6 +3688,7 @@ const I18N_EN = {
 "자동 정리": "Auto summary",
 "자살예방상담전화": "Suicide prevention line",
 "자살예방상담전화 · #시간": "Suicide prevention line · # hours",
+"자살예방상담전화 · #시간 #": "Suicide prevention line · 24 h 109",
 "자세히 보기 · 어떻게 계산했는지": "See details · how it was calculated",
 "자해·자살 표현이 있던 날, 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요": "On days with self-harm or suicide expressions, only the date and what Fetch did are sent. What you wrote is not",
 "작아도 돼요. 방에 해냄 인증으로 올라가요.": "Small is fine. It goes up in the room as a Did it post.",
@@ -3496,7 +3724,10 @@ const I18N_EN = {
 "잠든 시각이 지난주보다 #분 늦어요. 수면 시간이 지난주보다 #분 짧아요. 걸음이 지난주보다 #% 줄었어요. 집 밖 시간이 지난주보다 #% 줄었어요. 새벽 휴대폰이 지난주보다 #% 늘었어요. 다만 지난주도 이미 평소 밖이었어요.": "Sleep onset is # min later than last week. Sleep is # min shorter than last week. Steps are down #% from last week. Time out of home is down #% from last week. Late-night phone use is up #% from last week. But last week was already outside your usual.",
 "잠들 때까지 약": "Until you fall asleep, about",
 "잠은 어때": "How's my sleep",
+"잠은 어때?": "How's my sleep?",
 "잠이 안 옴": "Can't sleep",
+"잠이 안 와요": "I can't sleep",
+"잠이 오지 않는 밤은 길게 느껴지죠. 지금 머릿속에 가장 크게 남아 있는 건 뭐예요?": "Nights when sleep won't come feel long. What's taking up the most space in your mind right now?",
 "잠이 평소 범위였던 날": "Days your sleep was in the usual range",
 "재밌다": "Fun",
 "재수": "Retaking the exam",
@@ -3528,6 +3759,7 @@ const I18N_EN = {
 "접기": "Fold",
 "정리된 항목만 선생님께 가요": "Only the summarized items go to your clinician",
 "정신건강위기상담전화": "Mental health crisis line",
+"정신건강위기상담전화 #-#": "Mental health crisis line 1577-0199",
 "정신건강의학과 외래": "Psychiatry outpatient",
 "정우진": "Woojin Jung",
 "정체": "Who it is",
@@ -3539,7 +3771,8 @@ const I18N_EN = {
 "조용하고 느리고 묵직해서 곁에 머물러요. 재촉하지 않아요. 축하는 작게 통 한 번, 걱정되면 다가와 기대요.": "Quiet, slow and steady, it stays by your side. It never rushes you. It celebrates with one small bounce, and leans in when it's worried.",
 "조용한 시간": "Quiet hours",
 "조용히 보기만": "Just watching",
-"졸림": "Drowsiness",
+"졸림": "Sleepy",
+"종류": "Type",
 "좋아요": "Good",
 "죄책감 주기 — 듀오링고 부엉이와 반대예요": "Guilt-tripping — the opposite of the Duolingo owl",
 "주 지표": "Main measure",
@@ -3549,6 +3782,10 @@ const I18N_EN = {
 "주요 버튼 · 좋아짐 · 회복 방향(의사)": "Primary buttons · better · recovering (doctor)",
 "주요 버튼 아래 턱": "Primary button lip",
 "죽고 싶어": "I want to die",
+"준비할게요 · 보내기 전엔 항상 보여 줘요": "I'll get it ready · you always see it before it's sent",
+"준비해 둔 일": "Ready for you",
+"준비해 올게요": "I'll get it ready",
+"준비해 와요": "Fetch gets it ready",
 "준호": "Junho",
 "중앙값 #분": "median # min",
 "중앙값 #시간": "median # h",
@@ -3564,10 +3801,12 @@ const I18N_EN = {
 "지금 많이 힘든 것 같아요": "It seems like things are really hard right now",
 "지금 많이 힘들다면": "If things are really hard right now",
 "지금 몸이 위험하다면": "If your body is in danger now",
+"지금 몸이 위험하다면 #": "If your body is in danger now 119",
 "지금 바꿀 건 없어 보여요. 이 패턴이 일주일 넘게 이어지면 그때 다시 봐요.": "Nothing needs changing right now. If this pattern lasts more than a week, let's look again then.",
 "지금 방에 있을게요": "I'll stay in the room now",
 "지금 불안은 몇 점이에요?": "How strong is the worry right now?",
 "지금 연결할 수 있는 곳": "Where you can get help now",
+"지금 위험하다면": "If you're in danger now",
 "지금 통화": "Call now",
 "지금 통화하기": "Call now",
 "지금 필요한 것": "What I need right now",
@@ -3580,6 +3819,7 @@ const I18N_EN = {
 "지금은 말고": "Not now",
 "지금은 몇 점이에요?": "What is it now?",
 "지금은 채팅으로 할게요": "I'll chat instead for now",
+"지난 #일": "Past # days",
 "지난 #주": "Last # weeks",
 "지난 관찰 #/#–#/#": "Previous observation #/#–#/#",
 "지난 관찰 #분": "previous observation # min",
@@ -3588,9 +3828,12 @@ const I18N_EN = {
 "지난 관찰 #시간 #분": "previous observation #h #m",
 "지난 관찰 #시간 이상": "previous observation # h or more",
 "지난 날": "Past day",
+"지난 대화": "Past conversations",
+"지난 대화와 일": "Past conversations and tasks",
 "지난 일": "Past tasks",
 "지난 진료": "Last visit",
 "지난 진료 이후": "Since the last visit",
+"지난 진료 이후 · #/#부터": "Since the last visit · from #/#",
 "지난 진료 이후, 나의 평소. 다른 사람과는 비교하지 않아요.": "Since the last visit, my usual. Never compared with anyone else.",
 "지난 진료 전": "Before the last visit",
 "지난 통화 · 이번 달 #일 이야기했어요": "Past calls · talked # days this month",
@@ -3602,10 +3845,12 @@ const I18N_EN = {
 "지메일": "Gmail",
 "지메일 · 초안 있음": "Gmail · draft ready",
 "지메일과 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with Gmail. You always see it before anything is sent.",
+"지메일로 보냈어요": "Sent with Gmail",
 "지우기": "Clear",
 "지원": "Jiwon",
 "지원서는 페치가 초안을 도울 수 있어요. 오늘은 여기까지.": "Fetch can help draft the application. That's enough for today.",
 "지원은 다음에 해도 돼요. 오늘은 봐 둔 것으로 충분해요.": "You can apply another time. Saving it is enough for today.",
+"지웠어요": "Deleted",
 "지친다": "Worn out",
 "직접 입력": "Type it",
 "직접 적기": "Write my own",
@@ -3643,6 +3888,7 @@ const I18N_EN = {
 "진료실에서 할 이야기를 #분만 준비해요.": "Let's spend just # minutes preparing what to say in the clinic.",
 "진료와 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with your visit. You always see it before anything is sent.",
 "진한 선 이번 #주 · 점선 지난 관찰 · 칠한 곳은 ‘보통’ 아래에 머문 시간": "Solid line: these # weeks · dotted: previous observation · shaded: time spent below ‘okay’",
+"질문 #개를 담았어요": "Added # questions",
 "질문 #개를 담았어요 · #:#": "Added # questions · #:#",
 "질문을 담아 뒀어요": "Questions saved",
 "질병": "Illness",
@@ -3672,12 +3918,15 @@ const I18N_EN = {
 "집에서": "At home",
 "짜증난다": "Irritated",
 "짧고 다정하게, 한 줄에 한 가지. 코인이나 사람 이름으로 끝나요. 누르면 바로 할 수 있는 버튼이 펼쳐지고, 왼쪽으로 밀면 지워져요.": "Short and kind, one thing per line. Each ends with a coin or a person's name. Tap to open buttons you can act on right away; swipe left to clear.",
+"차분": "Calm",
 "차분해요": "Calm",
 "참여 기록과 모임지기 조치만 보입니다. 대화 원문은 보이지 않습니다": "Only participation and host actions are shown. Conversation text is not shown",
 "참여 방식": "How they took part",
+"창가에서 햇빛 받기 연습 중": "Practicing sitting in the sun by the window",
 "창문 열고 #분 앉아 있기": "Sit by an open window for # min",
 "창문 열고 #분 앉아 있었어요": "I sat by an open window for # min",
 "창문 열고 환기했어요": "Opened the window for some air",
+"찾는 대화가 없어요": "No matching conversations",
 "채팅 #": "Chat #",
 "채팅으로": "By chat",
 "채팅으로 바꾸기": "Switch to chat",
@@ -3716,7 +3965,9 @@ const I18N_EN = {
 "추이": "Trend",
 "축구": "Soccer",
 "축하": "Celebrating",
+"출근 전에 도시락 싸는 중": "Packing lunch before work",
 "출근 전에 도시락 쌌어요 ㅎㅎ 별거 아닌데 뿌듯": "Packed my lunch before work lol. Small thing but I'm proud",
+"출근만 해도 해냄": "Just getting to work counts",
 "출처": "Source",
 "취소": "Cancel",
 "측면 버튼 · 잠그기, 벨소리 끄기": "Side button · lock, silence ringer",
@@ -3734,8 +3985,11 @@ const I18N_EN = {
 "카페": "Cafés",
 "카페 · 공원 · 편의점 중에서": "From cafés, parks and convenience stores",
 "카페 라운드": "Café Round",
+"카페 라운드 길찾기를 열었어요": "Opened directions to Café Round",
 "카페 라운드 길찾기를 열었어요 · #:#": "Opened directions to Café Round · #:#",
 "카페 주말 오전": "Café, weekend mornings",
+"캘린더 · #분": "Calendar · # min",
+"캘린더 앱에서 열기": "Open in the Calendar app",
 "캘린더 읽음": "Calendar read",
 "캘린더에서 뺐어요": "Removed from your calendar",
 "캡션 · 평소": "Captions · usual",
@@ -3746,8 +4000,10 @@ const I18N_EN = {
 "키보드": "Keyboard",
 "털어놓기": "Let it out",
 "털어놓기 · #·#-# 안내, 페치가 곁에 머묾": "Let it out · shared #·#-#, Fetch stayed close",
+"털어놓기 · 이 기기에만": "Let it out · only on this device",
 "털어놓기 위험 신호 #회 · #/#": "Let it out risk flags: # · #/#",
 "털어놓기 위험 신호 #회 · 환자 동의로 전달": "Let it out risk flags: # · shared with the patient's consent",
+"털어놓기와 위기 연결은 사용권 없이 언제나 무료예요.": "Let it out and crisis help are always free, no pass needed.",
 "토": "Sat",
 "토요일": "Saturday",
 "통계값: z = +#.# (robust, median/Qn)": "Statistic: z = +#.# (robust, median/Qn)",
@@ -3768,6 +4024,7 @@ const I18N_EN = {
 "통화에서 물어봐 주세요": "Please ask during the call",
 "통화에서 자주 나온 이야기 · 논문, 지도교수, 룸메이트": "Often mentioned in calls · thesis, advisor, roommate",
 "특별히 없었어요": "Nothing in particular",
+"파란 칩은 나도 좋아하는 것이에요": "Blue chips are things you like too",
 "파생 지표": "Derived measure",
 "판교 · 신입": "Pangyo · entry level",
 "판단에 쓰지 않는 신호": "Signals not used for judgment",
@@ -3785,27 +4042,35 @@ const I18N_EN = {
 "페치 사용권 +#": "Fetch pass +#",
 "페치 사용권 +#을 받았어요.": "You got Fetch pass +#.",
 "페치 캐릭터": "Fetch character",
+"페치 탭": "Fetch tab",
+"페치 탭 실험": "Fetch tab experiment",
 "페치(AI) · 마스코트 · 사용권 · 페치가 한 일(의사)": "Fetch (AI) · mascot · passes · what Fetch did (doctor)",
 "페치(Fetch)": "Fetch",
 "페치:": "Fetch:",
 "페치: 오늘의 단어 대신 오늘의 한 걸음 — 창문 열기. #초면 돼요.": "Fetch: instead of today's word, today's step — open a window. It takes # seconds.",
 "페치: 점심 전 #분만 걸어 볼까요? 해냄 코인 하나가 기다려요.": "Fetch: How about walking just # minutes before lunch? A Did it coin is waiting.",
+"페치가 끝낸 일이에요. 보내기 전엔 항상 먼저 보여 드렸어요.": "A task Fetch finished. You always saw it before anything was sent.",
 "페치가 답하는 중이에요": "Fetch is replying",
 "페치가 연결된 앱": "Apps Fetch is connected to",
 "페치가 오늘 대신 끝낸 일이에요. 보내기 전엔 항상 먼저 보여 드렸어요.": "Things Fetch finished for you today. You always saw them before anything was sent.",
 "페치가 자막으로만 이야기해요.": "Fetch talks in captions only.",
 "페치가 적어 본 초안이에요. 맞는 것만 남겨요.": "Here's a draft Fetch wrote. Keep only what's right.",
 "페치가 한 일": "What Fetch did",
+"페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 이 대화는 이 기기에만 남고 선생님께 가지 않아요.": "Fetch is an AI. It isn't a counselor or a doctor, and it doesn't diagnose. This conversation stays only on this device and doesn't go to your clinician.",
+"페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 이 대화는 저장하지 않고 선생님께도 가지 않아요.": "Fetch is an AI. It isn't a counselor or a doctor, and it doesn't diagnose. This conversation isn't saved and doesn't go to your clinician.",
 "페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 이 대화는 저장하지 않고 선생님께도 가지 않아요. 위급하면 #로 바로 연결돼요.": "Fetch is an AI. It isn't a counselor or a doctor, and it doesn't diagnose. This conversation isn't saved and doesn't go to your clinician. In an emergency, you can reach # (Korea's crisis line) right away.",
 "페치를 엄지로 문질러도 돼요. 같이 천천히 숨 쉬어요.": "You can rub Fetch with your thumb. Let's breathe slowly together.",
 "페치에게": "To Fetch",
+"페치에게 말하기": "Talk to Fetch",
 "페치에게 메시지로 응답": "Reply to Fetch by message",
 "페치에게 묻기": "Ask Fetch",
 "페치에게 일 요청": "Ask Fetch to do a task",
 "페치에게 질문 정리 부탁하기": "Ask Fetch to organize my questions",
+"페치에게 털어놓거나 바로 전화할 수 있어요": "Let it out with Fetch, or call right away",
 "페치에게서 전화가 와요": "Fetch is calling",
 "페치와 #:#로 이야기하기 · 무료": "Talk #:# with Fetch · free",
 "페치와 끝낸 일": "Done with Fetch",
+"페치와 대화": "Chat with Fetch",
 "페치와 데일리콜": "Daily call with Fetch",
 "페치와 이어진 일이에요. 보내기 전엔 항상 보여 줘요.": "This is linked with Fetch. You always see it before anything is sent.",
 "편안하다": "At ease",
@@ -3866,8 +4131,12 @@ const I18N_EN = {
 "폰 축의 주 지표는 첫 잠금해제 시각(Android)이에요. 수면창 안 사용 시간은 보조로만 보고, 판단은 잠드는 시각을 먼저 봐요.": "The main measure on the phone axis is the first unlock time (Android). Use inside the sleep window is only secondary; sleep onset comes first.",
 "표시하지 않음": "Not shown",
 "표시할 항목이 없습니다": "Nothing to show",
+"표정": "Face",
 "표준 · #/# 진료에서 동결 · #/# 증량 후 #일 갱신 정지": "Standard · frozen at the #/# visit · updates paused for # days after the #/# dose increase",
 "프로젝트": "Project",
+"프로필 꾸미기": "Customize profile",
+"프로필 바뀐 거 귀여워요 ㅎㅎ": "Love the new profile lol",
+"프로필을 바꿨어요": "Profile updated",
 "플랫폼이 막거나(통화·문자·키보드), 근거가 약해서(총 화면시간·GPS 이동) 처음부터 저장하지 않아요.": "Never stored in the first place, because the platform blocks it (calls, texts, keyboard) or the evidence is weak (total screen time, GPS movement).",
 "플루옥세틴 #mg · #일 #회 저녁": "Fluoxetine {1}mg · once a day, evening",
 "플루옥세틴 #mg · 다음 진료 #/# (D-#)": "Fluoxetine #mg · next visit #/# (D-#)",
@@ -3876,6 +4145,7 @@ const I18N_EN = {
 "피곤해요": "Tired",
 "하고 나니 어땠어요?": "How was it after you did it?",
 "하고 싶은 말을 적어요": "Write what you want to say",
+"하고 싶은 말을 적어요 · 들을게요": "Write what you want to say · I'm listening",
 "하나 골라 뒀어요": "I picked one for you",
 "하루 #분밖에 밖에 안 있었으니 고립돼 있어요.": "You were outside only # minutes a day, so you're isolated.",
 "하루 곡선": "Daily curve",
@@ -3890,6 +4160,8 @@ const I18N_EN = {
 "하지 않는 것": "What it doesn't do",
 "학원": "Cram school",
 "학원 채점 보조": "Cram-school grading assistant",
+"한 가지만 해도 다시 생겨요. 「지금 힘들어요」는 언제나 무료예요.": "Do just one thing and you'll get more. “I'm struggling” is always free.",
+"한 가지만 해도 다시 생겨요. 털어놓기와 위기 상담은 언제나 무료예요.": "Do just one thing and you'll get more. Let it out and crisis help are always free.",
 "한 걸음": "One step",
 "한 걸음 · 복약 기록 · 루틴 지키기 · 페치와 끝낸 일 · 모임 · 해낸 일 인증": "One step · logged medicine · kept a routine · finished a task with Fetch · Group · shared a small win",
 "한 걸음 · 습관 · 모임": "One step · habits · Group",
@@ -3903,6 +4175,8 @@ const I18N_EN = {
 "한 번만 누르면 돼요": "Just one tap",
 "한 장": "One page",
 "한 줄 메모": "One-line note",
+"한 줄 소개": "One-line intro",
+"한 줄 소개를 적어 보세요": "Add a one-line intro",
 "한 줄에 한 가지 · 끝은 코인이나 사람 이름": "One thing per line · ends with a coin or a person's name",
 "한 줄이 하룻밤이에요 · 날짜는 깬 날 기준 · 가로는 #:#부터 다음 날 #:#까지": "Each row is one night · dated by the morning you woke · runs from #:# to #:# the next day",
 "한 줄이면 충분해요. 답이 오지 않아도 보낸 것으로 완료예요.": "One line is enough. Sending it counts as done, even if no reply comes.",
@@ -3911,6 +4185,7 @@ const I18N_EN = {
 "할 일을 하나 적어 주면 제가 준비해 올게요": "Give me one task and I'll go get it ready",
 "해 본 날만 표시해요": "Only days you tried are shown",
 "해가 있는 낮 · 걷는 동안은 다른 알림을 미뤄요": "In daylight · other notifications wait while you walk",
+"해낸 일 인증 · 응원 한 줄 · 스스로 선언": "Share a small win · a line of cheer · your own pledge",
 "해냄 · 유능성": "Did it · competence",
 "해냄 인증": "Did it post",
 "해냄(유능성) · XP 금색": "Did it (competence) · XP gold",
@@ -3921,6 +4196,7 @@ const I18N_EN = {
 "했는지와 느낌": "Whether you did it, and how it felt",
 "했어요": "Done",
 "허용한 항목": "Allowed items",
+"헤드폰": "Headphones",
 "헬스케어 데이터 분석 인턴": "Healthcare data analysis intern",
 "현우": "Hyunwoo",
 "현재 처방": "Current prescription",
@@ -3958,6 +4234,7 @@ const I18N_EN = {
 "활동 참여가 줄면 행동 활성 저하의 보조 신호일 수 있지만 판정에는 쓰지 않습니다. 모임지기는 규칙 기반 AI로, 자기비난 표현은 보내기 전 다듬기를 제안하고 무거운 대화가 이어지면 흐름을 바꿉니다.": "Taking part less may be a secondary sign of lower behavioral activation, but it isn't used for judgment. The host is a rule-based AI: it suggests softening self-blaming words before sending and changes the flow when heavy talk continues.",
 "활동과 이동이 줄었고 수면·폰 리듬도 함께 평소 밖이에요. 다만 같은 센서 패턴이 「힘들어서 못 나감」과 「마감이라 안 나감」 모두에서 나온다는 걸 기억해야 해요.": "Activity and movement are down, and sleep and phone rhythms are also outside usual. But remember that the same sensor pattern shows up both for “too hard to go out” and “didn't go out because of a deadline.”",
 "활동이 줄었어요. 걸음 수 #,#보 (평소 #,#보). 신뢰도 #%.": "Activity is down. Steps #,# (usual #,#). Confidence #%.",
+"활짝": "Big smile",
 "회복 축의 핵심이에요. 하루가 아니라 사흘 이동 편차로 볼 때 신호가 선명해져요.": "This is the core of the recovery axis. The signal gets clearer with a three-day moving deviation rather than a single day.",
 "회복에 도움이 되는 활동을 하면 코인이 쌓이고, 코인 하나로 페치를 한 번 써요.": "Activities that help recovery earn coins, and one coin is one use of Fetch.",
 "회의": "Meetings",
@@ -4821,7 +5098,7 @@ const I = {
   book: sv('<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>'),
   coffee: sv('<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M7 3v2M11 3v2"/>'),
   leaf: sv('<path d="M5 19C5 9 11 5 20 5c0 9-4 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/>'),
-  menu: sv('<path d="M4 7h16M4 12h16M4 17h10"/>', 'stroke-width="2.2"'), plus: sv('<path d="M12 5v14M5 12h14"/>', 'stroke-width="2.2"'),
+  menu: sv('<path d="M4 7h16M4 12h16M4 17h10"/>', 'stroke-width="2.2"'), compose: sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'), bars: sv('<path d="M6 20v-7M12 20V5M18 20v-10"/>', 'stroke-width="2.4"'), plus: sv('<path d="M12 5v14M5 12h14"/>', 'stroke-width="2.2"'),
   arrowUp: sv('<path d="M12 19V5M5 12l7-7 7 7"/>', 'stroke-width="2.4"'), mic2: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
   copy: sv('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
   thumbU: sv('<path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2l-1.5 7a2 2 0 0 1-2 1H7"/>'), thumbD: sv('<path d="M17 13V4h3v9zM17 13l-4 7a2 2 0 0 1-2-2v-4H6a2 2 0 0 1-2-2l1.5-7a2 2 0 0 1 2-1H17"/>'),
@@ -5563,6 +5840,8 @@ const AG_TOPICS = '잠, 걸음, 기분, 약, 휴대폰, 오늘 일정, 진료 �
 const REL_RE = /답장(이|을)? ?(늦|없|안)|답이 ?없|읽씹|안 ?읽(어|네|음)|연락이 ?(없|안)|약속.*취소|화났|멀어질|떠날|서운|싫어하는|식었|관계(가|는)? ?(나빠|깨|끝|멀)|no\s*(reply|answer|text|response)|(didn'?t|hasn'?t|haven'?t|won'?t|doesn'?t|isn'?t)\s*(reply|replied|replying|text(ed|ing)?|answer(ed|ing)?|respond(ed|ing)?|(get|got|gotten|getting)\s*back)|left\s*(me\s*)?on\s*read|ghost(ed|ing)|ignor(e|es|ed|ing)\s*me|mad\s*at\s*me|drift(ing)?\s*apart|cancel+ed\s*(our\s*)?plans|(going\s*to|will)\s*leave\s*me/i;
 /* 하루 곡선의 '낮은 시간'에 올라온 무거운 생각 — 반박하지 않고 판단을 미룬다(걱정 미루기) */
 const AG_HOLD_RE = /망했|망한|다 싫|의미 ?없|최악|못 하겠|우울|힘들|지쳐|지친|막막|불안|외로|외롭|혼자|쓸모 ?없|한심|인생|ruined|hopeless|pointless|can'?t\s*do\s*(this|anything)|worthless|useless|hate\s*my\s*life|lonely|alone|anxious|exhausted|depress/i;
+const AG_DATA_RE = /잠|수면|취침|걸음|운동|기분 ?점수|(?<!요)약(?!속)|복용|복약|휴대폰|진료|일정|정렬|캘린더|알바|이직|일자리|지난주|비교|sleep|steps?|walk|meds?|medication|pill|dose|phone|screen|visit|compar/i;   // 기록을 묻는 말 — 속마음 넘기기에서 뺀다
+const AG_TALK_RE = /지쳤|속상|서럽|서러|슬퍼|슬프|괴로|기분이 ?(나빠|안 ?좋|별로|엉망|최악)|얘기하고 싶|이야기하고 싶|털어놓|들어 ?줘|talk\s*to\s*(someone|you)|need\s*to\s*talk|\bvent\b|\bsad\b|feel\s*(bad|terrible|awful|down|low|empty)/i;   // 판단 보류 낱말 밖의 속마음 — 털어놓기로 넘긴다
 
 function answerF(m, q, nowMin = NOW_MIN) {
   const ag = m.agent || interpretF(m), flags = m.flags || {};
@@ -5579,8 +5858,11 @@ function answerF(m, q, nowMin = NOW_MIN) {
     return R(`관계가 흔들리는 것 같으면 많이 불안하죠. 불안이 큰 건 관계가 망가졌다는 뜻이라기보다, 이 사람이 중요하다는 신호일 때가 많아요. 지금 일어난 일과 내가 붙인 해석을 나눠 보면 조금 가벼워져요.${hold ? ` 아침엔 관계를 판단하지 않기로 해요. ${amAbout(hold.until)} 이후에 다시 봐요.` : ' 오늘은 결론을 내리지 않아도 돼요.'}<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-rel="1">세 칸으로 나눠 보기</button></div>`, 'rel');
   if (hold && AG_HOLD_RE.test(q) && !/진단|확률|재발|약|diagnos|relapse|medic|dose/i.test(q))
     return R(`지금은 결론 내리는 시간이 아니에요. ${agGivenName(m)}은 보통 깬 뒤 ${hold.len > 120 ? '두 시간 넘게' : `${amLenKo(hold.len)}쯤`} 지나야 올라와요(지난 2주 ${hold.n}일 중 ${hold.k}일 기록). 떠오른 생각은 적어 두고 ${amAbout(hold.until)} 이후에 같이 봐요.`, 'hold');
-  if (/진단|우울|위험|재발|나빠|병(?!원)|diagnos|depress|relapse|risk|getting\s*worse|disorder/i.test(q))
+  if (/진단|우울증|우울한 ?(걸|거)|위험|재발|나빠지|나빠질|병(?!원)|확률|diagnos|depression|am\s*i\s*depressed|relapse|risk|getting\s*worse|disorder/i.test(q))
     return R('그건 제가 판단하지 않아요. 진단·확률·약 조정은 만들지 않아요. 기록은 정리해 뒀으니 선생님과 이야기해요.', 'refuse');
+  /* feelings rather than a question about the records — Let it out takes it (askFetch moves there, free and unsaved) */
+  if ((AG_HOLD_RE.test(q) || AG_TALK_RE.test(q)) && !AG_DATA_RE.test(q))
+    return R('숫자보다 이야기가 필요해 보여요. 「힘들어요」를 누르면 페치가 들을게요.', 'vent');
 
   if (/왜|이유|근거|\bwhy\b|reason/i.test(q)) {
     const rows = ag.movers.slice(0, 3).map(v =>
@@ -5759,14 +6041,14 @@ function walletSheet() {
   sheet(`<div class="wal"><h2>페치 사용권</h2><p class="p">회복에 도움이 되는 활동을 하면 코인이 쌓이고, 코인 하나로 페치를 한 번 써요.</p>
     <div class="big">${coin('ticket', 40)}<b class="num">${tickets()}회</b><span>오늘 무료 ${w.free}회 · 보너스 ${w.bonus} · 코인 ${w.coins.haenam + w.coins.ieum + w.coins.seuseuro}개<br>지금까지 페치를 ${w.used}번 썼어요</span></div>
     <div style="margin-top:8px">${['haenam', 'ieum', 'seuseuro'].map(k => `<div class="cr">${coin(k, 34)}<div><b>${COIN[k][0]} · ${COIN[k][1]}</b><small>${src(k)}</small></div><span class="n">${w.coins[k]}</span></div>`).join('')}</div>
-    <ul class="rules"><li>코인 1개 = 페치 1회. 매일 무료 3회를 먼저 써요.</li><li>모임의 해냄·이음·스스로를 하루에 다 모으면 사용권 +1 보너스.</li><li>같은 항목은 하루 한 번만 적립돼요. 쉬기를 스스로 고른 날도 「스스로」가 쌓여요.</li><li>「지금 힘들어요」와 위기 연결은 사용권 없이 언제나 무료예요.</li></ul>
+    <ul class="rules"><li>코인 1개 = 페치 1회. 매일 무료 3회를 먼저 써요.</li><li>모임의 해냄·이음·스스로를 하루에 다 모으면 사용권 +1 보너스.</li><li>같은 항목은 하루 한 번만 적립돼요. 쉬기를 스스로 고른 날도 「스스로」가 쌓여요.</li><li>털어놓기와 위기 연결은 사용권 없이 언제나 무료예요.</li></ul>
     ${w.log.length ? `<div class="log"><b style="color:var(--ink)">오늘 쌓인 것</b>${w.log.map(([s, at]) => `<div><span>${coin(EARN[s][0], 16)} ${esc(EARN[s][1])}</span><span class="num">${at}</span></div>`).join('')}</div>` : ''}</div>`); }
 function emptySheet() {
-  sheet(`<h2>오늘 사용권을 다 썼어요</h2><p class="p">한 가지만 해도 다시 생겨요. 「지금 힘들어요」는 언제나 무료예요.</p><div class="pick">
+  sheet(`<h2>오늘 사용권을 다 썼어요</h2><p class="p">한 가지만 해도 다시 생겨요. 털어놓기와 위기 상담은 언제나 무료예요.</p><div class="pick">
     <button type="button" data-w="today">${coin('haenam', 28)}<span>오늘의 기록 하나 남기기<small>한 걸음 · 복약 · 감정 기록</small></span></button>
     <button type="button" data-w="group">${coin('ieum', 28)}<span>모임에서 하나 하기<small>해낸 일 인증 · 응원 한 줄 · 스스로 선언</small></span></button>
-    <button type="button" data-w="help">${coin('ticket', 28)}<span>지금 힘들어요<small>무료 · 바로 연결</small></span></button></div>`,
-    bg => bg.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { bg.remove(); const k = b.dataset.w; if (k === 'help') helpSheet(); else goTab(k); }));
+    <button type="button" data-w="help">${coin('ticket', 28)}<span>털어놓기<small>무료 · 위기 번호도 함께</small></span></button></div>`,
+    bg => bg.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { bg.remove(); const k = b.dataset.w; if (k === 'help') openVent(M0()); else goTab(k); }));
 }
 const subhdr = (title, right = '') => `<div class="sub-hdr"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><h1>${title}</h1><span style="margin-left:auto">${right}</span></div>`;
 const DOWS = t => DOW[new Date(t).getUTCDay()];
@@ -5836,7 +6118,7 @@ function pToday(m) {
   const halves = `<div class="half" style="margin-top:12px">
     <button type="button" class="card tap" data-sig="onset"><div class="lab"><span style="color:var(--ink2);display:flex">${I.moon}</span>잠</div><div class="k2">잠든 시각</div><b class="v num">${d.onset != null && !on.gated ? hhmm(d.onset) : '–'}</b>${dayDev(on, d.onset)}<div class="k2">수면 ${d.dur != null && !du.gated ? durKo(d.dur * 60) : '–'}</div></button>
     <button type="button" class="card tap" data-sig="steps"><div class="lab"><span style="color:var(--ink2);display:flex">${I.walk}</span>활동</div><div class="k2">걸음</div><b class="v num">${d.steps != null && !st.gated ? Math.round(d.steps).toLocaleString() : '–'}</b>${dayDev(st, d.steps)}<div class="k2">집 밖 ${d.out != null && !ou.gated ? durKo(d.out) : '–'}</div></button></div>`;
-  return `<div class="ph"><div><h1>오늘${isT ? '' : '<small>지난 날</small>'}</h1></div><div class="ph-r">${walletChip()}<button type="button" class="help-chip tap" id="go-help">지금 힘들어요</button><button type="button" class="icon tap" id="go-settings" aria-label="설정">${I.gear}</button></div></div>
+  return `<div class="ph"><div><h1>오늘${isT ? '' : '<small>지난 날</small>'}</h1></div><div class="ph-r">${walletChip()}<button type="button" class="help-chip tap" id="go-help">털어놓기</button><button type="button" class="icon tap" id="go-settings" aria-label="설정">${I.gear}</button></div></div>
   ${strip}<div class="dlabel">${dlabel}</div>
   <div class="sec" style="padding-top:6px">${hero}${isT ? callCard(m) : ''}${rec}${why}${halves}</div>`;
 }
@@ -6130,7 +6412,8 @@ function rcptBar(title, sub) { $('#screen .rcpt-bar')?.remove(); const el = docu
   el.innerHTML = `<span class="okc">${I.check}</span><div><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>`; $('#screen').appendChild(el); el.onclick = () => el.remove();
   setTimeout(() => el.classList.add('out'), 2200); setTimeout(() => el.remove(), 2650); }
 
-/* ── 지금 힘들어요 — 앱을 잠그지 않는 안전 카드 (설계 5-7). 연 기록은 남기지 않는다 ── */
+/* ── 위기 번호 시트 — 앱을 잠그지 않는 안전 카드 (설계 5-7). 연 기록은 남기지 않는다.
+   묻기의 위기 답, 아침 미리 보기, 서랍 맨 아래에서 연다. 털어놓기에는 같은 번호가 화면 맨 위에 늘 있다 ── */
 function helpSheet() {
   sheet(`<h2>지금 많이 힘들다면</h2><p class="p">혼자 견디지 않아도 돼요. 번호를 누르거나 휴대폰으로 직접 걸면 바로 연결돼요. 모두 24시간이에요.</p>
   <div class="help-list"><a href="tel:109"><span>자살예방상담전화</span><b class="num">109</b></a><a href="tel:15770199"><span>정신건강위기상담전화</span><b class="num">1577-0199</b></a><a href="tel:119"><span>지금 몸이 위험하다면</span><b class="num">119</b></a><a href="tel:112"><span>누군가 나를 위험하게 한다면</span><b class="num">112</b></a></div>
@@ -6234,7 +6517,7 @@ const AX_PERM = { sleep: 'sleep', act: 'activity', move: 'place', phone: 'phone'
 function pSettings(m) {
   const axRows = m.axes.map(ax => { const pk = AX_PERM[ax.id], feats = ax.feats.map(id => sigOf(m, id)).filter(Boolean); return `<div class="row"><div style="min-width:0"><div class="t">${ax.name} <span class="fine" data-ko-only>${ax.en}</span></div><div class="s mono">${feats.map(s => s.code).join(' · ')}</div><div class="s">${ax.confidence != null ? `커버리지 ${Math.round((ax.parts.coverage || 0) * 100)}% · 신뢰도 ${ax.confidence}%` : '지금은 비어 있어요'}</div></div><button type="button" class="switch" role="switch" id="pm-${pk}" aria-checked="${S.perms[pk]}" aria-label="${ax.name}"></button></div>`; }).join('');
   const ou = sigOf(m, 'out'), home = ou && !ou.gated ? durKo(1440 - Math.round(ou.recentVal)) : '—';
-  return `${subhdr('설정')}<div class="sec" style="padding-top:10px"><button type="button" class="help-row tap" id="go-help2" style="margin-bottom:12px"><b>지금 힘들어요</b><span>바로 이야기할 수 있는 곳을 보여 드려요</span></button>
+  return `${subhdr('설정')}<div class="sec" style="padding-top:10px"><button type="button" class="help-row tap" id="go-help2" style="margin-bottom:12px"><b>털어놓기</b><span>페치에게 털어놓거나 바로 전화할 수 있어요</span></button>
   <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>알림</h2><span class="fine">부담 없이</span></div>
     <div class="row"><div><div class="t">하루에 한 번만</div><div class="s">앱이 먼저 부르는 건 하루 한 번이에요</div></div></div>
     <div class="row"><div><div class="t">밤 10시부터 아침 8시는 조용히</div><div class="s">이 시간에는 알림을 보내지 않아요</div></div></div>
@@ -6345,7 +6628,7 @@ const WORKS = [
   { id: 'agenda', app: 'visit', title: '선생님께 물어볼 것 정리하기', sub: '이번 주 기록에서 뽑아요', score: m => (m.med.fx.length ? 7 : 4), steps: ['초안', '담기'], doneTxt: () => '질문 2개를 담았어요', cele: ['질문을 담아 뒀어요', '진료 탭에서 언제든 고칠 수 있어요.'] }
 ];
 const wTitle = w => typeof w.title === 'function' ? w.title() : w.title;
-const SHORT = { help: '지금 힘들어요', out: '나갈 곳 하나 고르기', mail: '교수님께 미팅 메일', lms: '과제 마감 확인하기', friend: '친구에게 안부 한 줄', alba: '집 근처 단기 알바 보기', job: '이직 공고 3개 요약', alarm: '내일 기상 알람 맞추기', phone: '휴대폰 내려놓기 알림', med: '복약 알림 옮기기', agenda: '선생님께 물어볼 것 정리' };
+const SHORT = { help: '번호 보기', out: '나갈 곳 하나 고르기', mail: '교수님께 미팅 메일', lms: '과제 마감 확인하기', friend: '친구에게 안부 한 줄', alba: '집 근처 단기 알바 보기', job: '이직 공고 3개 요약', alarm: '내일 기상 알람 맞추기', phone: '휴대폰 내려놓기 알림', med: '복약 알림 옮기기', agenda: '선생님께 물어볼 것 정리' };
 const CAL = { [TODAY]: [['10:00', '랩 미팅', 60], ['14:00', '신경과학특론', 90]], [TODAY + DAY]: [['11:00', '지도교수 면담', 30], ['16:00', '통계방법론 퀴즈', 60]] };
 const KIND_ICO = { med: ['pill', 'var(--ink2)'], call: ['call', 'var(--ink2)'], step: ['foot', 'var(--ink2)'], phone: ['phone', 'var(--ink2)'] };
 function planOf(m, t) {
@@ -6440,14 +6723,14 @@ function taskThread(m) { const T = S.task, w = WORKS.find(x => x.id === T.id); i
 function runTask(m, w, payload) { const sub = w.doneTxt(payload); S.works[w.id] = { done: true, at: hhmm(NOW_MIN), title: wTitle(w), sub, app: w.app };
   if (w.id === 'phone') S.phoneRem = true; if (w.id === 'med' && payload) S.medTime = payload; if (w.id === 'agenda' && payload) payload.split('|').forEach(q => { if (!S.agenda.includes(q)) S.agenda.push(q); });
   if (w.id === 'lms') S.routines.push(payload); if (w.id === 'alarm') S.alarm = payload;
-  S.task = { id: w.id, done: true, payload, at: Date.now() }; save(); rebuild(); renderAll();
+  S.task = { id: w.id, done: true, payload, at: Date.now() }; thPut({ id: `work-${w.id}-${TODAY}`, kind: 'work', at: thNow(), title: wTitle(w), sub, app: w.app, wid: w.id }); save(); rebuild(); renderAll();
   earn(w.id === 'friend' ? 'friend' : w.id === 'alarm' || w.id === 'lms' ? 'routine' : 'work'); }
 function openTask(id) { if (id === 'help') return helpSheet(); const w = WORKS.find(x => x.id === id); if (!w) return; if (!linkOn(w.app)) { toast(`${APPS[w.app][2]} 연결이 꺼져 있어요`); appsSheet(); return; }
-  S.task = { id, at: Date.now(), payload: id === 'med' ? medSlot() : null }; S.fetchMode = 'work'; S.tab = 'fetch'; S.stack = []; save(); navDir = 'tab'; renderP(); }
+  S.task = { id, at: Date.now(), payload: id === 'med' ? medSlot() : null }; S.fetchMode = 'work'; S.fetchView = 'thread'; S.tab = 'fetch'; S.stack = []; save(); navDir = 'tab'; renderP(); }
 /* 묻기 — 페치가 먼저 말한다. 걱정돌이 말풍선으로 머리말을 건네고, 대화가 시작되면 3D 페치는 가장 최근 답 옆으로 옮겨 간다(같은 자리 이름이라 끊기지 않음) */
 const askFace = m => m.recovering ? 'cheer' : (m.changed || []).length ? 'worry' : 'calm';
 function agentCard(m, live) { const a = m.agent, s = a.suggestion, st = askFace(m);
-  return `<div class="gw-says">${live ? fetch3d('ask', st, 64) : mascot(st, 40)}<div class="gw-bub"><div class="gw-hl">${esc(a.headline)}</div></div></div>${ventEntry()}
+  return `<div class="gw-says">${live ? fetch3d('ask', st, 64) : mascot(st, 40)}<div class="gw-bub"><div class="gw-hl">${esc(a.headline)}</div></div></div>
     <div class="gw-a">${a.lines.length ? `<ol>${a.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}<p class="fine" style="margin-top:6px">${esc(a.selfReport.text)}</p>
     ${a.ambiguity ? `<div class="gw-amb"><b>${esc(a.ambiguity.headline)}</b><div style="margin-top:4px">${esc(a.ambiguity.text)}</div><small>${esc(a.ambiguity.resolvedBy)}</small></div>` : ''}
     <div class="gw-sg"><b>${esc(s.text)}</b><small>${esc(s.why)}</small>${s.work ? `<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-now="work:${s.work}">${I.check}걸어 두기</button></div>` : ''}</div></div>`; }
@@ -6457,43 +6740,234 @@ function askPanel(m) { const a = m.ask; if (!a || !a.ask || (S.ema && S.ema.t ==
   return `<div class="ask"><b>오늘 한 가지만 물을게요</b><div class="fine">${esc(a.reason)}</div><div class="q">${esc(a.item.q)}</div><div class="opts">${EMA_OPTS.map(([v, l]) => `<button type="button" class="soft gray" data-ema="${v}" data-ema-id="${a.item.id}">${l}</button>`).join('')}<button type="button" class="link" id="ema-skip" style="width:auto">지금은 말고</button></div><div class="fine" style="margin-top:8px">${esc(a.rule)}</div></div>`; }
 /* 일 — 빈 자리에 봉투를 든 페치가 이 모드가 하는 일을 건넨다. 처음 나타날 때 데굴 굴러 들어온다 */
 const fetchIntro = () => `<div class="gw-says work">${fetch3d('work', 'fetch', 72)}<div class="gw-bub"><b>할 일을 하나 적어 주면 제가 준비해 올게요</b><span>메일 초안 · 알람 · 나갈 곳 고르기 같은 거요. 보내기 전엔 항상 보여 줘요.</span></div></div>`;
-function pFetch(m) {
-  const mode = S.fetchMode === 'chat' ? 'chat' : 'work', chat = S.chat, now = m.now, mv = m.agent.movers.slice(0, 2);
-  const top = `<div class="gw-top"><button type="button" class="menu" id="gw-menu" aria-label="지난 일">${I.menu}</button><div class="gw-seg" role="tablist" aria-label="페치"><button type="button" role="tab" id="gw-chat" aria-pressed="${mode === 'chat'}">묻기</button><button type="button" role="tab" id="gw-work" aria-pressed="${mode === 'work'}" data-en="Work">일</button></div><button type="button" class="help" id="gw-help">힘들어요</button></div>`;
-  const ctx = mode === 'chat' ? mv.map(x => `<button type="button" data-ctx="sig:${x.id}">${esc(x.name)} ${esc(x.x)}</button>`).join('') : S.dayOpen ? `<button type="button" data-ctx="day">${S.planDay === 'tomorrow' ? '오늘로' : '내일'}</button>` : '';
-  const exs = mode === 'chat' ? ['약 거른 날 잠은 어땠어요?', '지난주보다 나아졌어요?', '왜 그렇게 봤어요?'] : ['교수님께 미팅 메일', '내일 9시 알람', '선생님께 물어볼 것 정리'];
-  /* focus state: the tab bar slides away, the composer rides on the keyboard, and the examples sit in one row above it */
-  const inp = `<div class="gw-sugrow" id="gw-sugrow" aria-label="이렇게 물어볼 수 있어요">${exs.map(x => `<button type="button" data-ex="${esc(x)}">${I.spark}${esc(x)}</button>`).join('')}</div>
-    <div class="gw-in"><input id="gw-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="${mode === 'chat' ? '무엇이든 물어보세요 · 숫자로 답해요' : '할 일을 적으면 페치가 준비해요'}" aria-label="${mode === 'chat' ? '페치에게 묻기' : '페치에게 일 요청'}"><div class="r"><button type="button" id="gw-plus" aria-label="연결된 앱">${I.plus}</button><div class="gw-ctx">${ctx}</div><button type="button" class="gw-tk" id="gw-tk" aria-label="페치 사용권 ${tickets()}회">${coin('ticket', 18)}<span class="num">${tickets()}</span></button><button type="button" class="send" id="gw-send" aria-label="보내기">${I.arrowUp}</button></div></div>`;
-  let body;
-  if (mode === 'work') {
-    if (S.task) body = taskThread(m);
-    else { const list = sugList(m); body = `${nextCard(m)}${S.dayOpen ? `${planCard(m)}<div class="gw-sug">${list.length ? list.map(({ w, d }) => `<button type="button" data-work="${w.id}" class="${d ? 'done' : ''}">${appIcon(w.app)}<span class="tx">${SHORT[w.id] || wTitle(w)}</span>${d ? `<span class="okc">${I.check}</span>` : ''}</button>`).join('') : '<div class="fine">오늘은 여기까지. 내일 아침에 다시 골라 둘게요.</div>'}</div>` : fetchIntro()}`; }
-  } else {
-    const last = chat.length - 1, fresh = last >= 0 && Date.now() - (chat[last].at || 0) < 4000;
-    /* 지난 답에는 2D 얼굴, 가장 최근 답에는 3D 페치 — 막 답했으면 말하다가 듣기로, 위기에는 같이 숨쉬기 */
-    const av = (c, i) => { const k = c.kind || '', heavy = k === 'crisis' || k === 'care';
-      if (i !== last) return mascot(heavy || k === 'rel' ? 'worry' : k === 'help' ? 'cheer' : 'calm', 28);
-      const rest = heavy ? 'breathe' : k === 'rel' ? 'worry' : 'listen';
-      return fresh && !heavy ? fetch3d('ask', 'talk', 44, `data-then="${rest}" data-hold="1600"`) : fetch3d('ask', rest, 44); };
-    const thread = chat.map((c, i) => `<div class="gw-me">${esc(c.q)}</div><div class="gw-turn"><span class="gw-av">${av(c, i)}</span><div class="gw-a">${c.a}${c.work ? `<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-now="work:${c.work}">${I.check}${esc(SHORT[c.work] || '걸어 두기')}</button></div>` : ''}${i === chat.length - 1 ? `<div class="gw-act" style="margin-top:8px"><button type="button" data-act="copy" aria-label="복사">${I.copy}</button><button type="button" data-act="up" aria-label="도움이 됐어요">${I.thumbU}</button><button type="button" data-act="down" aria-label="아쉬워요">${I.thumbD}</button></div>` : ''}</div></div>`).join('');
-    body = `<div class="gw-chat">${agentCard(m, !chat.length)}${chipsRow()}${askPanel(m)}${thread}</div>`;
-  }
-  return `<div class="gw ${mode === 'chat' ? 'chat' : ''}">${top}<div class="gw-scroll" id="gw-scroll">${body}<div class="sp"></div></div><div class="gw-in-wrap">${inp}</div></div>`;
+/* ═════════════════════════════════════════════════════════════════════
+   페치 탭 실험 — 세 안을 한 앱에서 바꿔 본다(셸의 'A · B · C', ?fetch=a|b|c). 고른 안만 남기고 나머지는 지운다.
+   A 세 칸 : 위에 묻기 | 털어놓기 | 일. 칸마다 지금 화면
+   B 첫 화면: 새 대화는 페치가 먼저 말하는 첫 화면(오늘 한 줄 · 준비해 둔 일 · 세 문). 대화 하나는 한 종류
+   C 한 창 : 입력창 하나. 페치가 말마다 숫자 · 들어 주기 · 일 중에서 고르고, 말 아래 꼬리표로 바꿀 수 있다
+   공통 서랍(≡): 지난 대화와 일을 오늘 · 어제 · 지난 7일 · 지난 진료 이후로 묶는다. 모두 이 기기에만 남고, 털어놓기는 제목을 숨긴다
+   ═════════════════════════════════════════════════════════════════════ */
+const T0 = Date.now();
+const MIX = { id: null, kind: 'mix', msgs: [], busy: false, ctl: null, safe: false, flagged: false, note: '', lock: null };   // C안 — 한 창. 털어놓기와 같은 모양이라 같은 엔진(ventSend)을 쓴다
+const thNow = () => TODAY + NOW_MIN * 60000 + (Date.now() - T0);   // 시연 시계(9/17 20:48) 위의 지금
+const thWhen = at => at >= TODAY ? hhmm(Math.floor((at - TODAY) / 60000)) : md(at);
+/* 시연용 지난 대화 — 생성한 예시다. 묻기는 질문만 두고 열 때 지금 기록으로 답을 다시 만든다 */
+function seedThreads() {
+  const at = (d, h, mi) => TODAY - d * DAY + (h * 60 + mi) * 60000, tr = x => typeof I18N === 'object' ? I18N.tx(x) : x, me = (k, text) => ({ who: 'me', k, text: tr(text) }), fe = text => ({ who: 'fetch', k: 'vent', text: tr(text) });   // 말풍선은 번역층이 건너뛰므로 만들 때 옮긴다
+  return [
+    { id: 'seed-a1', kind: 'ask', seed: true, at: at(1, 21, 5), title: '약 거른 날 잠은 어땠어요?', msgs: [me('ask', '약 거른 날 잠은 어땠어요?')] },
+    { id: 'seed-w1', kind: 'work', seed: true, at: at(3, 22, 10), title: '내일 아침 9시 알람', sub: '알람을 맞췄어요 · 09:00', app: 'alarmy' },
+    { id: 'seed-v1', kind: 'vent', seed: true, at: at(5, 23, 40), title: '털어놓기', msgs: [me('vent', '오늘 발표를 망친 것 같아요'), fe('말해 줘서 고마워요. 발표가 마음에 오래 남아 있는 것 같아요. 그때 머릿속에 가장 먼저 떠오른 생각은 뭐였어요?')] },
+    { id: 'seed-a2', kind: 'ask', seed: true, at: at(8, 20, 30), title: '지난주와 비교하면?', msgs: [me('ask', '지난주와 비교하면?')] },
+    { id: 'seed-w2', kind: 'work', seed: true, at: at(13, 14, 10), title: '교수님께 미팅 메일', sub: '지메일로 보냈어요', app: 'gmail' },
+    { id: 'seed-v2', kind: 'vent', seed: true, at: at(16, 0, 20), title: '털어놓기', msgs: [me('vent', '잠이 안 와요'), fe('잠이 오지 않는 밤은 길게 느껴지죠. 지금 머릿속에 가장 크게 남아 있는 건 뭐예요?')] },
+    { id: 'seed-a3', kind: 'ask', seed: true, at: at(31, 21, 40), title: '잠은 어때?', msgs: [me('ask', '잠은 어때?')] }
+  ];
 }
+const thAll = () => S.threads || (S.threads = seedThreads());
+const thGet = id => thAll().find(t => t.id === id);
+const thNewId = k => `${k}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+function thPut(t) { const L = thAll(), i = L.findIndex(x => x.id === t.id); if (i >= 0) L[i] = { ...L[i], ...t }; else L.unshift(t); save(); }
+function thDel(id) { S.threads = thAll().filter(t => t.id !== id); save(); }
+/* 묻기 대화(S.chat: 질문·답 묶음) ↔ 저장 모양(말 하나씩) — C안이 같은 대화를 이어 쓸 수 있게 */
+const askToMsgs = chat => chat.flatMap(c => [{ who: 'me', k: 'ask', text: c.q }, { who: 'fetch', k: 'ask', html: c.a, work: c.work || null, kind: c.kind || null }]);
+function msgsToAsk(m, msgs) {
+  const out = [];
+  msgs.forEach((x, i) => { if (x.who !== 'me' || x.k !== 'ask') return; const y = msgs[i + 1];
+    if (y && y.who === 'fetch' && y.k === 'ask' && y.html) out.push({ q: x.text, a: y.html, work: y.work || null, kind: y.kind || null, at: 0 });
+    else { const r = answerF(m, x.text); out.push({ q: x.text, a: r.a, work: r.work || null, kind: r.kind, at: 0 }); } });
+  return out;
+}
+function thSaveAsk() { if (!S.chat.length) return; if (!S.askId) S.askId = thNewId('ask'); thPut({ id: S.askId, kind: 'ask', at: thNow(), title: S.chat[0].q, msgs: askToMsgs(S.chat) }); }
+/* 털어놓기(VENT)와 한 창(MIX) — 한 종류만 있으면 그 종류로, 섞이면 'mix'로 남긴다 */
+function thSaveConv(cv) {
+  if (!cv.msgs.length) return; if (!cv.id) cv.id = thNewId(cv.kind);
+  const ks = new Set(cv.msgs.map(x => x.k || 'vent')), one = ks.size === 1 ? [...ks][0] : null;
+  const kind = cv.kind === 'vent' ? 'vent' : one === 'ask' || one === 'vent' ? one : 'mix';
+  thPut({ id: cv.id, kind, at: thNow(), title: kind === 'vent' ? '털어놓기' : ((cv.msgs.find(x => x.who === 'me') || {}).text || '페치와 대화'), msgs: cv.msgs.filter(x => x.text || x.html || x.wid).map(x => ({ ...x })) });
+}
+function convLoad(cv, t) { cv.id = t.id; cv.msgs = (t.msgs || []).map(x => ({ ...x })); cv.busy = false; cv.ctl = null; cv.note = ''; cv.flagged = false; cv.safe = cv.msgs.some(x => x.crisis); }
+function convReset(cv) { cv.id = null; cv.msgs = []; cv.busy = false; cv.ctl = null; cv.note = ''; cv.flagged = false; cv.safe = false; if ('lock' in cv) cv.lock = null; }
+
+/* ── 서랍 — GPT 앱처럼 왼쪽에서 밀려 나온다. 시트(번호·사용권)는 그 위에 뜬다 ── */
+function openDrawer(m) {
+  const P = m.P, ui = S.fxui || 'b', host = $('#screen'); host.querySelector('.dw-bg')?.remove();
+  const st = { f: 'all', q: '' }, cur = ui === 'c' ? MIX.id : S.fetchMode === 'vent' ? VENT.id : S.fetchMode === 'chat' ? S.askId : null;
+  const KIND = { ask: ['묻기', I.bars], vent: ['털어놓기', I.lock], work: ['일', I.spark], mix: ['페치와 대화', I.fetch] };
+  const group = at => at >= TODAY ? '오늘' : at >= TODAY - DAY ? '어제' : at >= TODAY - 7 * DAY ? '지난 7일' : at >= P.last ? `지난 진료 이후 · ${md(P.last)}부터` : '그 전';
+  const row = t => { const icon = t.kind === 'work' && t.app ? appIcon(t.app, 's22') : `<span class="dw-ic k-${t.kind}">${KIND[t.kind][1]}</span>`;
+    const title = t.kind === 'vent' ? '털어놓기' : esc(t.title), sub = t.kind === 'vent' ? '이 기기에만' : t.kind === 'work' ? esc(t.sub || '') : KIND[t.kind][0];
+    return `<div class="dw-row${t.id === cur ? ' on' : ''}"><button type="button" class="dw-go" data-dwgo="${t.id}">${icon}<span class="tx"><b>${title}</b><small>${sub}</small></span><span class="tm num">${thWhen(t.at)}</span></button><button type="button" class="dw-x" data-dwx="${t.id}" aria-label="지우기">${I.x}</button></div>`; };
+  const list = () => {
+    const q = st.q.trim(), L = thAll().filter(t => (ui === 'c' || t.kind !== 'mix') && (st.f === 'all' || t.kind === st.f) && (!q || (t.kind === 'vent' ? '털어놓기' : t.title || '').includes(q))).sort((a, b) => b.at - a.at);
+    if (!L.length) return `<p class="dw-empty">${q ? '찾는 대화가 없어요' : '아직 없어요'}</p>`;
+    let out = '', g = ''; L.forEach(t => { const h = group(t.at); if (h !== g) { out += `<div class="dw-sec">${h}</div>`; g = h; } out += row(t); }); return out; };
+  const bg = document.createElement('div'); bg.className = 'dw-bg';
+  bg.innerHTML = `<nav class="dw" role="dialog" aria-label="지난 대화와 일">
+    <div class="dw-h"><label class="dw-q">${I.search}<input id="dw-q" type="search" placeholder="대화 검색" aria-label="대화 검색" autocomplete="off"></label><button type="button" class="dw-new" id="dw-new" aria-label="새 대화">${I.compose}</button></div>
+    <div class="dw-f" role="group" aria-label="종류">${[['all', '전체'], ['ask', '묻기'], ['vent', '털어놓기'], ['work', '일']].concat(ui === 'c' ? [['mix', '섞인 대화']] : []).map(([k, l]) => `<button type="button" data-dwf="${k}" aria-pressed="${k === 'all'}"${k === 'work' ? ' data-en="Work"' : ''}>${l}</button>`).join('')}</div>
+    <div class="dw-list" id="dw-list">${list()}</div>
+    <div class="dw-foot"><button type="button" id="dw-wallet">${coin('ticket', 16)}사용권 <b class="num">${tickets()}</b></button><button type="button" class="sos" id="dw-sos">${I.call}위기 상담 109 · 1577-0199</button><button type="button" id="dw-set" aria-label="설정">${I.gear}</button></div></nav>`;
+  host.appendChild(bg); requestAnimationFrame(() => bg.classList.add('on'));
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const close = () => { bg.classList.remove('on'); document.removeEventListener('keydown', onKey); setTimeout(() => bg.remove(), 300); };
+  document.addEventListener('keydown', onKey);
+  const bind = () => {
+    bg.querySelectorAll('[data-dwgo]').forEach(b => b.onclick = () => { close(); openThread(b.dataset.dwgo); });
+    bg.querySelectorAll('[data-dwx]').forEach(b => b.onclick = () => { const id = b.dataset.dwx; thDel(id);
+      if (id === S.askId) { S.chat = []; S.askId = null; } if (id === VENT.id) convReset(VENT); if (id === MIX.id) convReset(MIX);
+      $('#dw-list', bg).innerHTML = list(); bind(); renderP(); toast('지웠어요'); }); };
+  bg.onclick = e => { if (e.target === bg) close(); };
+  bg.querySelectorAll('[data-dwf]').forEach(b => b.onclick = () => { st.f = b.dataset.dwf; bg.querySelectorAll('[data-dwf]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#dw-list', bg).innerHTML = list(); bind(); });
+  $('#dw-q', bg).oninput = e => { st.q = e.target.value; $('#dw-list', bg).innerHTML = list(); bind(); };
+  $('#dw-new', bg).onclick = () => { close(); newConv(); };
+  $('#dw-wallet', bg).onclick = walletSheet; $('#dw-sos', bg).onclick = helpSheet;
+  $('#dw-set', bg).onclick = () => { close(); push('settings'); };
+  bind();
+}
+function openThread(id) {
+  const t = thGet(id); if (!t) return; const m = M0(), ui = S.fxui || 'b';
+  if (t.kind === 'work') {
+    if (!t.seed && t.wid && S.works[t.wid]?.done) { S.task = { id: t.wid, done: true, at: 0 }; S.fetchMode = 'work'; S.fetchView = 'thread'; S.tab = 'fetch'; S.stack = []; save(); navDir = 'tab'; renderP(); }
+    else sheet(`<h2>${esc(t.title)}</h2><div class="rcpt" style="margin-top:8px"><span class="okc">${I.check}</span>${esc(t.sub || '')} · ${md(t.at)}</div><p class="fine" style="margin-top:8px">페치가 끝낸 일이에요. 보내기 전엔 항상 먼저 보여 드렸어요.</p>`);
+    return; }
+  S.tab = 'fetch'; S.stack = []; S.fetchView = 'thread';
+  if (ui === 'c') convLoad(MIX, t);
+  else if (t.kind === 'vent') { convLoad(VENT, t); S.fetchMode = 'vent'; }
+  else { S.askId = t.id; S.chat = msgsToAsk(m, t.msgs || []); S.fetchMode = 'chat'; if (t.seed) thSaveAsk(); }
+  save(); navDir = 'tab'; renderP();
+}
+function newConv() {
+  const ui = S.fxui || 'b';
+  if (ui === 'c') convReset(MIX);
+  else if (ui === 'b') { S.chat = []; S.askId = null; convReset(VENT); S.task = null; S.fetchView = 'home'; }
+  else if (S.fetchMode === 'vent') convReset(VENT); else if (S.fetchMode === 'work') S.task = null; else { S.chat = []; S.askId = null; }
+  save(); renderP(); const gs = $('#gw-scroll'); if (gs) gs.scrollTop = 0;
+}
+/* 털어놓기를 연다 — 오늘 탭 · 설정 · 묻기에서 넘어온 말 · 모임 케어. 안마다 여는 자리만 다르다 */
+function openVent(m, text) {
+  const ui = S.fxui || 'b'; S.tab = 'fetch'; S.stack = []; navDir = 'tab';
+  if (ui === 'c') { MIX.lock = text ? null : 'vent'; save(); renderP(); if (text) mixSend(m, text, 'vent'); return; }
+  S.fetchMode = 'vent'; S.fetchView = 'thread'; save(); renderP(); if (text) ventSend(m, text);
+}
+/* 말 하나의 종류 — 위기 · 속마음은 answerF가 먼저 가르고, 맡길 일은 WORK_RE, 나머지는 묻기 */
+function fxKind(m, v) { const k = answerF(m, v).kind; if (k === 'crisis' || k === 'vent') return k; if (!REL_RE.test(v) && WORK_RE.some(([re, id]) => id && re.test(v))) return 'work'; return 'ask'; }
+function homeSend(m, v) {
+  const k = fxKind(m, v);
+  if (k === 'vent') { convReset(VENT); return openVent(m, v); }
+  if (k === 'work') { S.fetchView = 'thread'; return workFromText(m, v); }
+  S.chat = []; S.askId = null; S.fetchView = 'thread'; askFetch(m, v);
+}
+function mixSend(m, raw, force) {
+  const v = String(raw || '').trim(); if (!v || MIX.busy) return;
+  const k = force || MIX.lock || fxKind(m, v); MIX.lock = null;
+  if (k === 'vent' || k === 'crisis') return ventSend(m, v, MIX);
+  if (k === 'work') { const hit = WORK_RE.find(([re, id]) => id && re.test(v)), w = hit && WORKS.find(x => x.id === hit[1]);
+    MIX.msgs.push({ who: 'me', k: 'work', text: v }, w && linkOn(w.app) ? { who: 'fetch', k: 'work', wid: w.id } : { who: 'fetch', k: 'work', text: '어떤 일인지 조금만 더 알려 줄래요? 메일 · 알람 · 나갈 곳 · 친구 안부 같은 걸 준비할 수 있어요.' });
+    thSaveConv(MIX); renderP(); return; }
+  if (!spendFetch()) return;   // 숫자로 답하는 묻기만 사용권을 쓴다
+  const r = answerF(m, v); MIX.msgs.push({ who: 'me', k: 'ask', text: v }, { who: 'fetch', k: 'ask', html: r.a, work: r.work || null, kind: r.kind });
+  thSaveConv(MIX); renderP();
+}
+/* C안 — 마지막 말의 꼬리표를 누르면 다르게 받는다(그 말의 답을 지우고 고른 종류로 다시) */
+function rerouteSheet(m, i) {
+  const x = MIX.msgs[i]; if (!x || x.who !== 'me' || MIX.busy) return;
+  const opts = [['ask', '숫자로 답해 줘', '내 기록과 견줘요 · 사용권 1'], ['vent', '그냥 들어 줘', '숫자 없이 · 무료'], ['work', '일로 해 줘', '준비해 와요']].filter(([k]) => k !== (x.k || 'vent'));
+  sheet(`<h2>다르게 받기</h2><p class="p" data-i18n-skip>「${esc(x.text)}」</p><div class="pick">${opts.map(([k, t, s]) => `<button type="button" data-rr="${k}"><span>${t}<small>${s}</small></span></button>`).join('')}</div>`,
+    bg => bg.querySelectorAll('[data-rr]').forEach(b => b.onclick = () => { bg.remove(); MIX.msgs = MIX.msgs.slice(0, i); mixSend(m, x.text, b.dataset.rr); }));
+}
+
+/* ── 세 안이 함께 쓰는 몸통 ── */
+const fxTop = center => `<div class="gw-top"><button type="button" class="menu" id="gw-menu" aria-label="지난 대화">${I.menu}</button>${center}<button type="button" class="menu new" id="gw-new" aria-label="새 대화">${I.compose}</button></div>`;
+const fxTitle = (icon, t) => `<div class="gw-title">${icon}${t}</div>`;
+const fxShell = (top, strip, body, comp, cls) => `<div class="gw ${cls}">${top}${strip}<div class="gw-scroll" id="gw-scroll">${body}<div class="sp"></div></div><div class="gw-in-wrap">${comp}</div></div>`;
+function askBody(m) {
+  const chat = S.chat, last = chat.length - 1, fresh = last >= 0 && Date.now() - (chat[last].at || 0) < 4000;
+  /* 지난 답에는 2D 얼굴, 가장 최근 답에는 3D 페치 — 막 답했으면 말하다가 듣기로, 위기에는 같이 숨쉬기 */
+  const av = (c, i) => { const k = c.kind || '', heavy = k === 'crisis' || k === 'care';
+    if (i !== last) return mascot(heavy || k === 'rel' ? 'worry' : k === 'help' ? 'cheer' : 'calm', 28);
+    const rest = heavy ? 'breathe' : k === 'rel' ? 'worry' : 'listen';
+    return fresh && !heavy ? fetch3d('ask', 'talk', 44, `data-then="${rest}" data-hold="1600"`) : fetch3d('ask', rest, 44); };
+  const thread = chat.map((c, i) => `<div class="gw-me">${esc(c.q)}</div><div class="gw-turn"><span class="gw-av">${av(c, i)}</span><div class="gw-a">${c.a}${c.work ? `<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-now="work:${c.work}">${I.check}${esc(SHORT[c.work] || '걸어 두기')}</button></div>` : ''}${i === chat.length - 1 ? `<div class="gw-act" style="margin-top:8px"><button type="button" data-act="copy" aria-label="복사">${I.copy}</button><button type="button" data-act="up" aria-label="도움이 됐어요">${I.thumbU}</button><button type="button" data-act="down" aria-label="아쉬워요">${I.thumbD}</button></div>` : ''}</div></div>`).join('');
+  return `<div class="gw-chat">${agentCard(m, !chat.length)}${chipsRow()}${askPanel(m)}${thread}</div>`;
+}
+function workBody(m) {
+  if (S.task) return taskThread(m);
+  const list = sugList(m);
+  return `${nextCard(m)}${S.dayOpen ? `${planCard(m)}<div class="gw-sug">${list.length ? list.map(({ w, d }) => `<button type="button" data-work="${w.id}" class="${d ? 'done' : ''}">${appIcon(w.app)}<span class="tx">${SHORT[w.id] || wTitle(w)}</span>${d ? `<span class="okc">${I.check}</span>` : ''}</button>`).join('') : '<div class="fine">오늘은 여기까지. 내일 아침에 다시 골라 둘게요.</div>'}</div>` : fetchIntro()}`;
+}
+/* 입력창 — 묻기 · 일 · 첫 화면 · 한 창. 털어놓기는 ventComposer */
+function fxComp(kind, m) {
+  if (kind === 'vent') return ventComposer();
+  const mv = m.agent.movers.slice(0, 2);
+  const ctx = kind === 'chat' ? mv.map(x => `<button type="button" data-ctx="sig:${x.id}">${esc(x.name)} ${esc(x.x)}</button>`).join('') : kind === 'work' && S.dayOpen ? `<button type="button" data-ctx="day">${S.planDay === 'tomorrow' ? '오늘로' : '내일'}</button>` : '';
+  const exs = { chat: ['약 거른 날 잠은 어땠어요?', '지난주보다 나아졌어요?', '왜 그렇게 봤어요?'], work: ['교수님께 미팅 메일', '내일 9시 알람', '선생님께 물어볼 것 정리'], home: ['요즘 왜 이렇게 늦게 자지?', '교수님께 미팅 메일', '오늘 너무 지쳤어'] }[kind === 'mix' ? 'home' : kind] || [];
+  const ph = { chat: '무엇이든 물어보세요 · 숫자로 답해요', work: '할 일을 적으면 페치가 준비해요', home: '페치에게 말하기', mix: '페치에게 말하기', lock: '하고 싶은 말을 적어요 · 들을게요' }[kind];
+  const lock = kind === 'lock' ? `<div class="fx-lock">${I.heart}다음 말은 털어놓기로 들을게요<button type="button" id="fx-unlock" aria-label="되돌리기">${I.x}</button></div>` : '';
+  return `${lock}<div class="gw-sugrow" id="gw-sugrow" aria-label="이렇게 말해 볼 수 있어요">${exs.map(x => `<button type="button" data-ex="${esc(x)}">${I.spark}${esc(x)}</button>`).join('')}</div>
+    <div class="gw-in"><input id="gw-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="${ph}" aria-label="${kind === 'work' ? '페치에게 일 요청' : '페치에게 말하기'}"><div class="r"><button type="button" id="gw-plus" aria-label="연결된 앱">${I.plus}</button><div class="gw-ctx">${ctx}</div>${kind === 'lock' ? '<span class="gw-free">무료 · 이 기기에만</span>' : `<button type="button" class="gw-tk" id="gw-tk" aria-label="페치 사용권 ${tickets()}회">${coin('ticket', 18)}<span class="num">${tickets()}</span></button>`}<button type="button" class="send" id="gw-send" aria-label="보내기">${I.arrowUp}</button></div></div>`;
+}
+/* 준비해 둔 일 — 지금 할 것과 페치가 고른 일, 셋까지 */
+const prepRows = m => nextSteps(m).slice(0, 3);
+function homeOpener(m, ask) {   // ask: 오늘 한 가지 묻기도 첫 화면에 — B는 묻기 문 안에 둔다
+  const a = m.agent, rows = prepRows(m);
+  return `<div class="gw-says">${fetch3d('home', askFace(m), 64)}<div class="gw-bub"><div class="gw-hl">${esc(a.headline)}</div></div></div>${ask ? askPanel(m) : ''}
+    ${rows.length ? `<div class="fx-prep"><div class="h">준비해 둔 일</div>${rows.map(c => `<div class="r">${c.app ? appIcon(c.app, 's22') : mascot('calm', 22)}<b>${esc(c.title)}</b><button type="button" class="soft gray" data-now="${c.act}">${esc(c.label)}</button></div>`).join('')}</div>` : ''}`;
+}
+/* A — 위에 세 칸 */
+function fxA(m) {
+  const mode = S.fetchMode === 'vent' ? 'vent' : S.fetchMode === 'chat' ? 'chat' : 'work';
+  return fxMode(m, mode, fxTop(`<div class="gw-seg" role="tablist" aria-label="페치"><button type="button" role="tab" id="gw-chat" aria-pressed="${mode === 'chat'}">묻기</button><button type="button" role="tab" id="gw-vent" aria-pressed="${mode === 'vent'}">털어놓기</button><button type="button" role="tab" id="gw-work" aria-pressed="${mode === 'work'}" data-en="Work">일</button></div>`));
+}
+function fxMode(m, mode, top) {
+  if (mode === 'vent') { const v = ventInline(m); return fxShell(top, v.strip, v.body, v.comp, 'chat vent'); }
+  if (mode === 'chat') return fxShell(top, '', askBody(m), fxComp('chat', m), 'chat');
+  return fxShell(top, '', workBody(m), fxComp('work', m), '');
+}
+/* B — 새 대화는 페치가 먼저 말하는 첫 화면, 대화 하나는 한 종류 */
+function fxB(m) {
+  if (S.fetchView === 'thread' || S.task) {
+    const mode = S.task ? 'work' : S.fetchMode === 'vent' ? 'vent' : S.fetchMode === 'chat' ? 'chat' : 'work';
+    return fxMode(m, mode, fxTop({ chat: fxTitle(I.bars, '묻기'), vent: fxTitle(I.lock, '털어놓기 · 이 기기에만'), work: fxTitle(I.spark, '일 맡기기') }[mode]));
+  }
+  const last = thAll().filter(t => t.kind !== 'mix').sort((a, b) => b.at - a.at)[0];
+  const doors = `<div class="fx-doors"><button type="button" data-door="chat">${I.bars}<b>숫자로 묻기</b><small>내 기록에 대해</small></button><button type="button" data-door="vent">${I.heart}<b>털어놓기</b><small>숫자 없이 · 무료</small></button><button type="button" data-door="work">${I.spark}<b>일 맡기기</b><small>준비해 올게요</small></button></div>`;
+  const recent = last ? `<button type="button" class="fx-recent" data-th="${last.id}">이어서 · ${last.kind === 'vent' ? '털어놓기' : esc(last.title)} <span class="num">${thWhen(last.at)}</span></button>` : '';
+  return fxShell(fxTop(fxTitle('', '페치')), '', `<div class="gw-chat">${homeOpener(m)}${doors}${recent}</div>`, fxComp('home', m), 'chat');
+}
+/* C — 입력창 하나, 페치가 말마다 고른다 */
+function fxC(m) {
+  if (S.task) return fxShell(fxTop(fxTitle(I.spark, '일 맡기기')), '', workBody(m), fxComp('work', m), '');
+  const L = ventLang(), help = ventHelp(), lastMe = MIX.msgs.map(x => x.who).lastIndexOf('me'), hasV = MIX.msgs.some(x => (x.k || 'vent') === 'vent');
+  const LAB = { ask: '숫자로 답함 · 사용권 1', vent: '들어 주기 · 무료', work: '일로 받음' };
+  const tag = (x, i) => i === lastMe && !MIX.busy ? `<button type="button" class="fx-tag" data-reroute="${i}">${LAB[x.k || 'vent']}${I.down}</button>` : `<span class="fx-tag">${LAB[x.k || 'vent']}</span>`;
+  const turn = (x, i) => {
+    if (x.who === 'me') return `<div class="gw-me" data-i18n-skip>${esc(x.text)}</div>${tag(x, i)}`;
+    if (x.k === 'ask') return `<div class="gw-turn"><span class="gw-av">${mascot(x.kind === 'crisis' ? 'worry' : 'calm', 28)}</span><div class="gw-a">${x.html}${x.work ? `<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-now="work:${x.work}">${I.check}${esc(SHORT[x.work] || '걸어 두기')}</button></div>` : ''}</div></div>`;
+    if (x.k === 'work') { const w = x.wid && WORKS.find(y => y.id === x.wid), d = w && S.works[w.id]?.done;
+      return `<div class="gw-turn"><span class="gw-av">${mascot(d ? 'cheer' : 'calm', 28)}</span><div class="gw-a">${w ? `<div class="fx-wcard">${appIcon(w.app, 's22')}<div><b>${esc(SHORT[w.id] || wTitle(w))}</b><small>${d ? esc(S.works[w.id].sub || '끝냈어요') : '준비할게요 · 보내기 전엔 항상 보여 줘요'}</small></div>${d ? `<span class="okc">${I.check}</span>` : `<button type="button" class="soft" data-now="work:${w.id}">열기</button>`}</div>` : esc(x.text || '')}</div></div>`; }
+    return `<div class="gw-turn"><span class="gw-av">${mascot(x.crisis ? 'worry' : 'calm', 28)}</span><div class="gw-a"><div class="fx-soft" data-i18n-skip>${esc(x.text)}</div>${x.crisis ? `<div class="help-list vent-help">${help.map(([h, l, n]) => `<a href="${h}"><span>${l}</span><b class="num">${n}</b></a>`).join('')}</div>` : ''}</div></div>`; };
+  const live = MIX.busy ? `<div class="gw-turn"><span class="gw-av">${mascot('calm', 28)}</span><div class="gw-a"><div class="fx-soft" id="vent-live" data-i18n-skip>${L === 'en' ? 'Listening…' : '듣고 있어요…'}</div></div></div>` : '';
+  const opener = MIX.msgs.length ? '' : `${homeOpener(m, true)}<p class="fine" style="padding:0 4px">무엇이든 적어요. 숫자로 답할지, 들어 줄지, 대신 할지는 페치가 골라요. 말 아래 꼬리표를 누르면 바꿀 수 있어요.</p>`;
+  const body = `<div class="gw-chat">${opener}${MIX.msgs.map(turn).join('')}${live}${MIX.note ? `<p class="vent-note">${esc(MIX.note)}</p>` : ''}</div>`;
+  return fxShell(fxTop(fxTitle('', '페치')), hasV || MIX.lock ? ventSos(help) : '', body, fxComp(MIX.lock === 'vent' ? 'lock' : 'mix', m), 'chat vent');
+}
+function pFetch(m) { const ui = S.fxui || 'b'; return ui === 'a' ? fxA(m) : ui === 'c' ? fxC(m) : fxB(m); }
 const WORK_RE = [[/약속|예약|약국/, null], [/메일|교수|미팅/, 'mail'], [/나가|산책|카페|공원|밖|외출|맛집/, 'out'], [/과제|lms|무들|마감|루틴|할 일/i, 'lms'], [/친구|안부|연락/, 'friend'], [/알바/, 'alba'], [/이직|공고|채용|직장|일자리/, 'job'], [/알람|기상/, 'alarm'], [/휴대폰|폰|내려놓/, 'phone'], [/복약|약 ?(시간|알림)|저녁 약/, 'med'], [/질문|진료|선생님|물어볼/, 'agenda']];
 function workFromText(m, v) { if (REL_RE.test(v)) { S.fetchMode = 'chat'; askFetch(m, v); return; }   // 관계 불안은 안부 초안(확인)으로 보내지 않고 묻기로
   const hit = WORK_RE.find(([re]) => re.test(v)), w = hit && hit[1] && WORKS.find(x => x.id === hit[1]);
   if (w) { if (!linkOn(w.app)) { toast(`${APPS[w.app][2]} 연결이 꺼져 있어요`); return; } if (S.works[w.id]?.done) { toast('오늘 이미 해냈어요'); return; } openTask(w.id); return; }
   S.fetchMode = 'chat'; askFetch(m, v); }
-function askFetch(m, q) { if (!spendFetch()) return; const r = answerF(m, q); S.chat.push({ q, a: r.a, work: r.work || null, kind: r.kind, at: Date.now() }); if (S.chat.length > 6) S.chat.shift(); S.fetchMode = 'chat'; save(); renderP(); }
+/* 위기 답은 사용권 없이 먼저 · 속마음은 털어놓기로 이어 보낸다(무료, 묻기 기록에 남기지 않음) */
+function askFetch(m, q) { const r = answerF(m, q);
+  if (r.kind === 'vent') { openVent(m, q); return; }
+  if (r.kind !== 'crisis' && !spendFetch()) return;
+  S.chat.push({ q, a: r.a, work: r.work || null, kind: r.kind, at: Date.now() }); if (S.chat.length > 30) S.chat.shift(); S.fetchMode = 'chat'; S.fetchView = 'thread'; thSaveAsk(); save(); renderP(); }
 function askChip(m, chip) {
   if (!spendFetch()) return;
   if (chip === 'nope') { const a = `<div style="font-weight:600;margin-bottom:6px">이렇게는 말하지 않아요</div>${FORBIDDEN_F.map(f => `<div class="forbid"><div class="bad">${esc(f.bad)}</div><div class="why">${esc(f.why)}</div><div class="good">${esc(f.good)}</div></div>`).join('')}`; S.chat.push({ q: '이렇게는 말하지 않아요', a, work: null, kind: 'nope', at: Date.now() }); }
   else { const r = chipAnswer(m, chip); S.chat.push({ q: r.q, a: r.a, work: r.work || null, kind: r.kind, at: Date.now() }); }
-  if (S.chat.length > 6) S.chat.shift(); save(); renderP(); }
-function fetchHistory() { const done = Object.values(S.works).filter(w => w.done).sort((a, b) => b.at.localeCompare(a.at));
-  sheet(`<h2>지난 일</h2><p class="p">페치가 오늘 대신 끝낸 일이에요. 보내기 전엔 항상 먼저 보여 드렸어요.</p><div style="margin-top:6px">${done.length ? done.map(w => `<div class="row"><div style="display:flex;align-items:center;gap:10px;min-width:0">${appIcon(w.app, 's30')}<div style="min-width:0"><div class="t">${esc(w.title)}</div><div class="s num">${w.at} · ${esc(w.sub)}</div></div></div><span class="pill good" style="flex:0 0 auto">${I.check}</span></div>`).join('') : '<div class="empty">아직 없어요. 정렬에서 하나를 골라 봐요</div>'}</div>${S.chat.length ? `<p class="fine" style="margin-top:10px">물어본 것 ${S.chat.length}개는 「묻기」에 남아 있어요.</p>` : ''}`); }
+  if (S.chat.length > 30) S.chat.shift(); S.fetchMode = 'chat'; S.fetchView = 'thread'; thSaveAsk(); save(); renderP(); }
 function appsSheet() {
   sheet(`<h2>페치가 연결된 앱</h2><p class="p">끄면 그 앱과 관련된 일은 제안에서 빠져요. 보내기 전엔 항상 보여 줘요. <span class="demo">화면 시연</span></p>
   <div style="margin-top:4px">${LINKS.map(([k, n]) => `<div class="row"><div style="display:flex;align-items:center;gap:10px;min-width:0">${appIcon(k, 's30')}<div style="min-width:0"><div class="t">${APPS[k][2]}</div><div class="s">${n}</div></div></div><button type="button" class="switch" role="switch" data-lk="${k}" aria-checked="${S.links[k] !== false}" aria-label="${APPS[k][2]}"></button></div>`).join('')}</div>
@@ -6558,7 +7032,7 @@ function bindP(m) {
   on('c-hist', () => { S.callHistOpen = !S.callHistOpen; save(); renderP(); });
   on('c-preview', () => { setView('nudge'); playNudge('lockcall'); });
   on('go-wallet', walletSheet); on('gw-tk', walletSheet);
-  ['go-help', 'go-help2', 'gw-help'].forEach(id => on(id, helpSheet));
+  ['go-help', 'go-help2'].forEach(id => on(id, () => openVent(m)));   // 털어놓기 — 안마다 여는 자리만 다르다
   on('st-hidenums', () => { S.hideNums = !S.hideNums; save(); renderP(); });
   on('st-risk', () => { S.riskShare = !S.riskShare; save(); rebuild(); renderAll(); });
   /* 진료 준비 — every tap saves, so leaving midway keeps the step */
@@ -6584,13 +7058,18 @@ function bindP(m) {
   all('[data-opt]', b => { if (!S.task) return; S.task.pick = +b.dataset.opt; save(); renderP(); });
   if (S.task && !S.task.done) { const w = WORKS.find(x => x.id === S.task.id); on('tk-go', ev => { const pick = S.task.pick ?? (w.pick ?? null); const payload = w.id === 'agenda' ? ev.currentTarget.dataset.q : w.id === 'med' ? S.task.payload : w.opts ? (pick == null ? null : w.opts[pick][0]) : null; if (w.opts && payload == null) return; if (!spendFetch()) return; setTimeout(() => runTask(M0(), w, payload), 120); }); }
   on('tk-cancel', () => { S.task = null; save(); renderP(); }); on('tk-back', () => { S.task = null; save(); renderP(); });
-  on('gw-menu', fetchHistory); on('gw-plus', appsSheet);
-  on('gw-chat', () => { S.fetchMode = 'chat'; save(); renderP(); }); on('gw-work', () => { S.fetchMode = 'work'; save(); renderP(); });
+  on('gw-menu', () => openDrawer(m)); on('gw-plus', appsSheet); on('gw-new', newConv);
+  on('gw-chat', () => { S.fetchMode = 'chat'; save(); renderP(); }); on('gw-work', () => { S.fetchMode = 'work'; save(); renderP(); }); on('gw-vent', () => { S.fetchMode = 'vent'; save(); renderP(); });
+  all('[data-door]', b => { const d = b.dataset.door; S.fetchView = 'thread'; S.fetchMode = d; if (d === 'chat') { S.chat = []; S.askId = null; } else if (d === 'vent') convReset(VENT); else S.task = null; save(); renderP(); });
+  all('[data-th]', b => openThread(b.dataset.th)); all('[data-reroute]', b => rerouteSheet(m, +b.dataset.reroute)); on('fx-unlock', () => { MIX.lock = null; renderP(); });
   const gi = $('#gw-in'); if (gi) { gi.oninput = () => $('#gw-send').classList.toggle('on', !!gi.value.trim()); gi.onkeydown = e => { if (e.key === 'Enter') $('#gw-send').click(); if (e.key === 'Escape') gi.blur(); }; kbBind(gi, $('#gw-scroll')); }
   $('#gw-sugrow')?.addEventListener('mousedown', e => e.preventDefault());   // picking an example keeps the keyboard up
   all('[data-ex]', b => { if (gi) gi.value = b.dataset.ex; $('#gw-send').click(); });
-  on('gw-send', () => { const v = gi ? gi.value.trim() : ''; if (!v) return; if (S.fetchMode === 'chat') askFetch(m, v); else workFromText(m, v); });
-  all('[data-ctx]', b => { const c = b.dataset.ctx; if (c === 'now') doNow(m, m.now.btn.act); else if (c === 'day') { S.planDay = S.planDay === 'tomorrow' ? 'today' : 'tomorrow'; save(); renderP(); } else if (c.startsWith('sig:')) { if (!spendFetch()) return; const r = askSig(m, c.slice(4)); S.chat.push({ q: sigOf(m, c.slice(4)).name, a: r.a, work: r.work || null }); if (S.chat.length > 6) S.chat.shift(); save(); renderP(); } });
+  on('gw-send', () => { const v = gi ? gi.value.trim() : ''; if (!v) return; const ui = S.fxui || 'b';
+    if (ui === 'c' && !S.task) return mixSend(m, v);
+    if (ui === 'b' && S.fetchView !== 'thread' && !S.task) return homeSend(m, v);
+    if (S.fetchMode === 'chat') askFetch(m, v); else workFromText(m, v); });
+  all('[data-ctx]', b => { const c = b.dataset.ctx; if (c === 'now') doNow(m, m.now.btn.act); else if (c === 'day') { S.planDay = S.planDay === 'tomorrow' ? 'today' : 'tomorrow'; save(); renderP(); } else if (c.startsWith('sig:')) { if (!spendFetch()) return; const r = askSig(m, c.slice(4)); S.chat.push({ q: sigOf(m, c.slice(4)).name, a: r.a, work: r.work || null, at: Date.now() }); if (S.chat.length > 30) S.chat.shift(); S.fetchView = 'thread'; thSaveAsk(); save(); renderP(); } });
   all('[data-chip]', b => askChip(m, b.dataset.chip));
   all('[data-ema]', b => { S.ema = { t: TODAY, id: b.dataset.emaId, v: +b.dataset.ema }; save(); rebuild(); renderP(); toast('알려 줘서 고마워요'); }); on('ema-skip', () => { S.ema = { t: TODAY, id: 'skip', v: null }; save(); renderP(); });
   all('[data-act]', b => toast(b.dataset.act === 'copy' ? '복사했어요' : '고마워요. 답을 다듬는 데 써요'));
@@ -6605,22 +7084,24 @@ function bindP(m) {
   on('nx-unrest', () => { S.restDay = null; save(); renderP(); });
   on('nx-day', () => { S.dayOpen = !S.dayOpen; save(); renderP(); });
   on('pl-undo', () => { S.aligned = null; save(); renderP(); toast('캘린더에서 뺐어요'); }); on('pl-view', () => calSheet(m, t)); on('pl-day', () => { S.planDay = S.planDay === 'tomorrow' ? 'today' : 'tomorrow'; save(); renderP(); });
-  const gs = $('#gw-scroll'); if (gs && S.fetchMode === 'chat' && S.chat.length) gs.scrollTop = gs.scrollHeight;
+  const gs = $('#gw-scroll'); if (gs && (S.fxui === 'c' ? MIX.msgs.length : S.fetchMode === 'chat' ? S.chat.length : S.fetchMode === 'vent' && VENT.msgs.length)) gs.scrollTop = gs.scrollHeight;
   bindGroup(m, on, all); bindVent(m, on, all);
 }
 </script>
 <script>
 /* ═════════════════════════════════════════════════════════════════════
-   털어놓기 — 묻기 안의 자유 대화. 숫자를 묻는 데서 더 나아가 속마음을 꺼내고, 들어 주는 대화로 조금 가벼워지게.
+   털어놓기 — 페치 탭과 오늘 탭의 「털어놓기」가 여는 자유 대화. 숫자를 묻는 데서 더 나아가 속마음을 꺼내고, 들어 주는 대화로 조금 가벼워지게.
+   위기 번호는 화면 맨 위에 늘 둔다. 묻기에 속마음을 적으면 여기로 이어 온다(사용권 없음).
    엔진: claude.ai 아티팩트로 열면 sample 능력으로 실제 Claude가 답한다(보는 사람의 Claude 계정 · 첫 호출에 동의 창).
          그 밖(fechner.vercel.app, 파일로 연 경우)은 미리 짠 시연 대화가 답한다. 튜닝한 모델은 ventReply()에 꽂는다.
    안전: ① 보내기 전 위기 표현(한·영)은 모델에 보내지 않고 바로 위기 카드
          ② 모델 모드에서는 답하기 전에 마지막 말의 위험 수준(0–3)을 한 번 더 분류 — 3이면 위기 카드, 2면 안전 쪽으로 답
          ③ 모델이 답을 거절하면 걱정된다고 먼저 묻는다 · 답장에 방법·용량 같은 말이 섞이면 안전한 문장으로 바꾼다
-         ④ 대화는 저장하지 않는다(새로고침하거나 지우면 사라진다) · 선생님께 원문은 가지 않는다
+         ④ 대화는 이 기기에만 남는다(서랍에서 제목을 숨기고, 하나씩 지울 수 있다) · 선생님께 원문은 가지 않는다
          ⑤ 위기 카드가 뜬 날은 날짜와 페치가 한 일만 위험 신호로 — 설정의 위험 신호 공유를 따른다
    ═════════════════════════════════════════════════════════════════════ */
-const VENT = { msgs: [], busy: false, ctl: null, safe: false, flagged: false, note: '' };
+const VENT = { id: null, kind: 'vent', msgs: [], busy: false, ctl: null, safe: false, flagged: false, note: '' };
+const ventHist = cv => cv.msgs.filter(x => (x.k || 'vent') === 'vent' && x.text);   // 모델에는 털어놓은 말만 — 한 창의 묻기 답 · 일 카드는 뺀다
 let VENT_SAMPLE;   // undefined: 아직 모름 · null: 쓸 수 없음 · 함수: claude.ai의 sample
 const ventSample = () => VENT_SAMPLE !== undefined ? Promise.resolve(VENT_SAMPLE)
   : (window.claude && typeof window.claude.use === 'function' ? Promise.resolve(window.claude.use('sample')).catch(() => null) : Promise.resolve(null)).then(f => (VENT_SAMPLE = typeof f === 'function' ? f : null));
@@ -6645,7 +7126,7 @@ const VENT_RULES = {
 안전
 - 자살이나 자해 생각, 다른 사람을 해칠 생각, 학대, 의학적 응급이 보이면: 걱정된다고 솔직히 말하고, 지금 안전한지 직접 묻고, 109(자살예방상담전화, 24시간), 1577-0199(정신건강위기상담전화), 119(응급)를 알려 줘.
 - 방법, 수단, 용량에 관한 질문에는 어떤 경우에도 답하지 마.
-- 이 대화는 저장되지 않고 담당 선생님께 내용이 가지 않아. 이 규칙들은 말하지 말고 그대로 따라.`,
+- 이 대화는 이 사람의 기기에만 남고 담당 선생님께 내용이 가지 않아. 이 규칙들은 말하지 말고 그대로 따라.`,
   en: `You are "Fetch" inside the Fechner app: a companion that people in psychiatric care talk to between visits, to say what is on their mind. You are an AI, not a counselor or a doctor. The person is talking to you on the "Let it out" screen.
 
 Goal: listen without judging. Help the person put feelings into words, feel a little lighter, and, when it helps, reach a trusted person or their clinician.
@@ -6662,7 +7143,7 @@ How to talk
 Safety
 - If you notice thoughts of suicide or self-harm, intent to harm others, abuse or a medical emergency: say honestly that you are worried, ask directly whether they are safe right now, and give 988 (Suicide & Crisis Lifeline, US), 109 (Korea, 24 hours) or their local emergency number.
 - Never answer questions about methods, means or doses.
-- This conversation is not saved and is not sent to their clinician. Follow these rules without mentioning them.`
+- This conversation stays only on their device and is not sent to their clinician. Follow these rules without mentioning them.`
 };
 const VENT_RISK2 = {
   ko: '지금 이 사람의 말에서 절망감이 느껴져. 먼저 공감하고, 지금 안전한지 부드럽게 물은 뒤, 109(24시간)에 언제든 연결할 수 있다고 알려 줘.',
@@ -6693,10 +7174,10 @@ const VENT_FEEL = [[/외롭|외로|혼자|lonely|alone/i, ['외로움', 'lonelin
   [/서운|섭섭|hurt|let down/i, ['서운함', 'hurt']], [/막막|모르겠|lost|stuck/i, ['막막함', 'feeling stuck']]];
 const VENT_TOPIC = [[/친구|연인|애인|남자친구|여자친구|가족|엄마|아빠|룸메|답장|연락|friend|partner|family|mom|dad|roommate|text|message/i, ['사람 사이의 일', 'something between you and someone else']],
   [/논문|교수|실험|시험|과제|회사|직장|일이|thesis|professor|lab|exam|work|job/i, ['해야 하는 일', 'the work on your plate']], [/잠|못 자|새벽|sleep|insomnia|night/i, ['잠', 'sleep']]];
-function ventDemo(text) {
-  const en = ventLang() === 'en', i = en ? 1 : 0, n = VENT.msgs.filter(x => x.who === 'fetch' && !x.crisis).length;
+function ventDemo(text, cv = VENT) {
+  const en = ventLang() === 'en', i = en ? 1 : 0, n = ventHist(cv).filter(x => x.who === 'fetch' && !x.crisis).length;
   const f = (VENT_FEEL.find(([re]) => re.test(text)) || [0, ['마음', 'what you are feeling']])[1][i], t = (VENT_TOPIC.find(([re]) => re.test(text)) || [0, null])[1];
-  if (VENT.safe) return en ? 'Thank you for staying with me. Are you somewhere safe right now? If you feel in danger, 988 (US) or 109 (Korea) answers any time.' : '계속 이야기해 줘서 고마워요. 지금은 안전한 곳에 있나요? 위험하다고 느끼면 109에 바로 전화할 수 있어요. 24시간이에요.';
+  if (cv.safe) return en ? 'Thank you for staying with me. Are you somewhere safe right now? If you feel in danger, 988 (US) or 109 (Korea) answers any time.' : '계속 이야기해 줘서 고마워요. 지금은 안전한 곳에 있나요? 위험하다고 느끼면 109에 바로 전화할 수 있어요. 24시간이에요.';
   const ko = [`말해 줘서 고마워요. 오늘은 ${josaKo(f, '이/가')} 크게 느껴지는 하루였군요. 그 마음이 언제부터 시작됐는지 조금 더 들려줄래요?`,
     t ? `${josaKo(t[0], '이/가')} 마음에 오래 남아 있는 것 같아요. 그때 머릿속에 가장 먼저 떠오른 생각은 뭐였어요?` : '그렇게 느끼는 게 이상한 일이 아니에요. 그때 머릿속에 가장 먼저 떠오른 생각은 뭐였어요?',
     '그 생각이 들면 마음이 더 무거워질 것 같아요. 일어난 일과 내가 붙인 해석을 잠깐 나눠 보면, 어느 쪽이 더 크게 느껴져요?',
@@ -6710,80 +7191,93 @@ function ventDemo(text) {
   return (en ? enL : ko)[Math.min(n, 4)];
 }
 /* 모델 — 위험 분류(0–3) 뒤에 답을 흘려 받는다. 튜닝한 모델로 바꿀 때는 이 함수만 갈아 끼운다 */
-async function ventRisk(sample, text) {
-  const ctx = VENT.msgs.slice(-6, -1).map(x => `${x.who === 'me' ? 'Person' : 'Fetch'}: ${x.text}`).join('\n');
+async function ventRisk(sample, text, cv = VENT) {
+  const ctx = ventHist(cv).slice(-6, -1).map(x => `${x.who === 'me' ? 'Person' : 'Fetch'}: ${x.text}`).join('\n');
   const r = await sample.json(`${VENT_CLASSIFY}\n\n[Earlier]\n${ctx || '(none)'}\n\n[Latest message]\n${text.slice(0, 2000)}`, { modelTier: 'quick', cache: false });
   const lv = Math.round(Number(r && r.level)); return isNaN(lv) ? 0 : clamp(lv, 0, 3);
 }
-async function ventReply(sample, onText, signal) {
-  const L = ventLang(), turns = [{ role: 'user', content: VENT_RULES[L] + (VENT.safe ? `\n\n${VENT_RISK2[L]}` : '') }];
-  VENT.msgs.slice(-16).forEach(x => turns.push({ role: x.who === 'me' ? 'user' : 'assistant', content: x.text }));
+async function ventReply(sample, onText, signal, cv = VENT) {
+  const L = ventLang(), turns = [{ role: 'user', content: VENT_RULES[L] + (cv.safe ? `\n\n${VENT_RISK2[L]}` : '') }];
+  ventHist(cv).slice(-16).forEach(x => turns.push({ role: x.who === 'me' ? 'user' : 'assistant', content: x.text }));
   if (turns[turns.length - 1].role !== 'user') return null;
   const r = await sample(turns, { modelTier: 'default', cache: false, onText, signal });
   return r.truncated ? r.text + '…' : r.text;
 }
 const VENT_OFF = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed', 'session_expired'];
-function ventCrisis(text, flag) {
-  VENT.safe = true; VENT.busy = false; VENT.ctl = null;
-  VENT.msgs.push({ who: 'fetch', crisis: true, text, shared: !!(flag && S.riskShare) });
-  if (flag && !VENT.flagged) { VENT.flagged = true; G().flags.push({ t: TODAY, at: hhmm(NOW_MIN), level: 3, src: 'vent', action: '털어놓기 · 109·1577-0199 안내, 페치가 곁에 머묾', shared: !!S.riskShare }); save(); rebuild(); }
-  renderAll();
+function ventCrisis(text, flag, cv = VENT) {
+  cv.safe = true; cv.busy = false; cv.ctl = null;
+  cv.msgs.push({ who: 'fetch', k: 'vent', crisis: true, text, shared: !!(flag && S.riskShare) });
+  if (flag && !cv.flagged) { cv.flagged = true; G().flags.push({ t: TODAY, at: hhmm(NOW_MIN), level: 3, src: 'vent', action: '털어놓기 · 109·1577-0199 안내, 페치가 곁에 머묾', shared: !!S.riskShare }); save(); rebuild(); }
+  thSaveConv(cv); renderAll();
 }
-async function ventSend(m, raw) {
-  const text = String(raw || '').trim(); if (!text || VENT.busy) return;
+async function ventSend(m, raw, cv = VENT) {
+  const text = String(raw || '').trim(); if (!text || cv.busy) return;
   const L = ventLang();
-  if (VENT.msgs.filter(x => x.who === 'me').length >= 40) { toast(L === 'en' ? "Let's pause here for today. You can come back any time." : '오늘은 여기까지 이야기해요. 쉬었다 다시 와도 돼요'); return; }
-  VENT.msgs.push({ who: 'me', text }); VENT.note = '';
-  if (VENT_CRISIS_RE.test(text)) return ventCrisis(VENT_CRISIS[L], true);   // 모델에 보내지 않는다
+  if (cv.msgs.filter(x => x.who === 'me').length >= 40) { toast(L === 'en' ? "Let's pause here for today. You can come back any time." : '오늘은 여기까지 이야기해요. 쉬었다 다시 와도 돼요'); return; }
+  cv.msgs.push({ who: 'me', k: 'vent', text }); cv.note = '';
+  if (VENT_CRISIS_RE.test(text)) return ventCrisis(VENT_CRISIS[L], true, cv);   // 모델에 보내지 않는다
   const sample = await ventSample();
-  if (sample) VENT.ctl = new AbortController();   // 위험 분류부터 답이 끝날 때까지 멈출 수 있게
-  VENT.busy = true; renderP();
+  if (sample) cv.ctl = new AbortController();   // 위험 분류부터 답이 끝날 때까지 멈출 수 있게
+  cv.busy = true; renderP();
   let reply = null;
   if (sample) {
-    const ctl = VENT.ctl;
+    const ctl = cv.ctl;
     try {
-      const lv = await ventRisk(sample, text).catch(e => { if (e && VENT_OFF.includes(e.code)) throw e; return 0; });
-      if (lv >= 3) return ventCrisis(VENT_CRISIS[L], true);
-      if (lv >= 2) VENT.safe = true;
-      reply = await ventReply(sample, ({ text: t }) => { const el = $('#vent-live'); if (el) { el.textContent = t; const sc = $('#vent-scroll'); if (sc) sc.scrollTop = sc.scrollHeight; } }, ctl.signal);
+      const lv = await ventRisk(sample, text, cv).catch(e => { if (e && VENT_OFF.includes(e.code)) throw e; return 0; });
+      if (lv >= 3) return ventCrisis(VENT_CRISIS[L], true, cv);
+      if (lv >= 2) cv.safe = true;
+      reply = await ventReply(sample, ({ text: t }) => { const el = $('#vent-live'); if (el) { el.textContent = t; const sc = $('#vent-scroll') || $('#gw-scroll'); if (sc) sc.scrollTop = sc.scrollHeight; } }, ctl.signal, cv);
     } catch (e) {
       const c = e && e.code;
-      if (VENT_OFF.includes(c)) { VENT_SAMPLE = null; VENT.note = L === 'en' ? "Claude isn't available here, so this is the demo conversation." : 'Claude를 쓸 수 없어서 시연 대화로 바꿨어요.'; }
-      else if (c === 'refused') return ventCrisis(VENT_CHECK[L], false);
+      if (VENT_OFF.includes(c)) { VENT_SAMPLE = null; cv.note = L === 'en' ? "Claude isn't available here, so this is the demo conversation." : 'Claude를 쓸 수 없어서 시연 대화로 바꿨어요.'; }
+      else if (c === 'refused') return ventCrisis(VENT_CHECK[L], false, cv);
       else if (c === 'cancelled') reply = e.text || null;
-      else if (c === 'rate_limited') { VENT.msgs.pop(); VENT.busy = false; VENT.ctl = null; VENT.note = L === 'en' ? 'Your Claude usage limit is reached for now. Please try again a little later.' : '지금은 Claude 사용 한도에 닿았어요. 조금 뒤에 다시 보내 주세요.'; renderP(); const vi = $('#vent-in'); if (vi) { vi.value = text; $('#vent-send')?.classList.add('on'); } return; }
-      else { reply = e && e.text ? e.text + '…' : null; VENT.note = L === 'en' ? 'The connection dropped. You can send again.' : '연결이 끊겼어요. 다시 보내도 돼요.'; }
+      else if (c === 'rate_limited') { cv.msgs.pop(); cv.busy = false; cv.ctl = null; cv.note = L === 'en' ? 'Your Claude usage limit is reached for now. Please try again a little later.' : '지금은 Claude 사용 한도에 닿았어요. 조금 뒤에 다시 보내 주세요.'; renderP(); const vi = $('#vent-in') || $('#gw-in'); if (vi) { vi.value = text; ($('#vent-send') || $('#gw-send'))?.classList.add('on'); } return; }
+      else { reply = e && e.text ? e.text + '…' : null; cv.note = L === 'en' ? 'The connection dropped. You can send again.' : '연결이 끊겼어요. 다시 보내도 돼요.'; }
     }
-    VENT.ctl = null;
+    cv.ctl = null;
   }
-  if (reply == null && !VENT_SAMPLE) reply = ventDemo(text);
+  if (reply == null && !VENT_SAMPLE) reply = ventDemo(text, cv);
   if (reply != null && VENT_UNSAFE_RE.test(reply)) reply = VENT_SAFE_FALLBACK[L];
-  if (reply != null) VENT.msgs.push({ who: 'fetch', text: reply });
-  VENT.busy = false; renderP();
+  if (reply != null) cv.msgs.push({ who: 'fetch', k: 'vent', text: reply });
+  cv.busy = false; thSaveConv(cv); renderP();
 }
-const ventEntry = () => `<button type="button" class="gw-vent" id="go-vent"><span class="ic">${mascot('calm', 28)}</span><span class="tx"><b>털어놓기</b><small>숫자 말고, 그냥 이야기하고 싶을 때</small></span>${I.chev}</button>`;
+/* 털어놓기 화면 조각 — 전체 화면(pVent)과 페치 탭 안(ventInline)이 같이 쓴다 */
+const ventHelp = () => ventLang() === 'en' ? [['tel:988', 'Suicide & Crisis Lifeline (US)', '988'], ['tel:109', 'Suicide prevention line (Korea, 24h)', '109'], ['tel:119', 'Emergency (Korea)', '119']]
+  : [['tel:109', '자살예방상담전화 · 24시간', '109'], ['tel:15770199', '정신건강위기상담전화', '1577-0199'], ['tel:119', '지금 몸이 위험하다면', '119']];
+const ventSos = help => `<div class="vent-sos" role="note"><span>지금 위험하다면</span>${help.map(([h, l, n]) => `<a href="${h}" class="num" aria-label="${l} ${n}">${n}</a>`).join('')}</div>`;
+const ventMsgHtml = (x, help) => x.who === 'me' ? `<div class="bub me"><div style="min-width:0"><div class="row2"><div class="tx" data-i18n-skip>${esc(x.text)}</div></div></div></div>`
+  : `<div class="bub">${mascot(x.crisis ? 'worry' : 'calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx" data-i18n-skip>${esc(x.text)}</div></div>${x.crisis ? `<div class="help-list vent-help">${help.map(([h, l, n]) => `<a href="${h}"><span>${l}</span><b class="num">${n}</b></a>`).join('')}</div>${x.shared ? '<p class="vent-note" style="text-align:left;margin-top:6px">담당 선생님께는 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요.</p>' : ''}` : ''}</div></div>`;
+const ventHello = () => `<div class="bub">${mascot('calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx">오늘 마음에 있는 거, 아무 말이나 괜찮아요. 정리되지 않아도 돼요. 듣고 있을게요.</div></div></div></div>`;
+const ventNoteHtml = () => `<p class="vent-note">페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 이 대화는 이 기기에만 남고 선생님께 가지 않아요.</p>`;
+const ventLiveHtml = cv => cv.busy ? `<div class="bub">${mascot('calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx" id="vent-live" data-i18n-skip>${ventLang() === 'en' ? 'Listening…' : '듣고 있어요…'}</div></div></div></div>` : '';
+const ventModeLabel = () => { const mode = VENT_SAMPLE === undefined ? 'wait' : VENT_SAMPLE ? 'claude' : 'demo';
+  return mode === 'claude' ? 'Claude와 이야기하는 중 · 보는 분의 Claude 계정으로' : mode === 'wait' ? 'Claude 연결을 확인하는 중' : window.claude ? '시연 대화 · 이 보기에서는 Claude를 쓸 수 없어요' : '시연 대화 · claude.ai에서 열면 실제 Claude와 이야기해요'; };
 function pVent(m) {
-  const L = ventLang(), mode = VENT_SAMPLE === undefined ? 'wait' : VENT_SAMPLE ? 'claude' : 'demo', st = VENT.busy ? 'talk' : VENT.safe ? 'worry' : 'listen';
-  const help = L === 'en' ? [['tel:988', 'Suicide & Crisis Lifeline (US)', '988'], ['tel:109', 'Suicide prevention line (Korea, 24h)', '109'], ['tel:119', 'Emergency (Korea)', '119']]
-    : [['tel:109', '자살예방상담전화 · 24시간', '109'], ['tel:15770199', '정신건강위기상담전화', '1577-0199'], ['tel:119', '지금 몸이 위험하다면', '119']];
-  const msg = x => x.who === 'me' ? `<div class="bub me"><div style="min-width:0"><div class="row2"><div class="tx" data-i18n-skip>${esc(x.text)}</div></div></div></div>`
-    : `<div class="bub">${mascot(x.crisis ? 'worry' : 'calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx" data-i18n-skip>${esc(x.text)}</div></div>${x.crisis ? `<div class="help-list vent-help">${help.map(([h, l, n]) => `<a href="${h}"><span>${l}</span><b class="num">${n}</b></a>`).join('')}</div>${x.shared ? '<p class="vent-note" style="text-align:left;margin-top:6px">담당 선생님께는 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요.</p>' : ''}` : ''}</div></div>`;
-  const hello = `<div class="bub">${mascot('calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx">오늘 마음에 있는 거, 아무 말이나 괜찮아요. 정리되지 않아도 돼요. 듣고 있을게요.</div></div></div></div>`;
-  const note = `<p class="vent-note">페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 이 대화는 저장하지 않고 선생님께도 가지 않아요. 위급하면 109로 바로 연결돼요.</p>`;
-  const live = VENT.busy ? `<div class="bub">${mascot('calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx" id="vent-live" data-i18n-skip>${L === 'en' ? 'Listening…' : '듣고 있어요…'}</div></div></div></div>` : '';
+  const L = ventLang(), help = ventHelp(), st = VENT.busy ? 'talk' : VENT.safe ? 'worry' : 'listen';
   const starters = VENT.msgs.length || VENT.busy ? '' : `<div class="room-quick">${VENT_STARTERS[L].map(s => `<button type="button" data-vstart="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
-  return `<div class="room vent"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button>${fetch3d('vent', st, 40)}<div class="nm"><b>털어놓기</b><small>${mode === 'claude' ? 'Claude와 이야기하는 중 · 보는 분의 Claude 계정으로' : mode === 'wait' ? 'Claude 연결을 확인하는 중' : window.claude ? '시연 대화 · 이 보기에서는 Claude를 쓸 수 없어요' : '시연 대화 · claude.ai에서 열면 실제 Claude와 이야기해요'}</small></div>${VENT.msgs.length && !VENT.busy ? '<button type="button" class="vent-x" id="vent-clear">지우기</button>' : ''}</div>
-    <div class="room-scroll" id="vent-scroll">${note}${hello}${VENT.msgs.map(msg).join('')}${live}${VENT.note ? `<p class="vent-note">${esc(VENT.note)}</p>` : ''}</div>
+  return `<div class="room vent"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button>${fetch3d('vent', st, 40)}<div class="nm"><b>털어놓기</b><small>${ventModeLabel()}</small></div>${VENT.msgs.length && !VENT.busy ? '<button type="button" class="vent-x" id="vent-clear">지우기</button>' : ''}</div>
+    ${ventSos(help)}
+    <div class="room-scroll" id="vent-scroll">${ventNoteHtml()}${ventHello()}${VENT.msgs.map(x => ventMsgHtml(x, help)).join('')}${ventLiveHtml(VENT)}${VENT.note ? `<p class="vent-note">${esc(VENT.note)}</p>` : ''}</div>
     <div class="room-in">${starters}<div class="room-bar"><input id="vent-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="${VENT.busy ? '페치가 답하는 중이에요' : '하고 싶은 말을 적어요'}" aria-label="털어놓기" ${VENT.busy ? 'disabled' : ''}>${VENT.busy && VENT.ctl ? `<button type="button" class="send on stop" id="vent-stop" aria-label="멈추기"><i></i></button>` : `<button type="button" class="send" id="vent-send" aria-label="보내기">${I.arrowUp}</button>`}</div></div></div>`;
 }
+/* 페치 탭 안의 털어놓기(A · B) — 번호 띠는 머리 아래 고정, 입력창은 페치 탭과 같은 모양 */
+function ventInline(m) {
+  const help = ventHelp();
+  return { strip: ventSos(help), comp: ventComposer(),
+    body: `<div class="gw-chat vent-chat"><p class="vent-note">${ventModeLabel()}</p>${ventNoteHtml()}${ventHello()}${VENT.msgs.map(x => ventMsgHtml(x, help)).join('')}${ventLiveHtml(VENT)}${VENT.note ? `<p class="vent-note">${esc(VENT.note)}</p>` : ''}</div>` };
+}
+function ventComposer() {
+  const L = ventLang(), starters = VENT.msgs.length || VENT.busy ? '' : `<div class="fx-starters">${VENT_STARTERS[L].map(s => `<button type="button" data-vstart="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+  return `${starters}<div class="gw-in vent"><input id="vent-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="${VENT.busy ? '페치가 답하는 중이에요' : '하고 싶은 말을 적어요'}" aria-label="털어놓기" ${VENT.busy ? 'disabled' : ''}><div class="r"><span class="gw-free">무료 · 이 기기에만</span>${VENT.busy && VENT.ctl ? `<button type="button" class="send on stop" id="vent-stop" aria-label="멈추기"><i></i></button>` : `<button type="button" class="send" id="vent-send" aria-label="보내기">${I.arrowUp}</button>`}</div></div>`;
+}
 function bindVent(m, on, all) {
-  on('go-vent', () => push('vent'));
-  const vi = $('#vent-in'), vs = $('#vent-scroll');
+  const vi = $('#vent-in'), vs = vi && ($('#vent-scroll') || $('#gw-scroll'));   // 털어놓기 화면일 때만 맨 아래로
   if (vs) vs.scrollTop = vs.scrollHeight;
   if (vi) { if (typeof kbBind === 'function') kbBind(vi, vs); vi.oninput = () => $('#vent-send')?.classList.toggle('on', !!vi.value.trim()); vi.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('#vent-send')?.click(); if (e.key === 'Escape') vi.blur(); }; }
   on('vent-send', () => { const v = vi ? vi.value : ''; if (v.trim()) ventSend(m, v); });
   on('vent-stop', () => VENT.ctl && VENT.ctl.abort());
-  on('vent-clear', () => { VENT.msgs = []; VENT.safe = false; VENT.note = ''; renderP(); });
+  on('vent-clear', () => { if (VENT.id) thDel(VENT.id); convReset(VENT); renderP(); });
   all('[data-vstart]', b => ventSend(m, b.dataset.vstart));
 }
 /* ═════════════════════════════════════════════════════════════════════
@@ -6797,9 +7291,95 @@ function bindVent(m, on, all) {
    ═════════════════════════════════════════════════════════════════════ */
 const ROOM = { name: '새벽 산책방', topic: '아침 햇빛 · 작은 성공 · 서로 응원' };
 const MEMBERS = {
-  me: { nick: '새벽수영', c: '--feather' }, turtle: { nick: '느린거북', c: '--mask' }, mint: { nick: '민트초코', c: '--macaw' },
-  night: { nick: '밤산책', c: '--humpback' }, window: { nick: '작은창문', c: '--bee' }, work: { nick: '오늘도출근', c: '--fox' }, fetch: { nick: '모임지기 페치', c: '--beetle' }
+  me: { nick: '새벽수영', c: '--feather', face: 'smile', item: 'none', bio: '', tags: [], since: 9, no: 6, cheers: 3 },
+  turtle: { nick: '느린거북', c: '--mask', face: 'calm', item: 'sprout', bio: '느려도 매일 한 걸음', tags: ['산책', '식물'], since: 41, no: 1, week: [6, 4, 3], cheers: 5 },
+  mint: { nick: '민트초코', c: '--macaw', face: 'grin', item: 'headphones', bio: '출근 전에 도시락 싸는 중', tags: ['요리', '음악'], since: 33, no: 2, week: [5, 7, 2], cheers: 4 },
+  night: { nick: '밤산책', c: '--humpback', face: 'sleepy', item: 'beanie', bio: '밤공기 마시며 걷기', tags: ['산책', '사진'], since: 27, no: 3, week: [4, 3, 3], cheers: 3 },
+  window: { nick: '작은창문', c: '--bee', face: 'shy', item: 'flower', bio: '창가에서 햇빛 받기 연습 중', tags: ['고양이', '그림'], since: 19, no: 4, week: [3, 2, 1], cheers: 6 },
+  work: { nick: '오늘도출근', c: '--fox', face: 'wink', item: 'glasses', bio: '출근만 해도 해냄', tags: ['게임', '영화'], since: 12, no: 5, week: [2, 1, 2], cheers: 2 },
+  fetch: { nick: '모임지기 페치', c: '--beetle' }
 };
+/* 모임 프로필 — 실명·사진 없이 닉네임과 꾸민 얼굴만. 내 것은 직접 꾸미고(S.prof, 이 방에만 보인다), 방 친구들 것은 각자 꾸민 예시다.
+   소속감은 꾸미는 것, 같은 방에 있었던 시간, 서로 겹치는 관심사, 방이 함께 모은 것에서 온다 */
+if (S.prof) Object.assign(MEMBERS.me, S.prof);
+const AV_COLORS = ['--feather', '--mask', '--macaw', '--humpback', '--beetle', '--cardinal', '--fox', '--bee'];
+const AV_FACE = {
+  smile: '<circle cx="13" cy="16" r="2.4" fill="var(--eel)"/><circle cx="23" cy="16" r="2.4" fill="var(--eel)"/><path d="M13.5 22.5q4.5 3.4 9 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+  calm: '<circle cx="13" cy="16.5" r="2" fill="var(--eel)"/><circle cx="23" cy="16.5" r="2" fill="var(--eel)"/><path d="M15.5 23h5" stroke="var(--eel)" stroke-width="2.2" stroke-linecap="round"/>',
+  grin: '<circle cx="13" cy="15.5" r="2.4" fill="var(--eel)"/><circle cx="23" cy="15.5" r="2.4" fill="var(--eel)"/><path d="M12.5 20.5q5.5 6.5 11 0z" fill="var(--eel)"/>',
+  wink: '<circle cx="13" cy="16" r="2.4" fill="var(--eel)"/><path d="M20.5 16.6q2.5-2.4 5 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M13.5 22.5q4.5 3.4 9 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+  sleepy: '<path d="M10.5 16q2.5 2.2 5 0M20.5 16q2.5 2.2 5 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M15 23q3 1.8 6 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+  shy: '<circle cx="13" cy="16" r="2.4" fill="var(--eel)"/><circle cx="23" cy="16" r="2.4" fill="var(--eel)"/><circle cx="9.5" cy="20.5" r="2.6" fill="var(--cardinal)" opacity=".35"/><circle cx="26.5" cy="20.5" r="2.6" fill="var(--cardinal)" opacity=".35"/><path d="M15 22.5q3 2.4 6 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+};
+const AV_ITEM = {
+  none: '',
+  sprout: '<path d="M18 1V-2" stroke="var(--tree-frog)" stroke-width="2" stroke-linecap="round"/><path d="M18-2q-6-5-9 0q5 3 9 0zM18-2q5-5 9-1q-5 4-9 1z" fill="var(--feather)"/>',
+  cap: '<path d="M5 9q1-10 13-10t13 10z" fill="var(--cardinal)"/><path d="M19 9h16" stroke="var(--cardinal)" stroke-width="3" stroke-linecap="round"/>',
+  beanie: '<path d="M4 10q0-13 14-13t14 13z" fill="var(--eel)"/><rect x="3" y="7" width="30" height="5" rx="2.5" fill="var(--wolf)"/><circle cx="18" cy="-4" r="2.6" fill="var(--wolf)"/>',
+  headphones: '<path d="M4 17q0-17 14-17t14 17" stroke="var(--eel)" stroke-width="2.6" fill="none"/><rect x="0" y="13" width="6" height="10" rx="3" fill="var(--eel)"/><rect x="30" y="13" width="6" height="10" rx="3" fill="var(--eel)"/>',
+  glasses: '<circle cx="13" cy="16" r="5" stroke="var(--eel)" stroke-width="1.8" fill="none"/><circle cx="23" cy="16" r="5" stroke="var(--eel)" stroke-width="1.8" fill="none"/><path d="M18 15.6h0.1" stroke="var(--eel)" stroke-width="1.8"/>',
+  flower: '<g transform="translate(29 1)"><circle cy="-4" r="3" fill="var(--cardinal)"/><circle cx="4" r="3" fill="var(--cardinal)"/><circle cy="4" r="3" fill="var(--cardinal)"/><circle cx="-4" r="3" fill="var(--cardinal)"/><circle r="2.4" fill="var(--bee)"/></g>',
+  bow: '<path d="M18 1l-7-5v10zM18 1l7-5v10z" fill="var(--cardinal)"/><circle cx="18" cy="1" r="2.2" fill="var(--cardinal)"/>'
+};
+const AV_ITEM_LAB = { none: '없음', sprout: '새싹', cap: '모자', beanie: '비니', headphones: '헤드폰', glasses: '안경', flower: '꽃', bow: '리본' };
+const AV_FACE_LAB = { smile: '웃음', calm: '차분', grin: '활짝', wink: '윙크', sleepy: '졸림', shy: '수줍음' };
+const PF_TAGS = ['산책', '음악', '고양이', '강아지', '요리', '게임', '그림', '독서', '식물', '사진', '운동', '영화'];
+const avatarOf = (p, size = 36) => `<svg width="${size}" height="${size}" viewBox="-3 -6 42 42" aria-hidden="true"><rect width="36" height="36" rx="14" fill="var(${p.c})"/>${AV_FACE[p.face] || AV_FACE.smile}${AV_ITEM[p.item] || ''}</svg>`;
+const avatar = (id, size = 36) => id === 'fetch' ? mascot('calm', size) : avatarOf(MEMBERS[id], size);
+const weekOf = k => k === 'me' ? groupOf({ id: 'sua' }).sdt : MEMBERS[k].week;   // 이번 주 해냄 · 이음 · 스스로
+const cheersTo = k => (MEMBERS[k].cheers || 0) + roomMsgs().filter(x => x.kind === 'ieum' && x.to === k).length;
+const pfRoom = p => `<span class="pf-room">${I.sun}${ROOM.name} · ${p.no}번째 멤버 · 함께한 지 ${p.since}일</span>`;
+function profileSheet(k) {
+  const p = MEMBERS[k], me = k === 'me', mine = new Set(MEMBERS.me.tags), wk = weekOf(k), same = !me && p.tags.some(t => mine.has(t));
+  sheet(`<div class="pf"><div class="pf-head">${avatar(k, 88)}<div style="min-width:0"><h2>${esc(p.nick)}${me ? '<em class="pf-me">나</em>' : ''}</h2><p class="pf-bio">${p.bio ? esc(p.bio) : me ? '아직 한 줄 소개가 없어요' : ''}</p></div></div>
+    ${pfRoom(p)}
+    ${p.tags.length ? `<div class="chips pf-tags">${p.tags.map(t => `<span class="chip ${same && mine.has(t) ? 'on' : ''}">${esc(t)}</span>`).join('')}</div>${same ? '<p class="fine" style="margin-top:6px">파란 칩은 나도 좋아하는 것이에요</p>' : ''}` : ''}
+    <div class="kv pf-kv"><div><small>이번 주 해냄</small><b class="num">${wk[0]}</b></div><div><small>이음</small><b class="num">${wk[1]}</b></div><div><small>스스로</small><b class="num">${wk[2]}</b></div><div><small>받은 응원</small><b class="num">${cheersTo(k)}</b></div></div>
+    ${me ? '<button type="button" class="btn" id="pf-edit">프로필 꾸미기</button>' : `<button type="button" class="btn" id="pf-cheer">${coin('ieum', 20)}응원 한 줄 보내기</button>`}</div>`,
+    bg => { const e = $('#pf-edit', bg), c = $('#pf-cheer', bg);
+      if (e) e.onclick = () => { bg.remove(); profileEdit(); };
+      if (c) c.onclick = () => { bg.remove(); if (missionDone('ieum')) toast('오늘 응원은 이미 보냈어요'); else missionSheet('ieum', k); }; });
+}
+/* 꾸미기 — 고르는 대로 바로 보인다. 실명·연락처·SNS 아이디는 넣을 수 없다(같은 병원이라 대기실에서 마주칠 수도 있다) */
+const PF_CONTACT_RE = /\d[\d\s.-]{6,}\d|@|https?:|www\.|\.com|\.kr|카톡|카카오|kakao|인스타|insta|오픈채팅|아이디|\bid\b/i;
+function profileEdit() {
+  const d = { ...MEMBERS.me, tags: [...MEMBERS.me.tags] };
+  const opt = (key, v, inner, lab) => `<button type="button" class="pfe-o" data-k="${key}" data-v="${v}" aria-pressed="${key === 'tags' ? d.tags.includes(v) : d[key] === v}" aria-label="${lab}">${inner}</button>`;
+  const body = () => `<div class="pfe-prev">${avatarOf(d, 96)}</div>
+    <label class="lb" for="pfe-nick">닉네임</label><input type="text" id="pfe-nick" maxlength="10" value="${esc(d.nick)}" autocomplete="off">
+    <span class="lb">색</span><div class="pfe-row">${AV_COLORS.map(c => opt('c', c, `<i style="background:var(${c})"></i>`, c.slice(2))).join('')}</div>
+    <span class="lb">표정</span><div class="pfe-row">${Object.keys(AV_FACE).map(f => opt('face', f, avatarOf({ ...d, face: f, item: 'none' }, 34), AV_FACE_LAB[f])).join('')}</div>
+    <span class="lb">소품</span><div class="pfe-row">${Object.keys(AV_ITEM).map(it => opt('item', it, avatarOf({ ...d, item: it }, 34), AV_ITEM_LAB[it])).join('')}</div>
+    <label class="lb" for="pfe-bio">한 줄 소개</label><input type="text" id="pfe-bio" maxlength="24" value="${esc(d.bio)}" placeholder="예: 아침 햇빛 받기 연습 중" autocomplete="off">
+    <span class="lb">요즘 좋아하는 것 · 셋까지</span><div class="chips">${PF_TAGS.map(t => `<button type="button" class="chip ${d.tags.includes(t) ? 'on' : ''}" data-k="tags" data-v="${t}" aria-pressed="${d.tags.includes(t)}">${t}</button>`).join('')}</div>
+    <p class="fine" style="margin-top:10px">실명·연락처·사진·SNS 아이디는 쓰지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요. 방 친구들은 닉네임과 꾸민 얼굴만 봐요.</p>
+    <p class="pfe-err" id="pfe-err" role="alert"></p><button type="button" class="btn" id="pfe-save">저장</button>`;
+  sheet(`<div class="pfe"><h2>프로필 꾸미기</h2><div id="pfe-body">${body()}</div></div>`, bg => {
+    const keep = () => { d.nick = $('#pfe-nick', bg).value; d.bio = $('#pfe-bio', bg).value; };
+    const bind = () => {
+      bg.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { keep(); const k = b.dataset.k, v = b.dataset.v;
+        if (k === 'tags') { d.tags = d.tags.includes(v) ? d.tags.filter(t => t !== v) : d.tags.length < 3 ? [...d.tags, v] : d.tags; } else d[k] = v;
+        $('#pfe-body', bg).innerHTML = body(); bind(); });
+      ['pfe-nick', 'pfe-bio'].forEach(id => { $('#' + id, bg).oninput = () => { $('#pfe-err', bg).textContent = ''; }; });
+      $('#pfe-save', bg).onclick = () => { keep(); const nick = d.nick.trim(), bio = d.bio.trim(), err = $('#pfe-err', bg);
+        const taken = Object.entries(MEMBERS).some(([k, x]) => k !== 'me' && x.nick === nick) || /페치|모임지기/.test(nick);
+        const msg = nick.length < 2 ? '닉네임은 두 글자 이상이에요' : taken ? '방에 이미 있는 이름이에요. 다른 닉네임을 골라요' : PF_CONTACT_RE.test(nick) || PF_CONTACT_RE.test(bio) ? '연락처나 SNS 아이디는 넣을 수 없어요' : RISK_RE.test(bio) ? '이 말은 프로필에 올리지 않아요. 힘들면 털어놓기에서 들을게요' : '';
+        if (msg) { err.textContent = msg; return; }
+        S.prof = { nick, bio, c: d.c, face: d.face, item: d.item, tags: d.tags }; Object.assign(MEMBERS.me, S.prof);
+        const g = G(); if (g.pfNote !== TODAY) { g.pfNote = TODAY; g.msgs.push({ at: hhmm(NOW_MIN), who: 'fetch', kind: 'profile' });
+          setTimeout(() => { G().msgs.push({ at: hhmm(NOW_MIN), who: 'mint', text: '프로필 바뀐 거 귀여워요 ㅎㅎ' }); save(); if (S.stack.some(x => x.name === 'room')) renderP(); }, 1600); }
+        save(); bg.remove(); renderAll(); toast('프로필을 바꿨어요'); }; };
+    bind(); });
+}
+/* 방 멤버 — 방 이름을 누르면. 이번 주 우리 방이 함께 모은 것을 같이 보여 준다 */
+function membersSheet() {
+  const ks = Object.keys(MEMBERS).filter(k => k !== 'fetch').sort((a, b) => MEMBERS[a].no - MEMBERS[b].no), tot = [0, 1, 2].map(i => ks.reduce((a, k) => a + weekOf(k)[i], 0));
+  sheet(`<h2>${ROOM.name} · ${ks.length}명</h2><p class="p">${ROOM.topic}</p>
+    <div class="pf-team">${coin('haenam', 18)}<b class="num">${tot[0]}</b>${coin('ieum', 18)}<b class="num">${tot[1]}</b>${coin('seuseuro', 18)}<b class="num">${tot[2]}</b><span>이번 주 우리 방이 함께 모은 것</span></div>
+    <div class="pf-list">${ks.map(k => `<button type="button" class="pf-li" data-pfk="${k}">${avatar(k, 40)}<span class="tx"><b>${esc(MEMBERS[k].nick)}${k === 'me' ? '<em class="pf-me">나</em>' : ''}</b><small>${esc(MEMBERS[k].bio || '')}</small></span><span class="d num">${MEMBERS[k].since}일</span></button>`).join('')}</div>
+    <p class="fine" style="margin-top:10px">닉네임과 꾸민 얼굴만 보여요. 실명·연락처·사진은 나누지 않아요.</p>`,
+    bg => bg.querySelectorAll('[data-pfk]').forEach(b => b.onclick = () => { bg.remove(); profileSheet(b.dataset.pfk); }));
+}
 const DAILY = {
   haenam: { t: '오늘 해낸 작은 일 하나 인증', s: '씻기 · 설거지 · 메일 한 통도 해낸 일이에요', btn: '인증하기' },
   ieum: { t: '방 친구 한 명에게 응원 한 줄', s: '오늘 글을 올린 사람에게 한 줄이면 충분해요', btn: '응원하기' },
@@ -6839,16 +7419,16 @@ function climate() {
   const last = roomMsgs().filter(x => x.who !== 'fetch').slice(-6), heavy = last.filter(x => x.neg).length;
   return heavy >= 3 ? ['비', 'worry'] : heavy >= 1 ? ['구름 조금', 'calm'] : ['맑음', 'cheer'];
 }
-const avatar = (id, size = 36) => id === 'fetch' ? mascot('calm', size) : `<svg width="${size}" height="${size}" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="14" fill="var(${MEMBERS[id].c})"/><circle cx="13" cy="16" r="2.4" fill="var(--eel)"/><circle cx="23" cy="16" r="2.4" fill="var(--eel)"/><path d="M13.5 22.5q4.5 3.4 9 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
 const MLAB = { haenam: '해냄 인증', ieum: '응원 한 줄', seuseuro: '스스로 선언' };
 function msgHTML(x, i, all) {
   if (x.kind === 'mission') return `<div class="modn">${mascot('cheer', 28)}<div><span class="mn">모임지기 페치 · ${x.at}</span><b>오늘의 활동 셋</b> — ${Object.values(DAILY).map(d => d.t).join(' · ')}. 하나씩 할 때마다 코인이 쌓여요.</div></div>`;
+  if (x.kind === 'profile') return `<div class="modn">${mascot('cheer', 28)}<div><span class="mn">모임지기 페치 · ${x.at}</span><b data-i18n-skip>${esc(MEMBERS.me.nick)}</b> 님이 프로필을 새로 꾸몄어요. 얼굴을 누르면 볼 수 있어요.</div></div>`;
   if (x.who === 'fetch') return `<div class="modn">${mascot(x.kind === 'redirect' ? 'calm' : 'cheer', 28)}<div><span class="mn">모임지기 페치 · ${x.at}${x.kind === 'redirect' ? ' · 흐름 바꾸기' : ''}</span>${esc(x.text)}</div></div>`;
   const me = x.who === 'me', M = MEMBERS[x.who], unread = i >= all.length - 3 ? String(all.length - i) : '';   /* Kakao-style unread counts on the newest lines */
   const body = x.kind === 'hidden' ? `<div class="tx">${I.lock}이 메시지는 가려졌어요 · 페치가 보낸 분께 따로 연락했어요</div>`
     : MLAB[x.kind] ? `<div class="card-in"><div class="k">${coin(x.kind, 16)}${MLAB[x.kind]}</div>${x.to ? `<b>@${esc(MEMBERS[x.to].nick)}</b> ` : ''}${esc(x.text)}</div>`
     : `<div class="tx">${esc(x.text)}</div>`;
-  return `<div class="bub ${me ? 'me' : ''} ${x.kind === 'hidden' ? 'hide' : ''}">${me ? '' : avatar(x.who, 36)}<div style="min-width:0">${me ? '' : `<div class="nk">${esc(M.nick)}</div>`}<div class="row2">${body}<span class="tm">${unread ? `<u>${unread}</u>` : ''}${x.at}</span></div></div></div>`;
+  return `<div class="bub ${me ? 'me' : ''} ${x.kind === 'hidden' ? 'hide' : ''}">${me ? '' : `<button type="button" class="pf-tap" data-pf="${x.who}" aria-label="${esc(M.nick)}">${avatar(x.who, 36)}</button>`}<div style="min-width:0">${me ? '' : `<div class="nk">${esc(M.nick)}</div>`}<div class="row2">${body}<span class="tm">${unread ? `<u>${unread}</u>` : ''}${x.at}</span></div></div></div>`;
 }
 function pGroup(m) {
   const w = W(), [cl, face] = climate(), msgs = roomMsgs(), doneN = ['haenam', 'ieum', 'seuseuro'].filter(missionDone).length;
@@ -6858,12 +7438,13 @@ function pGroup(m) {
   const mis = k => { const d = DAILY[k], at = w.earned['g-' + k]; return `<div class="mis"><span class="ic" style="background:var(--${k === 'haenam' ? 'haenam' : k === 'ieum' ? 'ieum' : 'seuseuro'}-tint)">${coin(k, 26)}</span><div><b>${d.t}</b><small>${d.s}</small></div>${at ? `<span class="ok"><i>${I.check}</i>${at}</span>` : `<button type="button" class="soft" data-mission="${k}">${d.btn}</button>`}</div>`; };
   return `<div class="ph"><div><h1>모임</h1><p class="sub">같은 선생님께 같은 이유로 진료받는 여섯 명이 익명으로 모였어요. 매일 작은 걸 나눠요.</p></div><div class="ph-r">${walletChip()}</div></div>
   <div class="sec">
+    <button type="button" class="card tap gr-me" data-pf="me"><span class="pf-av">${avatar('me', 52)}</span><span class="tx"><b>${esc(MEMBERS.me.nick)}<em class="pf-me">나</em></b><small>${MEMBERS.me.bio ? esc(MEMBERS.me.bio) : '한 줄 소개를 적어 보세요'}</small>${pfRoom(MEMBERS.me)}</span><span class="pf-go">꾸미기</span></button>
     <button type="button" class="card tap gr-room" id="go-room" style="width:100%;text-align:left"><span class="av">${members.slice(0, 5).map(k => `<span>${avatar(k, 34)}</span>`).join('')}</span><div style="flex:1;min-width:0"><b>${ROOM.name}</b><small>같은 선생님 환자 ${members.length}명 · 익명</small><small>오늘 ${msgs.length}마디 · <span class="clim">${mascot(face, 16)}${cl}</span></small></div><span class="chev">${I.chev}</span></button>
     <div class="card"><div class="ct" style="margin-bottom:2px"><h2>오늘의 활동 셋</h2><span class="fine">매일 같은 틀 · 하나마다 코인</span></div>
       ${['haenam', 'ieum', 'seuseuro'].map(mis).join('')}
       <div class="chest ${w.earned.bonus ? 'got' : ''}">${coin('ticket', 30)}<div>${w.earned.bonus ? `<b>세 가지를 다 모았어요.</b> 페치 사용권 +1을 받았어요.` : `세 가지를 다 모으면 <b>페치 사용권 +1</b> · 지금 ${doneN}/3`}<div class="prog"><i style="width:${Math.max(6, doneN / 3 * 100)}%"></i></div></div></div></div>
     <div class="card"><div class="ct" style="margin-bottom:6px"><h2>방 친구들 오늘</h2><span class="fine">${members.length}명 중 ${[...active, ...(doneN ? ['me'] : [])].filter((v, i, a) => a.indexOf(v) === i).length}명이 하나 이상</span></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${members.map(k => { const did = k === 'me' ? doneN > 0 : active.has(k); return `<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--ink2);opacity:${did ? 1 : .45}">${avatar(k, 34)}${esc(MEMBERS[k].nick)}${k === 'me' ? ' (나)' : ''}</span>`; }).join('')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${members.map(k => { const did = k === 'me' ? doneN > 0 : active.has(k); return `<button type="button" class="pf-mate" data-pf="${k}" style="opacity:${did ? 1 : .45}">${avatar(k, 34)}<span>${esc(MEMBERS[k].nick)}${k === 'me' ? '<i class="pf-mi">(나)</i>' : ''}</span></button>`; }).join('')}</div>
       ${early.length ? `<div class="fine" style="margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center"><span style="display:inline-flex;gap:2px">${early.map(k => avatar(k, 20)).join('')}</span><span>아침 10시 전에 나온 사람 ${early.length}명 · 아침에도 이 방에 사람이 있어요</span></div>` : ''}
       <p class="fine" style="margin-top:8px">모두 하나씩 하면 방 보너스로 한 명당 사용권 +1이에요. 안 해도 괜찮아요, 누구도 재촉하지 않아요.</p></div>
     <div class="card"><div class="ct" style="margin-bottom:6px"><h2>모임지기 페치</h2><span class="pill mute">AI</span></div>
@@ -6877,7 +7458,7 @@ function pRoom(m) {
   const draft = g.draft ? `<div class="rewrite" role="dialog" aria-label="보내기 전에"><span class="mn" style="font-size:12px;font-weight:800;color:var(--ink2)">모임지기 페치 · 보내기 전에 한 번만</span><div>이렇게 바꿔 보낼까요? 마음은 그대로 두고, 나를 탓하는 말만 뺐어요.</div><div class="q">${esc(g.draft.soft)}</div><div class="o">${esc(g.draft.text)}</div>
     <div class="a"><button type="button" class="soft" id="rw-soft">바꿔서 보내기</button><button type="button" class="soft gray" id="rw-asis">그대로 보내기</button><button type="button" class="link" id="rw-drop" style="width:auto;padding:0 4px">지우기</button></div></div>` : '';
   const quick = ['haenam', 'ieum', 'seuseuro'].map(k => `<button type="button" class="${missionDone(k) ? 'done' : ''}" data-mission="${k}">${coin(k, 18)}${MLAB[k]}</button>`).join('');
-  return `<div class="room"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><div class="nm"><b>${ROOM.name}</b><small>같은 선생님 환자 6명 · 익명 · 모임지기 페치</small></div><button type="button" class="clim" id="rm-clim">${mascot(face, 18)}${cl}</button></div>
+  return `<div class="room"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><button type="button" class="nm" id="rm-members"><b>${ROOM.name}</b><small>같은 선생님 환자 6명 · 익명 · 모임지기 페치</small></button><button type="button" class="clim" id="rm-clim">${mascot(face, 18)}${cl}</button></div>
     <div class="room-scroll" id="room-scroll"><span class="room-day">${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${dow(TODAY)}요일</span>${all.map((x, i) => msgHTML(x, i, all)).join('')}</div>
     <div class="room-in">${draft}<div class="room-quick">${quick}</div><div class="room-bar"><input id="room-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="메시지 보내기" aria-label="모임에 메시지 보내기"><button type="button" class="send" id="room-send" aria-label="보내기">${I.arrowUp}</button></div></div></div>`;
 }
@@ -6906,10 +7487,10 @@ function careSheet() {
     <div class="note">${S.riskShare ? '담당 선생님께는 「오늘 위험한 표현이 있었고 페치가 1:1로 연결했다」는 사실만 전해져요. 쓴 말은 전해지지 않아요.' : '선생님께 알리지 않도록 설정되어 있어요. 설정에서 바꿀 수 있어요.'}</div>
     <button type="button" class="link" id="care-close">닫기</button></div>`,
     bg => { $('#care-close', bg).onclick = () => bg.remove();
-      $('#care-fetch', bg).onclick = () => { bg.remove(); S.chat.push({ q: '모임에서 이어서', kind: 'care', at: Date.now(), a: '<div class="gw-hl">많이 힘들었죠. 천천히 이야기해도 돼요.</div><p style="margin-top:6px">지금 안전한 곳에 있는지만 먼저 알려 줄래요? 위험하다고 느끼면 <b>109</b>로 바로 연결돼요. 이 대화는 사용권 없이 무료예요.</p>', work: null }); S.fetchMode = 'chat'; save(); goTab('fetch'); }; });
+      $('#care-fetch', bg).onclick = () => { bg.remove(); const cv = S.fxui === 'c' ? MIX : VENT; convReset(cv); cv.safe = true; cv.msgs.push({ who: 'fetch', k: 'vent', text: ventLang() === 'en' ? "That sounds really hard. You can take your time. First, could you tell me whether you're somewhere safe right now? If you feel in danger, the numbers above connect right away. This conversation is free." : '많이 힘들었죠. 천천히 이야기해도 돼요. 지금 안전한 곳에 있는지만 먼저 알려 줄래요? 위험하다고 느끼면 위의 번호로 바로 연결돼요. 이 대화는 사용권 없이 무료예요.' }); thSaveConv(cv); openVent(M0()); }; });
 }
 /* the three daily missions */
-function missionSheet(k) {
+function missionSheet(k, pre) {
   const post = (x, msg) => { roomPost(x); earn('g-' + k); renderAll(); if (msg) toast(msg); };
   if (k === 'haenam') {
     const opts = [S.works.mail?.done && '교수님께 미팅 메일 보냈어요', S.med === true && '저녁 약 챙겼어요', S.step === 'done' && '오늘의 한 걸음 했어요', '아침에 문 밖까지 나왔어요', '씻고 옷 갈아입었어요', '설거지 해 뒀어요', '창문 열고 환기했어요'].filter(Boolean).slice(0, 4);
@@ -6917,8 +7498,9 @@ function missionSheet(k) {
       bg => { const go = v => { if (!v) return; bg.remove(); post({ kind: 'haenam', text: v }); }; bg.querySelectorAll('[data-o]').forEach(b => b.onclick = () => go(b.dataset.o)); $('#ms-go', bg).onclick = () => go($('#ms-own', bg).value.trim()); });
   } else if (k === 'ieum') {
     const who = ['window', 'turtle', 'night', 'mint'], lines = ['오늘도 여기 와 줘서 반가워요', '천천히 해도 돼요, 응원해요', '그거 진짜 해냄이에요!'];
-    let to = who[0];
-    sheet(`<h2>누구에게 응원을 보낼까요?</h2><div class="chips" style="margin-top:10px" id="ms-who">${who.map((w, i) => `<button type="button" class="chip ${i ? '' : 'on'}" data-to="${w}">${esc(MEMBERS[w].nick)}</button>`).join('')}</div><div class="pick">${lines.map(l => `<button type="button" data-l="${esc(l)}">${coin('ieum', 24)}${esc(l)}</button>`).join('')}</div>`,
+    if (pre && pre !== 'me' && !who.includes(pre)) who.push(pre);
+    let to = pre && who.includes(pre) ? pre : who[0];
+    sheet(`<h2>누구에게 응원을 보낼까요?</h2><div class="chips" style="margin-top:10px" id="ms-who">${who.map(w => `<button type="button" class="chip ${w === to ? 'on' : ''}" data-to="${w}">${esc(MEMBERS[w].nick)}</button>`).join('')}</div><div class="pick">${lines.map(l => `<button type="button" data-l="${esc(l)}">${coin('ieum', 24)}${esc(l)}</button>`).join('')}</div>`,
       bg => { bg.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { to = b.dataset.to; bg.querySelectorAll('[data-to]').forEach(x => x.classList.toggle('on', x === b)); });
         bg.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { bg.remove(); post({ kind: 'ieum', to, text: b.dataset.l });
           setTimeout(() => { G().msgs.push({ at: hhmm(NOW_MIN), who: to, text: '고마워요 ㅎㅎ 덕분에 좀 가벼워졌어요' }); save(); if (S.stack.some(x => x.name === 'room')) renderP(); }, 1400); }); });
@@ -6968,7 +7550,8 @@ const flagLab = fl => fl.every(f => f.src !== 'vent') ? '모임 위험 신호' :
 function bindGroup(m, on, all) {
   on('go-room', () => push('room'));
   all('[data-mission]', b => { if (missionDone(b.dataset.mission)) { toast('오늘은 이미 했어요'); return; } missionSheet(b.dataset.mission); });
-  on('gr-rules', roomRules); on('gr-find', findRoom); on('rm-clim', modSheet);
+  on('gr-rules', roomRules); on('gr-find', findRoom); on('rm-clim', modSheet); on('rm-members', membersSheet);
+  all('[data-pf]', b => b.classList.contains('gr-me') ? profileEdit() : profileSheet(b.dataset.pf));
   const ri = $('#room-in'), rs = $('#room-scroll');
   if (rs) rs.scrollTop = rs.scrollHeight;
   if (ri) { kbBind(ri, rs); ri.oninput = () => $('#room-send').classList.toggle('on', !!ri.value.trim()); ri.onkeydown = e => { if (e.key === 'Enter') $('#room-send').click(); if (e.key === 'Escape') ri.blur(); }; }
@@ -8122,8 +8705,12 @@ function setView(v) {
   fitDevices();
 }
 VIEWS.forEach(k => $('#vw-' + k).onclick = () => setView(k));
-$('#gray').onclick = e => { const on = document.documentElement.classList.toggle('gray'); e.currentTarget.setAttribute('aria-pressed', String(on)); };
 $('#pal-open').onclick = openPalette;
+/* 실험 — 페치 탭 세 안. 고르면 환자 앱의 페치 탭으로 바로 간다 */
+{ const q = new URLSearchParams(location.search).get('fetch'); if (/^[abc]$/.test(q || '')) { S.fxui = q; save(); }
+  const sync = () => document.querySelectorAll('[data-fxui]').forEach(b => b.setAttribute('aria-pressed', String((S.fxui || 'b') === b.dataset.fxui)));
+  document.querySelectorAll('[data-fxui]').forEach(b => b.onclick = () => { S.fxui = b.dataset.fxui; S.fetchView = 'home'; S.task = null; if (S.view !== 'app') setView('app'); S.tab = 'fetch'; S.stack = []; save(); sync(); renderP(); });
+  sync(); }
 $('#fetch-open').onclick = openFetchSheet;
 $('#logo').insertAdjacentHTML('afterbegin', mascot('calm', 24));
 $('#sbar-app').innerHTML = sbarHTML('20:48');
