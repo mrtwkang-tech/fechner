@@ -1198,31 +1198,80 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .bub .tx{background:var(--track);border-radius:20px;padding:9px 14px;font-size:15px;line-height:1.42;color:var(--ink);overflow-wrap:anywhere}
 .bub .tx b{font-weight:800}
 .bub.fe .tx{background:var(--fetch-tint)}
-.bub .qt{display:flex;gap:6px;margin:0 0 3px 2px;max-width:100%}
-.bub .qt::before{content:"";flex:0 0 3px;border-radius:2px;background:var(--line)}
-.bub .qt .tx{opacity:.55;font-size:13.5px;padding:7px 12px}
-.bub:not(.me).g-first .col>.tx{border-bottom-left-radius:6px}
-.bub:not(.me).g-mid .col>.tx{border-top-left-radius:6px;border-bottom-left-radius:6px}
-.bub:not(.me).g-last .col>.tx{border-top-left-radius:6px}
+.bub{position:relative}
+.bub .col{transform:translateX(var(--sw,0px));transition:transform .24s var(--spring)}
+.bub.drag .col{transition:none}
+.bub .mw{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:100%;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.bub.me .mw{align-items:flex-end}
+.bub:not(.me) .mw>.sq-t{border-top-left-radius:6px}.bub:not(.me) .mw>.sq-b{border-bottom-left-radius:6px}
+.bub.me .mw>.sq-t{border-top-right-radius:6px}.bub.me .mw>.sq-b{border-bottom-right-radius:6px}
+.bub .pho{display:block;width:min(220px,100%);max-height:300px;border-radius:20px;overflow:hidden;background:var(--paper)}
+.bub .pho>img,.bub .pho>svg,.qph>img,.qph>svg{display:block;width:100%;height:100%;object-fit:cover}
+.pho-gone{height:100%;min-height:90px;display:grid;place-items:center;align-content:center;gap:6px;padding:12px;color:var(--ink3);text-align:center}
+.pho-gone svg{width:22px;height:22px}.pho-gone small{font-size:12px}
+.qph .pho-gone{min-height:0;padding:0}.qph .pho-gone small{display:none}
+.bub .rl{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);margin:0 0 3px 12px}
+.bub .rl svg{width:13px;height:13px;flex:0 0 auto}
+.bub.me .rl{margin:0 12px 3px 0}
+.bub .qt{display:flex;max-width:100%;margin-bottom:2px;text-align:left}
+.bub .qt .qtt{display:block;min-width:0;background:var(--paper);color:var(--ink2);border-radius:18px;padding:7px 12px;font-size:13.5px;line-height:1.4;box-shadow:inset 0 0 0 1px var(--line)}
+.bub .qt .qtt>i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;overflow-wrap:anywhere}
+.bub .qt .qph{display:block;width:76px;max-height:110px;border-radius:14px;overflow:hidden;opacity:.6}
+.bub .qt:disabled{cursor:default}
+.bub .rp{position:absolute;top:50%;left:calc(100% + 4px);width:30px;height:30px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;color:var(--ink3);opacity:0;pointer-events:none;transition:opacity .15s}
+.bub.me .rp{left:auto;right:calc(100% + 4px)}
+.bub .rp svg{width:17px;height:17px}
+.bub .rp:focus-visible{opacity:1;pointer-events:auto}
+@media (hover:hover){.bub:hover .rp{opacity:1;pointer-events:auto}.bub .rp:hover{color:var(--ink);background:var(--paper)}}
+.sw-ic{position:absolute;top:50%;left:40px;width:30px;height:30px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink3);opacity:var(--swo,0);transform:scale(calc(.6 + var(--swo,0) * .4));pointer-events:none;transition:color .15s}
+.bub.me .sw-ic{left:auto;right:2px}
+.bub.arm .sw-ic{color:var(--ink)}
+.sw-ic svg{width:17px;height:17px}
+@keyframes reflash{0%,100%{transform:none;filter:none}35%{transform:scale(1.05);filter:brightness(.9)}}
+.bub.flash .mw>.tx,.bub.flash .mw>.pho{animation:reflash .7s var(--spring)}
+.re-bar{display:flex;align-items:center;gap:8px;padding:0 4px 8px 14px}
+.re-bar .t{flex:1;min-width:0}
+.re-bar b{display:block;font-size:13px;font-weight:700;color:var(--ink)}
+.re-bar span{display:flex;align-items:center;gap:6px;min-width:0;margin-top:1px;font-size:13px;color:var(--ink2)}
+.re-bar em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.re-bar .qph{display:block;width:26px;height:26px;border-radius:6px;overflow:hidden;flex:0 0 auto}
+.re-bar button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);flex:0 0 auto}
+.phs-re{display:flex;align-items:center;gap:4px;margin-top:4px}.phs-re svg{width:13px;height:13px}
+.phs-img{margin-top:12px;border-radius:16px;overflow:hidden;background:var(--paper);display:grid;place-items:center}
+.phs-img img{display:block;max-width:100%;max-height:280px;object-fit:contain}
+.phs-hn{display:inline-flex;align-items:center;gap:6px;margin-top:10px}
+.phs-chk{list-style:none;margin-top:12px;display:grid;gap:6px}
+.phs-chk li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.phs-chk svg{width:15px;height:15px;flex:0 0 auto;margin-top:2px;color:var(--ink3)}
+.phs .btn{margin-top:14px}
+.phv{position:absolute;inset:0;z-index:30;background:var(--bezel);color:var(--on);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 14px;animation:fade .15s ease-out}
+.screen.phv-on .sbar{z-index:31;color:var(--on)}
+.phv-top{position:absolute;top:62px;left:10px;right:10px;display:flex;align-items:center;gap:8px}
+.phv-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--on)}
+.phv-x svg{width:22px;height:22px}
+.phv .who{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px}
+.phv .who small{color:var(--ink3);font-size:12px}
+.phv-img{flex:0 1 auto;min-height:0;width:100%;border-radius:10px;overflow:hidden}
+.phv-img>img,.phv-img>svg{display:block;width:100%;height:100%;object-fit:contain}
+.phv-cap{margin-top:12px;font-size:15px;line-height:1.45;text-align:center;max-width:320px;flex:0 0 auto}
+.phv-re{position:absolute;bottom:54px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--wolf);color:var(--on);font-weight:700;font-size:14px;white-space:nowrap}
+.phv-re svg{width:16px;height:16px}
 .bub.single,.bub.g-first{margin-top:8px}
 .bub.me{align-self:flex-end;grid-template-columns:minmax(0,1fr)}
 .bub.me .col{align-items:flex-end}
 .bub.me .tx{background:var(--primary);color:var(--on)}
 .bub.me .lb{margin:0 12px 3px 0}
-.bub.me.g-first .col>.tx{border-bottom-right-radius:6px}
-.bub.me.g-mid .col>.tx{border-top-right-radius:6px;border-bottom-right-radius:6px}
-.bub.me.g-last .col>.tx{border-top-right-radius:6px}
 .bub.hide .tx{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink3);font-size:13px;display:flex;gap:6px;align-items:center}
 .bub .col>.help-list{align-self:stretch}
 .room-scroll .seen{align-self:flex-end;font-size:11.5px;font-weight:600;color:var(--ink3);margin:3px 6px 0}
 .ig-bar{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:999px;padding:5px 8px 5px 5px}
 .ig-cam{width:38px;height:38px;border-radius:50%;background:var(--primary);color:var(--on);display:grid;place-items:center;flex:0 0 auto}
 .ig-cam svg{width:18px;height:18px}
-.ig-cam.done,.ig-acts button.done{opacity:.4}
+.ig-acts button.done{opacity:.4}
 .ig-bar input{flex:1;min-width:0;border:0;background:transparent;font-size:15px;color:var(--ink);padding:8px 2px}
 .ig-bar input:focus{outline:0}
 .ig-acts{display:flex;gap:4px;flex:0 0 auto}
-.ig-acts button{display:grid;place-items:center;width:34px;height:34px}
+.ig-acts button{display:grid;place-items:center;width:32px;height:34px}
 .ig-send{display:none;font-size:15px;font-weight:800;color:var(--link);padding:0 8px;flex:0 0 auto}
 .ig-bar.typing .ig-acts{display:none}.ig-bar.typing .ig-send{display:block}
 .room-in{position:relative}
@@ -2104,6 +2153,13 @@ const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 
 let S = FRESH();
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(FRESH(), s); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+/* 모임 방 사진 — 커서 S와 따로 둔다. 이 기기에만 있고, 저장 공간이 차면 오래된 사진부터 지운다 */
+const PH_KEY = 'fechner-v3-ph';
+let PH = {}; try { PH = JSON.parse(localStorage.getItem(PH_KEY) || '{}') || {}; } catch (e) {}
+function phSave() {
+  for (;;) { try { localStorage.setItem(PH_KEY, JSON.stringify(PH)); return true; }
+    catch (e) { const ks = Object.keys(PH).sort(); if (!/quota/i.test(e.name) || ks.length < 2) return false; delete PH[ks[0]]; } }
+}
 
 /* 모델 — 원자료 + 상태 → 두 화면이 읽는 값 */
 const RAW = Object.fromEntries(PATIENTS.map(P => [P.id, generate(P)]));
@@ -2801,6 +2857,7 @@ const I18N_EN = {
 "그날의 기록": "That day's record",
 "그냥 들어 줘": "Just listen",
 "그대로 보내기": "Send as is",
+"그런 날 있죠. 여기 같이 있어요": "Some days are like that. I'm right here with you",
 "그림": "Drawing",
 "그만둘래요": "I'll stop",
 "그저 그래요": "So-so",
@@ -2916,7 +2973,9 @@ const I18N_EN = {
 "늦게 잠들어서": "Fell asleep late",
 "닉네임": "Nickname",
 "닉네임과 꾸민 얼굴만 보여요. 실명·연락처·사진은 나누지 않아요.": "Only nicknames and faces are shown. No real names, contacts or photos.",
+"닉네임과 꾸민 얼굴만 보여요. 실명·연락처·얼굴 사진은 나누지 않아요.": "Only nicknames and decorated faces are shown. No real names, contacts or photos of faces.",
 "닉네임만 써요. 실명, 연락처, 사진, 진료 날짜와 시간은 나누지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요.": "Use nicknames only. Don't share real names, contacts, photos, or visit dates and times. You might run into each other in the same waiting room.",
+"닉네임만 써요. 실명, 연락처, 진료 날짜와 시간은 나누지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요.": "Use nicknames only. Don't share real names, contacts, or visit dates and times. You might run into each other in the same waiting room.",
 "닉네임은 두 글자 이상이에요": "Nicknames need at least two characters",
 "님이 프로필을 새로 꾸몄어요. 얼굴을 누르면 볼 수 있어요.": "updated their profile. Tap their face to see it.",
 "다 같이 #초만 쉬어 가요. 지금 창밖에 보이는 것 하나만 적어 볼까요?": "Let's all take a #-second pause. Want to write one thing you can see out the window right now?",
@@ -2956,7 +3015,11 @@ const I18N_EN = {
 "답이 없던 날은 먹은 날로 세지 않고 비워 둬요. 못 챙긴 날이 있어도 괜찮아요.": "Days without an answer are left blank, not counted as taken. It's okay to miss some.",
 "답이 없어도 괜찮아요. 보낸 것으로 완료예요.": "It's okay if they don't reply. Sending it counts as done.",
 "답이 오기 전까지는 할 일이 없어요. 여기서 잠깐 쉬어요.": "Nothing to do until they answer. Rest here for a moment.",
+"답장": "Reply",
+"답장 고마워요 ㅎㅎ": "Thanks for the reply :)",
+"답장 취소": "Cancel reply",
 "답장이 늦어서 불안해": "I'm anxious because the reply is late",
+"답장하기": "Reply",
 "대화 검색": "Search conversations",
 "대화 원문 비공개": "Conversation text not shared",
 "대화 원문은 남지 않아요. 위 항목만 정리돼요.": "The conversation isn't kept. Only the items above are saved.",
@@ -3154,6 +3217,7 @@ const I18N_EN = {
 "방 친구 한 명에게 응원 한 줄": "One line of cheer for someone in the room",
 "방 친구가 보낸 응원 · 이름은 닉네임만": "Cheer from someone in your room · nicknames only",
 "방 친구들 오늘": "Your room today",
+"방 친구들만 봐요. 선생님은 사진을 보지 않아요": "Only your room sees it. Your clinician never sees photos",
 "방 친구의 응원이 아일랜드로 도착해요. 바로 답하면 이음 +#.": "A room friend's cheer arrives on the Island. Reply right away for Connect +#.",
 "방금 쓴 말은 방에 올리지 않았어요. 페치가 여기 같이 있을게요.": "What you just wrote wasn't posted to the room. Fetch will stay here with you.",
 "방에 ‘나왔어요’ 남기러 가기": "Go to the room and say “I'm out”",
@@ -3180,6 +3244,7 @@ const I18N_EN = {
 "보내기 전에": "Before sending",
 "보내기 전에 확인한 것": "Checked before sending",
 "보낼 문장 · 고쳐도 돼요": "Message to send · you can edit it",
+"보낼 사진": "Photo to send",
 "보냄": "Sent",
 "보는 건 자유예요. 먼저 할 수 있는 게 하나 있어요.": "Watching is up to you. There's one thing you could do first.",
 "보조 지표": "Secondary measure",
@@ -3232,6 +3297,13 @@ const I18N_EN = {
 "사람": "People",
 "사용권": "Passes",
 "사진": "Photos",
+"사진 보내기": "Send a photo",
+"사진 설명": "Photo caption",
+"사진 크게 보기": "View photo",
+"사진만 보낼 수 있어요": "Only photos can be sent",
+"사진은 그대로 함께 보내요": "The photo goes with it as is",
+"사진은 하늘, 밥, 산책길처럼 오늘 본 장면만 올려요. 얼굴, 이름표, 집이나 학교, 상처나 약이 보이는 사진은 올리지 않아요.": "Photos are for scenes from your day, like the sky, a meal or your walk. No faces, name tags, home or school, wounds or pills.",
+"사진을 이 기기에서 찾을 수 없어요": "This photo is no longer on this device",
 "사흘 이상 벗어남": "Out for 3+ days",
 "삭제": "Delete",
 "산책": "Walks",
@@ -3468,6 +3540,7 @@ const I18N_EN = {
 "어젯밤 잠 나쁨": "Slept badly last night",
 "어젯밤 잠은 어땠어요?": "How did you sleep last night?",
 "언제 주로 깨어 있어요?": "When are you usually awake?",
+"얼굴, 이름표, 집이나 학교가 보이지 않는지 한 번만 봐 주세요": "Take one look: no faces, name tags, home or school in the shot",
 "엄": "Mom",
 "엄마": "Mom",
 "엄지 홈": "Thumb dent",
@@ -3577,6 +3650,7 @@ const I18N_EN = {
 "오전 #:#": "#:# AM",
 "오후 #:#": "#:# PM",
 "올리기": "Post",
+"와 사진 좋아요. 저도 내일 하나 찍어 올게요": "Love this photo. I'll take one tomorrow too",
 "완료 · 가벼워요": "Done · lighter",
 "왜": "Why",
 "왜 그런 것 같아요?": "Why do you think so?",
@@ -3609,6 +3683,7 @@ const I18N_EN = {
 "워치 미착용": "Watch not worn",
 "워치를 차지 않아 수면·심박이 기록되지 않았어요": "The watch wasn't worn, so sleep and heart rate weren't recorded",
 "원값 · 비교 없음": "Raw value · no comparison",
+"원래 말 보기": "Go to the original message",
 "원문 비공개": "Text not shared",
 "원문은 저장하지 않습니다. 다음 진료 전에 연락이 필요한지 판단해 주세요.": "The text is not stored. Please decide whether to reach out before the next visit.",
 "원본 좌표 삭제": "Raw coordinates deleted",
@@ -3659,6 +3734,7 @@ const I18N_EN = {
 "이 메시지는 가려졌어요 · 페치가 보낸 분께 따로 연락했어요": "This message was hidden · Fetch reached out to the sender separately",
 "이 방은 담당 선생님이 같은 분들끼리만 묶여요. 선생님은 누가 이 방에 있는지와 참여 기록만 보고, 대화 원문은 보지 않아요. 위험 신호가 있던 날만 날짜와 페치가 한 일이 전해져요.": "This room only groups people with the same clinician. The clinician sees who is in the room and who took part, never the conversation. Only on days with a risk flag do the date and what Fetch did get passed on.",
 "이 브라우저는 음성 인식이 없어요. 아래 버튼으로 답해 주세요.": "This browser has no voice recognition. Please answer with the buttons below.",
+"이 사진은 열 수 없어요": "This photo can't be opened",
 "이 숫자는 이렇게 나왔습니다": "How this number was made",
 "이 시간에는 알림을 보내지 않아요": "No notifications at this time",
 "이 시기부터 · #/#~#/#": "Since then · #/#~#/#",
@@ -3788,6 +3864,7 @@ const I18N_EN = {
 "저녁 약을 먹은 날 잠든 시각이 #시간 #분 일렀어요 (#일 대 #일).": "On days you took your evening medicine, you fell asleep #h #m earlier (# days vs # days).",
 "저녁 통화": "Evening call",
 "저장": "Save",
+"저장 공간이 모자라 이 사진은 새로고침하면 사라져요": "Not enough storage · this photo will be gone after a reload",
 "적어 줘서 고마워요": "Thanks for writing it down",
 "적은 내용은 이 휴대폰에만 남아요. 선생님께는 가지 않아요.": "What you write stays only on this phone. It doesn't go to your clinician.",
 "전체": "All",
@@ -3963,6 +4040,7 @@ const I18N_EN = {
 "집에서": "At home",
 "짜증난다": "Irritated",
 "짧고 다정하게, 한 줄에 한 가지. 코인이나 사람 이름으로 끝나요. 누르면 바로 할 수 있는 버튼이 펼쳐지고, 왼쪽으로 밀면 지워져요.": "Short and kind, one thing per line. Each ends with a coin or a person's name. Tap to open buttons you can act on right away; swipe left to clear.",
+"찍은 장소 같은 정보는 지우고 올려요": "Details like where it was taken are removed before it goes up",
 "차분": "Calm",
 "차분해요": "Calm",
 "참여 기록과 모임지기 조치만 보입니다. 대화 원문은 보이지 않습니다": "Only participation and host actions are shown. Conversation text is not shown",
@@ -4192,6 +4270,7 @@ const I18N_EN = {
 "하고 싶은 말을 적어요": "Write what you want to say",
 "하고 싶은 말을 적어요 · 들을게요": "Write what you want to say · I'm listening",
 "하나 골라 뒀어요": "I picked one for you",
+"하늘 색 진짜 예뻐요. 저도 내일은 나가 볼래요": "The sky is such a pretty colour. I want to go out tomorrow too",
 "하루 #분밖에 밖에 안 있었으니 고립돼 있어요.": "You were outside only # minutes a day, so you're isolated.",
 "하루 곡선": "Daily curve",
 "하루 곡선 · 깬 뒤 두 시간과 저녁": "Daily curve · two hours after waking and the evening",
@@ -4219,6 +4298,7 @@ const I18N_EN = {
 "한 걸음을 한 날 잠든 시각이 #시간 #분 일렀어요 (#일 대 #일).": "On days you took a step, you fell asleep #h #m earlier (# days vs # days).",
 "한 번만 누르면 돼요": "Just one tap",
 "한 장": "One page",
+"한 줄 덧붙이기 · 없어도 돼요": "Add a line · optional",
 "한 줄 메모": "One-line note",
 "한 줄 소개": "One-line intro",
 "한 줄 소개를 적어 보세요": "Add a one-line intro",
@@ -4233,6 +4313,7 @@ const I18N_EN = {
 "해낸 일 인증 · 응원 한 줄 · 스스로 선언": "Share a small win · a line of cheer · your own pledge",
 "해냄 · 유능성": "Did it · competence",
 "해냄 인증": "Did it post",
+"해냄 인증으로 올리기": "Post as a Did it",
 "해냄(유능성) · XP 금색": "Did it (competence) · XP gold",
 "해당 없음": "Not applicable",
 "해당 환자가 없습니다": "No matching patients",
@@ -5146,6 +5227,9 @@ const I = {
   menu: sv('<path d="M4 7h16M4 12h16M4 17h10"/>', 'stroke-width="2.2"'), compose: sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'), bars: sv('<path d="M6 20v-7M12 20V5M18 20v-10"/>', 'stroke-width="2.4"'), plus: sv('<path d="M12 5v14M5 12h14"/>', 'stroke-width="2.2"'),
   arrowUp: sv('<path d="M12 19V5M5 12l7-7 7 7"/>', 'stroke-width="2.4"'), mic2: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
   copy: sv('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
+  camera: sv('<path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h1.6l1.6-2.2h5.6L16.4 6H18a2.5 2.5 0 0 1 2.5 2.5V17a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17z"/><circle cx="12" cy="12.6" r="3.6"/>', 'stroke-width="2.1"'),
+  reply: sv('<path d="M9.5 6.5 4 12l5.5 5.5"/><path d="M4.5 12H14a6 6 0 0 1 6 6v.5"/>', 'stroke-width="2.1"'),
+  image: sv('<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/>'),
   thumbU: sv('<path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2l-1.5 7a2 2 0 0 1-2 1H7"/>'), thumbD: sv('<path d="M17 13V4h3v9zM17 13l-4 7a2 2 0 0 1-2-2v-4H6a2 2 0 0 1-2-2l1.5-7a2 2 0 0 1 2-1H17"/>'),
   eq: sv('<path d="M6 10h12M6 14h12"/>', 'stroke-width="2.8"'), triUp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 6l7 12H5z"/></svg>', triDown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 18L5 6h14z"/></svg>',
   smile: sv('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.8"/>'), pen: sv('<path d="M4 20h4l10-10-4-4L4 16z"/><path d="M12.5 7.5l4 4"/>', 'width="14" height="14"'),
@@ -7412,7 +7496,7 @@ function profileEdit() {
         if (msg) { err.textContent = msg; return; }
         S.prof = { nick, bio, c: d.c, face: d.face, item: d.item, tags: d.tags }; Object.assign(MEMBERS.me, S.prof);
         const g = G(); if (g.pfNote !== TODAY) { g.pfNote = TODAY; g.msgs.push({ at: hhmm(NOW_MIN), who: 'fetch', kind: 'profile' });
-          setTimeout(() => { G().msgs.push({ at: hhmm(NOW_MIN), who: 'mint', text: '프로필 바뀐 거 귀여워요 ㅎㅎ' }); save(); if (S.stack.some(x => x.name === 'room')) renderP(); }, 1600); }
+          setTimeout(() => { G().msgs.push({ at: hhmm(NOW_MIN), who: 'mint', text: '프로필 바뀐 거 귀여워요 ㅎㅎ' }); save(); roomRefresh(); }, 1600); }
         save(); bg.remove(); renderAll(); toast('프로필을 바꿨어요'); }; };
     bind(); });
 }
@@ -7422,7 +7506,7 @@ function membersSheet() {
   sheet(`<h2>${ROOM.name} · ${ks.length}명</h2><p class="p">${ROOM.topic}</p>
     <div class="pf-team">${coin('haenam', 18)}<b class="num">${tot[0]}</b>${coin('ieum', 18)}<b class="num">${tot[1]}</b>${coin('seuseuro', 18)}<b class="num">${tot[2]}</b><span>이번 주 우리 방이 함께 모은 것</span></div>
     <div class="pf-list">${ks.map(k => `<button type="button" class="pf-li" data-pfk="${k}">${avatar(k, 40)}<span class="tx"><b>${esc(MEMBERS[k].nick)}${k === 'me' ? '<em class="pf-me">나</em>' : ''}</b><small>${esc(MEMBERS[k].bio || '')}</small></span><span class="d num">${MEMBERS[k].since}일</span></button>`).join('')}</div>
-    <p class="fine" style="margin-top:10px">닉네임과 꾸민 얼굴만 보여요. 실명·연락처·사진은 나누지 않아요.</p>`,
+    <p class="fine" style="margin-top:10px">닉네임과 꾸민 얼굴만 보여요. 실명·연락처·얼굴 사진은 나누지 않아요.</p>`,
     bg => bg.querySelectorAll('[data-pfk]').forEach(b => b.onclick = () => { bg.remove(); profileSheet(b.dataset.pfk); }));
 }
 const DAILY = {
@@ -7432,9 +7516,11 @@ const DAILY = {
 };
 const ROOM_SEED = [
   { at: '07:40', who: 'fetch', kind: 'mission' },
+  { at: '07:51', who: 'night', ph: 'dawn', w: 4, h: 5 },
   { at: '07:52', who: 'night', text: '나왔어요. 아직 좀 멍해요' },
   { at: '08:05', who: 'window', kind: 'haenam', text: '문 밖까지만 나갔다 왔어요' },
   { at: '08:12', who: 'turtle', kind: 'haenam', text: '창문 열고 5분 앉아 있었어요' },
+  { at: '08:14', who: 'turtle', re: 1, text: '하늘 색 진짜 예뻐요. 저도 내일은 나가 볼래요' },
   { at: '09:31', who: 'mint', text: '출근 전에 도시락 쌌어요 ㅎㅎ 별거 아닌데 뿌듯' },
   { at: '12:05', who: 'night', text: '점심 먹고 회사 앞 한 바퀴 돌았어요' },
   { at: '13:20', who: 'window', text: '오늘은 좀 무거운 날이에요', neg: true },
@@ -7443,7 +7529,7 @@ const ROOM_SEED = [
   { at: '13:30', who: 'mint', kind: 'ieum', to: 'window', text: '귀찮은 날엔 누워서 물 한 잔만 마셔도 해냄이에요!' },
   { at: '15:02', who: 'work', kind: 'hidden', neg: true },
   { at: '15:03', who: 'fetch', kind: 'redirect', text: '다 같이 30초만 쉬어 가요. 지금 창밖에 보이는 것 하나만 적어 볼까요?' },
-  { at: '15:10', who: 'turtle', text: '구름이 엄청 길게 늘어져 있어요' },
+  { at: '15:10', who: 'turtle', re: 13, text: '구름이 엄청 길게 늘어져 있어요' },
   { at: '15:12', who: 'night', text: '편의점 간판 불빛이요 ㅋㅋ' },
   { at: '18:40', who: 'mint', kind: 'seuseuro', text: '11시 전에 휴대폰 내려놓기' }
 ];
@@ -7472,21 +7558,159 @@ const MLAB = { haenam: '해냄 인증', ieum: '응원 한 줄', seuseuro: '스�
 const atMin = at => { const [h, mi] = at.split(':').map(Number); return h * 60 + mi; };
 const ampm = at => { const t = atMin(at), h = Math.floor(t / 60); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(t % 60).padStart(2, '0')}`; };
 const FETCH_LAB = { mission: '오늘의 활동 셋', redirect: '흐름 바꾸기', nudge: '응원 부탁' };
+/* 답장 · 사진 — 인스타그램 DM처럼. 말풍선을 가운데 쪽으로 밀거나(휴대폰) 옆 화살표를 누르면(컴퓨터) 그 말에 답장한다.
+   답장은 원래 말을 흐리게 인용하고, 인용을 누르면 그 말로 간다. 사진은 기기 안에서 줄여 다시 저장하므로 찍은 장소 같은 정보가 빠진다 */
+let roomRe = null, roomText = '';   // 답장 중인 말 · 적던 글 — 방을 다시 그려도 남는다
+const canRe = y => !!y && y.kind !== 'hidden' && !!(y.text || y.ph);
+const reOf = (all, x) => { const r = typeof x.re === 'number' ? { i: x.re, ...all[x.re] } : x.re; return r && MEMBERS[r.who] ? r : null; };
+/* 시연용 사진 — 방 친구가 올린 사진 자리. 진짜 사진인 척하지 않고 앱 색으로 그린 그림이다 */
+const PH_SCENE = {
+  dawn: '<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="200" fill="var(--humpback)"/><rect y="66" width="160" height="134" fill="var(--macaw)"/><rect y="104" width="160" height="96" fill="var(--macaw-15)"/><rect y="132" width="160" height="68" fill="var(--bee-15)"/>'
+    + '<circle cx="34" cy="30" r="7" fill="var(--snow)"/><circle cx="37.5" cy="27" r="6" fill="var(--humpback)"/><g fill="var(--snow)" opacity=".8"><circle cx="62" cy="16" r="1"/><circle cx="90" cy="38" r=".8"/><circle cx="122" cy="22" r="1.1"/><circle cx="146" cy="48" r=".8"/><circle cx="16" cy="58" r=".8"/></g>'
+    + '<circle cx="108" cy="146" r="17" fill="var(--bee)"/><path d="M0 200V128h24v-14h20v24h26v-20h18v32h42v-26h30v76z" fill="var(--eel)"/>'
+    + '<g fill="var(--bee)" opacity=".85"><rect x="6" y="136" width="3" height="4"/><rect x="14" y="150" width="3" height="4"/><rect x="29" y="122" width="3" height="4"/><rect x="36" y="134" width="3" height="4"/><rect x="29" y="152" width="3" height="4"/><rect x="52" y="146" width="3" height="4"/><rect x="60" y="162" width="3" height="4"/><rect x="75" y="126" width="3" height="4"/><rect x="80" y="142" width="3" height="4"/><rect x="96" y="160" width="3" height="4"/><rect x="114" y="166" width="3" height="4"/><rect x="138" y="132" width="3" height="4"/><rect x="148" y="146" width="3" height="4"/><rect x="140" y="160" width="3" height="4"/></g>'
+    + '<rect y="188" width="160" height="12" fill="var(--wolf)"/><path d="M6 194h12M30 194h12M54 194h12M78 194h12M102 194h12M126 194h12M150 194h10" stroke="var(--hare)" stroke-width="2"/></svg>'
+};
+const phInner = ph => PH_SCENE[ph] || (PH[ph] ? `<img src="${PH[ph]}" alt="" draggable="false">` : `<span class="pho-gone">${I.image}<small>사진을 이 기기에서 찾을 수 없어요</small></span>`);
+/* 누가 누구에게 — 한국어와 영어의 어순이 달라 번역층 대신 여기서 만든다 */
+const reName = k => k === 'fetch' ? (I18N.lang === 'en' ? 'Fetch' : '페치') : I18N.lang === 'en' ? I18N.tx(MEMBERS[k].nick) : MEMBERS[k].nick;
+const reTo = k => I18N.lang === 'en' ? (k === 'me' ? 'Replying to yourself' : `Replying to ${reName(k)}`) : k === 'me' ? '내 말에 답장' : `${reName(k)}${k === 'fetch' ? '' : ' 님'}에게 답장`;
+function reLab(a, b) {
+  if (I18N.lang === 'en') return a === 'me' ? (b === 'me' ? 'You replied to yourself' : `You replied to ${reName(b)}`) : b === 'me' ? `${reName(a)} replied to you` : a === b ? `${reName(a)} replied to themselves` : `${reName(a)} replied to ${reName(b)}`;
+  const to = k => k === 'fetch' ? '페치' : `${reName(k)} 님`, by = k => k === 'fetch' ? '페치가' : `${reName(k)} 님이`;
+  return a === 'me' ? (b === 'me' ? '내 말에 답장' : `${to(b)}에게 답장`) : b === 'me' ? `${by(a)} 나에게 답장` : a === b ? `${by(a)} 자기 말에 답장` : `${by(a)} ${to(b)}에게 답장`;
+}
+const qtHTML = (q, all) => `<button type="button" class="qt"${all[q.i] && all[q.i].who === q.who ? ` data-jump="${q.i}"` : ' disabled'} aria-label="원래 말 보기">${q.ph ? `<span class="qph" style="aspect-ratio:${q.w || 1}/${q.h || 1}">${phInner(q.ph)}</span>` : `<span class="qtt"><i>${esc(q.text)}</i></span>`}</button>`;
 function msgHTML(x, i, all, gap) {
   const me = x.who === 'me', fe = x.who === 'fetch', M = MEMBERS[x.who];
   const same = j => j >= 0 && j < all.length && all[j].who === x.who && !gap[Math.max(i, j)];
   const first = !same(i - 1), last = !same(i + 1), pos = first && last ? 'single' : first ? 'g-first' : last ? 'g-last' : 'g-mid';
   const face = me ? '' : !last ? '<span class="av-sp"></span>' : fe ? `<span class="av">${mascot(x.kind === 'redirect' ? 'calm' : 'cheer', 30)}</span>` : `<button type="button" class="pf-tap" data-pf="${x.who}" aria-label="${esc(M.nick)}">${avatar(x.who, 30)}</button>`;
-  let lb = fe ? FETCH_LAB[x.kind] || '' : '', qt = '';
+  let lb = fe ? FETCH_LAB[x.kind] || '' : '', qt = '', rl = '';
   const body = x.kind === 'hidden' ? `${I.lock}이 메시지는 가려졌어요 · 페치가 보낸 분께 따로 연락했어요`
     : x.kind === 'mission' ? `${Object.values(DAILY).map(d => d.t).join(' · ')}. 하나씩 할 때마다 코인이 쌓여요.`
     : x.kind === 'profile' ? `<b>${esc(MEMBERS.me.nick)}</b> 님이 프로필을 새로 꾸몄어요. 얼굴을 누르면 볼 수 있어요.` : esc(x.text);
   if (MLAB[x.kind]) {
     lb = `${coin(x.kind, 14)}<span>${MLAB[x.kind]}</span>${x.to ? `<span class="to">@<i>${esc(MEMBERS[x.to].nick)}</i></span>` : ''}`;
-    const q = x.to && all.slice(0, i).reverse().find(y => y.who === x.to && y.text && y.kind !== 'hidden');
-    if (q) qt = `<div class="qt"><div class="tx">${esc(q.text)}</div></div>`;
+    let k = x.to ? i - 1 : -1; while (k >= 0 && !(all[k].who === x.to && all[k].text && all[k].kind !== 'hidden')) k--;
+    if (k >= 0) qt = qtHTML({ i: k, ...all[k] }, all);
   }
-  return `<div class="bub ${me ? 'me' : ''} ${fe ? 'fe' : ''} ${x.kind === 'hidden' ? 'hide' : ''} ${pos}">${face}<div class="col">${first && !me ? `<div class="nk">${esc(M.nick)}</div>` : ''}${lb ? `<div class="lb">${lb}</div>` : ''}${qt}<div class="tx">${body}</div></div></div>`;
+  const r = x.re != null && reOf(all, x);
+  if (r) { rl = `<div class="rl" data-i18n-skip>${I.reply}<span>${esc(reLab(x.who, r.who))}</span></div>`; qt = qtHTML(r, all); }
+  /* 모서리 — 한 묶음 안에서 이어지는 쪽, 사진과 그 아래 글 사이는 덜 둥글게 */
+  const parts = [x.ph && 'ph', body && 'tx'].filter(Boolean);
+  const pc = p => { const j = parts.indexOf(p); return [(j > 0 || pos === 'g-mid' || pos === 'g-last') && 'sq-t', (j < parts.length - 1 || pos === 'g-first' || pos === 'g-mid') && 'sq-b'].filter(Boolean).join(' '); };
+  const ph = x.ph ? `<button type="button" class="pho ${pc('ph')}" data-phv="${i}" style="aspect-ratio:${x.w || 1}/${x.h || 1}" aria-label="사진 크게 보기">${phInner(x.ph)}</button>` : '';
+  const can = canRe(x);
+  return `<div class="bub ${me ? 'me' : ''} ${fe ? 'fe' : ''} ${x.kind === 'hidden' ? 'hide' : ''} ${pos}" data-i="${i}"${can ? ' data-can="1"' : ''}>${face}<div class="col">${first && !me && !rl ? `<div class="nk">${esc(M.nick)}</div>` : ''}${rl}${lb ? `<div class="lb">${lb}</div>` : ''}${qt}<div class="mw">${can ? `<button type="button" class="rp" data-re="${i}" aria-label="답장">${I.reply}</button>` : ''}${ph}${body ? `<div class="tx ${pc('tx')}">${body}</div>` : ''}</div></div></div>`;
+}
+function startReply(i) {
+  const y = roomMsgs()[i]; if (!canRe(y)) return;
+  roomRe = { i, who: y.who, text: y.text || '', ph: y.ph || '', w: y.w, h: y.h };
+  renderP(); $('#room-in')?.focus();
+}
+function roomJump(i) {
+  const rs = $('#room-scroll'), b = rs && $(`.bub[data-i="${i}"]`, rs); if (!b) return;
+  const d = b.getBoundingClientRect().top - rs.getBoundingClientRect().top - (rs.clientHeight - b.offsetHeight) / 2;
+  rs.scrollTo({ top: rs.scrollTop + d, behavior: 'smooth' });
+  b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 900);
+}
+/* 밀어서 답장 — 받은 말은 오른쪽, 내 말은 왼쪽으로. 위아래로 움직이면 그냥 스크롤 */
+function roomSwipe(rs) {
+  let st = null, dragAt = 0;
+  rs.addEventListener('pointerdown', e => { const b = e.button ? null : e.target.closest('.mw')?.closest('.bub[data-can]'); st = b ? { b, x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0, on: false, me: b.classList.contains('me') } : null; });
+  rs.addEventListener('pointermove', e => {
+    if (!st || e.pointerId !== st.id) return;
+    const dx = e.clientX - st.x, dy = e.clientY - st.y;
+    if (!st.on) {
+      if (Math.abs(dy) > 12) { st = null; return; }
+      if (Math.abs(dx) < 10 || (st.me ? dx > 0 : dx < 0)) return;
+      st.on = true; st.b.classList.add('drag'); st.ic = document.createElement('span'); st.ic.className = 'sw-ic'; st.ic.innerHTML = I.reply; st.b.appendChild(st.ic);
+      try { rs.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    const d = Math.min(Math.abs(dx), 110), v = d < 64 ? d : 64 + (d - 64) * .35;
+    st.dx = st.me ? -v : v; st.b.style.setProperty('--sw', st.dx + 'px'); st.b.style.setProperty('--swo', Math.min(1, v / 56).toFixed(2)); st.b.classList.toggle('arm', v >= 56);
+  });
+  const end = () => {
+    if (!st) return; const { b, on, dx, ic } = st; st = null; if (!on) return;
+    dragAt = Date.now(); b.classList.remove('drag', 'arm'); b.style.removeProperty('--sw'); b.style.removeProperty('--swo'); setTimeout(() => ic.remove(), 240);
+    if (Math.abs(dx) >= 56) startReply(+b.dataset.i);
+  };
+  rs.addEventListener('pointerup', end); rs.addEventListener('pointercancel', end);
+  rs.addEventListener('click', e => { if (Date.now() - dragAt < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
+/* 사진 — 긴 변 720px JPEG로 다시 그린다. 다시 그리면 찍은 장소·기기 같은 정보(EXIF)가 남지 않는다 */
+function phShrink(file, max = 720) {
+  return new Promise((ok, no) => {
+    const rd = new FileReader(), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+      const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = h;
+      g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--snow').trim(); g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+      ok({ src: c.toDataURL('image/jpeg', .72), w, h });
+    };
+    img.onerror = rd.onerror = () => no(new Error('photo'));
+    rd.onload = () => { img.src = rd.result; }; rd.readAsDataURL(file);
+  });
+}
+async function photoPick(file) {
+  if (!/^image\//.test(file.type)) { toast('사진만 보낼 수 있어요'); return; }
+  let p; try { p = await phShrink(file); } catch (e) { toast('이 사진은 열 수 없어요'); return; }
+  photoSheet(p);
+}
+/* 보내기 전에 — 나를 알아볼 수 있는 게 찍혔는지 한 번만 보게. 같은 병원이라 대기실에서 마주칠 수도 있다 */
+function photoSheet(p) {
+  let as = false;
+  sheet(`<div class="phs"><h2>사진 보내기</h2>${roomRe ? `<p class="fine phs-re" data-i18n-skip>${I.reply}<span>${esc(reTo(roomRe.who))}</span></p>` : ''}
+    <div class="phs-img"><img src="${p.src}" alt="보낼 사진" draggable="false"></div>
+    <input class="vinput" id="phs-cap" type="text" maxlength="80" autocomplete="off" placeholder="한 줄 덧붙이기 · 없어도 돼요" aria-label="사진 설명">
+    ${missionDone('haenam') ? '' : `<button type="button" class="chip phs-hn" id="phs-hn" aria-pressed="false">${coin('haenam', 18)}해냄 인증으로 올리기</button>`}
+    <ul class="phs-chk"><li>${I.smile}<span>얼굴, 이름표, 집이나 학교가 보이지 않는지 한 번만 봐 주세요</span></li><li>${I.map}<span>찍은 장소 같은 정보는 지우고 올려요</span></li><li>${I.lock}<span>방 친구들만 봐요. 선생님은 사진을 보지 않아요</span></li></ul>
+    <button type="button" class="btn" id="phs-go">보내기</button><button type="button" class="link" id="phs-no">취소</button></div>`,
+    bg => {
+      const h = $('#phs-hn', bg); if (h) h.onclick = () => { as = !as; h.classList.toggle('on', as); h.setAttribute('aria-pressed', as); };
+      $('#phs-no', bg).onclick = () => bg.remove();
+      $('#phs-go', bg).onclick = () => {
+        const cap = $('#phs-cap', bg).value.trim(), id = 'p' + Date.now().toString(36); bg.remove();
+        PH[id] = p.src; const kept = phSave();
+        roomSend(cap, false, { ph: id, w: p.w, h: p.h, ...(as ? { kind: 'haenam' } : {}), ...(roomRe ? { re: roomRe } : {}) });
+        if (!kept) toast('저장 공간이 모자라 이 사진은 새로고침하면 사라져요');
+      };
+    });
+}
+function photoView(i) {
+  const x = roomMsgs()[i]; if (!x || !x.ph) return;
+  const sc = $('#screen'), v = document.createElement('div'), key = e => { if (e.key === 'Escape') close(); };
+  const close = () => { v.remove(); sc.classList.remove('phv-on'); document.removeEventListener('keydown', key); };
+  v.className = 'phv'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', '사진 크게 보기');
+  v.innerHTML = `<div class="phv-top"><button type="button" class="phv-x" aria-label="닫기">${I.x}</button><span class="who">${x.who === 'me' ? '' : x.who === 'fetch' ? mascot('calm', 28) : avatar(x.who, 28)}<b>${x.who === 'me' ? '나' : esc(MEMBERS[x.who].nick)}</b><small class="num">${ampm(x.at)}</small></span></div>
+    <div class="phv-img" style="aspect-ratio:${x.w || 1}/${x.h || 1}">${phInner(x.ph)}</div>${x.text ? `<p class="phv-cap">${esc(x.text)}</p>` : ''}
+    <button type="button" class="phv-re">${I.reply}답장하기</button>`;
+  v.onclick = e => { if (e.target === v) close(); };
+  $('.phv-x', v).onclick = close; $('.phv-re', v).onclick = () => { close(); startReply(i); };
+  document.addEventListener('keydown', key); sc.classList.add('phv-on'); sc.appendChild(v); $('.phv-x', v).focus();
+}
+/* 올라가지 않은 사진(위험한 말과 함께였거나 다듬다 지운 것)은 기기에서도 지운다 */
+function phGC() {
+  const g = G(), used = new Set([...g.msgs.flatMap(x => [x.ph, x.re && x.re.ph]), g.draft?.ex?.ph].filter(Boolean));
+  let n = 0; for (const k of Object.keys(PH)) if (!used.has(k)) { delete PH[k]; n++; }
+  if (n) phSave();
+}
+/* 방 친구 반응(시연) — 내가 답장한 사람이, 내가 사진을 올리면 사진을 좋아하는 밤산책이 내 말에 답장한다. 한 사람에 하루 한 번 */
+function replyBack(i, x) {
+  const g = G(), r = x.re, who = r && MEMBERS[r.who] && r.who !== 'me' && r.who !== 'fetch' ? r.who : x.ph ? 'night' : null;
+  if (!who || (g.rb || []).includes(who)) return;
+  g.rb = [...(g.rb || []), who];
+  const text = x.neg ? '그런 날 있죠. 여기 같이 있어요' : x.ph ? '와 사진 좋아요. 저도 내일 하나 찍어 올게요' : '답장 고마워요 ㅎㅎ';
+  setTimeout(() => { G().msgs.push({ at: hhmm(NOW_MIN), who, text, re: { i, who: 'me', text: x.text || '', ph: x.ph || '', w: x.w, h: x.h } }); save(); roomRefresh(); }, 1600);
+}
+/* 방에 다른 사람 말이 오면 — 적던 글, 답장 중인 말, 위로 올려 읽던 자리를 지킨 채 다시 그린다 */
+function roomRefresh() {
+  if (!S.stack.some(x => x.name === 'room')) return;
+  const rs = $('#room-scroll'), ri = $('#room-in'), focus = !!ri && document.activeElement === ri, up = rs && rs.scrollHeight - rs.scrollTop - rs.clientHeight > 160 ? rs.scrollTop : null;
+  renderP();
+  const r2 = $('#room-scroll'); if (r2 && up != null) { r2.scrollTop = up; r2.dispatchEvent(new Event('scroll')); }
+  if (focus) $('#room-in')?.focus();
 }
 function pGroup(m) {
   const w = W(), [cl, face] = climate(), msgs = roomMsgs(), doneN = ['haenam', 'ieum', 'seuseuro'].filter(missionDone).length;
@@ -7513,32 +7737,36 @@ function pGroup(m) {
 }
 function pRoom(m) {
   const all = roomMsgs(), [cl, face] = climate(), g = G(), d = new Date(TODAY);
-  const draft = g.draft ? `<div class="rewrite" role="dialog" aria-label="보내기 전에"><span class="mn" style="font-size:12px;font-weight:800;color:var(--ink2)">모임지기 페치 · 보내기 전에 한 번만</span><div>이렇게 바꿔 보낼까요? 마음은 그대로 두고, 나를 탓하는 말만 뺐어요.</div><div class="q">${esc(g.draft.soft)}</div><div class="o">${esc(g.draft.text)}</div>
+  const draft = g.draft ? `<div class="rewrite" role="dialog" aria-label="보내기 전에"><span class="mn" style="font-size:12px;font-weight:800;color:var(--ink2)">모임지기 페치 · 보내기 전에 한 번만</span><div>이렇게 바꿔 보낼까요? 마음은 그대로 두고, 나를 탓하는 말만 뺐어요.</div><div class="q">${esc(g.draft.soft)}</div><div class="o">${esc(g.draft.text)}</div>${g.draft.ex?.ph ? '<div class="fine" style="margin-top:4px">사진은 그대로 함께 보내요</div>' : ''}
     <div class="a"><button type="button" class="soft" id="rw-soft">바꿔서 보내기</button><button type="button" class="soft gray" id="rw-asis">그대로 보내기</button><button type="button" class="link" id="rw-drop" style="width:auto;padding:0 4px">지우기</button></div></div>` : '';
   const gap = all.map((x, i) => i === 0 || atMin(x.at) - atMin(all[i - 1].at) >= 30), lastMe = all.map(x => x.who).lastIndexOf('me');
   const seen = `<div class="seen">${all.slice(lastMe + 1).some(y => y.who !== 'me' && y.who !== 'fetch') ? '모두 읽음' : '보냄'}</div>`;
   const thread = all.map((x, i) => `${gap[i] ? `<span class="room-time">${ampm(x.at)}</span>` : ''}${msgHTML(x, i, all, gap)}${i === lastMe ? seen : ''}`).join('');
-  const acts = ['ieum', 'seuseuro'].map(k => `<button type="button" class="${missionDone(k) ? 'done' : ''}" data-mission="${k}" aria-label="${MLAB[k]}">${coin(k, 24)}</button>`).join('');
+  const acts = ['haenam', 'ieum', 'seuseuro'].map(k => `<button type="button" class="${missionDone(k) ? 'done' : ''}" data-mission="${k}" aria-label="${MLAB[k]}">${coin(k, 24)}</button>`).join('');
+  const r = roomRe, rbar = r ? `<div class="re-bar"><div class="t"><b data-i18n-skip>${reTo(r.who)}</b><span>${r.ph ? `<i class="qph">${phInner(r.ph)}</i><em data-en="Photo">사진</em>` : ''}${r.text ? `<em>${esc(r.text)}</em>` : ''}</span></div><button type="button" id="re-x" aria-label="답장 취소">${I.x}</button></div>` : '';
   return `<div class="room"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><button type="button" class="nm" id="rm-members" aria-label="멤버 보기"><span class="ga">${avatar('night', 26)}${avatar('mint', 26)}</span><span class="t"><b>${ROOM.name}${I.chev}</b><small>같은 선생님 환자 6명 · 익명 · 모임지기 페치</small></span></button><button type="button" class="rb" id="rm-clim" aria-label="방 분위기 · ${cl}">${mascot(face, 26)}</button><button type="button" class="rb" id="rm-rules" aria-label="방 규칙">${I.list}</button></div>
     <div class="room-scroll" id="room-scroll"><span class="room-day">${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${dow(TODAY)}요일</span>${thread}</div>
-    <div class="room-in"><button type="button" class="room-down" id="room-down" aria-label="맨 아래로">${I.down}</button>${draft}<div class="ig-bar" id="ig-bar"><button type="button" class="ig-cam ${missionDone('haenam') ? 'done' : ''}" data-mission="haenam" aria-label="해냄 인증">${I.check}</button><input id="room-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="메시지 보내기..." aria-label="모임에 메시지 보내기"><span class="ig-acts">${acts}</span><button type="button" class="ig-send" id="room-send">보내기</button></div></div></div>`;
+    <div class="room-in"><button type="button" class="room-down" id="room-down" aria-label="맨 아래로">${I.down}</button>${draft}${rbar}<div class="ig-bar ${roomText.trim() ? 'typing' : ''}" id="ig-bar"><button type="button" class="ig-cam" id="room-cam" aria-label="사진 보내기">${I.camera}</button><input type="file" id="room-file" accept="image/*" hidden><input id="room-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="메시지 보내기..." aria-label="모임에 메시지 보내기" value="${esc(roomText)}"><span class="ig-acts">${acts}</span><button type="button" class="ig-send" id="room-send">보내기</button></div></div></div>`;
 }
 function roomPost(x) { G().msgs.push({ at: hhmm(NOW_MIN), who: 'me', ...x }); save(); }
 function roomFetch(kind, text) { G().msgs.push({ at: hhmm(NOW_MIN), who: 'fetch', kind, text }); save(); }
 /* send with moderation. asIs = the person chose to keep their own words after a suggestion */
-function roomSend(text, asIs) {
+function roomSend(text, asIs, ex = {}) {
   const g = G(), lv = modLevel(text);
+  roomRe = null; roomText = '';
   if (lv === 3) {
     g.flags.push({ t: TODAY, at: hhmm(NOW_MIN), level: 3, action: '방에 올리지 않음 · 페치 1:1 연결 · 109 안내', shared: !!S.riskShare });
-    g.draft = null; save(); rebuild(); renderAll(); careSheet(); return;
+    g.draft = null; phGC(); save(); rebuild(); renderAll(); careSheet(); return;
   }
-  if (lv === 1 && !asIs) { g.draft = { text, soft: softer(text) }; save(); renderP(); return; }
+  if (lv === 1 && !asIs) { g.draft = { text, soft: softer(text), ex }; save(); renderP(); return; }
   const neg = lv > 0 || HEAVY_RE.test(text);
-  roomPost({ text, neg });
-  if (neg && asIs) roomFetch('nudge', `${MEMBERS.me.nick} 님 오늘 마음이 무거운가 봐요. 한 줄 응원 남겨 줄 분 있을까요? 이음 코인이 하나 쌓여요.`);
+  roomPost({ text, neg, ...ex });
+  const at = roomMsgs().length - 1, won = ex.kind === 'haenam' && earn('g-haenam');
+  replyBack(at, roomMsgs()[at]);
+  if (neg && asIs) roomFetch('nudge', I18N.lang === 'en' ? `Looks like a heavy day for ${I18N.tx(MEMBERS.me.nick)}. Anyone want to leave a line of cheer? You'll earn a Connect coin.` : `${MEMBERS.me.nick} 님 오늘 마음이 무거운가 봐요. 한 줄 응원 남겨 줄 분 있을까요? 이음 코인이 하나 쌓여요.`);
   const recent = roomMsgs().filter(x => x.who !== 'fetch').slice(-3);
   if (neg && recent.filter(x => x.neg).length >= 2) { g.redirect++; roomFetch('redirect', '무거운 말이 이어졌어요. 다 같이 30초만 — 지금 손에 닿는 물건 하나를 적어 볼까요? 누구 탓도 아니에요.'); }
-  g.draft = null; save(); renderP();
+  g.draft = null; save(); if (won) renderAll(); else renderP();
   setTimeout(() => { const r = $('#room-scroll'); if (r) r.scrollTop = r.scrollHeight; }, 30);
 }
 function careSheet() {
@@ -7564,7 +7792,7 @@ function missionSheet(k, pre) {
     sheet(`<h2>누구에게 응원을 보낼까요?</h2><div class="chips" style="margin-top:10px" id="ms-who">${who.map(w => `<button type="button" class="chip ${w === to ? 'on' : ''}" data-to="${w}">${esc(MEMBERS[w].nick)}</button>`).join('')}</div><div class="pick">${lines.map(l => `<button type="button" data-l="${esc(l)}">${coin('ieum', 24)}${esc(l)}</button>`).join('')}</div>`,
       bg => { bg.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { to = b.dataset.to; bg.querySelectorAll('[data-to]').forEach(x => x.classList.toggle('on', x === b)); });
         bg.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { bg.remove(); post({ kind: 'ieum', to, text: b.dataset.l });
-          setTimeout(() => { G().msgs.push({ at: hhmm(NOW_MIN), who: to, text: '고마워요 ㅎㅎ 덕분에 좀 가벼워졌어요' }); save(); if (S.stack.some(x => x.name === 'room')) renderP(); }, 1400); }); });
+          setTimeout(() => { G().msgs.push({ at: hhmm(NOW_MIN), who: to, text: '고마워요 ㅎㅎ 덕분에 좀 가벼워졌어요' }); save(); roomRefresh(); }, 1400); }); });
   } else {
     const opts = ['자기 전 10분 스트레칭', '11시 전에 휴대폰 내려놓기', '내일 아침 창문 열기'];
     sheet(`<h2>오늘 내가 고른 한 가지</h2><p class="p">누가 정해 준 게 아니라 내가 고른 것. 못 지켜도 괜찮아요.</p><div class="pick">${opts.map(o => `<button type="button" data-o="${esc(o)}">${coin('seuseuro', 24)}${esc(o)}</button>`).join('')}</div><input class="vinput" id="ms-own" type="text" autocomplete="off" placeholder="직접 적기 · 한 줄" aria-label="직접 적기"><button type="button" class="btn" id="ms-go" style="margin-top:10px">선언하기</button>`,
@@ -7572,7 +7800,7 @@ function missionSheet(k, pre) {
   }
 }
 function roomRules() {
-  sheet(`<h2>${ROOM.name} 규칙</h2><ul class="agenda" style="margin-top:10px">${['담당 선생님이 같고, 같은 이유로 진료받는 분들만 모인 방이에요. 선생님은 누가 있는지와 참여 기록만 알고, 대화는 보지 않아요.', '닉네임만 써요. 실명, 연락처, 사진, 진료 날짜와 시간은 나누지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요.', '조언보다 응원. 「해 봐」보다 「그럴 수 있어요」.', '약 이름과 용량은 이야기하지 않아요. 약은 선생님과 정해요.', '위험한 방법이나 자해 이야기는 올라가지 않아요. 페치가 따로 연락해요.', '하루 활동은 안 해도 괜찮아요. 누구도 재촉하지 않아요.'].map((r, i) => `<li><i>${i + 1}</i><span>${r}</span></li>`).join('')}</ul><p class="fine" style="margin-top:10px">모임지기 페치는 AI예요. 판단이 틀릴 수 있어서, 가린 말은 본인에게 먼저 알리고 다시 보낼 수 있게 해요.</p>`);
+  sheet(`<h2>${ROOM.name} 규칙</h2><ul class="agenda" style="margin-top:10px">${['담당 선생님이 같고, 같은 이유로 진료받는 분들만 모인 방이에요. 선생님은 누가 있는지와 참여 기록만 알고, 대화는 보지 않아요.', '닉네임만 써요. 실명, 연락처, 진료 날짜와 시간은 나누지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요.', '사진은 하늘, 밥, 산책길처럼 오늘 본 장면만 올려요. 얼굴, 이름표, 집이나 학교, 상처나 약이 보이는 사진은 올리지 않아요.', '조언보다 응원. 「해 봐」보다 「그럴 수 있어요」.', '약 이름과 용량은 이야기하지 않아요. 약은 선생님과 정해요.', '위험한 방법이나 자해 이야기는 올라가지 않아요. 페치가 따로 연락해요.', '하루 활동은 안 해도 괜찮아요. 누구도 재촉하지 않아요.'].map((r, i) => `<li><i>${i + 1}</i><span>${r}</span></li>`).join('')}</ul><p class="fine" style="margin-top:10px">모임지기 페치는 AI예요. 판단이 틀릴 수 있어서, 가린 말은 본인에게 먼저 알리고 다시 보낼 수 있게 해요.</p>`);
 }
 function findRoom() {
   const Q = [['언제 주로 깨어 있어요?', ['아침형', '낮', '밤이 편해요']], ['어떤 방이 편해요?', ['조용히 보기만', '가끔 말하기', '수다도 좋아요']], ['요즘 되찾고 싶은 것', ['잠', '움직임', '사람']]];
@@ -7616,11 +7844,16 @@ function bindGroup(m, on, all) {
   const ri = $('#room-in'), rs = $('#room-scroll');
   if (rs) rs.scrollTop = rs.scrollHeight;
   const rd = $('#room-down'); if (rs && rd) { rs.onscroll = () => rd.classList.toggle('on', rs.scrollHeight - rs.scrollTop - rs.clientHeight > 160); rd.onclick = () => rs.scrollTo({ top: rs.scrollHeight, behavior: 'smooth' }); }
-  if (ri) { kbBind(ri, rs); ri.oninput = () => $('#ig-bar')?.classList.toggle('typing', !!ri.value.trim()); ri.onkeydown = e => { if (e.key === 'Enter') $('#room-send').click(); if (e.key === 'Escape') ri.blur(); }; }
-  on('room-send', () => { const v = ri ? ri.value.trim() : ''; if (v) roomSend(v, false); });
-  on('rw-soft', () => { const g = G(); if (!g.draft) return; g.soft++; const t = g.draft.soft; g.draft = null; roomSend(t, true); });
-  on('rw-asis', () => { const g = G(); if (!g.draft) return; const t = g.draft.text; g.draft = null; roomSend(t, true); });
-  on('rw-drop', () => { G().draft = null; save(); renderP(); });
+  if (ri) { kbBind(ri, rs); ri.oninput = () => { roomText = ri.value; $('#ig-bar')?.classList.toggle('typing', !!ri.value.trim()); }; ri.onkeydown = e => { if (e.key === 'Enter') $('#room-send').click(); if (e.key === 'Escape') ri.blur(); }; }
+  on('room-send', () => { const v = ri ? ri.value.trim() : ''; if (v) roomSend(v, false, roomRe ? { re: roomRe } : {}); });
+  on('rw-soft', () => { const g = G(); if (!g.draft) return; g.soft++; const { soft: t, ex } = g.draft; g.draft = null; roomSend(t, true, ex); });
+  on('rw-asis', () => { const g = G(); if (!g.draft) return; const { text: t, ex } = g.draft; g.draft = null; roomSend(t, true, ex); });
+  on('rw-drop', () => { G().draft = null; phGC(); save(); renderP(); });
+  on('re-x', () => { roomRe = null; renderP(); $('#room-in')?.focus(); });
+  on('room-cam', () => $('#room-file')?.click());
+  const rf = $('#room-file'); if (rf) rf.onchange = () => { const f = rf.files && rf.files[0]; rf.value = ''; if (f) photoPick(f); };
+  all('[data-re]', b => startReply(+b.dataset.re)); all('[data-jump]', b => roomJump(+b.dataset.jump)); all('[data-phv]', b => photoView(+b.dataset.phv));
+  if (rs) roomSwipe(rs);
 }
 </script>
 <script>
@@ -8779,7 +9012,7 @@ $('#sbar-app').innerHTML = sbarHTML('20:48');
 $('#screen').insertAdjacentHTML('beforeend', kbdHTML());
 $('#screen').style.setProperty('--kbd-h', $('#screen .kbd').offsetHeight + 'px');
 const APP_DI = island($('#screen'));
-$('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; try { localStorage.removeItem(KEY); } catch (e) {} S = FRESH(); rebuild(); APP_DI.rest(); setView('app'); renderAll(); if (typeof nudgeReset === 'function') nudgeReset(); };
+$('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; try { localStorage.removeItem(KEY); localStorage.removeItem(PH_KEY); } catch (e) {} PH = {}; S = FRESH(); rebuild(); APP_DI.rest(); setView('app'); renderAll(); if (typeof nudgeReset === 'function') nudgeReset(); };
 window.addEventListener('resize', fitDevices);
 setView(S.view); renderAll();
 </script>
