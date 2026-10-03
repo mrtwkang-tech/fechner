@@ -1177,28 +1177,63 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .prog i{display:block;height:100%;border-radius:7px;background:var(--primary);box-shadow:inset 0 4px 0 rgba(255,255,255,.28)}
 .clim{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--ink);background:var(--paper);border-radius:999px;padding:3px 9px 3px 4px}
 .room{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
-.room-top{display:flex;align-items:center;gap:10px;padding:4px 14px 8px;border-bottom:2px solid var(--line)}
+/* 채팅 — 인스타그램 DM 형식(모임 방 · 털어놓기): 동그란 버튼이 뜬 머리, 회색·초록 말풍선, 묶음, 가운데 시각, 알약 입력창 */
+.room-top{display:flex;align-items:center;gap:8px;padding:2px 12px 10px}
+.room-top .back,.room-top .rb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.03);flex:0 0 auto;color:var(--ink)}
+.room-top .rb svg{width:20px;height:20px}
+.room-top .nm{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;color:var(--ink)}
+.room-top .ga{position:relative;width:40px;height:40px;flex:0 0 auto;display:grid;place-items:center}
+.room-top .ga>svg:first-child:not(:last-child){position:absolute;left:0;top:0}.room-top .ga>svg:last-child:not(:first-child){position:absolute;right:0;bottom:0}
+.room-top .t{min-width:0}
+.room-top .t b{display:flex;align-items:center;gap:1px;font-size:16.5px;font-weight:800}
+.room-top .t b svg{width:15px;height:15px}
+.room-top .t small{display:block;font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-scroll .room-time{align-self:center;font-size:12px;font-weight:600;color:var(--ink3);margin:14px 0 4px}
+.bub{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:end;max-width:84%}
+.bub .av,.bub .av-sp{width:30px;display:grid;place-items:end center}
+.bub .col{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.bub .nk{font-size:12px;font-weight:600;color:var(--ink2);margin:0 0 3px 14px}
+.bub .lb{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);margin:0 0 3px 12px}
+.bub .lb .to{font-weight:700;color:var(--ink)}.bub .lb .to i{font-style:normal}
+.bub .tx{background:var(--track);border-radius:20px;padding:9px 14px;font-size:15px;line-height:1.42;color:var(--ink);overflow-wrap:anywhere}
+.bub .tx b{font-weight:800}
+.bub.fe .tx{background:var(--fetch-tint)}
+.bub .qt{display:flex;gap:6px;margin:0 0 3px 2px;max-width:100%}
+.bub .qt::before{content:"";flex:0 0 3px;border-radius:2px;background:var(--line)}
+.bub .qt .tx{opacity:.55;font-size:13.5px;padding:7px 12px}
+.bub:not(.me).g-first .col>.tx{border-bottom-left-radius:6px}
+.bub:not(.me).g-mid .col>.tx{border-top-left-radius:6px;border-bottom-left-radius:6px}
+.bub:not(.me).g-last .col>.tx{border-top-left-radius:6px}
+.bub.single,.bub.g-first{margin-top:8px}
+.bub.me{align-self:flex-end;grid-template-columns:minmax(0,1fr)}
+.bub.me .col{align-items:flex-end}
+.bub.me .tx{background:var(--primary);color:var(--on)}
+.bub.me .lb{margin:0 12px 3px 0}
+.bub.me.g-first .col>.tx{border-bottom-right-radius:6px}
+.bub.me.g-mid .col>.tx{border-top-right-radius:6px;border-bottom-right-radius:6px}
+.bub.me.g-last .col>.tx{border-top-right-radius:6px}
+.bub.hide .tx{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink3);font-size:13px;display:flex;gap:6px;align-items:center}
+.bub .col>.help-list{align-self:stretch}
+.room-scroll .seen{align-self:flex-end;font-size:11.5px;font-weight:600;color:var(--ink3);margin:3px 6px 0}
+.ig-bar{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:999px;padding:5px 8px 5px 5px}
+.ig-cam{width:38px;height:38px;border-radius:50%;background:var(--primary);color:var(--on);display:grid;place-items:center;flex:0 0 auto}
+.ig-cam svg{width:18px;height:18px}
+.ig-cam.done,.ig-acts button.done{opacity:.4}
+.ig-bar input{flex:1;min-width:0;border:0;background:transparent;font-size:15px;color:var(--ink);padding:8px 2px}
+.ig-bar input:focus{outline:0}
+.ig-acts{display:flex;gap:4px;flex:0 0 auto}
+.ig-acts button{display:grid;place-items:center;width:34px;height:34px}
+.ig-send{display:none;font-size:15px;font-weight:800;color:var(--link);padding:0 8px;flex:0 0 auto}
+.ig-bar.typing .ig-acts{display:none}.ig-bar.typing .ig-send{display:block}
+.room-in{position:relative}
+.room-down{position:absolute;right:14px;bottom:calc(100% + 10px);width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:0 4px 18px rgba(0,0,0,.14);display:grid;place-items:center;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s;z-index:2}
+.room-down.on{opacity:1;pointer-events:auto}
+.room-down svg{width:20px;height:20px}
 .room-top .back{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.room-top .nm{flex:1;min-width:0}.room-top .nm b{display:block;font-size:16px}.room-top .nm small{display:block;font-size:12px;color:var(--ink2)}
 .room-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px}
 .room-scroll::-webkit-scrollbar{display:none}
-.room-day{align-self:center;font-size:12px;color:var(--ink2);background:var(--card);border-radius:999px;padding:3px 10px}
-.bub{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:start;max-width:92%}
-.bub .nk{font-size:12px;color:var(--ink2);font-weight:700;margin-bottom:3px}
-.bub .row2{display:flex;align-items:flex-end;gap:5px}
-.bub .tx{background:var(--paper);border-radius:4px 16px 16px 16px;padding:8px 11px;font-size:13.5px;line-height:1.5;color:var(--ink)}
-.bub .tm{font-size:10.5px;color:var(--ink2);white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
-.bub .tm u{text-decoration:none;color:var(--bee);font-weight:800}
-.bub.me{align-self:flex-end;grid-template-columns:minmax(0,1fr)}
-.bub.me .row2{flex-direction:row-reverse}
-.bub.me .tx{background:var(--primary-tint);border-radius:16px 4px 16px 16px}
-.bub .card-in{border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);padding:9px 11px;font-size:13px}
-.bub .card-in .k{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:3px}
-.bub.hide .tx{background:var(--track);color:var(--ink2);font-size:12.5px;display:flex;gap:6px;align-items:center}
-.modn{align-self:center;max-width:94%;display:flex;gap:8px;align-items:flex-start;background:var(--fetch-tint);border-radius:16px;padding:9px 12px;font-size:13px;line-height:1.5;color:var(--ink)}
-.modn b{font-weight:800}
-.modn .mn{font-size:11.5px;font-weight:800;color:var(--ink2);display:block}
-.room-in{flex:0 0 auto;padding:8px 12px calc(34px + 8px);background:var(--card);border-top:2px solid var(--line);transition:padding-bottom .32s cubic-bezier(.2,.9,.25,1)}
+.room-day{align-self:center;font-size:12px;font-weight:600;color:var(--ink3);margin-top:4px}
+.room-in{flex:0 0 auto;padding:8px 12px calc(34px + 8px);background:var(--bg);transition:padding-bottom .32s cubic-bezier(.2,.9,.25,1)}
 .screen.typing .room-in{padding-bottom:calc(var(--kbd-h,331px) + 6px)}
 .room-quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
 .room-quick::-webkit-scrollbar{display:none}
@@ -1283,7 +1318,6 @@ button.fx-tag{color:var(--link)}
 .vent .vent-sos{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 14px;background:var(--card);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
 .vent .vent-sos span{margin-right:auto}
 .vent .vent-sos a{font-size:13.5px;font-weight:700;color:var(--link);text-decoration:none;padding:4px 10px;border-radius:999px;background:var(--paper);user-select:text}
-.vent .room-top .vent-x{font-size:13px;font-weight:700;color:var(--ink2);padding:6px 2px}
 .vent .vent-note{align-self:center;max-width:92%;font-size:12px;color:var(--ink2);text-align:center;line-height:1.55}
 .vent .bub .tx{white-space:pre-wrap}
 .vent .bub:not(.me) .tx{background:var(--fetch-tint)}
@@ -2887,6 +2921,7 @@ const I18N_EN = {
 "님이 프로필을 새로 꾸몄어요. 얼굴을 누르면 볼 수 있어요.": "updated their profile. Tap their face to see it.",
 "다 같이 #초만 쉬어 가요. 지금 창밖에 보이는 것 하나만 적어 볼까요?": "Let's all take a #-second pause. Want to write one thing you can see out the window right now?",
 "다 귀찮아": "I can't be bothered with anything",
+"다 귀찮아요": "I can't be bothered with anything",
 "다듬어 보낸 말": "Messages sent after softening",
 "다듬은 말": "Softened messages",
 "다르게 받기": "Answer differently",
@@ -3009,6 +3044,7 @@ const I18N_EN = {
 "매일 같은 틀 · 하나마다 코인": "Same set every day · a coin for each",
 "매일 밤, 이 시각에 전화가 와요": "A call comes at this time every night",
 "매출": "Sales",
+"맨 아래로": "Jump to the latest",
 "먹고 나서 한 걸음으로 적어요": "I'll log it as a step after you take it",
 "먹기 싫었어요": "I didn't want to take it",
 "먹었는지만 알려 주세요. 못 챙기는 날도 있어요.": "Just tell me whether you took it. Some days you can't.",
@@ -3018,12 +3054,15 @@ const I18N_EN = {
 "메스꺼움": "Nausea",
 "메시지": "Message",
 "메시지 보내기": "Send a message",
+"메시지 보내기...": "Message...",
 "메시지로 응답": "Reply with a message",
 "메시지를 다시 열지 않고 지나 보내요. 페치를 엄지로 문질러도 돼요.": "Let it pass without reopening the message. You can rub Fetch with your thumb.",
 "메일 초안 · 알람 · 나갈 곳 고르기 같은 거요. 보내기 전엔 항상 보여 줘요.": "Like email drafts, alarms or picking a place to go. You always see it before anything is sent.",
 "메일 초안과 보내기": "Draft and send emails",
 "메일을 보냈어요": "Email sent",
 "메일을 보냈어요 · #:#": "Email sent · #:#",
+"멤버 보기": "See members",
+"모두 읽음": "Seen by everyone",
 "모두 하나씩 하면 방 보너스로 한 명당 사용권 +#이에요. 안 해도 괜찮아요, 누구도 재촉하지 않아요.": "If everyone does one each, the room bonus is +# pass for each person. It's okay not to; nobody rushes anyone.",
 "모든 기록 삭제": "Delete all records",
 "모든 수치는 환자 본인 기준선과 견준 통계입니다. 해석과 처방은 담당 의사가 합니다.": "All numbers are statistics compared with the patient's own baseline. Interpretation and prescribing are up to the treating doctor.",
@@ -3141,6 +3180,7 @@ const I18N_EN = {
 "보내기 전에": "Before sending",
 "보내기 전에 확인한 것": "Checked before sending",
 "보낼 문장 · 고쳐도 돼요": "Message to send · you can edit it",
+"보냄": "Sent",
 "보는 건 자유예요. 먼저 할 수 있는 게 하나 있어요.": "Watching is up to you. There's one thing you could do first.",
 "보조 지표": "Secondary measure",
 "보조 텍스트": "Secondary text",
@@ -3503,6 +3543,7 @@ const I18N_EN = {
 "오늘 할 일이 생겼어요": "You have something to do today",
 "오늘 해낸 작은 일 하나": "One small thing you did today",
 "오늘 해낸 작은 일 하나 인증": "Share one small thing you did today",
+"오늘 해낸 작은 일 하나 인증 · 방 친구 한 명에게 응원 한 줄 · 오늘 내가 고른 한 가지 선언. 하나씩 할 때마다 코인이 쌓여요.": "Share one small win · a line of cheer for someone in the room · one pledge you chose today. Each one earns a coin.",
 "오늘도 여기 와 줘서 반가워요": "Glad you're here today too",
 "오늘도출근": "AnotherWorkday",
 "오늘은 건너뛰었어요": "I skipped it today",
@@ -3515,6 +3556,7 @@ const I18N_EN = {
 "오늘은 쉬어 가요. 내일 다시 전화할게요": "Taking today off. I'll call again tomorrow",
 "오늘은 쉬어요": "I'll rest today",
 "오늘은 이미 했어요": "Already done today",
+"오늘은 좀 무거운 날이에요": "Today is a heavy day",
 "오늘은 좀 무거운 날이에요. 다 귀찮아요": "Today is a heavy day. I can't be bothered with anything",
 "오늘의 기록": "Today's record",
 "오늘의 기록 하나 남기기": "Log one thing today",
@@ -3532,6 +3574,8 @@ const I18N_EN = {
 "오심 #회 · 두통 #회 · 졸림 #회 · 입마름 #회": "Nausea ×# · headache ×# · drowsiness ×# · dry mouth ×#",
 "오심 #회 · 두통 #회 · 졸림 #회 · 입마름 #회 · 떨림 #회": "Nausea ×# · headache ×# · drowsiness ×# · dry mouth ×# · tremor ×#",
 "오심 #회 · 두통 #회 · 졸림 #회 · 입마름 #회 · 떨림 #회 · 식욕 변화 #회": "Nausea ×# · headache ×# · drowsiness ×# · dry mouth ×# · tremor ×# · appetite change ×#",
+"오전 #:#": "#:# AM",
+"오후 #:#": "#:# PM",
 "올리기": "Post",
 "완료 · 가벼워요": "Done · lighter",
 "왜": "Why",
@@ -3572,6 +3616,7 @@ const I18N_EN = {
 "원천 데이터": "Source data",
 "월": "Mon",
 "위기 상담 # · #-#": "Crisis line # · #-#",
+"위기 상담 번호": "Crisis line numbers",
 "위기 연결은 시간과 상관없이 언제나 바로": "Crisis help is always right away, any time",
 "위로 밀어서 열기": "Swipe up to open",
 "위치 권한 없음": "No location permission",
@@ -7246,17 +7291,17 @@ async function ventSend(m, raw, cv = VENT) {
 const ventHelp = () => ventLang() === 'en' ? [['tel:988', 'Suicide & Crisis Lifeline (US)', '988'], ['tel:109', 'Suicide prevention line (Korea, 24h)', '109'], ['tel:119', 'Emergency (Korea)', '119']]
   : [['tel:109', '자살예방상담전화 · 24시간', '109'], ['tel:15770199', '정신건강위기상담전화', '1577-0199'], ['tel:119', '지금 몸이 위험하다면', '119']];
 const ventSos = help => `<div class="vent-sos" role="note"><span>지금 위험하다면</span>${help.map(([h, l, n]) => `<a href="${h}" class="num" aria-label="${l} ${n}">${n}</a>`).join('')}</div>`;
-const ventMsgHtml = (x, help) => x.who === 'me' ? `<div class="bub me"><div style="min-width:0"><div class="row2"><div class="tx" data-i18n-skip>${esc(x.text)}</div></div></div></div>`
-  : `<div class="bub">${mascot(x.crisis ? 'worry' : 'calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx" data-i18n-skip>${esc(x.text)}</div></div>${x.crisis ? `<div class="help-list vent-help">${help.map(([h, l, n]) => `<a href="${h}"><span>${l}</span><b class="num">${n}</b></a>`).join('')}</div>${x.shared ? '<p class="vent-note" style="text-align:left;margin-top:6px">담당 선생님께는 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요.</p>' : ''}` : ''}</div></div>`;
-const ventHello = () => `<div class="bub">${mascot('calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx">오늘 마음에 있는 거, 아무 말이나 괜찮아요. 정리되지 않아도 돼요. 듣고 있을게요.</div></div></div></div>`;
+const ventMsgHtml = (x, help) => x.who === 'me' ? `<div class="bub me single"><div class="col"><div class="tx" data-i18n-skip>${esc(x.text)}</div></div></div>`
+  : `<div class="bub fe single"><span class="av">${mascot(x.crisis ? 'worry' : 'calm', 30)}</span><div class="col"><div class="tx" data-i18n-skip>${esc(x.text)}</div>${x.crisis ? `<div class="help-list vent-help">${help.map(([h, l, n]) => `<a href="${h}"><span>${l}</span><b class="num">${n}</b></a>`).join('')}</div>${x.shared ? '<p class="vent-note" style="text-align:left;margin-top:6px">담당 선생님께는 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요.</p>' : ''}` : ''}</div></div>`;
+const ventHello = () => `<div class="bub fe single"><span class="av">${mascot('calm', 30)}</span><div class="col"><div class="tx">오늘 마음에 있는 거, 아무 말이나 괜찮아요. 정리되지 않아도 돼요. 듣고 있을게요.</div></div></div>`;
 const ventNoteHtml = () => `<p class="vent-note">페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 이 대화는 이 기기에만 남고 선생님께 가지 않아요.</p>`;
-const ventLiveHtml = cv => cv.busy ? `<div class="bub">${mascot('calm', 36)}<div style="min-width:0"><div class="nk">페치</div><div class="row2"><div class="tx" id="vent-live" data-i18n-skip>${ventLang() === 'en' ? 'Listening…' : '듣고 있어요…'}</div></div></div></div>` : '';
+const ventLiveHtml = cv => cv.busy ? `<div class="bub fe single"><span class="av">${mascot('calm', 30)}</span><div class="col"><div class="tx" id="vent-live" data-i18n-skip>${ventLang() === 'en' ? 'Listening…' : '듣고 있어요…'}</div></div></div>` : '';
 const ventModeLabel = () => { const mode = VENT_SAMPLE === undefined ? 'wait' : VENT_SAMPLE ? 'claude' : 'demo';
   return mode === 'claude' ? 'Claude와 이야기하는 중 · 보는 분의 Claude 계정으로' : mode === 'wait' ? 'Claude 연결을 확인하는 중' : window.claude ? '시연 대화 · 이 보기에서는 Claude를 쓸 수 없어요' : '시연 대화 · claude.ai에서 열면 실제 Claude와 이야기해요'; };
 function pVent(m) {
   const L = ventLang(), help = ventHelp(), st = VENT.busy ? 'talk' : VENT.safe ? 'worry' : 'listen';
   const starters = VENT.msgs.length || VENT.busy ? '' : `<div class="room-quick">${VENT_STARTERS[L].map(s => `<button type="button" data-vstart="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
-  return `<div class="room vent"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button>${fetch3d('vent', st, 40)}<div class="nm"><b>털어놓기</b><small>${ventModeLabel()}</small></div>${VENT.msgs.length && !VENT.busy ? '<button type="button" class="vent-x" id="vent-clear">지우기</button>' : ''}</div>
+  return `<div class="room vent"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><div class="nm"><span class="ga">${fetch3d('vent', st, 38)}</span><span class="t"><b>털어놓기</b><small>${ventModeLabel()}</small></span></div><button type="button" class="rb" id="vent-call" aria-label="위기 상담 번호">${I.call}</button>${VENT.msgs.length && !VENT.busy ? `<button type="button" class="rb" id="vent-clear" aria-label="지우기">${I.trash}</button>` : ''}</div>
     ${ventSos(help)}
     <div class="room-scroll" id="vent-scroll">${ventNoteHtml()}${ventHello()}${VENT.msgs.map(x => ventMsgHtml(x, help)).join('')}${ventLiveHtml(VENT)}${VENT.note ? `<p class="vent-note">${esc(VENT.note)}</p>` : ''}</div>
     <div class="room-in">${starters}<div class="room-bar"><input id="vent-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="${VENT.busy ? '페치가 답하는 중이에요' : '하고 싶은 말을 적어요'}" aria-label="털어놓기" ${VENT.busy ? 'disabled' : ''}>${VENT.busy && VENT.ctl ? `<button type="button" class="send on stop" id="vent-stop" aria-label="멈추기"><i></i></button>` : `<button type="button" class="send" id="vent-send" aria-label="보내기">${I.arrowUp}</button>`}</div></div></div>`;
@@ -7276,7 +7321,7 @@ function bindVent(m, on, all) {
   if (vs) vs.scrollTop = vs.scrollHeight;
   if (vi) { if (typeof kbBind === 'function') kbBind(vi, vs); vi.oninput = () => $('#vent-send')?.classList.toggle('on', !!vi.value.trim()); vi.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('#vent-send')?.click(); if (e.key === 'Escape') vi.blur(); }; }
   on('vent-send', () => { const v = vi ? vi.value : ''; if (v.trim()) ventSend(m, v); });
-  on('vent-stop', () => VENT.ctl && VENT.ctl.abort());
+  on('vent-stop', () => VENT.ctl && VENT.ctl.abort()); on('vent-call', helpSheet);
   on('vent-clear', () => { if (VENT.id) thDel(VENT.id); convReset(VENT); renderP(); });
   all('[data-vstart]', b => ventSend(m, b.dataset.vstart));
 }
@@ -7392,7 +7437,8 @@ const ROOM_SEED = [
   { at: '08:12', who: 'turtle', kind: 'haenam', text: '창문 열고 5분 앉아 있었어요' },
   { at: '09:31', who: 'mint', text: '출근 전에 도시락 쌌어요 ㅎㅎ 별거 아닌데 뿌듯' },
   { at: '12:05', who: 'night', text: '점심 먹고 회사 앞 한 바퀴 돌았어요' },
-  { at: '13:20', who: 'window', text: '오늘은 좀 무거운 날이에요. 다 귀찮아요', neg: true },
+  { at: '13:20', who: 'window', text: '오늘은 좀 무거운 날이에요', neg: true },
+  { at: '13:20', who: 'window', text: '다 귀찮아요', neg: true },
   { at: '13:21', who: 'fetch', kind: 'nudge', text: '작은창문 님 오늘 무거운 날인가 봐요. 한 줄 응원 남겨 줄 분 있을까요? 이음 코인이 하나 쌓여요.' },
   { at: '13:30', who: 'mint', kind: 'ieum', to: 'window', text: '귀찮은 날엔 누워서 물 한 잔만 마셔도 해냄이에요!' },
   { at: '15:02', who: 'work', kind: 'hidden', neg: true },
@@ -7420,15 +7466,27 @@ function climate() {
   return heavy >= 3 ? ['비', 'worry'] : heavy >= 1 ? ['구름 조금', 'calm'] : ['맑음', 'cheer'];
 }
 const MLAB = { haenam: '해냄 인증', ieum: '응원 한 줄', seuseuro: '스스로 선언' };
-function msgHTML(x, i, all) {
-  if (x.kind === 'mission') return `<div class="modn">${mascot('cheer', 28)}<div><span class="mn">모임지기 페치 · ${x.at}</span><b>오늘의 활동 셋</b> — ${Object.values(DAILY).map(d => d.t).join(' · ')}. 하나씩 할 때마다 코인이 쌓여요.</div></div>`;
-  if (x.kind === 'profile') return `<div class="modn">${mascot('cheer', 28)}<div><span class="mn">모임지기 페치 · ${x.at}</span><b data-i18n-skip>${esc(MEMBERS.me.nick)}</b> 님이 프로필을 새로 꾸몄어요. 얼굴을 누르면 볼 수 있어요.</div></div>`;
-  if (x.who === 'fetch') return `<div class="modn">${mascot(x.kind === 'redirect' ? 'calm' : 'cheer', 28)}<div><span class="mn">모임지기 페치 · ${x.at}${x.kind === 'redirect' ? ' · 흐름 바꾸기' : ''}</span>${esc(x.text)}</div></div>`;
-  const me = x.who === 'me', M = MEMBERS[x.who], unread = i >= all.length - 3 ? String(all.length - i) : '';   /* Kakao-style unread counts on the newest lines */
-  const body = x.kind === 'hidden' ? `<div class="tx">${I.lock}이 메시지는 가려졌어요 · 페치가 보낸 분께 따로 연락했어요</div>`
-    : MLAB[x.kind] ? `<div class="card-in"><div class="k">${coin(x.kind, 16)}${MLAB[x.kind]}</div>${x.to ? `<b>@${esc(MEMBERS[x.to].nick)}</b> ` : ''}${esc(x.text)}</div>`
-    : `<div class="tx">${esc(x.text)}</div>`;
-  return `<div class="bub ${me ? 'me' : ''} ${x.kind === 'hidden' ? 'hide' : ''}">${me ? '' : `<button type="button" class="pf-tap" data-pf="${x.who}" aria-label="${esc(M.nick)}">${avatar(x.who, 36)}</button>`}<div style="min-width:0">${me ? '' : `<div class="nk">${esc(M.nick)}</div>`}<div class="row2">${body}<span class="tm">${unread ? `<u>${unread}</u>` : ''}${x.at}</span></div></div></div>`;
+/* 채팅 안쪽 — 인스타그램 DM 형식. 받은 말은 왼쪽 회색, 내 말은 오른쪽 초록, 모임지기는 보라.
+   같은 사람이 30분 안에 이어서 한 말은 한 묶음(이름은 처음, 얼굴은 마지막). 30분 넘게 비면 가운데에 시각.
+   응원 한 줄은 '답장' 모양으로 받는 사람의 마지막 말을 인용한다 */
+const atMin = at => { const [h, mi] = at.split(':').map(Number); return h * 60 + mi; };
+const ampm = at => { const t = atMin(at), h = Math.floor(t / 60); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(t % 60).padStart(2, '0')}`; };
+const FETCH_LAB = { mission: '오늘의 활동 셋', redirect: '흐름 바꾸기', nudge: '응원 부탁' };
+function msgHTML(x, i, all, gap) {
+  const me = x.who === 'me', fe = x.who === 'fetch', M = MEMBERS[x.who];
+  const same = j => j >= 0 && j < all.length && all[j].who === x.who && !gap[Math.max(i, j)];
+  const first = !same(i - 1), last = !same(i + 1), pos = first && last ? 'single' : first ? 'g-first' : last ? 'g-last' : 'g-mid';
+  const face = me ? '' : !last ? '<span class="av-sp"></span>' : fe ? `<span class="av">${mascot(x.kind === 'redirect' ? 'calm' : 'cheer', 30)}</span>` : `<button type="button" class="pf-tap" data-pf="${x.who}" aria-label="${esc(M.nick)}">${avatar(x.who, 30)}</button>`;
+  let lb = fe ? FETCH_LAB[x.kind] || '' : '', qt = '';
+  const body = x.kind === 'hidden' ? `${I.lock}이 메시지는 가려졌어요 · 페치가 보낸 분께 따로 연락했어요`
+    : x.kind === 'mission' ? `${Object.values(DAILY).map(d => d.t).join(' · ')}. 하나씩 할 때마다 코인이 쌓여요.`
+    : x.kind === 'profile' ? `<b>${esc(MEMBERS.me.nick)}</b> 님이 프로필을 새로 꾸몄어요. 얼굴을 누르면 볼 수 있어요.` : esc(x.text);
+  if (MLAB[x.kind]) {
+    lb = `${coin(x.kind, 14)}<span>${MLAB[x.kind]}</span>${x.to ? `<span class="to">@<i>${esc(MEMBERS[x.to].nick)}</i></span>` : ''}`;
+    const q = x.to && all.slice(0, i).reverse().find(y => y.who === x.to && y.text && y.kind !== 'hidden');
+    if (q) qt = `<div class="qt"><div class="tx">${esc(q.text)}</div></div>`;
+  }
+  return `<div class="bub ${me ? 'me' : ''} ${fe ? 'fe' : ''} ${x.kind === 'hidden' ? 'hide' : ''} ${pos}">${face}<div class="col">${first && !me ? `<div class="nk">${esc(M.nick)}</div>` : ''}${lb ? `<div class="lb">${lb}</div>` : ''}${qt}<div class="tx">${body}</div></div></div>`;
 }
 function pGroup(m) {
   const w = W(), [cl, face] = climate(), msgs = roomMsgs(), doneN = ['haenam', 'ieum', 'seuseuro'].filter(missionDone).length;
@@ -7457,10 +7515,13 @@ function pRoom(m) {
   const all = roomMsgs(), [cl, face] = climate(), g = G(), d = new Date(TODAY);
   const draft = g.draft ? `<div class="rewrite" role="dialog" aria-label="보내기 전에"><span class="mn" style="font-size:12px;font-weight:800;color:var(--ink2)">모임지기 페치 · 보내기 전에 한 번만</span><div>이렇게 바꿔 보낼까요? 마음은 그대로 두고, 나를 탓하는 말만 뺐어요.</div><div class="q">${esc(g.draft.soft)}</div><div class="o">${esc(g.draft.text)}</div>
     <div class="a"><button type="button" class="soft" id="rw-soft">바꿔서 보내기</button><button type="button" class="soft gray" id="rw-asis">그대로 보내기</button><button type="button" class="link" id="rw-drop" style="width:auto;padding:0 4px">지우기</button></div></div>` : '';
-  const quick = ['haenam', 'ieum', 'seuseuro'].map(k => `<button type="button" class="${missionDone(k) ? 'done' : ''}" data-mission="${k}">${coin(k, 18)}${MLAB[k]}</button>`).join('');
-  return `<div class="room"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><button type="button" class="nm" id="rm-members"><b>${ROOM.name}</b><small>같은 선생님 환자 6명 · 익명 · 모임지기 페치</small></button><button type="button" class="clim" id="rm-clim">${mascot(face, 18)}${cl}</button></div>
-    <div class="room-scroll" id="room-scroll"><span class="room-day">${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${dow(TODAY)}요일</span>${all.map((x, i) => msgHTML(x, i, all)).join('')}</div>
-    <div class="room-in">${draft}<div class="room-quick">${quick}</div><div class="room-bar"><input id="room-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="메시지 보내기" aria-label="모임에 메시지 보내기"><button type="button" class="send" id="room-send" aria-label="보내기">${I.arrowUp}</button></div></div></div>`;
+  const gap = all.map((x, i) => i === 0 || atMin(x.at) - atMin(all[i - 1].at) >= 30), lastMe = all.map(x => x.who).lastIndexOf('me');
+  const seen = `<div class="seen">${all.slice(lastMe + 1).some(y => y.who !== 'me' && y.who !== 'fetch') ? '모두 읽음' : '보냄'}</div>`;
+  const thread = all.map((x, i) => `${gap[i] ? `<span class="room-time">${ampm(x.at)}</span>` : ''}${msgHTML(x, i, all, gap)}${i === lastMe ? seen : ''}`).join('');
+  const acts = ['ieum', 'seuseuro'].map(k => `<button type="button" class="${missionDone(k) ? 'done' : ''}" data-mission="${k}" aria-label="${MLAB[k]}">${coin(k, 24)}</button>`).join('');
+  return `<div class="room"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><button type="button" class="nm" id="rm-members" aria-label="멤버 보기"><span class="ga">${avatar('night', 26)}${avatar('mint', 26)}</span><span class="t"><b>${ROOM.name}${I.chev}</b><small>같은 선생님 환자 6명 · 익명 · 모임지기 페치</small></span></button><button type="button" class="rb" id="rm-clim" aria-label="방 분위기 · ${cl}">${mascot(face, 26)}</button><button type="button" class="rb" id="rm-rules" aria-label="방 규칙">${I.list}</button></div>
+    <div class="room-scroll" id="room-scroll"><span class="room-day">${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${dow(TODAY)}요일</span>${thread}</div>
+    <div class="room-in"><button type="button" class="room-down" id="room-down" aria-label="맨 아래로">${I.down}</button>${draft}<div class="ig-bar" id="ig-bar"><button type="button" class="ig-cam ${missionDone('haenam') ? 'done' : ''}" data-mission="haenam" aria-label="해냄 인증">${I.check}</button><input id="room-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="메시지 보내기..." aria-label="모임에 메시지 보내기"><span class="ig-acts">${acts}</span><button type="button" class="ig-send" id="room-send">보내기</button></div></div></div>`;
 }
 function roomPost(x) { G().msgs.push({ at: hhmm(NOW_MIN), who: 'me', ...x }); save(); }
 function roomFetch(kind, text) { G().msgs.push({ at: hhmm(NOW_MIN), who: 'fetch', kind, text }); save(); }
@@ -7550,11 +7611,12 @@ const flagLab = fl => fl.every(f => f.src !== 'vent') ? '모임 위험 신호' :
 function bindGroup(m, on, all) {
   on('go-room', () => push('room'));
   all('[data-mission]', b => { if (missionDone(b.dataset.mission)) { toast('오늘은 이미 했어요'); return; } missionSheet(b.dataset.mission); });
-  on('gr-rules', roomRules); on('gr-find', findRoom); on('rm-clim', modSheet); on('rm-members', membersSheet);
+  on('gr-rules', roomRules); on('gr-find', findRoom); on('rm-clim', modSheet); on('rm-members', membersSheet); on('rm-rules', roomRules);
   all('[data-pf]', b => b.classList.contains('gr-me') ? profileEdit() : profileSheet(b.dataset.pf));
   const ri = $('#room-in'), rs = $('#room-scroll');
   if (rs) rs.scrollTop = rs.scrollHeight;
-  if (ri) { kbBind(ri, rs); ri.oninput = () => $('#room-send').classList.toggle('on', !!ri.value.trim()); ri.onkeydown = e => { if (e.key === 'Enter') $('#room-send').click(); if (e.key === 'Escape') ri.blur(); }; }
+  const rd = $('#room-down'); if (rs && rd) { rs.onscroll = () => rd.classList.toggle('on', rs.scrollHeight - rs.scrollTop - rs.clientHeight > 160); rd.onclick = () => rs.scrollTo({ top: rs.scrollHeight, behavior: 'smooth' }); }
+  if (ri) { kbBind(ri, rs); ri.oninput = () => $('#ig-bar')?.classList.toggle('typing', !!ri.value.trim()); ri.onkeydown = e => { if (e.key === 'Enter') $('#room-send').click(); if (e.key === 'Escape') ri.blur(); }; }
   on('room-send', () => { const v = ri ? ri.value.trim() : ''; if (v) roomSend(v, false); });
   on('rw-soft', () => { const g = G(); if (!g.draft) return; g.soft++; const t = g.draft.soft; g.draft = null; roomSend(t, true); });
   on('rw-asis', () => { const g = G(); if (!g.draft) return; const t = g.draft.text; g.draft = null; roomSend(t, true); });
