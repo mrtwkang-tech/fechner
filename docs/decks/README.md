@@ -1,6 +1,6 @@
 # Fechner decks (English)
 
-Two slide decks as plain HTML — open them in any browser, edit, present, or export to PDF.
+Four slide decks as plain HTML — open them in any browser, edit, present, or export to PDF.
 
 | File | What it is | Slides |
 |---|---|---|
@@ -32,12 +32,16 @@ The first two were translated from the Korean originals. The two pitch decks car
 docs/decks/
   2026-10-05_fechner-yc-application_v1.html
   2026-10-05_fechner-business-model_v1.html
+  2026-10-05_fechner-pitch-7_v1.html
+  2026-10-05_fechner-pitch-nerd_v1.html
   assets/
-    deck.css, deck.js      shared slide shell (scaling, present, edit/save, print)
+    deck.css, deck.js      shared slide shell (scaling, present, edit/save, notes, speaker timer, print)
     yc-logo.svg            Y Combinator logo
     fetch-*.svg            the Fetch mascot (calm, cheer, worry, sleepy)
     app-en/*.png           English screenshots of the prototype (index.html?lang=en)
   pdf/                     PDF exports of all four decks
+docs/pitch/
+  2026-10-05_pitch-playbook_v1.md   how to give the 5-minute pitch
 ```
 
 ## Change log
