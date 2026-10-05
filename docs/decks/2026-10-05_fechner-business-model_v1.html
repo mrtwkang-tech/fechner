@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fechner — Business Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+/* ═════════════════════════════════════════════════════════════════════
+   Fechner — Business Model deck (English)
+   Canvas 1920 × 1080. Positions are the original 960 × 540 pt deck × 2.
+   1. Design tokens   2. Shared components   3. Per-slide layout
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Design tokens ─────────────────────────────────────────────── */
+:root {
+  /* Duolingo palette (same names as the app) */
+  --snow: #FFFFFF; --polar: #F7F7F7; --swan: #e5e5e5; --hare: #AFAFAF; --wolf: #777777; --eel: #4B4B4B;
+  --feather: #58CC02; --mask: #89E219; --macaw: #1CB0F6; --humpback: #2B70C9;
+  --beetle: #CE82FF; --fox: #FF9600; --cardinal: #FF4B4B; --bee: #FFC800;
+  --ink: var(--eel); --muted: var(--wolf); --line: var(--swan);
+  --font: Calibri, Carlito, "Segoe UI", sans-serif;
+  --radius: 20px;
+  --gutter: 140px;           /* left/right margin of every content slide */
+}
+/* Colour themes: put one of these classes on a pill, tile, card, bullet list …
+   --c is the strong colour, --tint the pale fill made from it. */
+.feather  { --c: var(--feather); }
+.macaw    { --c: var(--macaw); }
+.humpback { --c: var(--humpback); }
+.beetle   { --c: var(--beetle); }
+.fox      { --c: var(--fox); }
+.cardinal { --c: var(--cardinal); }
+.bee      { --c: var(--bee); }
+.hare     { --c: var(--hare); }
+.feather, .macaw, .humpback, .beetle, .fox, .cardinal, .bee, .hare {
+  --tint: color-mix(in srgb, var(--c) 15%, #fff);
+  --wash: color-mix(in srgb, var(--c) 12%, #fff);   /* big background circles */
+}
+
+/* ── 2. Shared components ─────────────────────────────────────────── */
+.slide { background: var(--snow); color: var(--ink); font-family: var(--font); font-size: 24px; line-height: 1.3; }
+.slide * { margin: 0; }
+.slide b, .slide strong { font-weight: 700; color: var(--ink); }
+.abs { position: absolute; }
+.nb { white-space: nowrap; }
+
+/* icons: inline SVG that <use>s the sprite at the top of <body> */
+.ic { width: 1em; height: 1em; flex: none; vertical-align: -.14em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* header of content slides: progress bar · title · logo · section pill */
+.progress { position: absolute; left: var(--gutter); top: 34px; width: 1380px; height: 16px; border-radius: 8px; background: var(--swan); }
+.progress span { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 5%); border-radius: 8px; background: var(--feather); }
+.progress span::after { content: ""; position: absolute; left: 11px; right: 11px; top: 5px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .4); }
+.brand { position: absolute; left: 1598px; top: 17px; display: flex; align-items: center; gap: 2px; font-size: 27px; font-weight: 700; line-height: 1; }
+.brand img { width: 50px; height: 50px; }
+.title { position: absolute; left: var(--gutter); top: 84px; font-size: 62px; font-weight: 700; line-height: 1; letter-spacing: -.5px; white-space: nowrap; }
+.sec { position: absolute; right: var(--gutter); top: 94px; height: 34px; min-width: 70px; padding: 0 26px; border-radius: 17px; background: var(--polar); color: var(--wolf);
+  font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.sec.wide { min-width: 172px; }
+.sec.one { min-width: 52px; padding: 0; }
+.foot { position: absolute; left: var(--gutter); top: 980px; width: 1640px; font-size: 18px; line-height: 1.35; color: var(--muted); text-wrap: pretty; }
+
+/* card: white, 3px border, flat "3D" ledge underneath */
+.card { position: absolute; background: var(--snow); border: 3px solid var(--bd, var(--swan)); border-radius: var(--radius); box-shadow: 0 6px 0 var(--ledge, var(--swan)); }
+.card.line { --bd: var(--c); }                          /* coloured border, grey ledge */
+.card.solid { --bd: var(--c); --ledge: var(--c); }      /* coloured border and ledge */
+
+/* pill: tinted rounded label */
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 35px; padding: 0 30px; border-radius: 18px;
+  background: var(--tint, var(--polar)); color: var(--ink); font-size: 18px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.pill .ic { color: var(--c); font-size: 1.15em; }
+
+/* icon tile: rounded square, tinted fill, line icon */
+.tile { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 12px; background: var(--tint); color: var(--c); font-size: 32px; flex: none; }
+.tile.fill { background: var(--c); color: #fff; }        /* solid tile (feature slides) */
+
+/* bullets with a coloured dot */
+.dots { list-style: none; padding: 0; }
+.dots li { position: relative; padding-left: 26px; }
+.dots li::before { content: ""; position: absolute; left: 1px; top: calc(.68em - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--feather)); }
+
+/* big numbers / stats */
+.big { font-weight: 700; line-height: 1; letter-spacing: -1px; }
+.stat { color: var(--c); }
+.src { font-size: 17px; color: var(--muted); }
+
+/* phone screenshot on a pale circle */
+.wash { position: absolute; border-radius: 50%; background: var(--wash); }
+.phone { position: absolute; display: block; height: auto; }
+
+/* ── 3. Per-slide layout ──────────────────────────────────────────── */
+
+/* 01 · Cover */
+.s-cover .logo { position: absolute; left: 136px; top: 142px; display: flex; align-items: center; gap: 14px; font-size: 67px; font-weight: 700; line-height: 1; }
+.s-cover .logo img { width: 106px; height: 106px; }
+.s-cover .kicker { position: absolute; left: 142px; top: 403px; font-size: 48px; line-height: 1; color: var(--muted); }
+.s-cover .headline { position: absolute; left: 142px; top: 512px; font-size: 100px; font-weight: 700; line-height: 1; letter-spacing: -1px; white-space: nowrap; }
+.s-cover .headline mark { color: inherit; background: color-mix(in srgb, var(--beetle) 15%, #fff); padding: 44px 10px 0 6px; margin: 0 -10px 0 -6px; }
+.s-cover .tag { position: absolute; left: 140px; top: 680px; height: 64px; padding: 0 33px; border-radius: 32px; font-size: 31px; }
+.s-cover .byline { position: absolute; left: 142px; top: 948px; display: flex; align-items: center; gap: 14px; font-size: 30px; color: var(--muted); line-height: 1; }
+.s-cover .byline img { width: 40px; height: 40px; border-radius: 4px; }
+.s-cover .byline i { font-style: normal; color: var(--hare); padding: 0 2px; }
+
+/* 02 · Customers */
+.s-cust .card { top: 219px; width: 522px; height: 353px; padding: 24px 26px; }
+.s-cust .card .tile { position: absolute; right: 22px; top: 20px; }
+.s-cust .card .big { font-size: 72px; margin: 16px 0 24px; white-space: nowrap; }
+.s-cust .card .big small { font-size: 22px; color: var(--muted); letter-spacing: 0; font-weight: 400; margin-left: 6px; }
+.s-cust .card p { font-size: 24px; line-height: 1.25; }
+.s-cust .card p.note { position: absolute; left: 26px; right: 24px; top: 262px; font-size: 20px; color: var(--muted); }
+.s-cust .market { position: absolute; left: 139px; top: 619px; width: 302px; height: 302px; }
+.s-cust .market div { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); border-radius: 50%; display: flex; justify-content: center;
+  font-size: 21px; font-weight: 700; line-height: 1; }
+.s-cust .m-tam { width: 302px; height: 302px; border: 3px solid #EEEEEE; color: var(--muted); padding-top: 28px; }
+.s-cust .m-sam { width: 200px; height: 200px; background: color-mix(in srgb, var(--feather) 15%, #fff); padding-top: 26px; }
+.s-cust .m-som { width: 100px; height: 100px; background: var(--feather); color: #fff; align-items: center; }
+.s-cust .tiers { position: absolute; left: 480px; top: 624px; display: grid; gap: 30px; }
+.s-cust .tiers h3 { font-size: 30px; line-height: 1.1; letter-spacing: -.3px; }
+.s-cust .tiers h3 small { font-size: 22px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.s-cust .tiers p { font-size: 20px; color: var(--muted); margin-top: 4px; }
+.s-cust .tiers .som h3 { color: var(--feather); }
+.s-cust .reach { position: absolute; left: 1141px; top: 621px; width: 640px; }
+.s-cust .reach h3 { display: flex; align-items: center; gap: 8px; font-size: 27px; line-height: 1.1; }
+.s-cust .reach h3 .ic { font-size: 22px; stroke-width: 3; }
+.s-cust .reach .row { position: relative; height: 120px; margin-top: 0; }
+.s-cust .reach .row:first-of-type { margin-top: 56px; }
+.s-cust .one { position: absolute; left: 1px; top: 0; width: 64px; height: 64px; border-radius: 50%; background: var(--humpback); color: #fff; display: grid; place-items: center; font-size: 26px; font-weight: 700; }
+.s-cust .who { position: absolute; left: 0; top: 70px; width: 66px; text-align: center; font-size: 19px; color: var(--muted); }
+.s-cust .arrow { position: absolute; left: 73px; top: 31px; width: 88px; height: 2px; background: var(--ink); }
+.s-cust .arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 10px solid var(--ink); border-right: 0; }
+.s-cust .crowd { position: absolute; left: 177px; top: 4px; display: grid; grid-template-columns: repeat(3, 22px); gap: 12px 11px; }
+.s-cust .crowd i { width: 22px; height: 22px; border-radius: 50%; background: var(--feather); }
+.s-cust .res { position: absolute; left: 300px; top: 4px; }
+.s-cust .res b { display: block; font-size: 29px; line-height: 1.1; white-space: nowrap; }
+.s-cust .res span { display: block; font-size: 18px; color: var(--muted); margin-top: 6px; white-space: nowrap; }
+
+/* 03 · Problem */
+.s-prob .gap { position: absolute; left: 134px; top: 202px; display: flex; align-items: center; gap: 6px; font-size: 21px; font-weight: 700; color: var(--muted); line-height: 1.25; }
+.s-prob .gap img { width: 100px; height: 100px; }
+.s-prob .colhead { position: absolute; top: 232px; width: 652px; display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; line-height: 1; }
+.s-prob .colhead .tile { width: 44px; height: 44px; border-radius: 9px; font-size: 26px; }
+.s-prob .rowhead { position: absolute; left: 141px; font-size: 37px; font-weight: 700; line-height: 1.3; width: 296px; white-space: nowrap; }
+.s-prob .card { width: 652px; height: 301px; padding: 22px 27px; }
+.s-prob .card h3 { font-size: 48px; line-height: 1; letter-spacing: -.5px; margin: 22px 0 22px; }
+.s-prob .card p { font-size: 24px; line-height: 1.3; color: var(--muted); }
+.s-prob .card .to { position: absolute; left: 28px; bottom: 26px; display: flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 700; }
+.s-prob .card .to .ic { stroke-width: 2.6; }
+.s-prob .card .pill { height: 32px; padding: 0 20px; font-size: 16px; }
+
+/* 04 · Solution overview */
+.s-sol .apps { position: absolute; left: 140px; top: 190px; height: 40px; padding: 0 24px 0 16px; font-size: 24px; border-radius: 20px; gap: 9px; }
+.s-sol .feat { position: absolute; top: 337px; width: 216px; }
+.s-sol .feat img { width: 207px; height: auto; display: block; }
+.s-sol .feat h3 { display: flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 22px; line-height: 1; letter-spacing: -.2px; white-space: nowrap; }
+.s-sol .feat h3 span { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--feather); color: #fff; font-size: 18px; }
+.s-sol .feat p { margin-top: 15px; font-size: 20px; line-height: 1.28; color: var(--muted); }
+.s-sol .doc { left: 1269px; top: 189px; width: 512px; height: 770px; padding: 26px 28px; --ledge: var(--humpback); }
+.s-sol .doc .pill { height: 40px; padding: 0 26px 0 16px; font-size: 24px; border-radius: 20px; gap: 10px; }
+.s-sol .doc .big { font-size: 132px; color: var(--humpback); letter-spacing: -6px; margin: 4px 0 0 4px; }
+.s-sol .doc h3 { font-size: 28px; line-height: 1.2; margin-top: 12px; }
+/* the dashboard screenshot, zoomed on the 30-second summary: change size/position to re-crop */
+.s-sol .crop { width: 451px; height: 366px; margin-top: 20px; border: 2px solid var(--swan); border-radius: 12px;
+  background: url("assets/app-en/doctor-summary.png") -158px -28px / 800px auto no-repeat; }
+.s-sol .doc .so { margin-top: 18px; font-size: 22px; line-height: 1.25; font-weight: 700; color: var(--humpback); }
+/* 05–09 · Feature slides (icon tile · name · lead · bullets · card · phone) */
+.s-feat .tile.fill { position: absolute; left: 140px; top: 221px; width: 68px; height: 67px; border-radius: 12px; font-size: 38px; }
+.s-feat .name { position: absolute; left: 141px; top: 338px; font-size: 74px; font-weight: 700; line-height: 1; letter-spacing: -1px; white-space: nowrap; }
+.s-feat .lead { position: absolute; left: 142px; top: 420px; font-size: 30px; line-height: 1; }
+.s-feat .dots { position: absolute; left: 142px; top: 485px; width: 960px; font-size: 24px; }
+.s-feat .dots li + li { margin-top: 15px; }
+.s-feat .wash { left: 1211px; top: 251px; width: 658px; height: 658px; }
+.s-feat .phone { left: 1360px; top: 179px; width: 361px; }
+.s-feat .card { top: 688px; height: 252px; padding: 21px 25px; z-index: 1; }   /* above the pale circle */
+.s-feat .card .pill { height: 30px; padding: 0 26px; font-size: 16px; }
+.s-feat .card .tile { position: absolute; right: 24px; top: 20px; width: 52px; height: 52px; font-size: 30px; border-radius: 10px; }
+.s-feat .card .big { font-size: 64px; margin-top: 20px; }
+.s-feat .card h4 { font-size: 21px; line-height: 1.3; margin-top: 14px; }
+.s-feat .card .src { position: absolute; left: 25px; right: 20px; bottom: 16px; }
+.s-feat .card.ex h4 { font-size: 40px; line-height: 1.1; margin-top: 24px; letter-spacing: -.3px; }
+.s-feat .card.ex p { font-size: 24px; line-height: 1.25; margin-top: 16px; }
+.s-call .card { top: 678px; height: 262px; width: 560px; }
+.s-call .card .big { font-size: 56px; margin-top: 14px; }
+.s-call .card h4 { font-size: 20px; line-height: 1.25; margin-top: 10px; }
+.s-call .card p.more { font-size: 18px; margin-top: 4px; }
+.s-call .card .src { font-size: 15px; line-height: 1.3; bottom: 14px; }
+
+/* 10 · Doctor solution */
+.s-doc .pill.dash { position: absolute; left: 140px; top: 220px; height: 38px; padding: 0 30px; font-size: 24px; border-radius: 19px; }
+.s-doc .big30 { position: absolute; left: 142px; top: 272px; font-size: 132px; color: var(--humpback); letter-spacing: -6px; }
+.s-doc .lead { position: absolute; left: 142px; top: 412px; font-size: 27px; font-weight: 700; line-height: 1; }
+.s-doc .dots { position: absolute; left: 142px; top: 467px; font-size: 22px; }
+.s-doc .dots li + li { margin-top: 13px; }
+.s-doc .card { left: 139px; top: 658px; width: 562px; height: 282px; padding: 21px 25px; }
+.s-doc .card .pill { height: 30px; padding: 0 26px; font-size: 16px; }
+.s-doc .card .tile { position: absolute; right: 24px; top: 20px; width: 52px; height: 52px; font-size: 30px; border-radius: 10px; }
+.s-doc .card .big { display: flex; align-items: center; gap: 10px; font-size: 46px; margin-top: 36px; }
+.s-doc .card .big .ic { font-size: 40px; stroke-width: 3; }
+.s-doc .card h4 { font-size: 21px; line-height: 1.3; margin-top: 22px; }
+.s-doc .card .src { position: absolute; left: 25px; right: 20px; bottom: 16px; }
+.s-doc .shot { position: absolute; left: 739px; top: 243px; width: 1041px; border: 2px solid var(--swan); border-radius: 8px; overflow: hidden; }
+.s-doc .shot img { display: block; width: 100%; height: auto; }
+/* circled step number (①②③…) drawn in CSS so it looks the same in every font */
+.cn { display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; border: 2px solid currentColor; border-radius: 50%;
+  font-size: .82em; font-weight: 700; line-height: 1; vertical-align: .02em; margin-right: .25em; }
+
+/* checklist: tinted rounded square with a check, drawn in CSS */
+.checks { list-style: none; padding: 0; }
+.checks li { position: relative; padding-left: 47px; min-height: 32px; display: flex; align-items: center; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 50%; width: 32px; height: 32px; margin-top: -16px; border-radius: 7px; background: var(--ck-bg, #F0F0F0); }
+.checks li::after { content: ""; position: absolute; left: 12px; top: 50%; width: 7px; height: 13px; margin-top: -9px; border: solid var(--ck, var(--wolf)); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.checks li.key { font-weight: 700; --ck-bg: var(--tint); --ck: var(--c); }
+.hare .checks li.key { --ck-bg: #F0F0F0; --ck: var(--wolf); }
+
+/* 11 · Channels 1/3 · tiers */
+.s-tiers .tier { top: 219px; width: 522px; height: 500px; padding: 26px 28px; }
+.s-tiers .tier.plus { border-width: 5px; --bd: var(--feather); --ledge: var(--feather); box-shadow: 0 7px 0 var(--feather); padding: 24px 26px; }
+.s-tiers .tag { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 19px; font-size: 21px; font-weight: 700; background: var(--tint); }
+.s-tiers .plus .tag, .s-tiers .pro .tag { background: var(--c); color: #fff; }
+.s-tiers .price { font-size: 60px; font-weight: 700; line-height: 1; letter-spacing: -1px; margin-top: 26px; white-space: nowrap; }
+.s-tiers .price small { font-size: 22px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.s-tiers .for { font-size: 20px; color: var(--muted); margin-top: 12px; }
+.s-tiers .checks { margin-top: 26px; font-size: 23px; line-height: 1.15; }
+.s-tiers .checks li + li { margin-top: 18px; }
+.s-tiers .box { position: absolute; top: 780px; width: 521px; height: 120px; padding: 20px 110px 0 27px; border-radius: 12px; background: var(--tint); }
+.s-tiers .box b { display: block; font-size: 21px; }
+.s-tiers .box p { font-size: 21px; line-height: 1.25; margin-top: 10px; }
+.s-tiers .box .tile { position: absolute; right: 20px; top: 20px; width: 64px; height: 64px; font-size: 36px; border-radius: 12px; }
+
+/* 12 · Channels 2/3 · money & data flow */
+.s-flow .wires { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+.s-flow .node { position: absolute; top: 373px; width: 382px; height: 245px; border-radius: 16px; text-align: center; padding-top: 30px; }
+.s-flow .node h3 { font-size: 30px; line-height: 1.1; }
+.s-flow .node p { font-size: 21px; margin-top: 8px; }
+.s-flow .node .tile, .s-flow .node > img { position: absolute; left: 14px; top: 14px; width: 44px; height: 44px; font-size: 26px; border-radius: 9px; }
+.s-flow .n-clinic { left: 140px; background: color-mix(in srgb, var(--humpback) 12%, #fff); border: 3px solid var(--humpback); padding-top: 26px; }
+.s-flow .n-clinic h3 { font-size: 27px; padding: 0 30px; }
+.s-flow .n-clinic .chip { display: inline-block; margin-top: 14px; padding: 5px 22px; border-radius: 16px; background: #fff; font-size: 19px; font-weight: 700; }
+.s-flow .n-fechner { left: 776px; background: var(--feather); color: #fff; box-shadow: 0 6px 0 #58A700; padding-top: 44px; }
+.s-flow .n-fechner > img { width: 66px; height: 66px; left: 22px; top: 12px; }
+.s-flow .n-fechner h3 { font-size: 38px; color: #fff; }
+.s-flow .n-fechner p { color: #fff; }
+.s-flow .n-fechner p b { color: #fff; }
+.s-flow .n-patient { left: 1400px; top: 368px; height: 248px; background: #fff; border: 3px solid var(--swan); box-shadow: 0 6px 0 var(--swan); padding-top: 34px; }
+.s-flow .n-patient h3 { font-size: 34px; }
+.s-flow .n-patient .tiers { color: var(--beetle); font-weight: 700; margin-top: 10px; }
+.s-flow .lbl { position: absolute; font-size: 19px; line-height: 1.2; white-space: nowrap; }
+.s-flow .lbl.money { color: var(--feather); font-weight: 700; font-size: 24px; }
+.s-flow .lbl.data { color: var(--macaw); }
+.s-flow .lbl.data b { color: var(--humpback); }
+.s-flow .cost { position: absolute; left: 795px; top: 703px; width: 345px; height: 58px; border: 2px solid var(--swan); border-radius: 29px; display: grid; place-items: center; font-size: 18px; color: var(--muted); }
+.s-flow .legend { position: absolute; left: 238px; top: 676px; display: grid; gap: 9px; font-size: 18px; color: var(--muted); line-height: 28px; }
+.s-flow .formula-lbl { position: absolute; left: 140px; top: 820px; font-size: 21px; font-weight: 700; }
+.s-flow .term { position: absolute; top: 856px; width: 262px; height: 78px; display: grid; place-items: center; font-size: 26px; font-weight: 700; border-radius: 14px; }
+.s-flow .term.card { position: absolute; }
+.s-flow .term.total { background: var(--feather); color: #fff; box-shadow: 0 6px 0 #58A700; }
+.s-flow .op { position: absolute; top: 876px; font-size: 28px; font-weight: 700; }
+.s-flow .avg { position: absolute; left: 1402px; top: 858px; width: 380px; font-size: 16px; line-height: 1.35; color: var(--muted); }
+.s-flow .avg .ic { stroke-width: 2.4; }
+
+/* 13 · Channels 3/3 · funnel & loop */
+.s-loop .fun-h { position: absolute; left: 142px; top: 220px; font-size: 25px; font-weight: 700; }
+.s-loop .funnel { position: absolute; left: 140px; top: 272px; width: 726px; padding: 0; display: grid; gap: 12px; justify-items: center; }
+.s-loop .funnel li { list-style: none; height: 78px; border-radius: 39px; display: grid; place-items: center; font-size: 22px; background: var(--f); }
+.s-loop .funnel .top { color: #fff; font-weight: 700; --f: var(--humpback); }
+.s-loop .funnel .end { color: #fff; font-weight: 700; --f: var(--feather); box-shadow: 0 5px 0 #58A700; }
+.s-loop .paths { position: absolute; left: 142px; top: 757px; font-size: 22px; line-height: 1.6; color: var(--ink); }
+.s-loop .paths b.a { color: var(--humpback); }
+.s-loop .paths b.b { color: var(--beetle); }
+.s-loop .ring { position: absolute; left: 1020px; top: 296px; width: 436px; height: 436px; overflow: visible; }
+.s-loop .step { position: absolute; width: 232px; height: 90px; display: grid; place-items: center; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.3;
+  background: #fff; border: 3px solid var(--c); border-radius: 12px; box-shadow: 0 5px 0 var(--c); }
+.s-loop .hub { position: absolute; left: 1238px; top: 514px; transform: translate(-50%, -50%); text-align: center; font-size: 17px; line-height: 1.4; white-space: nowrap; }
+.s-loop .why { left: 1592px; top: 259px; width: 242px; height: 232px; padding: 18px 20px; }
+.s-loop .why b { display: block; font-size: 20px; }
+.s-loop .why p { font-size: 19px; line-height: 1.45; color: var(--muted); margin-top: 12px; }
+.s-loop .refs { position: absolute; left: 942px; top: 837px; font-size: 18px; line-height: 1.65; color: var(--muted); }
+
+/* 14 · Revenue / cost */
+.s-pl table.unit { position: absolute; left: 139px; top: 219px; width: 1002px; border-collapse: collapse; font-size: 20px; }
+.s-pl table.unit th, .s-pl table.unit td { border: 2px solid var(--swan); padding: 0 11px; height: 57px; text-align: left; font-weight: 400; white-space: nowrap; }
+.s-pl table.unit thead th { height: 60px; background: var(--polar); font-weight: 700; }
+.s-pl table.unit tbody th { font-weight: 700; }
+.s-pl table.unit td.net { font-weight: 700; }
+.s-pl table.unit td.neg { color: var(--cardinal); }
+.s-pl table.unit small { font-size: 15px; color: var(--muted); margin-left: 4px; }
+.s-pl .tnote { position: absolute; left: 140px; top: 468px; font-size: 17px; color: var(--muted); }
+.s-pl .term { position: absolute; top: 550px; width: 152px; height: 68px; display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+.s-pl .term.total { background: var(--feather); color: #fff; border-radius: 14px; box-shadow: 0 6px 0 #58A700; }
+.s-pl .op { position: absolute; top: 566px; font-size: 26px; font-weight: 700; }
+.s-pl .under { position: absolute; top: 626px; font-size: 16px; line-height: 1.3; color: var(--muted); text-align: center; }
+.s-pl .ext { left: 139px; top: 700px; width: 1002px; height: 236px; padding: 20px 25px; }
+.s-pl .ext .pill { height: 32px; padding: 0 22px; font-size: 17px; }
+.s-pl .ext h3 { font-size: 26px; margin-top: 18px; }
+.s-pl .ext p { font-size: 21px; color: var(--muted); margin-top: 22px; }
+.s-pl .cash { left: 1199px; top: 219px; width: 582px; height: 720px; padding: 22px 26px; }
+.s-pl .cash h3 { font-size: 22px; }
+.s-pl .cash p { font-size: 17px; color: var(--muted); margin-top: 6px; }
+.s-pl .cash [data-chart] { position: absolute; left: 1px; top: 81px; width: 574px; height: 630px; }
+.s-pl .cash [data-chart] svg { display: block; width: 100%; height: 100%; overflow: visible; font-family: var(--font); }
+
+/* 15 · Key metrics */
+.s-kpi .north { position: absolute; left: 140px; top: 220px; width: 1640px; height: 125px; border-radius: 16px; background: var(--feather); box-shadow: 0 6px 0 #58A700; color: #fff; }
+.s-kpi .north .chip { position: absolute; left: 32px; top: 42px; height: 40px; padding: 0 22px; border-radius: 20px; background: #fff; color: var(--feather); font-size: 21px; font-weight: 700; display: grid; place-items: center; }
+.s-kpi .north h3 { position: absolute; left: 196px; top: 26px; font-size: 35px; color: #fff; white-space: nowrap; }
+.s-kpi .north p { position: absolute; left: 196px; top: 75px; font-size: 20px; color: #fff; white-space: nowrap; }
+.s-kpi .tie { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.s-kpi .grp { position: absolute; top: 396px; height: 29px; padding: 0 14px; border-radius: 15px; font-size: 17px; }
+.s-kpi .m { top: 441px; width: 193px; height: 158px; padding: 14px 13px; }
+.s-kpi .m b { display: block; font-size: 18px; line-height: 1.15; }
+.s-kpi .m p { position: absolute; left: 13px; right: 8px; top: 64px; font-size: 16px; line-height: 1.25; color: var(--muted); }
+.s-kpi .m .base { position: absolute; left: 13px; bottom: 12px; line-height: 1.25; font-size: 16px; font-weight: 700; color: var(--c); }
+.s-kpi .ev-h { position: absolute; left: 142px; top: 638px; font-size: 23px; font-weight: 700; }
+.s-kpi .ev { top: 685px; width: 399px; height: 252px; padding: 22px 26px; border-width: 4px; }
+.s-kpi .ev .tile { position: absolute; right: 22px; top: 20px; width: 52px; height: 52px; font-size: 30px; border-radius: 10px; }
+.s-kpi .ev .big { display: flex; align-items: center; gap: 8px; font-size: 52px; color: var(--c); margin-top: 22px; }
+.s-kpi .ev .big .ic { font-size: 44px; stroke-width: 3; }
+.s-kpi .ev h4 { font-size: 20px; line-height: 1.3; margin-top: 22px; }
+.s-kpi .ev .src { position: absolute; left: 26px; bottom: 18px; font-size: 16px; }
+/* comparison symbols ● ◐ ○ – drawn in CSS (put the class on an <i>) */
+.sym { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; }
+.sym.full { background: var(--feather); }
+.sym.half { width: 19px; height: 19px; border: 2px solid var(--fox); background: linear-gradient(90deg, var(--fox) 50%, transparent 50%); vertical-align: -3px; }
+.sym.none { width: 15px; height: 15px; border: 2px solid var(--hare); }
+.sym.na { width: 14px; height: 2px; border-radius: 1px; background: var(--hare); vertical-align: 4px; }
+
+/* 16 · Competitive advantage 1/2 · landscape table */
+.s-comp table { position: absolute; left: 139px; top: 219px; width: 1642px; border-collapse: collapse; }
+.s-comp th, .s-comp td { border: 2px solid var(--swan); height: 70px; padding: 0 12px; text-align: left; font-weight: 400; white-space: nowrap; }
+.s-comp thead th { height: 84px; background: var(--polar); font-size: 23px; font-weight: 700; }
+.s-comp thead th.c { text-align: center; font-size: 24px; line-height: 1.1; }
+.s-comp thead th.c small { display: block; font-size: 16px; font-weight: 400; color: var(--muted); margin-top: 3px; }
+.s-comp tbody th { font-size: 23px; font-weight: 700; }
+.s-comp tbody th small { font-size: 16px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+.s-comp tbody td { text-align: center; }
+.s-comp tbody td.ev { text-align: left; font-size: 18px; color: var(--muted); }
+.s-comp tbody tr.us { background: color-mix(in srgb, var(--feather) 15%, #fff); }
+.s-comp .foot .sym { margin: 0 4px 0 2px; transform: scale(.85); }
+
+/* 17 · Competitive advantage 2/2 · three moats */
+.s-moat .card { top: 219px; width: 534px; height: 620px; padding: 27px 30px; border-width: 4px; box-shadow: 0 8px 0 var(--c); }
+.s-moat .pill { height: 36px; padding: 0 20px; font-size: 19px; }
+.s-moat .tile { position: absolute; right: 24px; top: 24px; width: 70px; height: 70px; font-size: 38px; border-radius: 14px; }
+.s-moat h3 { font-size: 36px; line-height: 1.2; margin-top: 46px; min-height: 87px; }
+.s-moat p.body { font-size: 22px; line-height: 1.45; margin-top: 30px; }
+.s-moat .prove { position: absolute; left: 30px; right: 30px; top: 506px; border-top: 2px dashed var(--hare); padding-top: 18px; }
+.s-moat .prove span { display: block; font-size: 16px; color: var(--muted); }
+.s-moat .prove b { display: block; font-size: 20px; color: var(--c); margin-top: 12px; }
+
+/* 18 · Roadmap */
+.s-road .timeline { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.s-road .when { position: absolute; top: 226px; font-size: 31px; font-weight: 700; line-height: 1; }
+.s-road .phase { position: absolute; top: 265px; font-size: 22px; font-weight: 700; color: var(--c); white-space: nowrap; }
+.s-road .tile.fill { position: absolute; top: 310px; width: 64px; height: 56px; font-size: 32px; border-radius: 12px; }
+.s-road .card { top: 380px; width: 384px; height: 328px; padding: 18px 22px; }
+.s-road .card .dots { font-size: 20px; line-height: 1.25; }
+.s-road .card .dots li { padding-left: 23px; }
+.s-road .card .dots li + li { margin-top: 17px; }
+.s-road .card .dots li::before { width: 11px; height: 11px; }
+.s-road .gate { position: absolute; left: 22px; right: 22px; top: 218px; border-top: 2px dashed var(--hare); padding-top: 14px; }
+.s-road .gate span { display: block; font-size: 16px; color: var(--muted); }
+.s-road .gate b { display: block; font-size: 20px; line-height: 1.25; margin-top: 12px; }
+.s-road .now { position: absolute; left: 140px; top: 751px; width: 1640px; height: 108px; border-radius: 14px; background: var(--eel); color: #fff; padding: 24px 20px; }
+.s-road .now .chip { display: inline-grid; place-items: center; height: 34px; padding: 0 44px; border-radius: 17px; background: var(--bee); color: var(--eel); font-size: 18px; font-weight: 700; }
+.s-road .now p { font-size: 24px; font-weight: 700; margin-top: 9px; color: #fff; }
+.s-road .now img { position: absolute; right: -6px; top: -20px; width: 150px; height: 150px; }
+.s-road .m18row { position: absolute; left: 140px; top: 885px; display: flex; align-items: center; gap: 14px; }
+.s-road .m18 { height: 37px; padding: 0 52px; border-radius: 19px; background: var(--feather); color: #fff; font-size: 21px; font-weight: 700; display: grid; place-items: center; }
+.s-road .later { font-size: 22px; color: var(--muted); }
+
+/* 19 · Appendix A · Business Model Canvas */
+.s-canvas .card { padding: 15px 17px; border-width: 2px; box-shadow: 0 5px 0 var(--swan); }
+.s-canvas h3 { display: flex; align-items: center; gap: 12px; font-size: 20px; }
+.s-canvas h3 .tile { width: 40px; height: 40px; font-size: 22px; border-radius: 9px; }
+.s-canvas p { font-size: 17px; line-height: 1.45; margin-top: 4px; }
+.s-canvas .card > p:first-of-type { margin-top: 18px; }
+.s-canvas p.gap { margin-top: 18px; }
+.s-canvas p.base { position: absolute; left: 17px; right: 17px; bottom: 14px; font-size: 16px; line-height: 1.35; color: var(--muted); }
+
+/* 20 · Appendix B · Calculation basis */
+.s-calc table { position: absolute; left: 139px; top: 219px; width: 1642px; border-collapse: collapse; font-size: 19px; }
+.s-calc th, .s-calc td { border: 2px solid var(--swan); height: 78px; padding: 0 15px; text-align: left; font-weight: 400; }
+.s-calc thead th { background: var(--polar); font-size: 20px; font-weight: 700; }
+.s-calc tbody th { font-weight: 700; font-size: 19px; }
+.s-calc td.res { font-weight: 700; color: var(--feather); font-size: 20px; white-space: nowrap; }
+.s-calc td.res small { font-weight: 400; color: var(--muted); font-size: 16px; }
+.s-calc .foot { top: 976px; }
+
+/* 21 · Appendix C · My Doctor's Room */
+.s-roomc .stage { top: 219px; width: 384px; height: 270px; padding: 22px 25px; }
+.s-roomc .stage .pill { height: 30px; padding: 0 22px; font-size: 15px; }
+.s-roomc .stage h3 { font-size: 40px; line-height: 1; margin-top: 26px; letter-spacing: -.3px; }
+.s-roomc .stage p { font-size: 20px; line-height: 1.4; margin-top: 26px; }
+.s-roomc .step-arrow { position: absolute; top: 340px; font-size: 26px; color: var(--eel); }
+.s-roomc .safe-h { position: absolute; left: 142px; top: 526px; font-size: 25px; font-weight: 700; }
+.s-roomc .safe { top: 570px; width: 290px; height: 240px; padding: 22px 22px; }
+.s-roomc .safe h4 { display: flex; align-items: center; gap: 12px; font-size: 26px; }
+.s-roomc .safe h4 .tile { width: 46px; height: 46px; font-size: 26px; border-radius: 10px; }
+.s-roomc .safe p { font-size: 18px; line-height: 1.4; color: var(--ink); margin-top: 12px; }
+.s-roomc .why { position: absolute; left: 142px; top: 846px; width: 1250px; font-size: 24px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.s-roomc .phone { left: 1440px; top: 220px; width: 339px; }
+</style>
+</head>
+<body class="deck">
+
+<!-- Icon sprite. Use an icon with: <svg class="ic"><use href="#i-smile"/></svg>
+     (stroke icons on a 24 × 24 grid, the same set as the Fechner app) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.8"/></symbol>
+  <symbol id="i-visit" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15h6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2 1.5a11 11 0 0 0 5.5 5.5L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-rhythm" viewBox="0 0 24 24"><path d="M3 10c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M3 16c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.6" fill="currentColor"/><path d="M11 9l-2 5 3 2 1 5M11 9l3 1 2 3M9 14l-3 6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></symbol>
+  <symbol id="i-eq" viewBox="0 0 24 24"><path d="M6 10h12M6 14h12" stroke-width="2.6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01" stroke-width="3"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" stroke-width="2.6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5" stroke-width="2.6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.4 1.3 6.3L12 17l-5.6 3.1 1.3-6.3L2.9 9.4l6.4-.7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></symbol>
+</svg>
+
+<main class="deck-stage">
+
+  <!-- ═══ 01 · Cover ═══ -->
+  <section class="slide s-cover" data-title="Cover">
+    <div class="logo"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <p class="kicker">6 minutes in the clinic. 2 weeks in between.</p>
+    <h1 class="headline"><mark>Forgot</mark> to say it again?</h1>
+    <p class="pill beetle tag">Fetch, Fechner’s AI friend, fills the gap</p>
+    <p class="byline"><img src="assets/yc-logo.svg" alt="Y Combinator">Y Combinator <i>|</i> Fechner <i>|</i> Taewoo Kang · Yeonseo Noh · Damin Lee</p>
+    <div class="wash beetle" style="left:1110px; top:150px; width:780px; height:780px; --wash:var(--tint)"></div>
+    <img class="phone" src="assets/app-en/lock-screen-call.png" alt="Incoming call from Fetch on the lock screen" style="left:1271px; top:70px; width:447px">
+  </section>
+
+  <!-- ═══ 02 · Customers ═══ -->
+  <section class="slide s-cust" data-title="Customers">
+    <div class="progress" style="--p:5%"><span></span></div>
+    <h2 class="title">Customers</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec">01</span>
+
+    <div class="card" style="left:139px">
+      <span class="pill feather">User · patients in their 20s</span>
+      <span class="tile feather"><svg class="ic"><use href="#i-smile"/></svg></span>
+      <p class="big">194K people</p>
+      <p>The largest age group treated for depression in 2024 (1.107M in total)</p>
+      <p class="note">They get treatment, but face the 2–4 weeks between visits alone</p>
+    </div>
+    <div class="card" style="left:699px">
+      <span class="pill humpback">Referrer · counselors · doctors</span>
+      <span class="tile humpback"><svg class="ic"><use href="#i-visit"/></svg></span>
+      <p class="big">Free</p>
+      <p>They use the Doctor Dashboard for free and recommend the app to their patients</p>
+      <p class="note">1 counselor per 212–1,505 enrolled students · 1 doctor sees 125 follow-ups a week</p>
+    </div>
+    <div class="card" style="left:1259px">
+      <span class="pill beetle">Payer · the patient</span>
+      <span class="tile beetle"><svg class="ic"><use href="#i-spark"/></svg></span>
+      <p class="big">₩7,900/mo~<small>(~$5.60)</small></p>
+      <p>Tiered subscription: Plus ₩7,900 · Pro ₩22,900 (~$16.40) (planned)</p>
+      <p class="note">Clinics and counseling centers pay nothing</p>
+    </div>
+
+    <div class="market">
+      <div class="m-tam">TAM</div>
+      <div class="m-sam">SAM</div>
+      <div class="m-som">SOM</div>
+    </div>
+    <div class="tiers">
+      <div><h3>TAM · ~₩105B/yr <small>(~$75M)</small></h3><p>1.107M treated for depression × Plus ₩94.8K/yr</p></div>
+      <div><h3>SAM · ~₩36.5B/yr <small>(~$26M)</small></h3><p>385K treated for depression in their 20s–30s × ₩94.8K/yr</p></div>
+      <div class="som"><h3>SOM · ~₩1.8B/yr in year 3 <small>(~$1.3M)</small></h3><p>100K active patients × 12% paid × avg ₩12,400/mo</p></div>
+    </div>
+
+    <div class="reach">
+      <h3>1 referrer <svg class="ic"><use href="#i-arrow"/></svg> N users</h3>
+      <div class="row">
+        <span class="one">1</span><span class="who">Counselor</span><span class="arrow"></span>
+        <span class="crowd"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <p class="res"><b>212–1,505 students</b><span>KCUE 2022 · 17 top counseling universities</span></p>
+      </div>
+      <div class="row">
+        <span class="one">1</span><span class="who">Doctor</span><span class="arrow"></span>
+        <span class="crowd"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <p class="res"><b>125 follow-ups a week</b><span>2020 National Physician Survey</span></p>
+      </div>
+    </div>
+
+    <p class="foot">Sources: HIRA (2024 depression patients) · Korean Council for University Education (KCUE, 2022) · 2020 National Physician Survey. Market size counts patient subscriptions only; prices, conversion rates and tier mix (Plus 7 : Pro 3) are assumptions.</p>
+  </section>
+
+  <!-- ═══ 03 · Problem ═══ -->
+  <section class="slide s-prob" data-title="Problem">
+    <div class="progress" style="--p:10%"><span></span></div>
+    <h2 class="title">Problem</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec">02</span>
+
+    <p class="gap"><img src="assets/fetch-worry.svg" alt="">Gap between visits<br>21 days on average</p>
+    <p class="colhead" style="left:439px"><span class="tile feather"><svg class="ic"><use href="#i-smile"/></svg></span>Patient</p>
+    <p class="colhead" style="left:1129px"><span class="tile humpback"><svg class="ic"><use href="#i-visit"/></svg></span>Doctor</p>
+
+    <h3 class="rowhead" style="top:400px">The measurement<br>problem</h3>
+    <h3 class="rowhead" style="top:730px">The intervention<br>problem</h3>
+
+    <div class="card" style="left:439px; top:303px">
+      <span class="pill feather">Measurement · patient</span>
+      <h3>Failure to explain</h3>
+      <p>In one short visit, they must rebuild <b>3 weeks from memory alone</b></p>
+      <p class="to"><svg class="ic"><use href="#i-arrow"/></svg>One-Page Visit Prep</p>
+    </div>
+    <div class="card" style="left:1129px; top:303px">
+      <span class="pill humpback">Measurement · doctor</span>
+      <h3>Failure to judge</h3>
+      <p>Nothing to go on but the patient’s account, so there is <b>no data to check</b> a medication change against</p>
+      <p class="to"><svg class="ic"><use href="#i-arrow"/></svg>Doctor Dashboard 30-second summary</p>
+    </div>
+    <div class="card" style="left:439px; top:633px">
+      <span class="pill feather">Intervention · patient</span>
+      <h3>Failure to sustain</h3>
+      <p>The worse they get, the further away the clinic feels, and <b>there are no tools</b> for the time in between</p>
+      <p class="to"><svg class="ic"><use href="#i-arrow"/></svg>Daily Call · Today’s Step</p>
+    </div>
+    <div class="card" style="left:1129px; top:633px">
+      <span class="pill humpback">Intervention · doctor</span>
+      <h3>Failure to connect</h3>
+      <p>Care has to carry on for weeks outside the clinic, but <b>the clinic can’t reach</b> that time</p>
+      <p class="to"><svg class="ic"><use href="#i-arrow"/></svg>Daily Call · My Doctor’s Room</p>
+    </div>
+
+    <p class="foot">Four failures that build up over the 21-day average gap between visits. Each arrow points to the solution that addresses it.</p>
+  </section>
+
+  <!-- ═══ 04 · Solution overview 1/7 ═══ -->
+  <section class="slide s-sol" data-title="Solution">
+    <div class="progress" style="--p:10%"><span></span></div>
+    <h2 class="title">Solution</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">03 · 1/7</span>
+
+    <p class="pill feather apps"><svg class="ic"><use href="#i-smile"/></svg>Patient app · free to start</p>
+
+    <div class="feat" style="left:95px">
+      <img src="assets/app-en/daily-call.png" alt="Daily Call screen">
+      <h3><span>01</span>AI Daily Call</h3>
+      <p>Every night, Fetch calls first at the patient’s chosen time — 5 minutes.</p>
+    </div>
+    <div class="feat" style="left:319px">
+      <img src="assets/app-en/rhythm.png" alt="Rhythm tab">
+      <h3><span>02</span>Auto Log</h3>
+      <p>Phone and watch log sleep, activity and outings on their own.</p>
+    </div>
+    <div class="feat" style="left:543px">
+      <img src="assets/app-en/one-step.png" alt="Today’s Step screen">
+      <h3><span>03</span>Today’s Step</h3>
+      <p>Guides one action matched to how they feel right now.</p>
+    </div>
+    <div class="feat" style="left:767px">
+      <img src="assets/app-en/group.png" alt="Group tab">
+      <h3><span>04</span>My Doctor’s Room</h3>
+      <p>Patients of the same doctor share daily life anonymously.</p>
+    </div>
+    <div class="feat" style="left:991px">
+      <img src="assets/app-en/visit-one-page.png" alt="One-Page Visit Prep screen">
+      <h3><span>05</span>One-Page Visit Prep</h3>
+      <p>What they want to say reaches the doctor’s screen first.</p>
+    </div>
+
+    <div class="card solid humpback doc">
+      <span class="pill humpback"><svg class="ic"><use href="#i-visit"/></svg>Doctor Dashboard · free</span>
+      <p class="big">30s</p>
+      <h3>The last 3 weeks, summarized<br>and delivered right before the visit</h3>
+      <div class="crop" role="img" aria-label="Doctor Dashboard: 30-second summary before the visit"></div>
+      <p class="so">With the summary data, doctors diagnose more efficiently and accurately</p>
+    </div>
+  </section>
+
+  <!-- ═══ 05 · Patient solution 2/7 · AI Daily Call ═══ -->
+  <section class="slide s-feat s-call" data-title="Patient solution · AI Daily Call">
+    <div class="progress" style="--p:20%"><span></span></div>
+    <h2 class="title">Patient Solution</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">03 · 2/7</span>
+
+    <span class="tile fill beetle"><svg class="ic"><use href="#i-call"/></svg></span>
+    <h3 class="name">5-Minute AI Daily Call</h3>
+    <p class="lead">Every night, Fetch calls first at the time the patient chose.</p>
+    <ul class="dots beetle">
+      <li>Rings at the set time, just like a real phone call</li>
+      <li>Logs mood, medication and sleep in a 5-minute conversation</li>
+      <li>On days when talking is hard, switch to chat</li>
+      <li>The conversation transcript never goes to the care team</li>
+    </ul>
+
+    <div class="card line beetle" style="left:139px">
+      <span class="pill beetle">Korean precedent · AI check-in calls</span>
+      <p class="big stat">44.2%</p>
+      <h4>Fewer solitary deaths in regions using CLOVA CareCall (vs. regions without it)</h4>
+      <p class="src">Team NAVER · Yonsei Univ. ESG/Business Ethics Research Center, Social Value Measurement Report (2026.3)</p>
+    </div>
+    <div class="card line beetle" style="left:706px">
+      <span class="pill beetle">Similar trial · proactive phone outreach (RCT)</span>
+      <p class="big stat">2.2×</p>
+      <h4>Patients called proactively were more likely to see their depression improve by half or more</h4>
+      <p class="more">Adequate-dose adherence also 2.0× · ~$80 extra cost per patient</p>
+      <p class="src">Simon et al., BMJ 2000 · 613 primary-care patients starting antidepressants</p>
+    </div>
+
+    <div class="wash beetle"></div>
+    <img class="phone" src="assets/app-en/daily-call.png" alt="Daily Call screen">
+
+    <p class="foot">Screen: the call screen of the demo app (fechner.vercel.app). CareCall figures come from a joint company–university report on a service for older adults.</p>
+  </section>
+
+  <!-- ═══ 06 · Patient solution 3/7 · Auto Log ═══ -->
+  <section class="slide s-feat" data-title="Patient solution · Auto Log">
+    <div class="progress" style="--p:25%"><span></span></div>
+    <h2 class="title">Patient Solution</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">03 · 3/7</span>
+
+    <span class="tile fill macaw"><svg class="ic"><use href="#i-rhythm"/></svg></span>
+    <h3 class="name">Auto Log</h3>
+    <p class="lead">Phone and watch record sleep, steps and time outside on their own.</p>
+    <ul class="dots macaw">
+      <li>Builds up without the patient writing anything down</li>
+      <li>Compared only with the patient’s own usual</li>
+      <li>After 8 weeks, a personal baseline makes it more accurate</li>
+      <li>When something changes, it also shows since when</li>
+    </ul>
+
+    <div class="wash macaw"></div>
+    <img class="phone" src="assets/app-en/rhythm.png" alt="Rhythm tab">
+
+    <p class="foot">Screen: the Rhythm tab of the demo app. The sample patient’s records are generated data.</p>
+  </section>
+
+  <!-- ═══ 07 · Patient solution 4/7 · Today's Step ═══ -->
+  <section class="slide s-feat s-step" data-title="Patient solution · Today's Step">
+    <div class="progress" style="--p:30%"><span></span></div>
+    <h2 class="title">Patient Solution</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">03 · 4/7</span>
+
+    <span class="tile fill feather"><svg class="ic"><use href="#i-walk"/></svg></span>
+    <h3 class="name">Today’s Step</h3>
+    <p class="lead">Pick one recovery action that fits how you feel right now.</p>
+    <ul class="dots feather" style="top:498px">
+      <li>No penalty for skipping · swap in a different step</li>
+      <li>Days you did it turn green in the last-2-weeks grid</li>
+      <li>Your doctor’s screen shows only the record</li>
+    </ul>
+
+    <div class="card ex" style="left:139px; width:982px">
+      <span class="pill hare">Example on screen</span>
+      <h4>Links to other apps lower the effort it takes to act.</h4>
+      <p>Set an alarm (alarm app) / Go outside (maps app) / Say hi to a friend (KakaoTalk), etc.<br>One action a day to win back your energy</p>
+    </div>
+
+    <div class="wash feather"></div>
+    <img class="phone" src="assets/app-en/one-step.png" alt="Today’s Step screen">
+
+    <p class="foot">Screen: the One step screen of the demo app.</p>
+  </section>
+
+  <!-- ═══ 08 · Patient solution 5/7 · My Doctor's Room ═══ -->
+  <section class="slide s-feat s-room" data-title="Patient solution · My Doctor's Room">
+    <div class="progress" style="--p:35%"><span></span></div>
+    <h2 class="title">Patient Solution</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">03 · 5/7</span>
+
+    <span class="tile fill fox"><svg class="ic"><use href="#i-heart"/></svg></span>
+    <h3 class="name">My Doctor’s Room</h3>
+    <p class="lead">A room where patients of the same doctor share daily life anonymously.</p>
+    <ul class="dots fox">
+      <li>5–6 patients of the same doctor join anonymously</li>
+      <li>Three daily activities: share a win · one line of cheer · a pledge you choose</li>
+      <li>AI monitors around the clock for safety</li>
+      <li>When treatment ends, everyone celebrates as you graduate</li>
+    </ul>
+
+    <div class="card ex" style="left:139px; width:982px">
+      <span class="pill hare">Example on screen</span>
+      <h4>Fetch pass +1</h4>
+      <p><b>Complete all three of today’s activities to earn extra Fetch AI tokens.</b></p>
+    </div>
+
+    <div class="wash fox"></div>
+    <img class="phone" src="assets/app-en/group.png" alt="Group tab">
+
+    <p class="foot">Screen: the Group tab of the demo app. Demo rooms are 5–6 random people; in the service, rooms are grouped by doctor.</p>
+  </section>
+
+  <!-- ═══ 09 · Patient solution 6/7 · One-Page Visit Prep ═══ -->
+  <section class="slide s-feat s-prep" data-title="Patient solution · One-Page Visit Prep">
+    <div class="progress" style="--p:40%"><span></span></div>
+    <h2 class="title">Patient Solution</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">03 · 6/7</span>
+
+    <span class="tile fill humpback"><svg class="ic"><use href="#i-visit"/></svg></span>
+    <h3 class="name">One-Page Visit Prep</h3>
+    <p class="lead">Pick for 2 minutes, and what you want to say arrives before the visit.</p>
+    <ul class="dots humpback">
+      <li>Since last visit <svg class="ic"><use href="#i-arrow"/></svg> What I want to say <svg class="ic"><use href="#i-arrow"/></svg> What bothered me <svg class="ic"><use href="#i-arrow"/></svg> The one page</li>
+      <li>The patient confirms sensor-detected changes with “That’s right / Remove”</li>
+      <li>Filled in right before the visit, it reaches the doctor’s screen in advance</li>
+    </ul>
+
+    <div class="card line humpback" style="left:139px; width:982px">
+      <span class="pill humpback">Similar trial · pre-visit agenda</span>
+      <span class="tile humpback"><svg class="ic"><use href="#i-book"/></svg></span>
+      <p class="big stat">79%</p>
+      <h4>Patients who noted what to say before the visit: “communication improved” (clinicians: 74%)</h4>
+      <p class="src">Anderson et al., Annals of Family Medicine 2017;15(2):158–161 · 101 patients · 28 clinicians</p>
+    </div>
+
+    <div class="wash humpback"></div>
+    <img class="phone" src="assets/app-en/visit-one-page.png" alt="One-Page Visit Prep screen">
+
+    <p class="foot">Screen: the “One page” step of the demo app’s Visit tab.</p>
+  </section>
+
+  <!-- ═══ 10 · Doctor solution 7/7 · Doctor Dashboard ═══ -->
+  <section class="slide s-doc" data-title="Doctor solution">
+    <div class="progress" style="--p:45%"><span></span></div>
+    <h2 class="title">Doctor Solution</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">03 · 7/7</span>
+
+    <span class="pill humpback dash">Doctor Dashboard · free</span>
+    <p class="big big30">30s</p>
+    <p class="lead">The last 3 weeks, summarized right before the visit</p>
+    <ul class="dots humpback">
+      <li>Items that changed from usual, and the day they started</li>
+      <li>Changes on the same timeline as the medication log</li>
+      <li>Frequent topics from calls · questions the patient prepared</li>
+      <li>No diagnosis · only observed values and the gap from usual</li>
+    </ul>
+
+    <div class="card line humpback">
+      <span class="pill humpback">Similar trial · measurement-based care RCT</span>
+      <span class="tile humpback"><svg class="ic"><use href="#i-book"/></svg></span>
+      <p class="big stat humpback">29% <svg class="ic"><use href="#i-arrow"/></svg> 74%</p>
+      <h4>Remission: 28.8% with usual care vs. 73.8% with measurement-based care</h4>
+      <p class="src">Guo et al., Am J Psychiatry 2015 · 120 depression outpatients</p>
+    </div>
+
+    <div class="shot"><img src="assets/app-en/doctor-summary.png" alt="Doctor Dashboard: patient list and Sua Lee’s 30-second summary"></div>
+
+    <p class="foot">Screen: the demo app’s Doctor Dashboard (6 patients · Sua Lee’s 30-second summary). Measurement-based care adjusts treatment using regular rating-scale scores.</p>
+  </section>
+
+  <!-- ═══ 11 · Channels (Revenue Model) 1/3 · Pricing tiers ═══ -->
+  <section class="slide s-tiers" data-title="Channels · pricing tiers">
+    <div class="progress" style="--p:55%"><span></span></div>
+    <h2 class="title">Channels (Revenue Model)</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">04 · 1/3</span>
+
+    <div class="card tier hare" style="left:139px">
+      <span class="tag">Free</span>
+      <p class="price">₩0</p>
+      <p class="for">Anyone · referred by a doctor or on their own</p>
+      <ul class="checks">
+        <li class="key">Voice Daily Call, 5 min every day</li>
+        <li>Data summary from phone Auto Log</li>
+        <li>One-Page Visit Prep · 30-second summary</li>
+        <li>Personalized Today’s Step (Fetch)</li>
+        <li>Fetch chats 3/day</li>
+      </ul>
+    </div>
+    <div class="card tier plus feather" style="left:699px">
+      <span class="tag">Plus</span>
+      <p class="price">₩7,900/mo <small>(~$5.60)</small></p>
+      <p class="for">For patients who also want to see their body’s signals</p>
+      <ul class="checks">
+        <li>Everything in Free</li>
+        <li class="key">Wearable data (sleep · heart rate · activity)</li>
+        <li class="key">Fetch chats 10/day</li>
+        <li class="key">Join My Doctor’s Room</li>
+      </ul>
+    </div>
+    <div class="card tier pro beetle" style="left:1259px">
+      <span class="tag">Pro</span>
+      <p class="price">₩22,900/mo <small>(~$16.40)</small></p>
+      <p class="for">For patients who want in-depth interpretation</p>
+      <ul class="checks">
+        <li>Everything in Plus</li>
+        <li class="key">Advanced interpretation · proprietary phenotypes (revealed at launch)</li>
+        <li class="key">Generous Fetch use</li>
+      </ul>
+    </div>
+
+    <div class="box humpback" style="left:140px"><b>Who pays</b><p>Only the patient. Clinics · counseling centers · doctors pay nothing</p><span class="tile fill humpback"><svg class="ic"><use href="#i-visit"/></svg></span></div>
+    <div class="box beetle" style="left:699px"><b>What separates the tiers</b><p>Wearable data · advanced interpretation · Fetch usage</p><span class="tile fill beetle"><svg class="ic"><use href="#i-eq"/></svg></span></div>
+    <div class="box feather" style="left:1259px"><b>Always free</b><p>Voice Daily Call · crisis support · Auto Log data</p><span class="tile fill feather"><svg class="ic"><use href="#i-call"/></svg></span></div>
+
+    <p class="foot">All prices and tiers are assumptions. Bold lines are what separate the tiers. Fetch passes earned through activities accrue on every tier.</p>
+  </section>
+
+  <!-- ═══ 12 · Channels (Revenue Model) 2/3 · Money & data flow ═══ -->
+  <section class="slide s-flow" data-title="Channels · money and data flow">
+    <div class="progress" style="--p:60%"><span></span></div>
+    <h2 class="title">Channels (Revenue Model)</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">04 · 2/3</span>
+
+    <!-- lines and arrows (slide coordinates); labels are HTML below -->
+    <svg class="wires" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs>
+        <marker id="ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4B4B4B"/></marker>
+        <marker id="ah-data" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1CB0F6"/></marker>
+        <marker id="ah-money" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58CC02"/></marker>
+      </defs>
+      <g fill="none" stroke-linejoin="round">
+        <path d="M331 373V280H1590V360" stroke="#4B4B4B" stroke-width="3" marker-end="url(#ah-ink)"/>      <!-- ① referral -->
+        <path d="M1158 427H1390" stroke="#4B4B4B" stroke-width="3" marker-end="url(#ah-ink)"/>          <!-- ③ app · calls -->
+        <path d="M1400 485H1170" stroke="#1CB0F6" stroke-width="3.5" stroke-dasharray="13 8" marker-end="url(#ah-data)"/>  <!-- records -->
+        <path d="M776 492H534" stroke="#1CB0F6" stroke-width="3.5" stroke-dasharray="13 8" marker-end="url(#ah-data)"/>   <!-- ④ summary -->
+        <path d="M1400 568H1190" stroke="#58CC02" stroke-width="13" marker-end="url(#ah-money)"/>        <!-- ② subscription -->
+        <path d="M965 626V680" stroke="#58CC02" stroke-width="13" marker-end="url(#ah-money)"/>          <!-- ⑤ cost -->
+        <path d="M140 690H220" stroke="#4B4B4B" stroke-width="3"/>                                        <!-- legend -->
+        <path d="M140 727H220" stroke="#1CB0F6" stroke-width="3.5" stroke-dasharray="13 8"/>
+        <path d="M140 764H220" stroke="#58CC02" stroke-width="10"/>
+      </g>
+    </svg>
+
+    <div class="node n-clinic">
+      <span class="tile fill humpback"><svg class="ic"><use href="#i-visit"/></svg></span>
+      <h3>Clinics · university counseling centers</h3>
+      <p>Referrer</p>
+      <span class="chip">Free</span>
+    </div>
+    <div class="node n-fechner">
+      <img src="assets/fetch-cheer.svg" alt="">
+      <h3>Fechner</h3>
+      <p>Patient app · Doctor Dashboard</p>
+      <p><b>One record, two screens</b></p>
+    </div>
+    <div class="node n-patient">
+      <span class="tile feather"><svg class="ic"><use href="#i-smile"/></svg></span>
+      <h3>Patient</h3>
+      <p>User = payer</p>
+      <p class="tiers">Free · Plus · Pro</p>
+    </div>
+
+    <p class="lbl" style="left:960px; top:242px; transform:translateX(-50%); font-size:22px; font-weight:700"><span class="cn">1</span>App recommendation · My Doctor’s Room invite</p>
+    <p class="lbl" style="left:1196px; top:396px"><span class="cn">3</span>App · calls · Fetch</p>
+    <p class="lbl data" style="left:1250px; top:454px">Records</p>
+    <p class="lbl money" style="left:1214px; top:524px"><span class="cn">2</span>Subscription ₩</p>
+    <p class="lbl data" style="left:556px; top:458px"><b><span class="cn">4</span>30-second summary</b></p>
+    <p class="lbl" style="left:628px; top:506px; color:var(--muted)">Free</p>
+    <p class="lbl money" style="left:988px; top:638px; font-size:21px"><span class="cn">5</span>Cost of service ₩</p>
+    <p class="cost">AI · voice · app store · servers</p>
+
+    <div class="legend"><span>Service</span><span>Data</span><span>Money (₩)</span></div>
+
+    <p class="formula-lbl">Monthly revenue</p>
+    <p class="term total" style="left:139px">Monthly revenue</p>
+    <p class="op" style="left:424px">=</p>
+    <p class="term card" style="left:461px">Active patients</p>
+    <p class="op" style="left:742px">×</p>
+    <p class="term card" style="left:781px">Paid conversion</p>
+    <p class="op" style="left:1062px">×</p>
+    <p class="term card" style="left:1101px">Average price</p>
+    <p class="avg">Average price = Plus ₩7,900 (~$5.60) and Pro ₩22,900 (~$16.40) weighted by mix (assumed 7 : 3 <svg class="ic"><use href="#i-arrow"/></svg> ₩12,400, ~$8.90)</p>
+
+    <p class="foot">Money comes in from one place only: <span class="cn">2</span>patient subscriptions. Clinics and counseling centers <span class="cn">1</span>bring in patients and <span class="cn">4</span>get the summary for free. After year 2: clinic premium (Doctor Pro) and digital therapeutics partnerships.</p>
+  </section>
+
+  <!-- ═══ 13 · Channels (Revenue Model) 3/3 · Funnel & clinic loop ═══ -->
+  <section class="slide s-loop" data-title="Channels · funnel and loop">
+    <div class="progress" style="--p:65%"><span></span></div>
+    <h2 class="title">Channels (Revenue Model)</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">04 · 3/3</span>
+
+    <h3 class="fun-h">Patient funnel · Year-1 target (assumption)</h3>
+    <ul class="funnel">
+      <li class="top" style="width:726px">Partner clinics · counseling centers · 100</li>
+      <li style="width:624px; --f:color-mix(in srgb, var(--feather) 20%, #fff)">Referred patients · 50K</li>
+      <li style="width:522px; --f:color-mix(in srgb, var(--feather) 30%, #fff)">Installs · 20K (40%)</li>
+      <li style="width:420px; --f:color-mix(in srgb, var(--feather) 45%, #fff)">4-week retention · 10K (50%)</li>
+      <li class="end" style="width:342px">Paid · 1,200 (12%)</li>
+    </ul>
+    <p class="paths"><b class="a">Path A · starts at the clinic</b> — visit <svg class="ic"><use href="#i-arrow"/></svg> doctor recommends <svg class="ic"><use href="#i-arrow"/></svg> install <svg class="ic"><use href="#i-arrow"/></svg> join the doctor’s room<br>
+      <b class="b">Path B · patient first</b> — installs directly <svg class="ic"><use href="#i-arrow"/></svg> 3 weeks of records <svg class="ic"><use href="#i-arrow"/></svg> shares the one page at a visit <svg class="ic"><use href="#i-arrow"/></svg> doctor joins</p>
+
+    <!-- the loop: grey ring + four clockwise arrows (ring centre = slide 1238, 514) -->
+    <svg class="ring" viewBox="0 0 436 436" aria-hidden="true">
+      <defs><marker id="ah-loop" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4B4B4B"/></marker></defs>
+      <circle cx="218" cy="218" r="192" fill="none" stroke="#e5e5e5" stroke-width="3"/>
+      <g fill="none" stroke="#4B4B4B" stroke-width="3" stroke-linecap="round" marker-end="url(#ah-loop)">
+        <path d="M346.5 75.3A192 192 0 0 1 384.3 122"/>
+        <path d="M384.3 314A192 192 0 0 1 346.5 360.7"/>
+        <path d="M89.5 360.7A192 192 0 0 1 51.7 314"/>
+        <path d="M51.7 122A192 192 0 0 1 89.5 75.3"/>
+      </g>
+    </svg>
+    <p class="hub">Clinic-level loop<br><b>My Doctor’s Room</b></p>
+    <p class="step humpback" style="left:1122px; top:276px"><span><span class="cn">1</span>Doctor recommends<br>the app to patients</span></p>
+    <p class="step fox" style="left:1314px; top:467px"><span><span class="cn">2</span>Same-doctor patients<br>gather in one room</span></p>
+    <p class="step feather" style="left:1122px; top:658px"><span><span class="cn">3</span>The room keeps them in<br>treatment and the app</span></p>
+    <p class="step beetle" style="left:931px; top:467px"><span><span class="cn">4</span>More sign-ups make<br>better-matched rooms</span></p>
+
+    <div class="card why"><b>Why it’s hard to copy</b><p>To build this loop, a competitor would first have to bring over that clinic’s patients.</p></div>
+
+    <p class="refs"><b>Precedent</b> · Dexcom Clarity — patients share records via a clinic code; the clinic portal is free<br>
+      <b>Evidence</b> · Clinician-recommended apps get higher intent to use (Lipschitz et al., JMIR Ment Health 2019)</p>
+
+    <p class="foot">Funnel counts and conversion rates are targets (assumptions). Counseling centers are a channel that brings in students through a free one-semester pilot.</p>
+  </section>
+
+  <!-- ═══ 14 · Revenue / Cost ═══ -->
+  <section class="slide s-pl" data-title="Revenue / Cost">
+    <div class="progress" style="--p:70%"><span></span></div>
+    <h2 class="title">Revenue / Cost</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec">05</span>
+
+    <table class="unit">
+      <colgroup><col style="width:120px"><col style="width:112px"><col style="width:128px"><col style="width:190px"><col style="width:140px"><col></colgroup>
+      <thead><tr><th>Per user/mo</th><th>Price</th><th>App store 15%</th><th>AI text</th><th>Voice call</th><th>Net</th></tr></thead>
+      <tbody>
+        <tr><th>Plus</th><td>₩7,900<small>~$5.60</small></td><td>− ₩1,185</td><td>− ₩1,440–2,880</td><td>− daily × V</td><td class="net">₩3,835–5,275 − 30V</td></tr>
+        <tr><th>Pro</th><td>₩22,900<small>~$16.40</small></td><td>− ₩3,435</td><td>− ₩3,600–7,200</td><td>− daily × V</td><td class="net">₩12,265–15,865 − 30V</td></tr>
+        <tr><th>Free</th><td>₩0</td><td>–</td><td>− ₩714–1,428</td><td>− daily × V</td><td class="net neg">− ₩714–1,428 − 30V</td></tr>
+      </tbody>
+    </table>
+    <p class="tnote">V = cost per voice call (STT · TTS · telephony), quote pending. AI text assumes ₩24–48 per Fetch turn × Plus 2/day · Pro 5/day · Free 1/day.</p>
+
+    <p class="term card" style="left:139px">Revenue</p>
+    <p class="op" style="left:304px">−</p>
+    <p class="term card" style="left:333px">COGS</p>
+    <p class="op" style="left:499px">=</p>
+    <p class="term card" style="left:529px">Gross profit</p>
+    <p class="op" style="left:692px">−</p>
+    <p class="term card" style="left:723px">SG&amp;A</p>
+    <p class="op" style="left:885px">=</p>
+    <p class="term total" style="left:915px; width:176px; font-size:21px">Operating profit</p>
+    <p class="under" style="left:309px; width:200px">AI · voice calls · app store · servers</p>
+    <p class="under" style="left:692px; width:210px">Salaries · partner sales · room operations · clinical validation</p>
+
+    <div class="card ext">
+      <span class="pill humpback">Expansion revenue after year 2</span>
+      <h3>Clinic premium features (Doctor Pro) · digital therapeutics partnerships</h3>
+      <p>The largest variable cost is the voice AI call, which free users also get every day. Lowering V (shorter calls · smaller models) is the first job.</p>
+    </div>
+
+    <div class="card cash">
+      <h3>Cumulative cash · target (assumption)</h3>
+      <p>Depends on monthly fixed costs · paid users · V</p>
+      <!-- Cash curve: drawn by the script at the end of this file from the JSON below.
+           Edit the numbers/labels in the JSON, not the drawing. -->
+      <div data-chart="cash" data-source="cash-data" role="img" aria-label="Cumulative cash: first payment at month 4, monthly break-even at month 10, cumulative payback at month 18"></div>
+      <script type="application/json" id="cash-data">
+      {
+        "months": 24, "ticks": [0, 6, 12, 18, 24], "tickSuffix": " mo",
+        "curve": [[0,0],[2,-0.33],[4,-0.6],[6,-0.8],[8,-0.92],[10,-0.96],[12,-0.85],[14,-0.62],[16,-0.32],[18,0],[20,0.4],[22,0.78],[24,1.14]],
+        "marks": [
+          { "month": 4,  "dot": "#FFC800", "size": 8,  "label": ["First payment · month 4"], "color": "#4B4B4B", "dx": -48, "dy": 38, "anchor": "start" },
+          { "month": 10, "dot": "#FF9600", "size": 8,  "label": ["Monthly break-even · month 10"], "color": "#FF9600", "dx": 0, "dy": 30, "anchor": "middle" },
+          { "month": 18, "dot": "#58CC02", "size": 11, "label": ["Cumulative", "payback", "month 18"], "color": "#58CC02", "dx": 16, "dy": 7, "anchor": "start", "fontSize": 20 }
+        ]
+      }
+      </script>
+    </div>
+
+    <p class="foot">All prices are assumptions. AI text cost = Claude Haiku 4.5 ($1 input · $5 output) to Sonnet 5.5 ($2 input · $10 output, per 1M tokens), at ₩1,400 = $1. Caching discounts are not included.</p>
+  </section>
+
+  <!-- ═══ 15 · Key Metrics ═══ -->
+  <section class="slide s-kpi" data-title="Key Metrics">
+    <div class="progress" style="--p:75%"><span></span></div>
+    <h2 class="title">Key Metrics</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec">06</span>
+
+    <div class="north">
+      <span class="chip">North Star</span>
+      <h3>Weekly count of ‘one pages’ clinicians open before visits</h3>
+      <p>It rises only when patients log and prepare and clinicians open it — a number that moves only when both sides move</p>
+    </div>
+    <svg class="tie" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M965 352V375M544 394V375H1389V394" fill="none" stroke="#AFAFAF" stroke-width="2" stroke-dasharray="7 5"/></svg>
+
+    <span class="pill humpback grp" style="left:140px">Business</span>
+    <span class="pill beetle grp" style="left:980px">Clinical · technical — preregistered before the pilot</span>
+
+    <div class="card m humpback" style="left:139px"><b>30/90-day retention</b><p>Share still using the app</p><span class="base">Baseline 3.9% (day 15)</span></div>
+    <div class="card m" style="left:345px"><b>Partner clinics · counseling centers</b><p>Sites that bring in patients</p></div>
+    <div class="card m" style="left:551px"><b>Paid conversion · tier mix</b><p>Free <svg class="ic"><use href="#i-arrow"/></svg> Plus · Pro</p></div>
+    <div class="card m humpback" style="left:757px"><b>ARPU</b><p style="top:40px">Avg monthly price per paying user</p><span class="base">Assumed ₩12,400<br>(~$8.90)</span></div>
+    <div class="card m beetle" style="left:979px"><b>Antidepressant adherence (3 mo)</b><p>Share staying in treatment</p><span class="base">Korea baseline 24%</span></div>
+    <div class="card m" style="left:1179px"><b>Summary review time</b><p>New problems surfaced</p></div>
+    <div class="card m" style="left:1379px"><b>‘Change’ lead rate</b><p>Ahead of PHQ-9 worsening · false-alarm rate</p></div>
+    <div class="card m" style="left:1579px; width:201px"><b>Risk-detection recall</b><p>Time from detection to connection</p></div>
+
+    <h3 class="ev-h">Prior studies of similar interventions · why our metrics should rise</h3>
+    <div class="card solid ev humpback" style="left:138px">
+      <span class="tile humpback"><svg class="ic"><use href="#i-book"/></svg></span>
+      <p class="big">29% <svg class="ic"><use href="#i-arrow"/></svg> 74%</p>
+      <h4>Remission with measurement-based care</h4>
+      <p class="src">Guo et al., AJP 2015 · 120-patient RCT</p>
+    </div>
+    <div class="card solid ev beetle" style="left:553px">
+      <span class="tile beetle"><svg class="ic"><use href="#i-book"/></svg></span>
+      <p class="big">2.2×</p>
+      <h4>Depression halved in patients called proactively</h4>
+      <p class="src">Simon et al., BMJ 2000 · 613-patient RCT</p>
+    </div>
+    <div class="card solid ev feather" style="left:968px">
+      <span class="tile feather"><svg class="ic"><use href="#i-book"/></svg></span>
+      <p class="big">79%</p>
+      <h4>Patients who wrote a pre-visit agenda: “communication improved”</h4>
+      <p class="src">Anderson et al., Ann Fam Med 2017 · 101 patients</p>
+    </div>
+    <div class="card solid ev fox" style="left:1383px">
+      <span class="tile fox"><svg class="ic"><use href="#i-book"/></svg></span>
+      <p class="big">37% <svg class="ic"><use href="#i-arrow"/></svg> 9%</p>
+      <h4>‘Unsaid concerns’ cut by changing one word in the question</h4>
+      <p class="src">Heritage et al., JGIM 2007 · 224-patient RCT</p>
+    </div>
+
+    <p class="foot">Baselines: median 15-day retention of mental-health apps 3.9% (Baumel et al., JMIR 2019); 3-month antidepressant continuation in Korea 24% (DailyPharm). Technical metric values will be published at the Pro plan launch; how each is measured is preregistered before the pilot.</p>
+  </section>
+
+  <!-- ═══ 16 · Competitive Advantage 1/2 · Landscape ═══ -->
+  <section class="slide s-comp" data-title="Competitive advantage · landscape">
+    <div class="progress" style="--p:80%"><span></span></div>
+    <h2 class="title">Competitive Advantage</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">07 · 1/2</span>
+
+    <!-- symbols: <i class="sym full"></i> core · half = partial · none = none · na = not confirmed -->
+    <table>
+      <colgroup><col style="width:460px"><col style="width:210px"><col style="width:210px"><col style="width:210px"><col style="width:210px"><col></colgroup>
+      <thead><tr>
+        <th>Product</th>
+        <th class="c">Detect<small>what changed from usual</small></th>
+        <th class="c">Sustain<small>meds · logs · daily life</small></th>
+        <th class="c">Summarize<small>ahead of short visits</small></th>
+        <th class="c">Safety net<small>a person, when at risk</small></th>
+        <th>Approval · evidence</th>
+      </tr></thead>
+      <tbody>
+        <tr class="us"><th>Fechner<small>Between-visit monitoring · Korea</small></th><td><i class="sym full"></i></td><td><i class="sym full"></i></td><td><i class="sym full"></i></td><td><i class="sym half"></i></td><td class="ev">None (demo)</td></tr>
+        <tr><th>BlueCare<small>Depression digital therapeutic</small></th><td><i class="sym none"></i></td><td><i class="sym full"></i></td><td><i class="sym na"></i></td><td><i class="sym na"></i></td><td class="ev">MFDS approved 2025.6</td></tr>
+        <tr><th>MindsNavi<small>Diagnostic aid</small></th><td><i class="sym half"></i></td><td><i class="sym none"></i></td><td><i class="sym half"></i></td><td><i class="sym na"></i></td><td class="ev">MFDS approved 2025.4</td></tr>
+        <tr><th>MindCafe<small>Community · counseling</small></th><td><i class="sym none"></i></td><td><i class="sym full"></i></td><td><i class="sym none"></i></td><td><i class="sym half"></i></td><td class="ev">3M members (company claim)</td></tr>
+        <tr><th>CLOVA CareCall<small>AI check-in calls</small></th><td><i class="sym half"></i></td><td><i class="sym full"></i></td><td><i class="sym na"></i></td><td><i class="sym na"></i></td><td class="ev">Adopted by local governments</td></tr>
+        <tr><th>Apple Vitals<small>Platform</small></th><td><i class="sym full"></i></td><td><i class="sym half"></i></td><td><i class="sym none"></i></td><td><i class="sym none"></i></td><td class="ev">Built in</td></tr>
+        <tr><th>Mirah<small>Measurement-based care · US</small></th><td><i class="sym half"></i></td><td><i class="sym none"></i></td><td><i class="sym full"></i></td><td><i class="sym half"></i></td><td class="ev">Hospital adoption</td></tr>
+        <tr><th>Supportiv<small>Small-group peer support · US</small></th><td><i class="sym none"></i></td><td><i class="sym full"></i></td><td><i class="sym none"></i></td><td><i class="sym full"></i></td><td class="ev">Company research</td></tr>
+        <tr><th>ChatGPT<small>General-purpose AI</small></th><td><i class="sym none"></i></td><td><i class="sym half"></i></td><td><i class="sym none"></i></td><td><i class="sym half"></i></td><td class="ev">None</td></tr>
+      </tbody>
+    </table>
+
+    <p class="foot"><i class="sym full"></i>core feature · <i class="sym half"></i>partial · <i class="sym none"></i>none · <i class="sym na"></i>not confirmed in public sources. Competitors fill one or two columns; Fechner ties all four into one loop. Source: Fechner competitive landscape research (2026.10.1), company materials and press. Fechner’s row is based on the demo.</p>
+  </section>
+
+  <!-- ═══ 17 · Competitive Advantage 2/2 · Three moats ═══ -->
+  <section class="slide s-moat" data-title="Competitive advantage · moats">
+    <div class="progress" style="--p:85%"><span></span></div>
+    <h2 class="title">Competitive Advantage</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec wide">07 · 2/2</span>
+
+    <div class="card line fox" style="left:138px">
+      <span class="pill fox"><span class="cn">1</span>My Doctor’s Room</span>
+      <span class="tile fox"><svg class="ic"><use href="#i-heart"/></svg></span>
+      <h3>Clinic-level network effects</h3>
+      <p class="body">Doctors bring in patients, and patients stay for the room. The more sign-ups a clinic has, the better its rooms fill — to copy this, you would first have to bring over that clinic’s patients.</p>
+      <div class="prove"><span>To prove</span><b>Sign-ups needed per clinic to fill its rooms</b></div>
+    </div>
+    <div class="card line humpback" style="left:693px">
+      <span class="pill humpback"><span class="cn">2</span>Switching costs</span>
+      <span class="tile humpback"><svg class="ic"><use href="#i-visit"/></svg></span>
+      <h3>Doctor-side design built for <span class="nb">3-minute</span> visits</h3>
+      <p class="body">Without typing anything, the doctor sees ‘who changed, and what’ in 30 seconds. Once it is part of the visit flow and data builds up, it is hard to switch away.</p>
+      <div class="prove"><span>To prove</span><b>Summary review time · decision-change rate</b></div>
+    </div>
+    <div class="card line beetle" style="left:1248px">
+      <span class="pill beetle"><span class="cn">3</span>Data · standard</span>
+      <span class="tile beetle"><svg class="ic"><use href="#i-rhythm"/></svg></span>
+      <h3>Personal baseline + a <span class="nb">no-diagnosis</span> principle</h3>
+      <p class="body">We compare each person only with their own usual, never with others. Publishing the measurement protocol for 71 signals first lets us set the standard.</p>
+      <div class="prove"><span>To prove</span><b>‘Change’ lead rate and false-alarm rate</b></div>
+    </div>
+
+    <p class="foot">Mapped to the cases from our first business-model workshop, <span class="cn">1</span>is the Itgreen type (first mover · flywheel) and <span class="cn">3</span>the Datium type (field data).</p>
+  </section>
+
+  <!-- ═══ 18 · Roadmap ═══ -->
+  <section class="slide s-road" data-title="Roadmap">
+    <div class="progress" style="--p:90%"><span></span></div>
+    <h2 class="title">Roadmap</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec">08</span>
+
+    <svg class="timeline" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs><marker id="ah-road" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4B4B4B"/></marker></defs>
+      <path d="M204 340H1782" stroke="#4B4B4B" stroke-width="3" marker-end="url(#ah-road)"/>
+    </svg>
+
+    <p class="when" style="left:141px">M1 – M3</p>
+    <p class="phase macaw" style="left:141px">Measurement foundation</p>
+    <span class="tile fill macaw" style="left:140px"><svg class="ic"><use href="#i-list"/></svg></span>
+    <div class="card" style="left:140px">
+      <ul class="dots macaw"><li>Publish measurement protocol v0</li><li>Team self-experiment</li><li>Interviews · preregister metrics</li><li>Apply for MFDS pre-consultation</li></ul>
+      <div class="gate"><span>Pass criteria</span><b>15 interviews · 5 metrics registered</b></div>
+    </div>
+
+    <p class="when" style="left:554px">M4 – M6</p>
+    <p class="phase beetle" style="left:554px">First cohort · first payment</p>
+    <span class="tile fill beetle" style="left:553px"><svg class="ic"><use href="#i-spark"/></svg></span>
+    <div class="card" style="left:553px">
+      <ul class="dots beetle"><li>University counseling center pilot</li><li>First cohort: 8-week baseline · first room</li><li>First Plus · Pro payments</li></ul>
+      <div class="gate"><span>Pass criteria</span><b>Beat 3.9% 30-day retention</b></div>
+    </div>
+
+    <p class="when" style="left:967px">M7 – M9</p>
+    <p class="phase humpback" style="left:967px">Scale-up</p>
+    <span class="tile fill humpback" style="left:966px"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+    <div class="card" style="left:966px">
+      <ul class="dots humpback"><li>Expand partner clinics</li><li>Pre-visit summary in real use</li><li>Lower voice cost V</li></ul>
+      <div class="gate"><span>Pass criteria</span><b>12% paid conversion · measure summary open rate</b></div>
+    </div>
+
+    <p class="when" style="left:1380px">M10 – M12</p>
+    <p class="phase feather" style="left:1380px">Monthly break-even · efficacy check</p>
+    <span class="tile fill feather" style="left:1379px"><svg class="ic"><use href="#i-up"/></svg></span>
+    <div class="card" style="left:1379px">
+      <ul class="dots feather"><li>Monthly break-even</li><li>IRB clinical pilot · first adherence comparison</li><li>Seed round</li></ul>
+      <div class="gate"><span>Pass criteria</span><b>Beat 24% 3-month antidepressant adherence</b></div>
+    </div>
+
+    <div class="now">
+      <span class="chip">NOW · 2026.10</span>
+      <p>Business plan · 71-signal dictionary · patient app / Doctor Dashboard demo done · interviews in progress</p>
+      <img src="assets/fetch-cheer.svg" alt="">
+    </div>
+    <div class="m18row"><p class="m18">M18 · cumulative cash payback (target)</p><p class="later">After year 2: decide on Doctor Pro expansion and regulatory approval</p></div>
+
+    <p class="foot">Benchmarks: median mental-health app retention (Baumel 2019); 3-month antidepressant continuation in Korea 24% (DailyPharm). Pass-criteria numbers will be revised.</p>
+  </section>
+
+  <!-- ═══ 19 · Appendix A · Business Model Canvas ═══ -->
+  <section class="slide s-canvas" data-title="Appendix A · Business Model Canvas">
+    <div class="progress" style="--p:95%"><span></span></div>
+    <h2 class="title">Appendix A · Business Model Canvas</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec one">A</span>
+
+    <div class="card" style="left:139px; top:199px; width:314px; height:492px">
+      <h3><span class="tile cardinal"><svg class="ic"><use href="#i-alert"/></svg></span>Problem</h3>
+      <p>Clinic: only 11% of patients said everything they wanted to</p>
+      <p class="gap">Between visits: 30-day app retention 3.3%, 3-month antidepressant adherence 24%</p>
+      <p class="gap">Doctors: raw data is a burden in a 6.4-minute follow-up visit</p>
+      <p class="base">Existing alternatives: memory · notes · PDF reports · open-chat ‘depression rooms’</p>
+    </div>
+    <div class="card" style="left:471px; top:199px; width:314px; height:240px">
+      <h3><span class="tile beetle"><svg class="ic"><use href="#i-call"/></svg></span>Solution</h3>
+      <p>AI Daily Call · Auto Log<br>Today’s Step · My Doctor’s Room<br>One-Page Visit Prep <svg class="ic"><use href="#i-arrow"/></svg> 30-second summary</p>
+    </div>
+    <div class="card" style="left:471px; top:460px; width:314px; height:231px">
+      <h3><span class="tile feather"><svg class="ic"><use href="#i-star"/></svg></span>Key Metrics</h3>
+      <p>North Star: one pages opened before visits (weekly)<br>Retention · paid conversion · ARPU<br>3-month antidepressant adherence (baseline 24%)</p>
+    </div>
+    <div class="card" style="left:803px; top:199px; width:314px; height:492px">
+      <h3><span class="tile beetle"><svg class="ic"><use href="#i-spark"/></svg></span>Unique Value Proposition</h3>
+      <p>On days you can’t even open the app, Fetch calls first. That conversation becomes the one page in the clinic.</p>
+      <p class="base">For doctors, 3 weeks in 30 seconds; for patients, company through the between-visit stretch they used to face alone</p>
+    </div>
+    <div class="card" style="left:1135px; top:199px; width:314px; height:240px">
+      <h3><span class="tile humpback"><svg class="ic"><use href="#i-lock"/></svg></span>Competitive Advantage</h3>
+      <p>The between-visit gap (a narrow entry point)<br>Free channel · My Doctor’s Room<br>Accumulated personal baselines</p>
+    </div>
+    <div class="card" style="left:1135px; top:460px; width:314px; height:231px">
+      <h3><span class="tile humpback"><svg class="ic"><use href="#i-visit"/></svg></span>Channels</h3>
+      <p>Psychiatry clinics · university counseling centers (free)<br>Doctor’s recommendation <svg class="ic"><use href="#i-arrow"/></svg> join the room<br>Patient first: 3 weeks of records <svg class="ic"><use href="#i-arrow"/></svg> shared at the visit</p>
+    </div>
+    <div class="card" style="left:1467px; top:199px; width:314px; height:492px">
+      <h3><span class="tile feather"><svg class="ic"><use href="#i-smile"/></svg></span>Customers</h3>
+      <p>User: patients in their 20s in treatment</p>
+      <p class="gap">Referrer: counselors · psychiatrists</p>
+      <p class="gap">Payer: the patient</p>
+      <p class="base">Base: 1.107M treated for depression (2024)</p>
+    </div>
+    <div class="card" style="left:139px; top:723px; width:812px; height:212px">
+      <h3><span class="tile fox"><svg class="ic"><use href="#i-list"/></svg></span>Cost Structure</h3>
+      <p>Voice AI calls (largest variable cost) · AI text (₩24–48 per Fetch turn) · app store 15–30% · servers · security · room operations (human moderators) · clinical pilot · regulatory approval</p>
+    </div>
+    <div class="card" style="left:969px; top:723px; width:812px; height:212px">
+      <h3><span class="tile feather"><svg class="ic"><use href="#i-up"/></svg></span>Revenue Streams</h3>
+      <p>Tiered patient subscription: Free · Plus ₩7,900/mo (~$5.60) · Pro ₩22,900/mo (~$16.40) (assumption)<br>After year 2: clinic premium (Doctor Pro) · digital therapeutics partnerships</p>
+    </div>
+  </section>
+
+  <!-- ═══ 20 · Appendix B · Calculation basis ═══ -->
+  <section class="slide s-calc" data-title="Appendix B · Calculation basis">
+    <div class="progress" style="--p:100%"><span></span></div>
+    <h2 class="title">Appendix B · Calculation Basis</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec one">B</span>
+
+    <table>
+      <colgroup><col style="width:300px"><col style="width:1000px"><col></colgroup>
+      <thead><tr><th>Item</th><th>Formula</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><th>TAM</th><td>1.107M treated for depression (2024) × Plus ₩94.8K/yr (₩7,900/mo (~$5.60) × 12)</td><td class="res">~₩105B <small>(~$75M)</small></td></tr>
+        <tr><th>SAM</th><td>385K treated for depression in their 20s–30s × ₩94.8K/yr</td><td class="res">~₩36.5B <small>(~$26M)</small></td></tr>
+        <tr><th>SOM · year 3 (assumed)</th><td>100K active patients × 12% paid × avg ₩12,400/mo (~$8.90; Plus 7 : Pro 3) × 12</td><td class="res">~₩1.8B <small>(~$1.3M)</small></td></tr>
+        <tr><th>Cost per Fetch turn</th><td>~11,000 input · 1,200 output tokens × price (Haiku 4.5 $1/$5 · Sonnet 5.5 $2/$10, per 1M tokens) × ₩1,400</td><td class="res">~₩24–48</td></tr>
+        <tr><th>Free user monthly cost</th><td>1/day × 30 days × cost per turn + daily voice call 30 × V</td><td class="res">₩714–1,428 + 30V</td></tr>
+        <tr><th>Plus net</th><td>₩7,900 × (1 − 15%) − 60 × cost per turn − 30 × V</td><td class="res">₩3,835–5,275 − 30V</td></tr>
+        <tr><th>Pro net</th><td>₩22,900 (~$16.40) × (1 − 15%) − 150 × cost per turn − 30 × V</td><td class="res">₩12,265–15,865 − 30V</td></tr>
+      </tbody>
+    </table>
+
+    <p class="foot">All prices, conversion rates and tier mix are assumptions. Exchange rate $1 = ₩1,400. V is the cost per voice call, to be filled in from quotes. TAM is conservatively based on the Plus price. With a 30% app-store fee, Plus nets ₩2,650–4,090 − 30V. The 18-month cumulative payback is a target and depends heavily on monthly fixed costs and V.</p>
+  </section>
+
+  <!-- ═══ 21 · Appendix C · My Doctor's Room ═══ -->
+  <section class="slide s-roomc" data-title="Appendix C · My Doctor's Room">
+    <div class="progress" style="--p:100%"><span></span></div>
+    <h2 class="title">Appendix C · My Doctor’s Room</h2>
+    <div class="brand"><img src="assets/fetch-cheer.svg" alt="">Fechner</div>
+    <span class="sec one">C</span>
+
+    <div class="card stage" style="left:139px">
+      <span class="pill macaw">WEEK 0</span>
+      <h3>Join</h3>
+      <p>5–6 patients with the same doctor and the same diagnosis join one room anonymously.</p>
+    </div>
+    <svg class="ic step-arrow" style="left:530px"><use href="#i-arrow"/></svg>
+    <div class="card stage" style="left:563px">
+      <span class="pill feather">WEEK 1 —</span>
+      <h3>Hold on together</h3>
+      <p>Share daily life and comfort each other on hard days. Today’s Step gets cheered on here, too.</p>
+    </div>
+    <svg class="ic step-arrow" style="left:954px"><use href="#i-arrow"/></svg>
+    <div class="card stage" style="left:986px">
+      <span class="pill bee">FINAL</span>
+      <h3>Graduate</h3>
+      <p>When treatment ends, everyone celebrates as you leave. Stay a while if you like, to settle back into daily life.</p>
+    </div>
+
+    <h3 class="safe-h">Safeguards</h3>
+    <div class="card safe" style="left:139px">
+      <h4><span class="tile macaw"><svg class="ic"><use href="#i-lock"/></svg></span>Anonymous</h4>
+      <p>Join by nickname only. Real names and identities stay hidden.</p>
+    </div>
+    <div class="card safe" style="left:449px">
+      <h4><span class="tile beetle"><svg class="ic"><use href="#i-spark"/></svg></span>AI filter</h4>
+      <p>Suggests softening self-critical words before they are sent, and posts a change-of-pace activity when talk gets heavy.</p>
+    </div>
+    <div class="card safe" style="left:758px">
+      <h4><span class="tile cardinal"><svg class="ic"><use href="#i-alert"/></svg></span>Crisis signals</h4>
+      <p>Self-harm or suicide talk is kept out of the room and handled 1:1 (with 109 hotline guidance). The doctor is alerted without the original text.</p>
+    </div>
+    <div class="card safe" style="left:1067px">
+      <h4><span class="tile humpback"><svg class="ic"><use href="#i-visit"/></svg></span>Doctor workload</h4>
+      <p>The doctor sees only the room roster and participation records — never the conversations.</p>
+    </div>
+
+    <p class="why">Keep the comfort Koreans already seek in online ‘depression rooms’, and block the risks structurally by grouping rooms within a clinic.</p>
+
+    <img class="phone" src="assets/app-en/home-group-notification.png" alt="Home screen with a room notification from My Doctor’s Room">
+
+    <p class="foot">Human moderators and a committed crisis-response time must come with it (Supportiv · Togetherall). The demo app’s room host is rule-based for now. Right: the demo app’s room notification screen.</p>
+  </section>
+
+</main>
+<script src="assets/deck.js"></script>
+<script>
+/* Charts: every [data-chart] is drawn here from the JSON named in its data-source.
+   deck.js empties [data-chart] when saving, so the drawing is rebuilt on every load. */
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; parent.appendChild(n); return n; };
+  /* smooth line through points (Catmull–Rom → cubic Bézier) */
+  const smooth = P => P.reduce((d, p, i) => {
+    if (!i) return `M${p[0]} ${p[1]}`;
+    const a = P[i - 2] || P[i - 1], b = P[i - 1], c = p, e = P[i + 1] || p;
+    return d + ` C${b[0] + (c[0] - a[0]) / 6} ${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6} ${c[1] - (e[1] - b[1]) / 6} ${c[0]} ${c[1]}`;
+  }, '');
+
+  function cash(box, d) {
+    const W = box.clientWidth, H = box.clientHeight;
+    const x0 = 35, x1 = W - 32, top = 20, bottom = H - 50, y0 = 235, unit = 171;   /* plot frame in px */
+    const X = m => x0 + (x1 - x0) * m / d.months, Y = v => y0 - v * unit;
+    const svg = mk('svg', { viewBox: `0 0 ${W} ${H}` }, box);
+    const grid = { stroke: '#AFAFAF', 'stroke-width': 2, 'stroke-dasharray': '6 5', fill: 'none' };
+    [0, ...d.marks.map(k => k.month)].forEach(m => mk('path', { d: `M${X(m)} ${top}V${bottom}`, ...grid }, svg));
+    mk('path', { d: `M${X(0)} ${y0}H${X(d.months)}`, ...grid }, svg);
+    mk('text', { x: X(0) - 9, y: y0 + 5, 'text-anchor': 'end', 'font-size': 15, fill: '#777777' }, svg, '0');
+    d.ticks.forEach(t => mk('text', { x: X(t), y: H - 12, 'text-anchor': 'middle', 'font-size': 16, fill: '#777777' }, svg, t ? t + d.tickSuffix : '0'));
+    mk('path', { d: smooth(d.curve.map(([m, v]) => [X(m), Y(v)])), fill: 'none', stroke: '#58CC02', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
+    const at = m => { const P = d.curve, i = P.findIndex(p => p[0] >= m); if (P[i][0] === m) return P[i][1]; const [a, b] = [P[i - 1], P[i]]; return a[1] + (b[1] - a[1]) * (m - a[0]) / (b[0] - a[0]); };
+    d.marks.forEach(k => {
+      const cx = X(k.month), cy = Y(at(k.month));
+      mk('circle', { cx, cy, r: k.size, fill: k.dot, stroke: '#fff', 'stroke-width': 3 }, svg);
+      const fs = k.fontSize || 17;
+      k.label.forEach((line, i) => mk('text', { x: cx + k.dx, y: cy + k.dy + i * fs * 1.25, 'text-anchor': k.anchor, 'font-size': fs, 'font-weight': 700, fill: k.color,
+        stroke: '#fff', 'stroke-width': 7, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, svg, line));   /* white halo cuts the curve behind the label */
+    });
+  }
+  const draw = { cash };
+  function render() {
+    document.querySelectorAll('[data-chart]').forEach(box => {
+      const src = document.getElementById(box.dataset.source), fn = draw[box.dataset.chart];
+      if (!src || !fn) return;
+      box.innerHTML = '';
+      fn(box, JSON.parse(src.textContent));
+    });
+  }
+  render();
+  if (document.fonts) document.fonts.ready.then(render);
+})();
+</script>
+</body></html>
