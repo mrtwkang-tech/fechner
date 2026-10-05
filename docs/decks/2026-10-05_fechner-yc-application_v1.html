@@ -1,0 +1,1613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fechner — Y Combinator Application</title>
+<meta name="description" content="Fechner — a clinical record layer for psychiatry that restores the time between visits against each person's own usual.">
+<!--
+  Fechner · Y Combinator application deck (English)
+  ─────────────────────────────────────────────────
+  HOW TO EDIT
+  · Text: open this file in a browser, press E (or click Edit), click any text and type.
+          Ctrl/⌘ + S downloads the edited file — put it back in this folder over the old one.
+          Or edit the HTML below: one <section class="slide"> per slide, in order, each with a banner comment.
+  · Colours and fonts: the tokens in :root at the top of <style>.
+  · Charts: the numbers live in the CHART DATA block at the end of the file (search "CHART DATA").
+  · Logo: assets/yc-logo.svg (Y Combinator) is used on slides 1 and 2.
+  · PDF: click PDF (or Print → Save as PDF). One slide per page, 1920 × 1080.
+  · Present: press P. Arrow keys move, Esc leaves.
+
+  CHANGE LOG
+  2026-10-05 · v1 · English translation of the Korean application deck (39 slides, same order and slide numbers).
+                    The former program logo and name now read Y Combinator (slides 1, 2, 38).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;500;600;700&family=Gelasio:ital,wght@1,600;1,700&display=swap">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+/* ═════════════════════════════════════════════════════════════════════
+   TOKENS — change colours and type here
+   ═════════════════════════════════════════════════════════════════════ */
+:root {
+  --teal: #0A5B52;          /* brand: section slides, accents, filled cells */
+  --teal-2: #367871;        /* chart teal */
+  --ink: #091C1A;           /* headings */
+  --body: #4F5A58;          /* running text */
+  --muted: #7C8684;         /* labels, footnotes */
+  --line: #E5E7E7;          /* rules */
+  --panel: #F2F4F3;         /* cards and callouts */
+  --cell: #EDEEEE;          /* empty grid cells */
+  --red: #8F1D24;           /* problems, warnings */
+  --mint: #B8E5E0;          /* conclusion boxes */
+  --gray-bar: #ACB7B6;
+  --amber: #B8761E;         /* "outside usual" values in the app mockups */
+  --serif: "Noto Serif KR", "Source Serif 4", Georgia, serif;
+  --sans: Inter, Pretendard, "Helvetica Neue", Arial, sans-serif;
+  --italic-num: Georgia, Gelasio, "Times New Roman", serif;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   BASE
+   ═════════════════════════════════════════════════════════════════════ */
+.slide { background: #fff; color: var(--ink); font-family: var(--sans); font-size: 26px; line-height: 1.5; }
+.slide * { margin: 0; padding: 0; }
+.slide b, .slide strong { font-weight: 600; color: var(--ink); }
+.slide ul { list-style: none; }
+.serif { font-family: var(--serif); }
+.teal { color: var(--teal); }
+.red { color: var(--red); }
+.abs { position: absolute; }
+
+/* page number, top right */
+.pg { position: absolute; top: 44px; right: 102px; font: 600 19px/1 var(--sans); letter-spacing: .14em; color: #737D7B; }
+
+/* slide header: big serif title, smaller serif subtitle, rule under it */
+.hd { position: absolute; left: 102px; right: 102px; top: 52px; height: 165px; border-bottom: 1.5px solid var(--line); }
+.hd.tall { height: 198px; }
+.hd .ttl { font: 700 73px/1 var(--serif); letter-spacing: -.01em; color: var(--ink); }
+.hd .sub { position: absolute; left: 0; bottom: 18px; font: 500 40px/1.2 var(--serif); color: var(--ink); white-space: nowrap; }
+.hd .sub em { font-style: normal; color: var(--teal); }
+
+/* 2 × 2 problem matrix (patient / doctor × measure / intervene), top right */
+.mx { position: absolute; top: 56px; right: 168px; display: grid; grid-template-columns: auto 76px 76px; gap: 6px 7px; align-items: center; font: 400 16px/1 var(--sans); color: var(--muted); }
+.mx b { font-weight: 400; color: var(--muted); text-align: center; }
+.mx b.r { text-align: right; padding-right: 8px; }
+.mx span { height: 36px; border: 1.5px solid var(--line); border-radius: 4px; background: #fff; }
+.mx.ol span { border-color: var(--teal); }
+.mx span.on { background: var(--teal); border-color: var(--teal); }
+
+/* Technology 1–8 navigator, top right */
+.tn { position: absolute; top: 55px; right: 168px; display: flex; gap: 7px; }
+.tn span { width: 42px; height: 42px; border: 1.5px solid var(--line); border-radius: 5px; display: grid; place-items: center; font: 500 19px/1 var(--sans); color: var(--muted); }
+.tn span.on { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 700; }
+
+/* source / footnote line at the bottom */
+.src { position: absolute; left: 102px; right: 102px; bottom: 36px; padding-top: 14px; border-top: 1.5px solid var(--line); font: 400 15px/1.55 var(--sans); color: var(--muted); }
+
+/* callout: grey box with a teal bar */
+.co { position: absolute; left: 102px; right: 102px; background: var(--panel); border-left: 7px solid var(--teal); padding: 26px 34px 28px; }
+.co .k { font: 600 20px/1.3 var(--sans); color: var(--teal); margin-bottom: 8px; }
+.co p { font-size: 26px; line-height: 1.6; color: var(--body); }
+.co.one p { font-size: 26px; }
+.co h3 { font: 600 47px/1.3 var(--serif); color: var(--ink); margin-bottom: 14px; }
+.co h3 + p { font-size: 25px; }
+
+/* mint conclusion box */
+.mint { position: absolute; left: 102px; right: 102px; background: var(--mint); border-radius: 22px; text-align: center; padding: 30px 40px 32px; }
+.mint h3 { font: 600 46px/1.3 var(--serif); color: var(--ink); }
+.mint p { font-size: 25px; color: #36423F; margin-top: 12px; }
+
+/* grey card */
+.card { background: var(--panel); border-radius: 24px; padding: 30px 30px 28px; position: relative; }
+
+/* bullets with a middle dot */
+.dots li { position: relative; padding-left: 24px; color: var(--body); }
+.dots li::before { content: "·"; position: absolute; left: 4px; color: var(--muted); }
+
+/* three columns with a teal rule on top */
+.cols3 { position: absolute; left: 102px; right: 102px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px; }
+.cols3 > div { border-top: 2.5px solid var(--teal); padding-top: 26px; }
+.cols3 .k { font: 600 23px/1.3 var(--sans); color: var(--teal); letter-spacing: .01em; }
+.cols3 h3 { font: 600 37px/1.3 var(--serif); color: var(--ink); margin: 12px 0 10px; }
+.cols3 p { font-size: 22.5px; line-height: 1.55; color: var(--body); }
+.cols3 p + p { margin-top: 10px; }
+
+/* "→ Slide 09" links on cards */
+.go { font: 600 22px/1 var(--sans); color: var(--teal); }
+
+/* ═════════════════════════════════════════════════════════════════════
+   SECTION DIVIDERS (teal slides)
+   ═════════════════════════════════════════════════════════════════════ */
+.slide.dark { background: var(--teal); color: #fff; }
+.dark .pg { color: rgba(255, 255, 255, .62); }
+.sec { position: absolute; inset: 0 102px; display: flex; flex-direction: column; justify-content: center; }
+.sec .n { font: 600 27px/1 var(--sans); letter-spacing: .14em; color: rgba(255, 255, 255, .62); }
+.sec h1 { font: 700 140px/1.05 var(--serif); letter-spacing: -.015em; color: #fff; margin-top: 20px; }
+.sec .gl { font: 400 42px/1.2 var(--serif); color: #fff; margin-top: 16px; }
+.sec .lede { font-size: 26px; line-height: 1.75; color: rgba(255, 255, 255, .86); max-width: 1120px; margin-top: 54px; }
+.sec .lede b { color: #fff; font-weight: 700; }
+.sec ol { list-style: none; display: grid; grid-template-columns: 746px 1fr; row-gap: 22px; margin-top: 58px; font-size: 28px; line-height: 1.3; }
+.sec ol li { display: flex; gap: 0; color: #fff; }
+.sec ol li i { font-style: normal; font-weight: 700; color: rgba(255, 255, 255, .55); width: 60px; flex: none; }
+.sec .lede + ol { margin-top: 64px; }
+
+/* ═════════════════════════════════════════════════════════════════════
+   PHONE MOCKUP (slides 17–20) — built at real-phone size, zoomed down
+   ═════════════════════════════════════════════════════════════════════ */
+.phone-wrap { position: absolute; right: 263px; top: 286px; text-align: center; margin: 0; }
+.phone-wrap figcaption { font: 400 21px/1 var(--sans); color: var(--muted); margin-top: 22px; }
+.phone { zoom: .89; width: 390px; height: 790px; border-radius: 58px; background: #1D2B28; padding: 11px; box-shadow: 0 30px 50px -20px rgba(9, 28, 26, .35); text-align: left; }
+.phone .scr { position: relative; zoom: 1.25; width: 294.4px; height: 598.4px; border-radius: 38px; overflow: hidden; background: #fff; font: 400 13px/1.35 var(--sans); color: #1E2A28; }
+.phone .sb { display: flex; justify-content: space-between; align-items: center; padding: 13px 22px 0; font: 600 13px/1 var(--sans); }
+.phone .sb svg { height: 11px; }
+.phone .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; border-top: 1px solid #EEE; background: #fff; display: grid; grid-template-columns: repeat(4, 1fr); padding: 9px 4px 0; }
+.phone .tabbar span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 8px; color: #8A8A8A; }
+.phone .tabbar span.on { color: #D9892B; font-weight: 700; }
+.phone .tabbar svg { width: 15px; height: 15px; }
+.ph-dark .scr { background: #262C3A; color: #F2F2F2; }
+
+/* ═════════════════════════════════════════════════════════════════════
+   DOCTOR DASHBOARD MOCKUP (slides 22–25) — built at 1200 px, zoomed down
+   ═════════════════════════════════════════════════════════════════════ */
+.dash-wrap { position: absolute; right: 102px; top: 266px; text-align: center; }
+.dash-wrap figcaption { font: 400 21px/1 var(--sans); color: var(--muted); margin-top: 20px; }
+.dash { zoom: .8275; width: 1200px; height: 832px; border: 1.5px solid #DADFDE; border-radius: 12px; background: #fff; display: grid; grid-template-rows: 66px 1fr; overflow: hidden; text-align: left; font: 400 16px/1.35 var(--sans); color: #1E2A28; }
+.dash .top { display: flex; align-items: center; gap: 22px; padding: 0 26px; border-bottom: 1.5px solid #E6EAE9; font-size: 16px; }
+.dash .logo { font: italic 600 23px/1 var(--serif); color: var(--teal); padding-right: 22px; border-right: 1.5px solid #E6EAE9; }
+.dash .who b { font-size: 18px; margin-right: 8px; }
+.dash .who span { color: #66716F; margin-right: 10px; }
+.dash .when { margin-left: auto; color: #66716F; display: flex; align-items: center; gap: 10px; }
+.dash .when em { font-style: normal; background: #CDE7E3; color: var(--teal); font-weight: 700; border-radius: 99px; padding: 4px 12px; }
+.dash .body { display: grid; grid-template-columns: 216px 1fr; min-height: 0; }
+.dash nav { background: #F4F6F5; border-right: 1.5px solid #E6EAE9; padding-top: 14px; display: flex; flex-direction: column; }
+.dash nav a { display: flex; align-items: center; gap: 10px; padding: 15px 16px; color: #5C6765; font-size: 15.5px; white-space: nowrap; border-left: 3px solid transparent; }
+.dash nav a.on { background: #fff; color: var(--teal); font-weight: 600; border-left-color: var(--teal); }
+.dash nav svg { width: 18px; height: 18px; flex: none; }
+.dash nav .cov { margin-top: auto; padding: 20px; font-size: 13.5px; color: #66716F; line-height: 1.45; }
+.dash nav .cov i { display: block; height: 5px; border-radius: 3px; background: #DCE3E1; margin: 9px 0 14px; position: relative; }
+.dash nav .cov i::after { content: ""; position: absolute; inset: 0 7% 0 0; background: var(--teal-2); border-radius: 3px; }
+.dash main { padding: 24px 28px 18px; display: flex; flex-direction: column; min-height: 0; }
+.dash h4 { font-size: 24px; font-weight: 700; color: #16211F; }
+.dash .lead { font-size: 15.5px; color: #66716F; margin-top: 4px; }
+.dash .foot { margin-top: auto; padding-top: 12px; border-top: 1.5px solid #E6EAE9; font-size: 13.5px; color: #8A9391; }
+.dash .amber { color: var(--amber); }
+.dash .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 9px; border-radius: 5px; background: #D8ECE9; color: var(--teal); }
+
+/* ═════════════════════════════════════════════════════════════════════
+   PER-SLIDE
+   ═════════════════════════════════════════════════════════════════════ */
+/* 01 · cover */
+.cover-title { position: absolute; left: 100px; top: 380px; font: 700 220px/1 var(--serif); letter-spacing: -.02em; color: #fff; }
+.cover-meta { position: absolute; left: 102px; top: 655px; display: flex; align-items: center; gap: 16px; font: 400 34px/1 var(--sans); color: rgba(255, 255, 255, .86); }
+.cover-meta img { width: 44px; height: 44px; border-radius: 4px; }
+
+/* 02 · opening */
+.open-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 20px; background: var(--teal); }
+.open-meta { position: absolute; right: 110px; top: 116px; text-align: right; font: 500 16px/1.75 var(--sans); letter-spacing: .1em; color: var(--muted); }
+.open-meta span { display: inline-flex; align-items: center; gap: 9px; }
+.open-meta img { width: 20px; height: 20px; border-radius: 2px; }
+.open-title { position: absolute; left: 128px; top: 214px; font: 800 94px/1.18 var(--sans); letter-spacing: -.025em; color: var(--ink); }
+.open-quote { position: absolute; left: 130px; top: 480px; width: 1290px; border-left: 5px solid var(--mint); padding: 4px 0 6px 31px; font-size: 26px; line-height: 1.75; color: var(--body); }
+.cal-head { position: absolute; left: 130px; right: 112px; top: 724px; display: flex; justify-content: space-between; font: 400 16px/1 var(--sans); color: var(--muted); }
+.cal-head b { color: var(--teal); font-weight: 700; }
+.cal { position: absolute; left: 130px; top: 760px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 27px); grid-auto-columns: 26px; gap: 8.8px 5.8px; }
+.cal i { border-radius: 3px; background: var(--cell); }
+.cal i.on { background: var(--teal); }
+
+/* 03 · contents */
+.toc { position: absolute; left: 102px; right: 102px; top: 235px; border-bottom: 1.5px solid var(--line); }
+.toc .row { display: grid; grid-template-columns: 122px 1fr 120px; border-top: 1.5px solid var(--line); padding: 32px 0 30px; }
+.toc .no { font: 500 32px/1 var(--serif); color: var(--teal); padding-top: 18px; }
+.toc h2 { font: 500 51px/1.1 var(--serif); color: var(--ink); }
+.toc p { font-size: 23px; line-height: 1.3; color: var(--body); margin-top: 12px; }
+.toc p + p { margin-top: 13px; }
+.toc p b { font-weight: 700; }
+.toc .at { font: 400 32px/1 var(--serif); color: #8A9391; text-align: right; padding-top: 18px; }
+
+/* 05 · idea */
+.idea { position: absolute; left: 102px; right: 102px; top: 286px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; text-align: center; }
+.idea .num { display: block; font: italic 700 70px/1 var(--italic-num); color: var(--ink); }
+.idea h2 { font: 500 66px/1.2 var(--serif); color: var(--ink); margin-top: 30px; white-space: nowrap; }
+.idea p { font-size: 25px; line-height: 45px; color: var(--body); margin: 14px auto 0; max-width: 530px; }
+.idea-out { position: absolute; top: 878px; width: 400px; text-align: center; font: 700 35px/1.45 var(--sans); color: var(--teal); }
+
+/* 07 · stats row */
+.stats { position: absolute; left: 102px; right: 102px; top: 663px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 47px; }
+.stats > div { border-top: 1.5px solid var(--line); padding-top: 24px; }
+.stats > div.alert { border-top: 3px solid var(--red); padding-top: 22.5px; }
+.stats .big { font: 500 84px/1 var(--serif); color: var(--ink); letter-spacing: -.02em; }
+.stats .big small { font: 400 30px var(--sans); color: var(--muted); margin-left: 10px; letter-spacing: 0; }
+.stats .big.red { color: var(--red); }
+.stats p:not(.big) { font-size: 24px; line-height: 1.55; color: var(--body); margin-top: 20px; }
+
+/* 08 · four failures matrix */
+.pm { position: absolute; left: 102px; right: 102px; top: 364px; display: grid; grid-template-columns: 208px 1fr 1fr; gap: 15px 26px; align-items: center; }
+.pm .gap { font: 600 21px/1.5 var(--sans); color: var(--muted); align-self: end; }
+.pm h3 { font: 700 25px/1 var(--sans); color: var(--teal); text-align: center; align-self: end; padding-bottom: 6px; }
+.pm h2 { font: 500 34px/1.3 var(--serif); color: var(--ink); }
+.fail { align-self: stretch; background: #fff; border: 1.5px solid var(--line); border-top: 4px solid var(--red); border-radius: 7px; padding: 22px 26px 24px; display: flex; flex-direction: column; }
+.fail small { font: 500 17px/1 var(--sans); color: var(--muted); letter-spacing: .02em; }
+.fail h4 { font: 600 40px/1.25 var(--serif); color: var(--red); margin: 12px 0 6px; }
+.fail p { font-size: 24px; line-height: 1.5; color: var(--body); }
+.fail .lk { margin-top: auto; padding-top: 18px; font: 600 22px/1 var(--sans); color: #6B7573; }
+
+/* 10 / 13 · timeline between two visits */
+.tl { position: absolute; left: 0; right: 0; top: 409px; height: 0; z-index: 1; }
+.tl::before { content: ""; position: absolute; left: 137px; right: 137px; top: -1px; height: 2px; background: #D5DAD9; }
+.tl .ev { position: absolute; top: 0; width: 0; height: 0; }
+.tl .ev::after { content: ""; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--teal); }
+.tl .ev b, .tl .ev small { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; }
+.tl .ev b { bottom: 52px; font: 700 24px/1 var(--sans); color: var(--ink); }
+.tl .ev small { bottom: 25px; font: 400 17px/1 var(--sans); color: var(--muted); }
+.tl.t2 { top: 415px; }
+.tl.t2::before { left: 124px; right: 125px; }
+.tl.t2 .ev::after { left: -12px; top: -12px; width: 24px; height: 24px; }
+.tl.t2 .ev b { bottom: 30px; font-size: 21px; }
+.tl .mid { position: absolute; left: 0; right: 0; top: -48px; text-align: center; font: 500 19px/1 var(--sans); }
+.gapbox { position: absolute; left: 280px; width: 1358px; top: 435px; height: 423px; border: 2px dashed var(--red); background: repeating-linear-gradient(135deg, #fff 0 10px, #F7F1F1 10px 11.5px); padding: 30px 36px 0; }
+.gapbox .gh { text-align: center; font: 500 19px/1 var(--sans); color: var(--red); }
+.gapbox .gcols { display: flex; justify-content: space-between; padding-left: 39px; margin-top: 10px; font: 500 17px/1 var(--sans); letter-spacing: .02em; }
+.gapbox ul { margin-top: 2px; }
+.gapbox li { display: flex; align-items: center; height: 55px; border-bottom: 1px solid #E7E1E1; font-size: 21px; color: var(--ink); }
+.gapbox li i { font-style: normal; font-weight: 700; color: var(--red); width: 39px; }
+.gapbox li span { margin-left: auto; color: var(--body); font-size: 19px; }
+.gapbox li span.red, .gapbox li span.red b { color: var(--red); }
+
+/* 11 · waffle */
+.waffle { position: absolute; left: 101px; top: 355px; display: grid; grid-template-columns: repeat(25, 48px); gap: 9.6px; }
+.waffle i { height: 48px; border-radius: 4px; background: var(--cell); }
+.waffle i.on { background: var(--teal); }
+.waffle-cap { position: absolute; left: 101px; top: 594px; font-size: 19px; color: var(--ink); font-weight: 500; }
+.waffle-cap b { font-weight: 700; }
+.rates { position: absolute; left: 101px; right: 101px; top: 637px; border-top: 1.5px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 24px; }
+.rates b { display: block; font: 700 46px/1 var(--sans); color: var(--red); }
+.rates span { display: block; font-size: 18px; color: var(--body); margin-top: 14px; }
+
+/* 12 · forest plot */
+.forest { position: absolute; left: 101px; top: 351px; width: 1717px; height: 348px; }
+.cols3.small > div { padding-top: 22px; }
+.cols3.small .k { font-size: 22px; }
+.cols3.small h3 { font-size: 34px; margin: 10px 0 8px; }
+.cols3.small p { font-size: 22px; }
+
+/* 13 · synthesis rows */
+.syn { position: absolute; left: 244px; width: 1431px; top: 462px; isolation: isolate; }
+.syn::before { content: ""; position: absolute; left: 0; right: 0; top: -73px; bottom: -6px; z-index: -1; background: repeating-linear-gradient(135deg, transparent 0 10px, #F1F2F1 10px 11.5px); }
+.syn > div { display: grid; grid-template-columns: 168px 232px 1fr; align-items: center; height: 60px; border-top: 3.5px solid var(--c); }
+.syn small { font: 500 16px/1 var(--sans); color: var(--teal); white-space: nowrap; }
+.syn b { font-size: 22px; font-weight: 700; }
+.syn span { font-size: 19px; color: var(--body); }
+
+/* 15 · solution overview cards (same grid as slide 08) */
+.sol-grid { top: 360px; }
+.sol-grid h2 { font-size: 31px; }
+.sol { align-self: stretch; background: var(--panel); border-radius: 12px; padding: 24px 26px 24px; display: flex; flex-direction: column; }
+.sol small { font: 500 17px/1 var(--sans); color: var(--muted); letter-spacing: .02em; }
+.sol h4 { font: 500 41px/1.15 var(--serif); color: var(--teal); margin: 14px 0 10px; }
+.sol p { font-size: 23.5px; line-height: 1.5; color: var(--body); }
+.sol .go { margin-top: auto; padding-top: 16px; }
+
+/* 16 / 21 · four cards in a row */
+.four { position: absolute; left: 102px; right: 102px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+.four .card { display: flex; flex-direction: column; padding: 30px 28px 30px; }
+.four h4 { font: 500 47px/1.08 var(--serif); color: var(--teal); }
+.four small { font: 500 17.5px/1.3 var(--sans); color: var(--muted); margin-top: 16px; }
+.four p { margin-top: auto; padding-top: 16px; font-size: 22px; line-height: 1.5; color: var(--body); }
+.four .go { margin-top: 16px; }
+
+/* 17–20 · left text column next to a phone */
+.pt { position: absolute; left: 101px; width: 960px; top: 300px; bottom: 66px; display: flex; flex-direction: column; justify-content: center; }
+.pt .lead { font-size: 25px; line-height: 1.72; color: var(--body); }
+.pt h3 { font: 500 35px/1.3 var(--serif); color: var(--ink); margin-top: 34px; }
+.pt .dots { margin-top: 18px; }
+.pt .dots li { font-size: 25px; line-height: 1.88; }
+
+/* phone screens (sizes are real-phone px; .phone zooms them) */
+.phone b { color: inherit; }
+.phone { height: 770px; }
+.phone .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.call { text-align: center; }
+.call .c-kicker { margin-top: 14px; font-size: 10.5px; color: #AEB3C0; }
+.call .c-title { font-size: 17.5px; font-weight: 700; margin-top: 2px; }
+.call .c-time { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 9.5px; color: #AEB3C0; margin-top: 8px; }
+.call .c-time i { width: 76px; height: 3px; border-radius: 2px; background: #4A5263; position: relative; }
+.call .c-time i b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: #F2B35A; }
+.call .orb { width: 96px; height: 96px; margin: 6px auto 0; border-radius: 50%; background: radial-gradient(circle, rgba(242, 179, 90, .18) 55%, rgba(242, 179, 90, .07) 56%, transparent 72%); display: grid; place-items: center; }
+.call .orb i { width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #FFD38A, #F2A33A 55%, #D97F1E); box-shadow: 0 0 30px rgba(242, 163, 58, .35); }
+.call .wave { display: flex; justify-content: center; align-items: center; gap: 2.5px; height: 24px; margin-top: 8px; }
+.call .wave i { width: 3px; border-radius: 2px; background: #F2B35A; }
+.call .c-hear { font-size: 9px; color: #AEB3C0; margin-top: 4px; }
+.call .msgs { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px 0; text-align: left; font-size: 9.5px; line-height: 1.45; }
+.call .msgs p { max-width: 78%; padding: 6px 9px; border-radius: 12px; }
+.call .msgs .ai { background: #383F50; color: #F0F0F0; align-self: flex-start; }
+.call .msgs .me { background: #F2B35A; color: #2B2116; align-self: flex-end; font-weight: 500; }
+.call .left-card { margin: 9px 12px 0; padding: 8px 10px 9px; border-radius: 12px; background: #313848; text-align: left; }
+.call .left-card p { display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 8px; }
+.call .left-card p span { color: #AEB3C0; font-size: 9px; }
+.call .left-card .chips span { font-size: 8.5px; font-weight: 700; padding: 3px 7px; border-radius: 99px; background: rgba(242, 179, 90, .2); color: #F6C67A; }
+.call .left-card .chips span.dsh { background: none; border: 1px dashed #6B7385; color: #AEB3C0; font-weight: 500; }
+.call .c-btns { display: flex; justify-content: center; gap: 36px; margin-top: 7px; font-size: 8px; color: #C8CCD6; }
+.call .c-btns span { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.call .c-btns i { width: 38px; height: 38px; border-radius: 50%; background: #3B4254; display: grid; place-items: center; }
+.call .c-btns i.end { background: #E8604C; }
+.call .c-btns svg { width: 17px; height: 17px; }
+.call .c-note { display: flex; justify-content: center; align-items: center; gap: 4px; font-size: 7.5px; color: #8D93A2; margin-top: 5px; }
+.call .c-note svg { width: 10px; height: 10px; }
+
+.track .t-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 0; }
+.track .streak { display: flex; align-items: center; gap: 4px; font-size: 9.5px; color: #777; }
+.track .streak svg { width: 14px; height: 14px; }
+.track .streak b { font-size: 12px; color: #222; }
+.track .pill, .rhythm .pill { font-size: 7.5px; padding: 3px 7px; border-radius: 99px; background: #F2F2F2; color: #555; }
+.track .theme { margin: 8px 12px 0; padding: 9px 12px; border-radius: 14px; background: #EDA645; color: #fff; display: flex; justify-content: space-between; align-items: center; box-shadow: inset 0 -3px 0 #D18A2C; }
+.track .theme small { display: block; font-size: 8.5px; opacity: .9; }
+.track .theme b { font-size: 13px; }
+.track .theme i { width: 30px; height: 30px; border-radius: 9px; background: rgba(255, 255, 255, .28); display: grid; place-items: center; }
+.track .theme svg { width: 18px; height: 18px; }
+.track .path { position: relative; height: 200px; }
+.track .node { position: absolute; display: flex; align-items: center; gap: 10px; }
+.track .node i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.track .node.done i { background: #EDA645; box-shadow: inset 0 -3px 0 #D18A2C; }
+.track .node.rest i { background: #EFEDE8; box-shadow: inset 0 -3px 0 #DDD9D0; }
+.track .node i svg { width: 20px; height: 20px; }
+.track .node p { font-size: 9px; color: #888; line-height: 1.3; }
+.track .node p b { display: block; color: #333; font-size: 9.5px; }
+.track .node p span { display: block; }
+.track .node.now i { width: 54px; height: 54px; background: #EDA645; box-shadow: 0 0 0 7px rgba(237, 166, 69, .2), inset 0 -4px 0 #D18A2C; }
+.track .node.now i svg { width: 28px; height: 28px; }
+.track .today-tag { position: absolute; font-size: 8.5px; font-weight: 700; color: #C9821F; background: #fff; border: 1.5px solid #EDA645; border-radius: 99px; padding: 3px 8px; }
+.track .tangerine { position: absolute; width: 46px; height: 46px; }
+.track .sheet { position: absolute; left: 0; right: 0; bottom: 56px; padding: 12px 14px 8px; background: #fff; border-radius: 22px 22px 0 0; box-shadow: 0 -6px 18px rgba(0, 0, 0, .07); }
+.track .sheet small { font-size: 8.5px; font-weight: 700; color: #D18A2C; }
+.track .sheet .st { display: block; font-size: 15px; margin: 3px 0 7px; }
+.track .sheet .chips span { font-size: 8px; padding: 3px 7px; border-radius: 99px; background: #F2F2F2; color: #666; }
+.track .why { display: flex; gap: 8px; margin-top: 10px; padding: 9px 10px; border-radius: 10px; background: #FFF5DE; font-size: 8.5px; line-height: 1.5; color: #4A4136; }
+.track .why svg { width: 22px; height: 22px; flex: none; }
+.track .why b { color: #2B241B; }
+.track .btn { display: block; margin-top: 10px; padding: 10px; border-radius: 12px; background: #EDA645; color: #fff; text-align: center; font-weight: 700; font-size: 12px; box-shadow: inset 0 -3px 0 #D18A2C; }
+.track .later { display: block; text-align: center; font-size: 8.5px; color: #999; margin-top: 7px; }
+
+.rhythm .r-head, .usual .r-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 0; }
+.rhythm .r-head b, .usual .r-head b { font-size: 15px; }
+.rhythm .pill { background: #FFF2DC; color: #D18A2C; font-weight: 700; }
+.rhythm .r-sub, .usual .r-sub { padding: 1px 14px 0; font-size: 8px; color: #8A8A8A; }
+.rhythm .donut { width: 146px; margin: 4px auto 0; }
+.rhythm .r-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 2px 12px 0; }
+.rhythm .r-stats span { background: #F6F5F3; border-radius: 8px; padding: 4px 7px; }
+.rhythm .r-stats small { display: flex; align-items: center; gap: 3px; font-size: 7.5px; color: #777; }
+.rhythm .r-stats small i { width: 5px; height: 5px; border-radius: 50%; }
+.rhythm .r-stats b { font-size: 10.5px; }
+.rhythm .r-sec, .usual .r-sec { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 14px 2px; font-size: 9px; }
+.rhythm .r-sec span { font-size: 7px; color: #999; }
+.rhythm .toggles { padding: 0 14px; }
+.rhythm .toggles li { display: flex; justify-content: space-between; align-items: center; padding: 5.5px 0; border-bottom: 1px solid #F0F0F0; }
+.rhythm .toggles b { display: block; font-size: 9px; }
+.rhythm .toggles span { display: block; font-size: 7px; color: #999; }
+.rhythm .toggles i { width: 24px; height: 14px; border-radius: 99px; background: #EDA645; position: relative; flex: none; }
+.rhythm .toggles i::after { content: ""; position: absolute; right: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.rhythm .never { margin: 10px 12px 0; padding: 6px 9px; border-radius: 8px; background: #F5F5F5; font-size: 7px; color: #777; }
+
+.usual .same { margin: 8px 12px 0; padding: 8px 10px; border-radius: 14px; background: #FCEFD6; }
+.usual .same > b { font-size: 9px; }
+.usual .who { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 5px; }
+.usual .who small { display: block; font-size: 7.5px; color: #8A7A5E; margin-bottom: 3px; }
+.usual .dots7 { display: flex; gap: 3px; }
+.usual .dots7 i { width: 10px; height: 10px; border-radius: 3px; background: #fff; }
+.usual .dots7 i.f { background: #EDA645; }
+.usual .who em { font-style: normal; font-size: 7.5px; font-weight: 700; padding: 3px 7px; border-radius: 99px; }
+.usual .who em.good { background: #D3EEE9; color: #2D7D72; }
+.usual .who em.off { background: #fff; color: #D18A2C; border: 1px solid #EDA645; }
+.usual .r-sec { padding-top: 12px; }
+.usual .rng { padding: 6px 14px 6px; border-bottom: 1px solid #F2F2F2; }
+.usual .rng p { display: flex; justify-content: space-between; font-size: 8.5px; }
+.usual .rng p span { color: #999; font-size: 7.5px; }
+.usual .rng p span.o { color: #D18A2C; font-weight: 700; }
+.usual .track { position: relative; height: 10px; margin: 5px 0 3px; }
+.usual .track::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 2px; background: #EEE; }
+.usual .track i { position: absolute; top: 2px; height: 6px; border-radius: 3px; background: #FBE3B8; }
+.usual .track b { position: absolute; top: 1px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #EDA645; }
+.usual .track b.in { background: #fff; border: 1.5px solid #777; }
+.usual .rng .lab span { font-size: 6.5px; color: #AAA; font-weight: 400; }
+.usual .opts { margin: 12px 12px 0; border: 1px solid #EEE; border-radius: 12px; }
+.usual .opts div { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; }
+.usual .opts div + div { border-top: 1px solid #EEE; }
+.usual .opts b { display: block; font-size: 8.5px; }
+.usual .opts span { display: block; font-size: 7px; color: #999; }
+.usual .opts svg { width: 14px; height: 14px; }
+.usual .opts .tg { width: 28px; height: 16px; border-radius: 99px; background: #5DA79C; position: relative; }
+.usual .opts .tg::after { content: ""; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+
+/* 22–25 · text column beside the dashboard */
+.pt.dt { width: 650px; top: 280px; bottom: 110px; }
+.pt.dt .lead { font-size: 25.5px; line-height: 1.68; }
+.pt.dt h3 { font-size: 36px; margin-top: 30px; }
+
+/* dashboard internals */
+.dash .mh { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.dash .legend { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: #66716F; margin-top: 34px; white-space: nowrap; }
+.dash .legend i.band { width: 20px; height: 11px; background: #D6ECE8; border: 1px solid #A9CFC8; }
+.dash .legend i.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); margin-left: 10px; }
+.dash .sp-axis, .dash .sp-row { display: grid; grid-template-columns: 196px 1fr 190px; align-items: center; }
+.dash .sp-axis { margin-top: 18px; font-size: 13.5px; color: #8A9391; }
+.dash .sp-axis p { display: flex; justify-content: space-between; padding: 0 14px 0 20px; }
+.dash .sp-axis b { color: #3E4A48; font-weight: 700; }
+.dash .sp-axis .r { text-align: right; }
+.dash .sp-row { height: 112px; border-bottom: 1.5px solid #ECEFEE; }
+.dash .sp-row > p b { display: block; font-size: 19px; font-weight: 700; color: #16211F; }
+.dash .sp-row > p small { display: block; font-size: 14.5px; color: #77817F; margin-top: 4px; }
+.dash .sp-row > div { height: 76px; }
+.dash .sp-row .v { text-align: right; }
+.dash .sp-row .v b { font-size: 30px; font-weight: 700; }
+.dash .sp-row .v b.amber { color: var(--amber); }
+.dash .sp-row .v small { font-size: 14px; }
+
+.dash .rx { display: grid; grid-template-columns: 1.95fr 1.2fr .7fr .7fr; align-items: end; gap: 14px; margin-top: 20px; padding: 16px 20px; background: #F2F4F3; border-radius: 10px; }
+.dash .rx small { display: block; font-size: 13.5px; color: #77817F; margin-bottom: 4px; }
+.dash .rx b { font-size: 15.5px; font-weight: 700; color: #16211F; }
+.dash .rx span.teal { font-size: 15px; color: var(--teal); font-weight: 500; }
+.dash .rx .n { text-align: right; }
+.dash .rx .n b { font-size: 29px; }
+.dash .rx .n b.amber { color: var(--amber); }
+.dash .medchart { height: 384px; margin-top: 10px; }
+.dash .mintbar { display: flex; align-items: center; gap: 30px; margin-top: 8px; padding: 18px 22px; background: #CFE7E3; border-radius: 10px; font-size: 15px; color: #3E4A48; }
+.dash .mintbar b { margin-right: auto; color: var(--teal); font-size: 18px; }
+.dash .mintbar em { font-style: normal; font-size: 26px; font-weight: 700; color: #16211F; margin-left: 8px; }
+.dash .mintbar em.amber { color: var(--amber); }
+
+.dash .private { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--teal); border: 1.5px solid #8FBFB8; border-radius: 99px; padding: 6px 13px; margin-top: 22px; white-space: nowrap; }
+.dash .private svg { width: 14px; height: 14px; }
+.dash .kw { display: grid; grid-template-columns: 1fr 352px; gap: 0; margin-top: 10px; flex: 1; min-height: 0; }
+.dash .kw > div:first-child { height: 560px; }
+.dash .kw-r { border-left: 1.5px solid #ECEFEE; padding-left: 26px; }
+.dash .kw-r > div { height: 560px; }
+
+.dash .sum { display: grid; grid-template-columns: 1fr 340px; gap: 26px; margin-top: 18px; }
+.dash .sum-l p { display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: 10px; height: 74px; border-bottom: 1.5px solid #ECEFEE; }
+.dash .sum-l .tag { justify-self: start; }
+.dash .sum-l p b { font-size: 18px; font-weight: 700; color: #16211F; }
+.dash .sum-l p em { font-style: normal; font-size: 22px; font-weight: 700; color: #16211F; white-space: nowrap; }
+.dash .sum-l p em i { font-style: normal; color: #9AA3A1; font-size: 15px; margin: 0 2px; }
+.dash .sum-l p em .amber { color: var(--amber); }
+.dash .within { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; }
+.dash .within small { color: #77817F; font-size: 14px; margin-right: 4px; }
+.dash .within span { border: 1.5px solid #E1E6E5; background: #F4F6F5; border-radius: 99px; padding: 5px 12px; color: #3E4A48; }
+.dash .not { background: #F2F4F3; border-radius: 12px; padding: 20px 22px; }
+.dash .not b, .dash .judge b { display: block; font-size: 17px; font-weight: 700; color: #16211F; margin-bottom: 10px; }
+.dash .not p { font-size: 16px; color: #4F5A58; line-height: 2.05; }
+.dash .judge { margin-top: 18px; border: 1.5px solid #7FB3AB; border-radius: 12px; padding: 20px 22px 18px; }
+.dash .judge .ph { font-size: 14px; color: #8A9391; border-left: 2px solid #3E4A48; padding-left: 8px; }
+.dash .judge i { display: block; height: 1.5px; background: #E1E6E5; margin-top: 38px; }
+.dash .judge small { display: block; font-size: 13.5px; font-weight: 700; color: var(--teal); margin-top: 16px; }
+
+/* 28 / 32 / 34 / 35 · technology columns */
+.cols3.tech > div { padding-top: 22px; }
+.cols3.tech .k { font-size: 21px; }
+.cols3.tech h3 { font-size: 31px; margin: 10px 0 10px; }
+.cols3.tech p { font-size: 20.5px; line-height: 1.5; }
+.cols3.tech .k.en { letter-spacing: .03em; }
+
+/* 29 · prior-art cards */
+.four.prior h4 { font-size: 47px; }
+.four.prior small { font-size: 19px; margin-top: 14px; }
+.four.prior p { font-size: 22.5px; }
+
+/* 30 · pipeline */
+.pipe { position: absolute; left: 101px; right: 101px; top: 404px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 31px; }
+.pipe > div { position: relative; height: 166px; background: var(--panel); border-top: 3.5px solid var(--teal); border-radius: 4px; padding: 18px 20px; }
+.pipe > div.gate { border-top-color: var(--red); }
+.pipe > div + div::before { content: "→"; position: absolute; left: -24px; top: 58px; font-size: 18px; color: var(--muted); }
+.pipe small { display: block; font: 700 15px/1 var(--sans); color: var(--teal); letter-spacing: .04em; }
+.pipe .gate small { color: var(--red); }
+.pipe b { display: block; font-size: 22px; font-weight: 700; margin-top: 12px; }
+.pipe p { font-size: 15px; line-height: 1.42; color: var(--body); margin-top: 8px; }
+.pipe .gate::after { content: ""; position: absolute; left: 50%; bottom: -26px; height: 24px; border-left: 2px dotted var(--red); }
+.gatebox { position: absolute; left: 101px; right: 101px; top: 596px; padding: 18px 24px 20px; border: 1.5px solid #DADFDE; border-radius: 8px; background: #fff; }
+.gatebox p { font: 700 17px/1 var(--sans); }
+.gatebox ul { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; font-size: 18px; color: var(--body); }
+
+/* 31 · two columns */
+.cols2 { position: absolute; left: 101px; right: 101px; top: 262px; display: grid; grid-template-columns: 1fr 1fr; gap: 91px; }
+.cols2 > div { border-top: 2.5px solid var(--teal); padding-top: 20px; }
+.cols2 h3 { font: 500 42px/1.2 var(--serif); color: var(--teal); }
+.cols2 .s { font-size: 22px; color: var(--body); margin-top: 8px; }
+.cols2 .dots { margin-top: 12px; }
+.cols2 .dots li { font-size: 22px; line-height: 1.8; }
+.cols2 .note { font: 600 18px/1.45 var(--sans); color: var(--teal); margin-top: 10px; }
+
+/* 33 · baseline text */
+.bl { position: absolute; left: 101px; width: 890px; top: 268px; }
+.bl .lead { font-size: 23.5px; line-height: 1.62; color: var(--body); }
+.bl h3 { font: 500 32px/1.3 var(--serif); margin-top: 20px; }
+.bl .dots { margin-top: 8px; }
+.bl .dots li { font-size: 22px; line-height: 1.8; }
+
+/* 37 · team cards */
+.team { position: absolute; left: 101px; right: 101px; top: 226px; height: 648px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 33px; }
+.team .card { display: flex; flex-direction: column; padding: 32px 24px 28px; border-radius: 22px; }
+.team .k { font: 700 19.5px/1 var(--sans); color: var(--teal); }
+.team h2 { font: 600 48px/1.1 var(--serif); color: var(--teal); margin-top: 18px; }
+.team .role { font-size: 26px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+.team .sch { font-size: 19px; color: var(--muted); margin-top: 6px; }
+.team .dots { margin-top: 18px; }
+.team .dots li { font-size: 18.5px; line-height: 1.5; margin-bottom: 7px; padding-left: 18px; }
+.team .dots li::before { left: 2px; }
+.team .end { margin-top: auto; font: 700 19px/1.5 var(--sans); color: var(--teal); }
+
+/* 38 · ownership grid */
+.own { position: absolute; left: 101px; right: 101px; top: 228px; display: grid; grid-template-columns: 475px repeat(3, 1fr); grid-auto-rows: 61px; gap: 5px 11px; align-items: stretch; }
+.own .who { text-align: center; align-self: center; }
+.own .who b { display: block; font-size: 29px; font-weight: 700; }
+.own .who small { display: block; font: 600 17px/1.3 var(--sans); color: var(--teal); margin-top: 6px; }
+.own .row { align-self: center; }
+.own .row b { display: block; font-size: 21px; font-weight: 700; line-height: 1.25; }
+.own .row small { display: block; font-size: 16.5px; color: var(--muted); line-height: 1.3; margin-top: 3px; }
+.own i { font-style: normal; border-radius: 7px; display: grid; place-items: center; font: 700 18.5px/1 var(--sans); color: var(--teal); }
+.own i.f { background: var(--mint); }
+.all { position: absolute; left: 101px; right: 101px; top: 918px; height: 62px; border-radius: 16px; background: var(--mint); display: flex; align-items: center; gap: 30px; padding: 0 32px; font-size: 20px; color: var(--body); }
+.all > b { font: 700 23px/1 var(--sans); color: var(--ink); }
+.all span b { font-weight: 700; }
+.outside { position: absolute; left: 101px; right: 101px; top: 992px; padding-top: 18px; border-top: 1.5px solid var(--line); display: flex; gap: 28px; font-size: 19.5px; color: var(--body); }
+.outside > b { color: var(--muted); font-weight: 700; }
+
+/* 39 · closing */
+.close-line { position: absolute; left: 102px; top: 612px; font: 500 44px/1.6 var(--serif); color: #fff; }
+</style>
+</head>
+<body class="deck">
+<main class="deck-stage">
+
+<!-- ═══ 01 · Cover ═══════════════════════════════════════════════════ -->
+<section class="slide dark" data-title="Cover">
+  <h1 class="cover-title">Fechner</h1>
+  <p class="cover-meta"><img src="assets/yc-logo.svg" alt="Y Combinator"><span>Y Combinator Application · 2026</span></p>
+</section>
+
+<!-- ═══ 02 · Opening — the time that disappears ═════════════════════ -->
+<section class="slide" data-title="Opening">
+  <div class="open-bar"></div>
+  <p class="open-meta"><span><img src="assets/yc-logo.svg" alt="">Y Combinator Application · 2026</span><br>Fechner</p>
+  <h1 class="open-title">Between visits,<br>the time that disappears</h1>
+  <p class="open-quote"><b>Fechner</b> is a <b>clinical record layer for psychiatry</b> that <b>restores the time between visits against each person's own usual</b>, so patients and doctors talk from the same evidence.</p>
+  <div class="cal-head"><span>One patient's year — the days a visit actually observes</span><span><b>8 days</b> observed · 357 days blank</span></div>
+  <div class="cal" data-chart="s02-year"></div>
+</section>
+
+<!-- ═══ 03 · Contents ════════════════════════════════════════════════ -->
+<section class="slide" data-title="Contents">
+  <span class="pg">03</span>
+  <div class="hd" style="height:94px"><h1 class="ttl">Contents</h1></div>
+  <div class="toc">
+    <div class="row"><span class="no">01</span><div><h2>Idea</h2><p>Passive Data · AI Daily Call · Action Track</p></div><span class="at">05</span></div>
+    <div class="row"><span class="no">02</span><div><h2>Problem</h2><p><b>1</b> Scale of the problem · <b>2</b> Problem definition · <b>3</b> The measurement problem · <b>4</b> The intervention problem · <b>5</b> Synthesis</p></div><span class="at">07</span></div>
+    <div class="row"><span class="no">03</span><div><h2>Solution</h2><p><b>1</b> For patients — AI Daily Call · Active Track · Passive Data · Baseline</p><p><b>2</b> For doctors — Passive Data · Medication Log · Keyword · Decision Support</p><p><b>3</b> Operating model &nbsp;·&nbsp; <b>4</b> Technology — eight slides, from evidence to measurement protocol</p></div><span class="at">15</span></div>
+    <div class="row"><span class="no">04</span><div><h2>Team</h2><p>The three of us</p></div><span class="at">37</span></div>
+  </div>
+</section>
+
+<!-- ═══ 04 · Section 01 · Idea ═══════════════════════════════════════ -->
+<section class="slide dark" data-title="Section · Idea">
+  <span class="pg">04</span>
+  <div class="sec"><p class="n">01</p><h1>Idea</h1><p class="gl">What we're building</p></div>
+</section>
+
+<!-- ═══ 05 · Idea ════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Idea">
+  <span class="pg">05</span>
+  <div class="hd"><h1 class="ttl">Idea</h1><p class="sub">A psychiatric record layer that <em>restores between-visit time against each person's usual</em></p></div>
+  <div class="idea">
+    <div><span class="num">01</span><h2>Passive Data</h2><p>Data that builds up on its own (phone use, activity, sleep) objectively detects change — with nothing for the patient to do.</p></div>
+    <div><span class="num">02</span><h2>AI Daily Call</h2><p>A short 5-minute voice call each day records today's state, tomorrow's goal and mood in natural conversation.</p></div>
+    <div><span class="num">03</span><h2>Action Track</h2><p>The app suggests one simple recovery activity for today and logs it — a personal program for getting a little better every day.</p></div>
+  </div>
+  <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1667 938" aria-hidden="true">
+    <g fill="none" stroke="#091C1A" stroke-width="1.6">
+      <path d="M326 605V657H826V605M841 605V657H1341V605"/><path d="M575 657V732M1090 657V732"/>
+    </g>
+    <path d="M568 729h14l-7 14zM1083 729h14l-7 14z" fill="#091C1A"/>
+  </svg>
+  <p class="idea-out" style="left:462px">Pre-visit statistics<br>for the doctor</p>
+  <p class="idea-out" style="left:1056px">A recovery program<br>for the patient</p>
+</section>
+
+<!-- ═══ 06 · Section 02 · Problem ════════════════════════════════════ -->
+<section class="slide dark" data-title="Section · Problem">
+  <span class="pg">06</span>
+  <div class="sec"><p class="n">02</p><h1>Problem</h1><p class="gl">What's broken</p>
+    <ol><li><i>1</i>Scale of the problem</li><li><i>2</i>Problem definition</li><li><i>3</i>The measurement problem · patient / doctor</li><li><i>4</i>The intervention problem · patient / doctor</li><li><i>5</i>Problem definition, synthesized</li></ol>
+  </div>
+</section>
+
+<!-- ═══ 07 · Problem 1 · Scale ═══════════════════════════════════════ -->
+<section class="slide" data-title="Problem · Scale">
+  <span class="pg">07</span>
+  <div class="hd"><h1 class="ttl">Problem</h1><p class="sub"><em>1.</em> Scale of the problem</p></div>
+  <div class="abs" style="left:101px;top:265px;width:1717px;height:380px" data-chart="s07-trend"></div>
+  <div class="stats">
+    <div><p class="big">+47<small>%</small></p><p><b>Patients treated for depression</b> up · 2018&nbsp;→&nbsp;2024</p></div>
+    <div><p class="big">+95<small>%</small></p><p><b>Depression treatment spending</b> up · ₩390.8B&nbsp;→&nbsp;₩761.5B (~$279M&nbsp;→&nbsp;$544M)</p></div>
+    <div class="alert"><p class="big red">7.2<small>%</small></p><p>Korea's one-year mental-health service use — vs. <b>Canada 46.5% · US 43.1%</b></p></div>
+  </div>
+  <div class="co one" style="top:890px;padding:16px 32px 18px"><p>Patients grew <b>1.5×</b> in seven years and will reach <b>1.53–1.70M</b> by 2030. But <b>the time each person gets has not grown.</b></p></div>
+  <p class="src">Sources · NHIS depression (F32·F33) patients 2018–2024 · HIRA 2025: 1.188M patients · 2026–2030 is our own projection extending the observed CAGR of 5.1–7.4% · Ministry of Health and Welfare, 2021 National Mental Health Survey</p>
+</section>
+
+<!-- ═══ 08 · Problem 2 · Definition (four failures) ══════════════════ -->
+<section class="slide" data-title="Problem · Definition">
+  <span class="pg">08</span>
+  <div class="mx ol"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Problem</h1><p class="sub"><em>2.</em> Problem definition</p></div>
+  <div class="pm">
+    <p class="gap">Visit interval<br>avg. 21 days</p><h3>Patient</h3><h3>Doctor</h3>
+    <h2>Measurement<br>problem</h2>
+    <div class="fail"><small>Measure · Patient</small><h4>Failure to explain</h4><p>In one short visit, <b>three weeks must be rebuilt from memory alone</b></p><span class="lk">→ Slide 09</span></div>
+    <div class="fail"><small>Measure · Doctor</small><h4>Failure to judge</h4><p>Beyond what the patient says there is no evidence — <b>no data to check a medication change against</b></p><span class="lk">→ Slide 10</span></div>
+    <h2>Intervention<br>problem</h2>
+    <div class="fail"><small>Intervene · Patient</small><h4>Failure to sustain</h4><p>The worse it gets, the farther away the clinic feels — and <b>there is no tool for the time in between</b></p><span class="lk">→ Slide 11</span></div>
+    <div class="fail"><small>Intervene · Doctor</small><h4>Failure to connect</h4><p>Care has to continue for weeks outside the clinic, but <b>the clinic can't reach that time</b></p><span class="lk">→ Slide 12</span></div>
+  </div>
+  <p class="src">Source · HIRA, “Assessing the appropriateness of outpatient depression care,” Policy Trends 2020;14(2) — 8.61M antidepressant claims; 21.2 prescription days per visit · Visit length is not given in minutes because published figures combine all specialties; there is no psychiatry-only number</p>
+</section>
+
+<!-- ═══ 09 · Problem 3 · Measurement · patient ═══════════════════════ -->
+<section class="slide" data-title="Problem · Measurement · Patient">
+  <span class="pg">09</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span class="on"></span><span></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Problem</h1><p class="sub"><em>3.</em> The measurement problem · <em>Patient</em> &nbsp;three weeks filled in by memory</p></div>
+  <div class="abs" style="left:110px;top:392px;width:1086px;height:318px" data-chart="s09-mood"></div>
+  <div class="abs" style="left:1246px;top:400px;width:576px;height:300px" data-chart="s09-recall"></div>
+  <div class="co" style="top:726px;padding:22px 34px 24px"><p class="k">Why this matters for the patient</p><p>If three visits look alike, they read as <b>no change</b>. Even if things fell apart and came back in between, nothing is left on record — when sleep began to slip and how far activity dropped are <b>values no one ever counted.</b></p></div>
+  <p class="src">Sources · HIRA Policy Trends 2020;14(2): 21.2 prescription days per visit · recall-bias clinical literature PMC11083863 · We did not use the often-quoted 46.9 days: it is the shortest of four arms in a single-site US study of 340 people</p>
+</section>
+
+<!-- ═══ 10 · Problem 3 · Measurement · doctor ════════════════════════ -->
+<section class="slide" data-title="Problem · Measurement · Doctor">
+  <span class="pg">10</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span class="on"></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Problem</h1><p class="sub"><em>3.</em> The measurement problem · <em>Doctor</em> &nbsp;evidence is only what's said</p></div>
+  <div class="tl">
+    <div class="ev" style="left:280px"><b>Visit A</b><small>Medication started · dose changed</small></div>
+    <div class="ev" style="left:1638px"><b>Visit B</b><small>3 weeks later</small></div>
+  </div>
+  <div class="gapbox">
+    <p class="gh">21-day gap · later than the KMAP-DD decision point</p>
+    <div class="gcols"><span class="teal">What the doctor wants to know</span><span class="red">What can be checked now</span></div>
+    <ul>
+      <li><i>?</i>When did sleep start to slip?<span>The patient's recall</span></li>
+      <li><i>?</i>How did activity and going out change?<span>The patient's recall</span></li>
+      <li><i>?</i>Was the medication actually taken?<span>The patient's self-report</span></li>
+      <li><i>?</i>A side effect, or the illness getting worse?<span class="red"><b>No way to tell</b></span></li>
+      <li><i>?</i>Did social functioning decline?<span>Unknown unless the patient says</span></li>
+      <li><i>?</i>When did the change begin?<span class="red"><b>Unknown</b></span></li>
+    </ul>
+  </div>
+  <div class="co one" style="top:885px;padding:16px 32px 18px"><p>Better after the switch, a side effect, or a worsening illness — <b>nothing in the room tells them apart.</b> The decision point has already passed.</p></div>
+  <p class="src">Sources · KMAP-DD 2025 pharmacotherapy guideline for depressive disorders (change treatment within 2.4–4.3 weeks for non-response, 3.8–6.9 weeks for partial response) · HIRA, 2023 (2nd) outpatient depression care assessment — 4,114 institutions · 1,441,676 patients</p>
+</section>
+
+<!-- ═══ 11 · Problem 4 · Intervention · patient ══════════════════════ -->
+<section class="slide" data-title="Problem · Intervention · Patient">
+  <span class="pg">11</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span></span><b class="r">Intervene</b><span class="on"></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Problem</h1><p class="sub"><em>4.</em> The intervention problem · <em>Patient</em> &nbsp;the clinic drifts away</p></div>
+  <div class="waffle" data-chart="s11-waffle"></div>
+  <p class="waffle-cap"><b>Dark squares: 28 people</b> — of 100, those who make it through the first 3 months</p>
+  <div class="rates">
+    <div><b>42.3%</b><span>Return visit within 3 weeks of the first</span></div>
+    <div><b>28.0%</b><span>Stay on antidepressants 84+ days</span></div>
+    <div><b>17.4%</b><span>Stay on antidepressants 180+ days</span></div>
+  </div>
+  <div class="co" style="top:757px;padding:22px 34px 24px"><p class="k">Why this matters for the patient</p><p>Asking for help is the only path, and <b>that path is longest exactly when the strength to ask is weakest.</b> Treatment needs at least 3 months, yet <b>only 3 in 10 stay on medication for 84+ days.</b></p></div>
+  <p class="src">Source · HIRA, 2023 (2nd) outpatient depression care assessment — 84-day antidepressant persistence 28.0% · 180-day 17.4% · return visit within 3 weeks of the first visit 42.3% · 3+ visits within 8 weeks 23.3%</p>
+</section>
+
+<!-- ═══ 12 · Problem 4 · Intervention · doctor ═══════════════════════ -->
+<section class="slide" data-title="Problem · Intervention · Doctor">
+  <span class="pg">12</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span></span><b class="r">Intervene</b><span></span><span class="on"></span></div>
+  <div class="hd tall"><h1 class="ttl">Problem</h1><p class="sub"><em>4.</em> The intervention problem · <em>Doctor</em> &nbsp;the broken channel</p></div>
+  <div class="forest" data-chart="s12-forest"></div>
+  <div class="cols3 small" style="top:698px">
+    <div><p class="k">01</p><h3>The effect is already proven</h3><p>Even low-intensity care delivered by non-specialists beats antidepressants on effect size</p></div>
+    <div><p class="k">02</p><h3>It happens outside the clinic</h3><p>It works only when daily behavior keeps going for weeks — a visit every 3 weeks can't hold that</p></div>
+    <div><p class="k">03</p><h3>Clinics can't carry it alone</h3><p>It means minding hundreds of patients around the clock — a staffing cost no clinic can absorb</p></div>
+  </div>
+  <p class="src">Sources · Noetel et al., BMJ 2024;384:e075847 (218 RCTs · 14,170 people · active controls) · Ó hAnrachtaigh et al., Depression and Anxiety 2024 (k=16 · N=5,843 · 72% enhanced usual care) · Cuijpers et al., Clinical Psychology Review 2026;128:102783 · npj Digital Medicine 2026 (39 RCTs · 7,401 people). Effect sizes cannot be compared across control types, so waitlist-controlled studies were excluded</p>
+</section>
+
+<!-- ═══ 13 · Problem 5 · Synthesis ═══════════════════════════════════ -->
+<section class="slide" data-title="Problem · Synthesis">
+  <span class="pg">13</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span class="on"></span><span class="on"></span><b class="r">Intervene</b><span class="on"></span><span class="on"></span></div>
+  <div class="hd tall"><h1 class="ttl">Problem</h1><p class="sub"><em>5.</em> Problem definition, synthesized</p></div>
+  <div class="tl t2">
+    <div class="ev" style="left:244px"><b>Visit</b></div>
+    <p class="mid red">Avg. 21 days — nothing from this stretch is recorded</p>
+    <div class="ev" style="left:1675px"><b>Next visit</b></div>
+  </div>
+  <div class="syn">
+    <div style="--c:#C9D9D6"><small>Measure · Patient</small><b>Failure to explain</b><span>In a single visit, the past 3 weeks must be rebuilt from memory alone</span></div>
+    <div style="--c:#94B3AE"><small>Measure · Doctor</small><b>Failure to judge</b><span>Beyond what's said there is no evidence, so side effects and worsening can't be told apart</span></div>
+    <div style="--c:#5E8F88"><small>Intervene · Patient</small><b>Failure to sustain</b><span>The worse it gets, the harder the clinic is to reach — and there is no other path</span></div>
+    <div style="--c:#2F6E66"><small>Intervene · Doctor</small><b>Failure to connect</b><span>The most effective interventions must continue outside the clinic, and there is no channel for them</span></div>
+  </div>
+  <div class="co" style="top:744px;padding:30px 34px 30px"><h3>Restore the time between visits, against each person's usual.</h3><p>This is the first problem Fechner solves. It does not diagnose. It does not replace the doctor. On top of it, Fechner solves the second problem — what to do with that time.</p></div>
+</section>
+
+<!-- ═══ 14 · Section 03 · Solution ═══════════════════════════════════ -->
+<section class="slide dark" data-title="Section · Solution">
+  <span class="pg">14</span>
+  <div class="sec"><p class="n">03</p><h1>Solution</h1><p class="gl">How we fix it</p>
+    <ol><li><i>1</i>For patients — a daily record and one step</li><li><i>2</i>For doctors — a summary that arrives before the visit</li><li><i>3</i>Operating model — marginal cost</li><li><i>4</i>Technology — what we build it with</li></ol>
+  </div>
+</section>
+
+<!-- ═══ 15 · Solution overview · answering the four cells ═══════════ -->
+<section class="slide" data-title="Solution · Overview">
+  <span class="pg">15</span>
+  <div class="mx ol"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub">Overview · answering the four cells</p></div>
+  <div class="pm sol-grid">
+    <p class="gap">The four cells<br>from slide 08</p><h3>Patient</h3><h3>Doctor</h3>
+    <h2>Connecting<br>measurement</h2>
+    <div class="sol"><small>Measure · Patient</small><h4>AI Daily Call<br>+ Passive Data</h4><p><b>Talk briefly — or not at all —</b> and the day still gets recorded</p><span class="go">→ Slides 17 · 19</span></div>
+    <div class="sol"><small>Measure · Doctor</small><h4>Pre-visit summary</h4><p>The last 3 weeks arrive organized as <b>values compared with that person's usual</b></p><span class="go">→ Slide 22</span></div>
+    <h2>Connecting<br>intervention</h2>
+    <div class="sol"><small>Intervene · Patient</small><h4>Active Track</h4><p>During the 3-week wait, <b>one step they can take today</b> arrives every day</p><span class="go">→ Slide 18</span></div>
+    <div class="sol"><small>Intervene · Doctor</small><h4>A daily channel</h4><p>The clinic stays in touch with patients every day <b>without adding staff</b></p><span class="go">→ Slide 26</span></div>
+  </div>
+</section>
+
+<!-- ═══ 16 · Solution 1 · For patients ═══════════════════════════════ -->
+<section class="slide" data-title="Solution · For patients">
+  <span class="pg">16</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span class="on"></span><span></span><b class="r">Intervene</b><span class="on"></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub"><em>1.</em> For patients</p></div>
+  <div class="four" style="top:360px;height:390px">
+    <div class="card"><h4>AI Daily<br>Call</h4><small>1 · the measurement problem</small><p><b>A short chat, not a diary</b>, keeps today on record — an easy 5-minute look back</p><span class="go">→ Slide 17</span></div>
+    <div class="card"><h4>Active<br>Track</h4><small>2 · the intervention problem</small><p>One small, concrete recovery action a day that the patient <b>can do right now</b></p><span class="go">→ Slide 18</span></div>
+    <div class="card"><h4>Passive<br>Data</h4><small>3 · the measurement problem</small><p><b>Nothing to log</b> — daily life keeps being observed on its own</p><span class="go">→ Slide 19</span></div>
+    <div class="card"><h4>Baseline</h4><small>4 · the yardstick for all four values</small><p>Not the average — <b>my own usual rhythm</b></p><span class="go">→ Slide 20</span></div>
+  </div>
+  <div class="mint" style="top:767px"><h3>Patients talk briefly and choose one step they can take today.</h3><p>Fechner connects that process to treatment outcomes.</p></div>
+</section>
+
+<!-- ═══ 17 · For patients 1) AI Daily Call ═══════════════════════════ -->
+<section class="slide" data-title="Solution · AI Daily Call">
+  <span class="pg">17</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span class="on"></span><span></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub">For patients <em>1)</em> AI Daily Call</p></div>
+  <div class="pt">
+    <p class="lead">At a time they choose before bed, patients wrap up the day with AI in a few minutes. Instead of long surveys or a diary, <b>natural conversation</b> captures today's state and the context of change.</p>
+    <h3>What gets recorded — examples</h3>
+    <ul class="dots"><li>Mood, energy, events</li><li>Whether medication was taken and <b>why it was hard to take</b></li><li>Side effects · sleep satisfaction</li><li>Stressful events and social situations</li></ul>
+  </div>
+  <figure class="phone-wrap">
+    <div class="phone ph-dark"><div class="scr call">
+      <div class="sb"><span>23:10</span><svg viewBox="0 0 60 12"><path d="M1 9h2v3H1zM5 7h2v5H5zM9 4h2v8H9zM13 1h2v11h-2z" fill="currentColor"/><path d="M22 5a8 8 0 0 1 11 0M24.5 7.5a4.5 4.5 0 0 1 6 0" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="27.5" cy="10" r="1.3" fill="currentColor"/><rect x="38" y="2" width="19" height="9" rx="2.5" stroke="currentColor" fill="none" opacity=".5"/><rect x="39.5" y="3.5" width="14" height="6" rx="1.5" fill="currentColor"/></svg></div>
+      <p class="c-kicker">Fechner Daily Call</p>
+      <p class="c-title">Wrap up today</p>
+      <p class="c-time"><span>02:14</span><i><b style="width:44%"></b></i><span>5:00</span></p>
+      <div class="orb"><i></i></div>
+      <div class="wave"><i style="height:6px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:6px"></i></div>
+      <p class="c-hear">Listening to Haeun…</p>
+      <div class="msgs">
+        <p class="ai">Did you take your medicine today?</p>
+        <p class="me">Ah… I forgot again while doing homework.</p>
+        <p class="ai">That happens — your evenings have been busy lately. Out of 10, how was your mood today?</p>
+        <p class="me">About a 4.</p>
+      </div>
+      <div class="left-card"><p><b>What today left</b><span>Auto summary</span></p>
+        <div class="chips"><span>Mood 4</span><span>Low energy</span><span>Missed meds: homework</span><span>Stress: team project</span><span class="dsh">Sleep satisfaction</span></div></div>
+      <div class="c-btns"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></i>Switch to chat</span><span><i class="end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14c4-4 12-4 16 0l-2 2.5-3-1.5v-2.5a10 10 0 0 0-6 0V15l-3 1.5z"/></svg></i>End call</span></div>
+      <p class="c-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Conversation text is never shared with your care team</p>
+    </div></div>
+    <figcaption>Example screen</figcaption>
+  </figure>
+</section>
+
+<!-- ═══ 18 · For patients 2) Active Track ════════════════════════════ -->
+<section class="slide" data-title="Solution · Active Track">
+  <span class="pg">18</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span></span><b class="r">Intervene</b><span class="on"></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub">For patients <em>2)</em> Active Track</p></div>
+  <div class="pt">
+    <p class="lead">Based on the AI Daily Call, the clinician's prescription and recent state, it suggests one recovery action the patient <b>can do right now</b>.</p>
+    <h3>Behavioral activation, broken into days</h3>
+    <p class="lead" style="margin-top:14px">In depression, less activity sinks mood further, which cuts activity again. <b>Behavioral activation</b> is the therapy that breaks this loop from the activity side — but it only works <b>when daily practice keeps going for weeks</b>.</p>
+    <ul class="dots" style="margin-top:14px"><li>Reset your medication time</li><li>A 10-minute walk before lunch</li><li>Don't put off today's most dreaded task</li><li>Send a friend a quick hello</li></ul>
+  </div>
+  <figure class="phone-wrap">
+    <div class="phone"><div class="scr track">
+      <div class="sb"><span>11:40</span><svg viewBox="0 0 60 12"><path d="M1 9h2v3H1zM5 7h2v5H5zM9 4h2v8H9zM13 1h2v11h-2z" fill="currentColor"/><path d="M22 5a8 8 0 0 1 11 0M24.5 7.5a4.5 4.5 0 0 1 6 0" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="27.5" cy="10" r="1.3" fill="currentColor"/><rect x="38" y="2" width="19" height="9" rx="2.5" stroke="currentColor" fill="none" opacity=".5"/><rect x="39.5" y="3.5" width="14" height="6" rx="1.5" fill="currentColor"/></svg></div>
+      <div class="t-top"><span class="streak"><svg viewBox="0 0 24 24" fill="#E9A23B"><ellipse cx="8" cy="8" rx="3" ry="4.5"/><ellipse cx="16" cy="15" rx="3" ry="4.5"/></svg><b>23</b> days in a row</span><span class="pill">Lately: nights getting longer</span></div>
+      <div class="theme"><div><small>This week's theme</small><b>Take back the daytime</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i></div>
+      <div class="path">
+        <div class="node done" style="left:112px;top:8px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><p><b>Open the window</b><span>2 days ago</span></p></div>
+        <div class="node rest" style="left:66px;top:60px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i><p><b>Rest day</b><span>yesterday · that's okay</span></p></div>
+        <span class="today-tag" style="left:84px;top:112px">Today, this one!</span>
+        <div class="node now" style="left:98px;top:134px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M9 10l3-3 3 3 2 1M12 7l-2 6"/></svg></i></div>
+        <div class="tangerine" style="left:192px;top:142px"><svg viewBox="0 0 48 48"><path d="M24 9c3-5 8-6 10-5-1 3-4 6-9 6z" fill="#5BA55B"/><circle cx="24" cy="27" r="17" fill="#F2A33A"/><circle cx="18" cy="26" r="2" fill="#3B2A1A"/><circle cx="30" cy="26" r="2" fill="#3B2A1A"/><path d="M19 32q5 4 10 0" stroke="#3B2A1A" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="14" cy="30" r="2.5" fill="#F07B5A" opacity=".5"/><circle cx="34" cy="30" r="2.5" fill="#F07B5A" opacity=".5"/></svg></div>
+      </div>
+      <div class="sheet">
+        <small>Today's step</small>
+        <b class="st">A 10-minute walk before lunch</b>
+        <div class="chips"><span>10 min</span><span>Alone</span><span>One step outside</span></div>
+        <p class="why"><svg viewBox="0 0 48 48"><path d="M24 9c3-5 8-6 10-5-1 3-4 6-9 6z" fill="#5BA55B"/><circle cx="24" cy="27" r="17" fill="#F2A33A"/><circle cx="18" cy="26" r="2" fill="#3B2A1A"/><circle cx="30" cy="26" r="2" fill="#3B2A1A"/><path d="M19 32q5 4 10 0" stroke="#3B2A1A" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>You skipped yesterday's evening walk. <b>It may not be willpower — your energy tends to dip in the evening.</b> So today I moved it to before lunch.</span></p>
+        <span class="btn">Start</span>
+        <span class="later">Not today</span>
+      </div>
+      <div class="tabbar">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Daily call</span>
+        <span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="8" cy="8" rx="3" ry="4.5"/><ellipse cx="16" cy="15" rx="3" ry="4.5"/></svg>One step</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Rhythm</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h18M5 18a7 7 0 0 1 14 0"/></svg>My usual</span>
+      </div>
+    </div></div>
+    <figcaption>Example screen</figcaption>
+  </figure>
+</section>
+
+<!-- ═══ 19 · For patients 3) Passive Data ════════════════════════════ -->
+<section class="slide" data-title="Solution · Passive Data">
+  <span class="pg">19</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span class="on"></span><span></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub">For patients <em>3)</em> Passive Data</p></div>
+  <div class="pt">
+    <p class="lead">Even without logging every action, <b>phone and wearable data — only within the scope the patient consents to — fill in changes in daily rhythm</b>.</p>
+    <h3>Passive data we collect</h3>
+    <ul class="dots"><li><b>Smartphone</b> — movement · dwell patterns, time out and active hours, screen time</li><li><b>Wearable</b> — sleep, activity, steps, heart rate, HRV</li></ul>
+  </div>
+  <figure class="phone-wrap">
+    <div class="phone"><div class="scr rhythm">
+      <div class="sb"><span>21:30</span><svg viewBox="0 0 60 12"><path d="M1 9h2v3H1zM5 7h2v5H5zM9 4h2v8H9zM13 1h2v11h-2z" fill="currentColor"/><path d="M22 5a8 8 0 0 1 11 0M24.5 7.5a4.5 4.5 0 0 1 6 0" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="27.5" cy="10" r="1.3" fill="currentColor"/><rect x="38" y="2" width="19" height="9" rx="2.5" stroke="currentColor" fill="none" opacity=".5"/><rect x="39.5" y="3.5" width="14" height="6" rx="1.5" fill="currentColor"/></svg></div>
+      <div class="r-head"><b>Today's rhythm</b><span class="pill">● Auto-logging</span></div>
+      <p class="r-sub">Your day was kept without logging anything</p>
+      <div class="donut">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="#EFEDEA" stroke-width="13"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#D8C6A6" stroke-width="13" stroke-dasharray="24 289" transform="rotate(-90 60 60)" stroke-dashoffset="24"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#6E7FA3" stroke-width="13" stroke-dasharray="70 289" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#E9A23B" stroke-width="13" stroke-dasharray="58 289" transform="rotate(105 60 60)"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#D8C6A6" stroke-width="13" stroke-dasharray="20 289" transform="rotate(178 60 60)"/>
+          <circle cx="30" cy="25" r="4" fill="#fff" stroke="#3A3A3A" stroke-width="1.6"/>
+          <text x="60" y="30" font-size="5.5" fill="#999" text-anchor="middle">0h</text><text x="93" y="62" font-size="5.5" fill="#999" text-anchor="middle">6h</text><text x="60" y="94" font-size="5.5" fill="#999" text-anchor="middle">12h</text><text x="27" y="62" font-size="5.5" fill="#999" text-anchor="middle">18h</text>
+          <text x="60" y="53" font-size="6.5" fill="#777" text-anchor="middle">Steps today</text><text x="60" y="67" font-size="13.5" font-weight="800" fill="#222" text-anchor="middle">3,420</text></svg>
+      </div>
+      <div class="r-stats"><span><small><i style="background:#6E7FA3"></i>Sleep</small><b>5h 50m</b></span><span><small><i style="background:#E9A23B"></i>Out</small><b>4h 30m</b></span><span><small><i style="background:#D8C6A6"></i>Night phone</small><b>2h 40m</b></span></div>
+      <p class="r-sec"><b>Items I allowed</b><span>Change anytime</span></p>
+      <ul class="toggles">
+        <li><p><b>Sleep</b><span>Smartwatch</span></p><i></i></li>
+        <li><p><b>Steps, activity</b><span>Phone, smartwatch</span></p><i></i></li>
+        <li><p><b>Phone use time</b><span>Never sees which apps</span></p><i></i></li>
+        <li><p><b>Movement, places stayed</b><span>Home vs. away — not exact addresses</span></p><i></i></li>
+        <li><p><b>Heart rate, HRV</b><span>Smartwatch, optional</span></p><i></i></li>
+      </ul>
+      <p class="never">⊘ Messages, call content, photos and social media are never collected</p>
+      <div class="tabbar">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Daily call</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="8" cy="8" rx="3" ry="4.5"/><ellipse cx="16" cy="15" rx="3" ry="4.5"/></svg>One step</span>
+        <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Rhythm</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h18M5 18a7 7 0 0 1 14 0"/></svg>My usual</span>
+      </div>
+    </div></div>
+    <figcaption>Example screen</figcaption>
+  </figure>
+</section>
+
+<!-- ═══ 20 · For patients 4) Baseline ════════════════════════════════ -->
+<section class="slide" data-title="Solution · Baseline">
+  <span class="pg">20</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span class="on"></span><span></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub">For patients <em>4)</em> Baseline</p></div>
+  <div class="pt" style="bottom:110px">
+    <p class="lead">After learning a person's usual over <b>8 weeks</b>, it shows only how different this week is from that usual.</p>
+    <h3>The same value means different things for different people</h3>
+    <p class="lead" style="margin-top:14px">For someone who usually goes out once a week, <b>“out twice a week”</b> is a sign of recovery. For someone who goes out five times, it's <b>a big departure</b>. A group average gives both the same value.</p>
+    <h3>Until a usual is established</h3>
+    <ul class="dots"><li>The baseline is built only from the person's own <b>8 weeks</b> of records</li><li>No deviations are reported before then</li></ul>
+  </div>
+  <figure class="phone-wrap" style="top:268px">
+    <div class="phone"><div class="scr usual">
+      <div class="sb"><span>21:40</span><svg viewBox="0 0 60 12"><path d="M1 9h2v3H1zM5 7h2v5H5zM9 4h2v8H9zM13 1h2v11h-2z" fill="currentColor"/><path d="M22 5a8 8 0 0 1 11 0M24.5 7.5a4.5 4.5 0 0 1 6 0" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="27.5" cy="10" r="1.3" fill="currentColor"/><rect x="38" y="2" width="19" height="9" rx="2.5" stroke="currentColor" fill="none" opacity=".5"/><rect x="39.5" y="3.5" width="14" height="6" rx="1.5" fill="currentColor"/></svg></div>
+      <div class="r-head"><b>My usual</b></div>
+      <p class="r-sub">Learned Haeun's own rhythm over 8 weeks</p>
+      <div class="same">
+        <b>The same ‘out twice a week’ differs by person</b>
+        <div class="who"><div><small>Usually out once a week</small><span class="dots7"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></span></div><em class="good">Sign of recovery</em></div>
+        <div class="who"><div><small>Haeun · usually 5 a week</small><span class="dots7"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></span></div><em class="off">Off your usual</em></div>
+      </div>
+      <p class="r-sec"><b>This week, compared with my usual</b></p>
+      <div class="rng"><p><b>Days out</b><span class="o">Less than usual</span></p><div class="track"><i style="left:58%;width:28%"></i><b style="left:24%"></b></div><p class="lab"><span>usual 4–6 days a week</span><span>this week 2 days</span></p></div>
+      <div class="rng"><p><b>Bedtime</b><span class="o">Later than usual</span></p><div class="track"><i style="left:26%;width:24%"></i><b style="left:80%"></b></div><p class="lab"><span>usual 00:00–01:30</span><span>this week 02:50</span></p></div>
+      <div class="rng"><p><b>Steps</b><span class="o">Fewer than usual</span></p><div class="track"><i style="left:56%;width:30%"></i><b style="left:24%"></b></div><p class="lab"><span>usual 5,800–9,400 steps</span><span>this week 3,160</span></p></div>
+      <div class="rng"><p><b>Heart rate variability in sleep (HRV)</b><span>Similar to usual</span></p><div class="track"><i style="left:36%;width:34%"></i><b class="in" style="left:52%"></b></div><p class="lab"><span>usual 38–56 ms</span><span>this week 46 ms</span></p></div>
+      <div class="opts">
+        <div><p><b>Reflected in this week's step</b><span>Suggesting short daytime outings</span></p><svg viewBox="0 0 24 24" fill="none" stroke="#E9A23B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+        <div><p><b>Include in next visit summary</b><span>You can view it with your clinician</span></p><i class="tg"></i></div>
+      </div>
+      <div class="tabbar">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Daily call</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="8" cy="8" rx="3" ry="4.5"/><ellipse cx="16" cy="15" rx="3" ry="4.5"/></svg>One step</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Rhythm</span>
+        <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18h18M5 18a7 7 0 0 1 14 0"/></svg>My usual</span>
+      </div>
+    </div></div>
+    <figcaption>Example screen</figcaption>
+  </figure>
+  <p class="src">Note · Illustrative example · How the baseline is built is covered in Technology 6 (slide 33)</p>
+</section>
+
+<!-- ═══ 21 · Solution 2 · For doctors ════════════════════════════════ -->
+<section class="slide" data-title="Solution · For doctors">
+  <span class="pg">21</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span class="on"></span><b class="r">Intervene</b><span></span><span class="on"></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub"><em>2.</em> For doctors</p></div>
+  <div class="four" style="top:325px;height:398px">
+    <div class="card"><h4>Passive<br>Data</h4><small>1 · observing change</small><p>Observes the patient's daily change <b>objectively</b></p><span class="go">→ Slide 22</span></div>
+    <div class="card"><h4>Medication<br>Log</h4><small>2 · separating drug effects</small><p>Sees change <b>alongside whether medication was taken</b></p><span class="go">→ Slide 23</span></div>
+    <div class="card"><h4>AI Daily Call<br>Keyword</h4><small>3 · conversational context</small><p>Picks up the <b>mood, personality and interests</b> in daily conversations</p><span class="go">→ Slide 24</span></div>
+    <div class="card"><h4>Decision<br>Support,<br>Not Diagnosis</h4><small>4 · the boundary of judgment</small><p>The AI does not judge; it provides <b>only objective numbers</b></p><span class="go">→ Slide 25</span></div>
+  </div>
+  <div class="mint" style="top:744px;padding-top:28px"><h3>Doctors see the gap between visits and prescribe<br>on more objective numbers.</h3><p>Fechner connects that process into statistics.</p></div>
+</section>
+
+<!-- ═══ 22 · For doctors 1) Passive Data ═════════════════════════════ -->
+<section class="slide" data-title="Solution · Doctor · Passive Data">
+  <span class="pg">22</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span class="on"></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub">For doctors <em>1)</em> Passive Data</p></div>
+  <div class="pt dt">
+    <p class="lead">The last 3 weeks arrive before the visit, organized as <b>values compared with that person's usual</b>. The gap left empty on slide 09 is filled in here.</p>
+    <h3>What arrives before the visit</h3>
+    <ul class="dots"><li><b>Only items that changed from usual</b> — changes, not everything</li><li>The <b>point</b> where it started to change</li><li>Whether medication continued in that stretch</li><li>The <b>coverage</b> behind each value</li></ul>
+  </div>
+  <figure class="dash-wrap">
+    <div class="dash">
+      <div class="top"><span class="logo">Fechner</span><span class="who"><b>Haeun Jung</b><span>24 · F</span><span>Escitalopram 10mg</span></span><span class="when">Last visit Aug 14 – today Sep 11 <em>28 days</em></span></div>
+      <div class="body">
+        <nav><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Life data</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/></svg>Medication log</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Daily call keywords</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Pre-visit summary</a>
+          <div class="cov">Data coverage <b>93%</b><i></i>Last sync<br>Today 08:52</div></nav>
+        <main>
+          <div class="mh"><div><h4>4 life patterns that changed from usual</h4><p class="lead">Last 28 days vs. personal baseline (8 weeks before last visit) · off since about Sep 2</p></div><p class="legend"><i class="band"></i>Usual range <i class="dot"></i>Out of range</p></div>
+          <div class="sp-axis"><span></span><p><span>8/15</span><span>8/22</span><span>8/29</span><b>Off since 9/2</b><span>9/11</span></p><span class="r">Last-7-day avg.</span></div>
+          <div class="sp-row"><p><b>Sleep onset</b><small>usual 23:50–01:30</small></p><div data-chart="s22-onset"></div><p class="v"><b class="amber">02:54</b><small>+2h 13m vs. usual</small></p></div>
+          <div class="sp-row"><p><b>Sleep duration</b><small>usual 6.2–7.7 h</small></p><div data-chart="s22-duration"></div><p class="v"><b class="amber">5h 3m</b><small>−1h 54m vs. usual</small></p></div>
+          <div class="sp-row"><p><b>Steps</b><small>usual 5,800–9,400</small></p><div data-chart="s22-steps"></div><p class="v"><b class="amber">3,160</b><small>−58% vs. usual</small></p></div>
+          <div class="sp-row"><p><b>Night phone use</b><small>00–04h, usual ≤ 35 min</small></p><div data-chart="s22-phone"></div><p class="v"><b class="amber">1h 32m</b><small>+74 min vs. usual</small></p></div>
+          <div class="sp-row"><p><b>HRV in sleep</b><small>usual 38–56 ms</small></p><div data-chart="s22-hrv"></div><p class="v"><b>46 ms</b><small>Within usual range</small></p></div>
+          <p class="foot">Collected: sleep, steps, phone-use hours, HRV. Messages, call content and photos are never collected.</p>
+        </main>
+      </div>
+    </div>
+    <figcaption>Example screen</figcaption>
+  </figure>
+  <p class="src">Note · Illustrative example screen</p>
+</section>
+
+<!-- ═══ 23 · For doctors 2) Medication Log ═══════════════════════════ -->
+<section class="slide" data-title="Solution · Doctor · Medication Log">
+  <span class="pg">23</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span class="on"></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub">For doctors <em>2)</em> Medication Log</p></div>
+  <div class="pt dt">
+    <p class="lead">With Passive Data and medication records side by side, doctors can <b>adjust prescriptions</b> in light of the patient's data.</p>
+    <h3>What you get to see</h3>
+    <p class="lead" style="margin-top:14px">Better after a switch, a side effect, or a worsening illness — you can tell them apart <b>on the same timeline</b>.</p>
+  </div>
+  <figure class="dash-wrap">
+    <div class="dash">
+      <div class="top"><span class="logo">Fechner</span><span class="who"><b>Haeun Jung</b><span>24 · F</span><span>Escitalopram 10mg</span></span><span class="when">Last visit Aug 14 – today Sep 11 <em>28 days</em></span></div>
+      <div class="body">
+        <nav><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Life data</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/></svg>Medication log</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Daily call keywords</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Pre-visit summary</a>
+          <div class="cov">Data coverage <b>93%</b><i></i>Last sync<br>Today 08:52</div></nav>
+        <main>
+          <h4>Medication log and life data</h4><p class="lead">Medication taken, sleep duration and side-effect reports, lined up on the same days</p>
+          <div class="rx"><p><small>Current prescription</small><b>Escitalopram 10mg, once daily at night</b></p><p><small>Last visit</small><span class="teal">8/14: raised from 5mg to 10mg</span></p><p class="n"><small>28-day adherence</small><b>86%</b></p><p class="n"><small>Last 7 days</small><b class="amber">5/7 days</b></p></div>
+          <div class="medchart" data-chart="s23-med"></div>
+          <div class="mintbar"><b>Missed doses and sleep onset</b><span>Missed-day avg. <em class="amber">02:56</em></span><span>Taken-day avg. <em>01:17</em></span></div>
+          <p class="foot">Adherence is logged by the patient in the app; side effects count only what the patient reported in daily calls and app logs.</p>
+        </main>
+      </div>
+    </div>
+    <figcaption>Example screen</figcaption>
+  </figure>
+  <p class="src">Note · Illustrative example screen · Separating before and after a medication change follows the Confounding protocol on slide 34</p>
+</section>
+
+<!-- ═══ 24 · For doctors 3) AI Daily Call Keyword ════════════════════ -->
+<section class="slide" data-title="Solution · Doctor · Keyword">
+  <span class="pg">24</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span class="on"></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub">For doctors <em>3)</em> AI Daily Call Keyword</p></div>
+  <div class="pt dt">
+    <p class="lead">The AI Daily Call isn't only about symptom relief. Keywords reveal the patient's <b>recent issues · feelings · interests</b> for use in counseling.</p>
+    <h3>In a visit after weeks apart, it's hard to hear everything</h3>
+    <p class="lead" style="margin-top:14px">While protecting their private life, you can understand the patient better from frequent keywords alone.</p>
+  </div>
+  <figure class="dash-wrap">
+    <div class="dash">
+      <div class="top"><span class="logo">Fechner</span><span class="who"><b>Haeun Jung</b><span>24 · F</span><span>Escitalopram 10mg</span></span><span class="when">Last visit Aug 14 – today Sep 11 <em>28 days</em></span></div>
+      <div class="body">
+        <nav><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Life data</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/></svg>Medication log</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Daily call keywords</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Pre-visit summary</a>
+          <div class="cov">Data coverage <b>93%</b><i></i>Last sync<br>Today 08:52</div></nav>
+        <main>
+          <div class="mh"><div><h4>Keywords repeated in daily calls</h4><p class="lead">24 calls, avg. 4 min 38 s. Only counts of repeated mentions are aggregated.</p></div><span class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Conversation text kept private</span></div>
+          <div class="kw">
+            <div data-chart="s24-keywords"></div>
+            <div class="kw-r"><div data-chart="s24-mood"></div></div>
+          </div>
+          <p class="foot">Individual utterances and recordings are never shared with the doctor. Only repeated words and their counts are shown.</p>
+        </main>
+      </div>
+    </div>
+    <figcaption>Example screen</figcaption>
+  </figure>
+  <p class="src">Note · Illustrative example screen</p>
+</section>
+
+<!-- ═══ 25 · For doctors 4) Decision Support ═════════════════════════ -->
+<section class="slide" data-title="Solution · Doctor · Decision Support">
+  <span class="pg">25</span>
+  <div class="mx ol"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span></span><b class="r">Intervene</b><span></span><span></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub">For doctors <em>4)</em> Decision Support</p></div>
+  <div class="pt dt">
+    <p class="lead">Fechner provides <b>objective data</b> to support the doctor's judgment.</p>
+    <h3>What it provides</h3>
+    <ul class="dots"><li>Observed <b>values as they are</b> — sleep, activity, going out, medication</li><li><b>Deviation from that person's usual</b></li><li>The <b>point</b> change began and the value's <b>coverage</b></li></ul>
+  </div>
+  <figure class="dash-wrap">
+    <div class="dash">
+      <div class="top"><span class="logo">Fechner</span><span class="who"><b>Haeun Jung</b><span>24 · F</span><span>Escitalopram 10mg</span></span><span class="when">Last visit Aug 14 – today Sep 11 <em>28 days</em></span></div>
+      <div class="body">
+        <nav><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Life data</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/></svg>Medication log</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Daily call keywords</a><a class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Pre-visit summary</a>
+          <div class="cov">Data coverage <b>93%</b><i></i>Last sync<br>Today 08:52</div></nav>
+        <main>
+          <h4>30-second pre-visit summary</h4><p class="lead">Values that differ from the patient's own usual range since the last visit</p>
+          <div class="sum">
+            <div class="sum-l">
+              <p><span class="tag">Life data</span><b>Sleep onset later</b><em>00:40 <i>→</i> <span class="amber">02:54</span></em></p>
+              <p><span class="tag">Life data</span><b>Steps down</b><em>7,600 <i>→</i> <span class="amber">3,160</span></em></p>
+              <p><span class="tag">Medication</span><b>Missed 4 days, all after Sep 1</b><em><span class="amber">24</span>/28 days</em></p>
+              <p><span class="tag">Daily call</span><b>‘Semester start’, ‘team project’ repeated since Sep</b><em><span class="amber">19</span> times</em></p>
+              <p><span class="tag">Self-report</span><b>PHQ-9 measured 3 times</b><em>16 <i>→</i> 11 <i>→</i> <span class="amber">14</span></em></p>
+              <div class="within"><small>Within usual</small><span>HRV in sleep</span><span>Call participation 24/28 days</span></div>
+            </div>
+            <div class="sum-r">
+              <div class="not"><b>What Fechner does not show</b><p>⊘ Diagnosis estimates</p><p>⊘ Depression risk probability</p><p>⊘ Dose-change recommendations</p></div>
+              <div class="judge"><b>Doctor's judgment</b><p class="ph">Record what you confirmed in the visit</p><i></i><i></i><small>Interpretation and prescribing are decided by the treating doctor</small></div>
+            </div>
+          </div>
+          <p class="foot">All values are statistics against the patient's own baseline; the AI does not diagnose or suggest prescriptions.</p>
+        </main>
+      </div>
+    </div>
+    <figcaption>Example screen</figcaption>
+  </figure>
+  <p class="src">Note · Illustrative example screen</p>
+</section>
+
+<!-- ═══ 26 · Solution 3 · Operating model · marginal cost ════════════ -->
+<section class="slide" data-title="Solution · Operating model">
+  <span class="pg">26</span>
+  <div class="mx"><i></i><b>Patient</b><b>Doctor</b><b class="r">Measure</b><span></span><span></span><b class="r">Intervene</b><span></span><span class="on"></span></div>
+  <div class="hd tall"><h1 class="ttl">Solution</h1><p class="sub"><em>3.</em> Operating model · marginal cost</p></div>
+  <div class="abs" style="left:118px;top:362px;width:1564px;height:252px" data-chart="s26-cost"></div>
+  <div class="cols3" style="top:683px">
+    <div><p class="k">What only people can do</p><h3>Diagnosis · prescribing · the therapeutic bond</h3><p>Work that needs judgment. We don't touch it</p></div>
+    <div><p class="k">What people have been doing</p><h3>Daily contact and records</h3><p>People did it, but it is work that <b>doesn't need a person</b>. This is where cost grew with every patient</p></div>
+    <div><p class="k">So that's what we take on</p><h3>Every day between visits</h3><p>With software handling contact, the clinic's load doesn't grow as patients do</p><p class="go" style="margin-top:16px">→ Judgment goes straight back to the doctor</p></div>
+  </div>
+  <p class="src">Sources · continuing the evidence on slide 12 — Noetel et al., BMJ 2024;384:e075847 · Ó hAnrachtaigh et al., Depression and Anxiety 2024 · Cuijpers et al., Clinical Psychology Review 2026;128:102783</p>
+</section>
+
+<!-- ═══ 27 · Section 03-4 · Technology ═══════════════════════════════ -->
+<section class="slide dark" data-title="Section · Technology">
+  <span class="pg">27</span>
+  <div class="sec"><p class="n">03-4</p><h1>Technology</h1><p class="gl">Why it works</p>
+    <p class="lede">The last three sections were <b>what we build</b>. This one is <b>why it's possible</b>: the signals prior research has established, the personal layer we add on top, and when we refuse to output a number.</p>
+    <ol><li><i>1</i>Evidence</li><li><i>2</i>Prior art</li><li><i>3</i>Pipeline</li><li><i>4</i>Voice analysis</li><li><i>5</i>Language and words</li><li><i>6</i>Personal baseline</li><li><i>7</i>Measurement protocol</li><li><i>8</i>Benchmark validation</li></ol>
+  </div>
+</section>
+
+<!-- ═══ 28 · Technology 1) Evidence ══════════════════════════════════ -->
+<section class="slide" data-title="Technology · Evidence">
+  <span class="pg">28</span>
+  <div class="tn"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="hd"><h1 class="ttl">Solution</h1><p class="sub">Technology <em>1)</em> Evidence</p></div>
+  <div class="cols3 tech" style="top:282px">
+    <div><p class="k">01 · Signal</p><h3>Already confirmed in clinical cohorts</h3><p>In a study following <b>368</b> people with depression in the UK, the Netherlands and Spain, <b>14 of 18</b> wearable sleep features were significantly associated with symptom severity.</p><p>In a remote voice study following <b>585</b> people for <b>18 months</b>, people spoke more slowly and quietly as symptoms worsened.</p></div>
+    <div><p class="k">02 · Interpretation</p><h3>Group averages can't read it</h3><p>The same behavior change signals <b>opposite things</b> in different people. For one person, going out less means worsening; for another, it's their usual rhythm.</p><p>In psychological and behavioral processes, <b>within-person variance is 2–4× between-person variance.</b> Group conclusions can't be carried over to one person.</p></div>
+    <div><p class="k">03 · Baseline</p><h3>On a person's own usual, it becomes a value</h3><p>With the same data and the same algorithm, group models explained <b>under 5%</b>; individual models explained <b>37–66%</b>.</p><p>In a preregistered study of <b>242</b> outpatients, <b>“that person's usual level” alone explained 51%</b>.</p></div>
+  </div>
+  <div class="co" style="top:740px;padding:20px 34px 22px"><h3>So Fechner builds the baseline first.</h3><p>The next seven — <b class="teal">2</b> Prior art · <b class="teal">3</b> Pipeline · <b class="teal">4</b> Voice analysis · <b class="teal">5</b> Language and words · <b class="teal">6</b> Personal baseline · <b class="teal">7</b> Measurement protocol · <b class="teal">8</b> Benchmark validation.</p></div>
+  <p class="src">Sources · Zhang et al., JMIR mHealth and uHealth 2021;9(4):e24604 — RADAR-MDD, 368 people · 3 countries · 14 of 18 Fitbit sleep features significant · Cummins et al., Journal of Affective Disorders 2023;341:128 — RADAR-MDD, 585 people · 18 months of remote speech · Fisher et al., PNAS 2018;115(27):E6106 — within-person variance 2–4× between-person · Balliu et al., npj Digital Medicine 2024;7:49 — 183 people · up to 40 weeks · individual-model R² 37–66% vs. group-model R² under 5% · Hammelrath et al., Neuroscience Applied 2026;5:107006 — 242 outpatients · 19,792 sensor–EMA pairs · personal baseline alone R²=.512</p>
+</section>
+
+<!-- ═══ 29 · Technology 2) Prior art ═════════════════════════════════ -->
+<section class="slide" data-title="Technology · Prior art">
+  <span class="pg">29</span>
+  <div class="tn"><span>1</span><span class="on">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="hd"><h1 class="ttl">Solution</h1><p class="sub">Technology <em>2)</em> Prior art</p></div>
+  <div class="four prior" style="top:314px;height:371px">
+    <div class="card"><h4>Voice</h4><small>Collecting now</small><p>Ellipsis Health — pretrained <b>wav2vec2 + Longformer</b>, AUROC <b>0.81–0.83</b> on 2,007 real care calls</p></div>
+    <div class="card"><h4>Daily rhythm</h4><small>Collecting now</small><p>Evidation — predicts depression severity from <b>steps and sleep alone</b>, weights released. Verily — 34 behavioral features from phone sensors</p></div>
+    <div class="card"><h4>Typing<br>dynamics</h4><small>Next step</small><p>BiAffect — <b>how you type, not what.</b> Typing entropy correlates with symptom variability at <b>r = .57</b></p></div>
+    <div class="card"><h4>Physiological<br>signals</h4><small>Next step</small><p>Empatica · Feel — wrist <b>electrodermal activity · heart rate · skin temperature</b>. Empatica holds <b>9 FDA 510(k)</b> clearances in this line</p></div>
+  </div>
+  <div class="mint" style="top:706px"><h3>Only commercially usable weights go into the product.</h3><p>Dartmouth's pretrained actigraphy transformer — CC BY 4.0, usable in product. Oxford's UK Biobank model — academic license, reference only.</p></div>
+  <p class="src">Sources · Ruan et al., arXiv:2411.15240 — Pretrained Actigraphy Transformer, NHANES 21,538 people, weights released under CC BY 4.0 · Yuan et al., npj Digital Medicine 2024 — self-supervised on 700K person-days of UK Biobank data, weights under an academic license · Ellipsis Health · Highmark Health, JMIR AI 2025 — 2,007 real care-management calls · AUROC 0.83 (development) · 0.81 (blind) · Evidation Health, JMIR mHealth 2022 — PSYCHE-D, code and weights released (CC BY-NC 4.0) · Verily, JMIR Mental Health 2021 — 600 people · 12 weeks · 34 behavioral features from 20 sensor streams · Ajilore et al., JMIR 2018 and Frontiers in Psychiatry 2025 — BiAffect keystroke metadata, SDK released under Apache-2.0 · Empatica's 9 FDA 510(k) clearances were looked up directly in the openFDA device database</p>
+</section>
+
+<!-- ═══ 30 · Technology 3) Pipeline ══════════════════════════════════ -->
+<section class="slide" data-title="Technology · Pipeline">
+  <span class="pg">30</span>
+  <div class="tn"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="hd"><h1 class="ttl">Solution</h1><p class="sub">Technology <em>3)</em> Pipeline</p></div>
+  <div class="pipe">
+    <div><small>01</small><b>Collect</b><p>5-minute nightly conversation<br>sleep · activity · movement<br>screen use</p></div>
+    <div><small>02</small><b>Features</b><p>What was said and<br>how it was said<br>daily life metrics</p></div>
+    <div><small>03</small><b>Baseline</b><p>Within-person median and<br>MAD, set separately for<br>weekdays and weekends</p></div>
+    <div><small>04</small><b>Deviation</b><p>Robust z<br>against usual</p></div>
+    <div class="gate"><small>05</small><b>Gate</b><p>Only values that pass<br>coverage and confounding</p></div>
+    <div><small>06</small><b>Output</b><p>Pre-visit summary<br>Today's step</p></div>
+  </div>
+  <div class="gatebox">
+    <p class="red">If it fails the gate, no number goes out</p>
+    <ul><li>· If we don't know how many days it was computed from, no number goes out</li><li>· Before and after a medication change are never stitched into one stretch</li></ul>
+  </div>
+  <div class="co" style="top:767px;padding:22px 34px 24px"><p class="k">What this pipeline doesn't have</p><p><b>Group averages enter at no stage.</b> The baseline is always built within the person, and comparisons happen only within the person. Other patients' values never change this person's result.</p></div>
+</section>
+
+<!-- ═══ 31 · Technology 4) Voice analysis ════════════════════════════ -->
+<section class="slide" data-title="Technology · Voice analysis">
+  <span class="pg">31</span>
+  <div class="tn"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="hd"><h1 class="ttl">Solution</h1><p class="sub">Technology <em>4)</em> Voice analysis</p></div>
+  <div class="cols2">
+    <div><h3>What was said</h3><p class="s">Pulls fixed items out of free-form conversation</p>
+      <ul class="dots"><li>Medication taken and <b>why it was skipped</b></li><li>Side effects and sleep satisfaction</li><li>The day's events and social situation</li><li>Whether the suggested action was actually done</li></ul>
+      <p class="note">Unusable without fine-tuning — in a study comparing clinical phenotype extraction, zero-shot macro-F1 was 0.2–0.6 and 0.75–0.86 after fine-tuning</p></div>
+    <div><h3>How it was said</h3><p class="s">The way of speaking changes along with the content</p>
+      <ul class="dots"><li>Speaking rate and <b>articulation rate</b></li><li>Vocal intensity</li><li>Pause length and frequency</li><li>Total amount of speech</li></ul>
+      <p class="note">We use embeddings from pretrained speech models — in an 1,816-person multi-site study, Whisper-encoder external validation AUC 0.879 vs. 0.850 for traditional features</p></div>
+  </div>
+  <div class="co" style="top:664px;padding:16px 34px 18px"><p class="k">Which matters more depends on the conversation</p><p>In clinical interviews content leads; <b>in casual conversation, the way of speaking leads</b> (F1 0.605 vs. 0.447). A 5-minute call is the casual kind.</p><p style="margin-top:6px">104 outpatients — single-sample risk ratio 1.53, 2-week aggregate 2.00, <b>5–6 times a week 8.50</b>. Measuring every day amplifies the signal.</p></div>
+  <p class="src">Sources · Lin et al., Nature Communications 2026 — MDD 910 · controls 906 · 23,608 recordings · Whisper-encoder embeddings, external validation AUC 0.879 (sensitivity 82.5% · specificity 83.8%), openSMILE-based 0.850 · Gómez-Zaragozá et al., Interspeech 2025 — in a casual-conversation corpus, speech F1 0.605 vs. text 0.447 · Frontiers in Psychiatry 2024, “Validating the efficacy and value proposition of Mental Fitness Vocal Biomarkers in a psychiatric population” — Sonde Health MFVB, 104 psychiatric outpatients · single-sample risk ratio 1.53 (1.09–2.14) · 2-week aggregate 2.00 (1.21–3.30) · 5–6 uses a week 8.50 (2.31–31.25) · Cummins et al., Journal of Affective Disorders 2023;341:128 — RADAR-MDD 585 people · 18 months · medRxiv 2025.08.07.25333172 — 109 psychiatric phenotypes extracted by LLM, zero-shot macro-F1 0.2–0.6 vs. 0.75–0.86 after fine-tuning</p>
+</section>
+
+<!-- ═══ 32 · Technology 5) Language and words ════════════════════════ -->
+<section class="slide" data-title="Technology · Language">
+  <span class="pg">32</span>
+  <div class="tn"><span>1</span><span>2</span><span>3</span><span>4</span><span class="on">5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="hd"><h1 class="ttl">Solution</h1><p class="sub">Technology <em>5)</em> Language and words</p></div>
+  <div class="cols3 tech" style="top:282px">
+    <div><p class="k">01 · What we count</p><h3>What a dictionary can count</h3><p>Language markers from prior research. <b>Absolutist language</b> has large effect sizes — depression <b>d = 3.14</b>, suicidal ideation <b>d = 4.56</b>.</p><p>The widely cited <b>first-person singular pronoun is small at r = 0.13</b>. Dictionary counting goes only this far.</p></div>
+    <div><p class="k">02 · What we learn</p><h3>Expressions beyond the dictionary</h3><p><b>Embeddings</b> from pretrained language models read context beyond any word list. Ellipsis Health processed long calls with Longformer without cutting them.</p><p>Study of <b>1,064</b> Korean psychiatric patients — embedding-based <b>AUROC 0.841</b>, LLM zero-shot 0.714–0.731.</p></div>
+    <div><p class="k">03 · What we personalize</p><h3>That person's usual vocabulary</h3><p>Even one word has a different usual frequency for each person. What we train is <b>a personal layer, not a group model</b>.</p><p>Typing is next — even then <b>only how they type, not what</b>, and like the KAIST researchers, <b>nothing leaves the device</b>. Some platforms take full keyboard text; we don't cross that line.</p></div>
+  </div>
+  <div class="co" style="top:690px;padding:20px 34px 22px"><h3>No foundation model of our own — only a personal layer on top.</h3><p>A foundation model would need data from hundreds of thousands of people. On top of public pretrained models, we add <b class="teal">one person's baseline</b>, nothing more.</p></div>
+  <p class="src">Sources · Al-Mosaiwi · Johnstone, Clinical Psychological Science 2018;6(4):529 — absolutist words, depression d=3.14 · suicidal ideation d=4.56 · meta-analysis of first-person singular pronouns (21 studies · 3,758 people) — fixed effect r=0.130 · JAMA Network Open 2025;8(5) — Seoul National University Boramae Medical Center, sentence-completion-test narratives from 1,064 Korean psychiatric patients, embedding-based AUROC 0.841 vs. LLM zero-shot 0.714–0.731 · Shin et al., EMNLP 2023 — FedTherapist, KAIST: federated learning that processes voice and keyboard input on-device, +0.15 AUROC · Ksana Health, JMIR Mental Health 2023 — language markers on the EARS platform (first-person singular · absolutist language · affective vocabulary) · Ellipsis Health · Highmark Health, JMIR AI 2025 — a Longformer-based semantic model combined with a wav2vec2-based acoustic model · BiAffect does not collect typed content, only metadata</p>
+</section>
+
+<!-- ═══ 33 · Technology 6) Personal baseline ═════════════════════════ -->
+<section class="slide" data-title="Technology · Personal baseline">
+  <span class="pg">33</span>
+  <div class="tn"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="on">6</span><span>7</span><span>8</span></div>
+  <div class="hd"><h1 class="ttl">Solution</h1><p class="sub">Technology <em>6)</em> Personal baseline</p></div>
+  <div class="bl">
+    <p class="lead">If the baseline is the mean, <b>a few bad days drag the baseline down.</b> A dragged-down baseline then reads the next bad days as within normal range.</p>
+    <h3>Why we use the median and MAD</h3>
+    <ul class="dots"><li>Mean and standard deviation get pulled by <b>a single outlier</b></li><li>The median only moves when <b>half the sample</b> collapses</li><li>Depression is <b>an illness where bad days cluster</b>, so this gap gets wide</li></ul>
+    <h3>Weekdays and weekends, set separately</h3>
+    <ul class="dots"><li>Even within one person, the two rhythms differ</li><li>Set together, <b>weekends become weekday outliers</b></li></ul>
+  </div>
+  <div class="co" style="top:880px;right:936px;padding:18px 30px 20px"><p>The baseline is defined only within that person. <b>Group averages are never the yardstick.</b></p></div>
+  <div class="abs" style="left:1042px;top:288px;width:772px;height:484px" data-chart="s33-baseline"></div>
+  <p class="src">Note · Separating weekdays and weekends has precedent in the HuCircadian team's Psychiatry Research 2024 paper · Daily values in the figure are generated for illustration, not measured data</p>
+</section>
+
+<!-- ═══ 34 · Technology 7) Measurement protocol ══════════════════════ -->
+<section class="slide" data-title="Technology · Measurement protocol">
+  <span class="pg">34</span>
+  <div class="tn"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="on">7</span><span>8</span></div>
+  <div class="hd"><h1 class="ttl">Solution</h1><p class="sub">Technology <em>7)</em> Measurement protocol</p></div>
+  <div class="cols3 tech" style="top:282px">
+    <div><p class="k en">Coverage</p><h3>We report how many days a value comes from</h3><p>Sensors always have gaps. Phones get left behind, watches come off for sleep, batteries die. Quietly filling empty days creates <b>changes that never happened</b>.</p><p>Missingness isn't random — <b>there are more gaps on bad days.</b> Below the threshold, no number goes out.</p><p class="go" style="margin-top:14px">→ No coverage-reporting precedent found for wearable mental-health prediction</p></div>
+    <div><p class="k en">Confounding</p><h3>Separating drug effects from state changes</h3><p>Antidepressants directly change sleep and activity. Medication changes are <b>marked as events, with before and after kept apart</b>.</p><p>Insomnia is a <b>diagnostic criterion</b> of depression. Predicting depression from sleep would re-measure the outcome, so we use it <b>only descriptively</b>.</p></div>
+    <div><p class="k en">Model Card</p><h3>We write down first where it fails</h3><p>Not performance, but <b>where performance breaks down</b>: the makeup of the training sample, groups left out, voice results, failed attempts.</p><p>In subgroup evaluation of a large, diverse sample, the best performance was <b>AUC 0.55</b>. Not hiding this number is the starting point.</p></div>
+  </div>
+  <div class="co" style="top:728px;padding:20px 34px 22px"><h3>We found no case of all four published as one protocol.</h3><p>Robust baseline · coverage reporting · confounding handling · model card. Fechner publishes this measurement protocol before the product.</p></div>
+  <p class="src">Sources · Adler et al., npj Mental Health Research 2024 (n=650) — subgroup performance in a large, diverse sample · Tonon et al., JAMA Psychiatry 2026 and the rebuttal letter by Xiao et al. — missing medication adjustment and circularity · mindLAMP data_quality is the confirmed precedent for publishing coverage as a module · We reviewed public documents, papers and repositories of 25 mental-health measurement companies in Korea and abroad and found no case publishing all four together</p>
+</section>
+
+<!-- ═══ 35 · Technology 8) Benchmark validation ══════════════════════ -->
+<section class="slide" data-title="Technology · Benchmark validation">
+  <span class="pg">35</span>
+  <div class="tn"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span class="on">8</span></div>
+  <div class="hd"><h1 class="ttl">Solution</h1><p class="sub">Technology <em>8)</em> Benchmark validation</p></div>
+  <div class="cols3 tech" style="top:300px">
+    <div><p class="k">Participant leakage</p><h3>Participants overlap across datasets</h3><p><b>All 189</b> participants reappeared in a follow-up dataset <b>with byte-identical recordings</b>, and <b>104 of them (55%)</b> switched between train and test.</p><p>Train on the follow-up data and test on the original, and <b>all 47 test participants</b> are already on the training side.</p></div>
+    <div><p class="k">Shortcuts</p><h3>Higher scores from interviewer speech alone</h3><p>Participant speech alone gives F1 <b>0.85</b>; <b>only the interviewer's questions gives 0.88</b>. It fits better without the patient saying a word.</p><p>The interview flow was leaking the answer. Using only the first half of the interview drops it to 0.60.</p></div>
+    <div><p class="k">No specificity</p><h3>Accuracy holds even on anxiety labels</h3><p>A model trained on depression labels kept roughly the same accuracy when evaluated on <b>anxiety labels</b>.</p><p>What it learned was not depression but <b>general psychological distress</b>. It was depression in name only.</p></div>
+  </div>
+  <div class="co" style="top:720px;padding:20px 34px 22px"><h3>So we use a personal baseline, not comparison to a group.</h3><p>A study re-evaluating 18 depression-detection algorithms on 497 people over 4 years — even the best algorithm was “far from deployment.”</p></div>
+  <p class="src">Sources · DAIC-WOZ · E-DAIC participant-overlap verification — Methods of Information in Medicine, PMID 42601029 · Burdisso et al., arXiv:2404.14463 — F1 0.88 from interviewer speech alone · ICMI 2025 Companion — cross-evaluation of depression-label models on anxiety labels · Xu et al., NeurIPS 2022 Datasets and Benchmarks — GLOBEM, 2018–2021 · 4 years · 497 people · cross-dataset re-evaluation of 18 algorithms, code released under Apache-2.0</p>
+</section>
+
+<!-- ═══ 36 · Section 04 · Team ═══════════════════════════════════════ -->
+<section class="slide dark" data-title="Section · Team">
+  <span class="pg">36</span>
+  <div class="sec"><p class="n">04</p><h1>Team</h1><p class="gl">Who we are</p></div>
+</section>
+
+<!-- ═══ 37 · Team · the three of us ══════════════════════════════════ -->
+<section class="slide" data-title="Team">
+  <span class="pg">37</span>
+  <div class="hd"><h1 class="ttl">Team</h1><p class="sub">The three of us</p></div>
+  <div class="team">
+    <div class="card"><p class="k">A · Compute and servers</p><h2>Taewoo Kang</h2><p class="role">Full-stack Builder</p><p class="sch">Hanyang University, Organic and Nano Engineering · junior</p>
+      <ul class="dots"><li>Hands-on across Backend · Frontend · DevOps · <b>ML / AI Engineering</b></li><li><b>Alcantara</b> (EdTech) — from <b>FDE</b> work to building an ontology system; won a startup competition</li><li><b>Delta</b> (Product) — about ₩2M (~$1.4K) in revenue within 2 weeks of launch</li><li><b>Student council finance director</b> · vice president of Entropy, Hanyang's nano-engineering society</li></ul>
+      <p class="end">Finds a problem, doesn't stop at the idea — builds it, ships it, and validates with results</p></div>
+    <div class="card"><p class="k">B · Phone and devices</p><h2>Damin Lee</h2><p class="role">Research-to-Product Builder</p><p class="sch">KAIST, Bio and Brain Engineering · sophomore</p>
+      <ul class="dots"><li>Across Bio Research · <b>Medical Device Development</b> · Product Design · Product Strategy</li><li><b>BEEE Lab ‘Samsin Halmae’</b> — built a belly-band wearable for maternal and fetal ECG, from circuit design to 3D modeling and prototype</li><li>Inventing and founding since 2023 — Jang Yeong-sil Startup Invention Contest <b>Excellence Award</b> · Student Invention Exhibition <b>Gold</b> · Bio-Medical Science Experiment Competition <b>Grand Prize</b></li><li><b>Global Studio eX</b> — fellowship underway with medical-imaging AI startup O-Sight</li></ul>
+      <p class="end">Doesn't stop at what's scientifically possible — turns it into real products in users' hands</p></div>
+    <div class="card"><p class="k">C · Signal science and people</p><h2>Yeonseo Noh</h2><p class="role">Research-driven Product Lead</p><p class="sch">KAIST, Bio and Brain Engineering · sophomore</p>
+      <ul class="dots"><li>Across Neuroscience Research · Data Design · <b>Product Planning</b> · Pitching</li><li><b>CNI Lab</b> — 5 semesters of research on neuroplasticity and brain micro-stimulation, from experiment design to neural recording and analysis</li><li><b>SfN 2026</b> — presenting at the FUN undergraduate poster session</li><li><b>7th President, Korean Youth Neuroscience Society</b> · KAIST ‘Kainuri’ ambassador</li></ul>
+      <p class="end">A researcher who has run experiments measuring change from baseline — designs what to measure and how to compare</p></div>
+  </div>
+  <div class="mint" style="top:888px;padding:22px 40px 24px"><h3>[The team in one line]</h3><p style="margin-top:8px">Together — <b>Pedia</b> (Bio × AI) · KAIST GRAFFITI Ideathon <b>Top Prize</b></p></div>
+</section>
+
+<!-- ═══ 38 · Team · who owns what ════════════════════════════════════ -->
+<section class="slide" data-title="Team · Ownership">
+  <span class="pg">38</span>
+  <div class="hd"><h1 class="ttl">Team</h1><p class="sub">Who owns what</p></div>
+  <div class="own">
+    <span></span><p class="who"><b>Taewoo Kang</b><small>A · Compute and servers</small></p><p class="who"><b>Damin Lee</b><small>B · Phone and devices</small></p><p class="who"><b>Yeonseo Noh</b><small>C · Signal science and people</small></p>
+    <p class="row"><b>Engine · server</b><small>Compute and server that turn incoming data into “vs. usual”</small></p><i class="f"></i><i></i><i></i>
+    <p class="row"><b>Self-report · intervention UI</b><small>Screens where daily records and suggestions flow</small></p><i class="f">Lead</i><i class="f">Together</i><i></i>
+    <p class="row"><b>Native collector</b><small>Phone and watch data arrive without opening the app</small></p><i></i><i class="f"></i><i></i>
+    <p class="row"><b>Screens</b><small>Student app plus counselor and doctor web</small></p><i></i><i class="f"></i><i></i>
+    <p class="row"><b>Measurement protocol · science</b><small>What to measure, by which rules to compute</small></p><i class="f">Half</i><i></i><i class="f">Half</i>
+    <p class="row"><b>Hardware · measurement ops</b><small>Real-device tests · battery · loaner watches · validity studies</small></p><i></i><i class="f">Half</i><i class="f">Half</i>
+    <p class="row"><b>Regulation · ethics · law</b><small>IRB · consent forms · privacy · store review</small></p><i></i><i class="f">Some</i><i class="f">Most</i>
+    <p class="row"><b>Partners · hiring</b><small>Advisor · psychiatrists · counseling centers</small></p><i></i><i></i><i class="f"></i>
+    <p class="row"><b>Customer · field validation</b><small>Interview design and synthesis</small></p><i class="f">Together</i><i class="f">Together</i><i class="f">Lead</i>
+  </div>
+  <p class="all"><b>All three</b><span><b>Funding · business</b> — YC, follow-on grants, early capital</span><span><b>Weekly reviews and docs</b></span><span><b>Before IRB, the subjects are the three of us</b> — each wears a watch</span></p>
+  <p class="outside"><b>Outside</b><span>Advisor (PI) · psychiatrist · statistics advisor · patent attorney · designer — collaboration and advice, not hires. <b>One developer hire in H2.</b></span></p>
+</section>
+
+<!-- ═══ 39 · Closing ═════════════════════════════════════════════════ -->
+<section class="slide dark" data-title="Closing">
+  <h1 class="cover-title" style="top:340px">Fechner</h1>
+  <p class="close-line">The time between visits,<br>measured against each person's usual.</p>
+</section>
+
+</main>
+<script src="assets/deck.js"></script>
+<script>
+
+/* ═════════════════════════════════════════════════════════════════════
+   CHART DATA — edit the numbers here; the drawings below redraw on load.
+   ═════════════════════════════════════════════════════════════════════ */
+const DATA = {
+  /* 02 · one patient's year: 365 day cells, filled on visit days (day 0 = first cell, columns run top to bottom) */
+  's02-year': { days: 365, visits: [23, 68, 114, 160, 205, 251, 297, 342] },
+
+  /* 07 · patients treated for depression, in units of 10,000 (75.3 = 753K) */
+  's07-trend': {
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    values: [75.3, 79.7, 82.8, 91.7, 100.0, 104.2, 110.7, 118.8],
+    cagr: { lo: 0.051, mid: 0.066, hi: 0.074 }, to: 2030,
+    legend: ['NHIS count · 2018–2024', 'HIRA count · 2025', 'Trend projection · 5.1–7.4%/yr'],
+    observed: 'Observed', projected: 'Projected',
+    first: '753K', last: '1.188M', range: '2030 · 1.53–1.70M', central: 'central estimate 1.64M',
+    caption: 'Forecast for 2025 from the observed trend (6.6%/yr): 1.180M — actual count 1.188M, error 0.7%.'
+  },
+
+  /* 09 · mood between visits (illustration) and recall weighting */
+  's09-mood': {
+    good: '↑ Good days', bad: '↓ Bad days',
+    saw: 'Three vertical bands = all the doctor actually saw', missed: 'Hatching = what the doctor missed',
+    gap: '21 days', visits: ['Visit 1', 'Visit 2', 'Visit 3'],
+    dips: [86, 76]          /* how deep each stretch sinks below what the visits show */
+  },
+  's09-recall': {
+    title: 'How much each day counts when recalling “the last 3 weeks”',
+    heights: [2, 2, 2, 2, 2, 2, 2, 3, 5, 8, 12, 17, 24, 31, 40, 52, 66, 82, 104, 118, 132],
+    redLast: 4, from: '21 days ago', to: 'Today', note: 'The last 3–4 days make up most of the recall'
+  },
+
+  /* 11 · of 100 people, 28 finish the first 3 months */
+  's11-waffle': { total: 100, on: 28 },
+
+  /* 12 · effect sizes (Hedges' g) with 95% CI */
+  's12-forest': {
+    groups: [
+      { title: 'Head-to-head in one network · active control', note: 'Larger = bigger effect · whiskers are 95% confidence intervals',
+        rows: [['Walking · jogging', 0.62, 0.45, 0.80, 'teal'], ['Cognitive behavioral therapy', 0.55, 0.37, 0.75, 'gray'], ['Antidepressants (SSRI)', 0.26, 0.01, 0.50, 'red']] },
+      { title: 'Other formats against the same control type · separate meta-analyses',
+        rows: [['Low-intensity care by non-specialists', 0.59, 0.44, 0.75, 'teal'], ['Self-guided behavioral activation', 0.36, 0.20, 0.51, 'teal'], ['AI conversational intervention', 0.31, 0.17, 0.46, 'teal']] }
+    ]
+  },
+
+  /* 22 · doctor dashboard sparklines — 28 days (8/15 → 9/11), values 0–1 inside the chart; band = usual range; split = first day off usual */
+  's22-onset':    { band: [.30, .55], split: 18, values: [0.4, 0.38, 0.44, 0.37, 0.42, 0.4, 0.37, 0.42, 0.36, 0.41, 0.37, 0.37, 0.41, 0.46, 0.37, 0.39, 0.44, 0.47, 0.87, 0.85, 0.92, 0.81, 0.9, 0.83, 0.82, 0.81, 0.84, 0.9] },
+  's22-duration': { band: [.50, .72], split: 18, values: [0.58, 0.63, 0.64, 0.6, 0.63, 0.57, 0.57, 0.58, 0.64, 0.61, 0.6, 0.63, 0.61, 0.6, 0.66, 0.64, 0.59, 0.63, 0.22, 0.27, 0.25, 0.19, 0.28, 0.17, 0.21, 0.25, 0.18, 0.22] },
+  's22-steps':    { band: [.52, .75], split: 18, values: [0.56, 0.64, 0.65, 0.63, 0.67, 0.6, 0.64, 0.63, 0.63, 0.61, 0.66, 0.67, 0.62, 0.64, 0.57, 0.64, 0.64, 0.68, 0.24, 0.17, 0.19, 0.22, 0.14, 0.2, 0.16, 0.15, 0.15, 0.23] },
+  's22-phone':    { band: [.10, .32], split: 18, values: [0.17, 0.18, 0.2, 0.27, 0.16, 0.21, 0.23, 0.27, 0.26, 0.27, 0.19, 0.21, 0.2, 0.27, 0.28, 0.17, 0.17, 0.18, 0.74, 0.78, 0.79, 0.75, 0.71, 0.77, 0.76, 0.79, 0.84, 0.81] },
+  's22-hrv':      { band: [.28, .68], split: 18, inRange: true, values: [0.5, 0.53, 0.55, 0.38, 0.61, 0.58, 0.6, 0.58, 0.47, 0.47, 0.39, 0.54, 0.38, 0.38, 0.42, 0.41, 0.46, 0.37, 0.36, 0.4, 0.39, 0.46, 0.37, 0.6, 0.53, 0.4, 0.43, 0.46] },
+
+  /* 23 · medication log — day 0 = 8/15 */
+  's23-med': {
+    missed: [19, 20, 23, 26], firstMissed: '9/3 first missed',
+    sleep: [0.68, 0.64, 0.76, 0.78, 0.69, 0.7, 0.63, 0.64, 0.67, 0.66, 0.75, 0.65, 0.62, 0.77, 0.7, 0.64, 0.71, 0.62, 0.43, 0.5, 0.48, 0.46, 0.4, 0.41, 0.38, 0.47, 0.43, 0.47],
+    sleepBand: [.60, .80], split: 18, nausea: [0, 1, 3], headache: [1, 6],
+    rows: [
+      { name: 'Taken', legend: [['dot', 'Taken'], ['ring', 'Missed']], right: ['Missed 4 days', '9/3, 9/4, 9/7, 9/10'] },
+      { name: 'Sleep duration', sub: 'band: usual range', right: ['Missed days 5h 8m', '28-day avg. 6h 19m'] },
+      { name: 'Side effects', legend: [['dot', 'Nausea'], ['diamond', 'Headache']], right: ['Nausea ×3 · headache ×2', 'none reported since 8/21'] }
+    ]
+  },
+
+  /* 24 · keywords: [word, Aug count, Sep count, tag] */
+  's24-keywords': {
+    legend: ['8/15–8/31', '9/1–9/11'],
+    groups: [
+      ['Recent issues', [['Semester start', 0, 11, 'New in Sep'], ['Team project', 0, 8, 'New in Sep'], ['Part-time job', 2, 4], ['Roommate', 1, 2]]],
+      ['Emotional expressions', [['Tired', 2, 7], ['Frustrated', 2, 4], ['Anxious', 1, 3], ['Proud', 3, 1]]],
+      ['Interests', [['Baking', 4, 1], ['Cats', 3, 1], ['Running', 2, 0]]]
+    ]
+  },
+  's24-mood': {
+    title: 'Mood score in calls', sub: ['The patient’s own 0–10 answer to', '“How is your mood today, out of 10?”'],
+    avg: '3.8', avgLabel: ['Last-7-day avg.', 'usual 5–7'], band: [5, 7], split: 19,
+    values: [6.3, 6.2, 6.6, 6.8, 6.7, 6.6, 6.7, 6.6, 6.2, 6.4, 6.3, 6.0, 6.0, 6.2, 6.2, 6.6, 6.8, 6.4, 6.7, 4.2, 4.2, 3.6, 3.5, 3.5, 3.5, 3.5, 3.9, 4.1],
+    join: 'vvvcvvvmvvcvvvvmcvvvmvcvvmvc', joinTitle: 'How they joined', joinLegend: ['Voice 19', 'Chat 5', 'Missed 4']
+  },
+
+  /* 26 · cost as patients grow (illustration) */
+  's26-cost': { cost: 'Cost', patients: 'Patients', limit: 'What a clinic can afford', people: 'When people make daily contact', software: 'When software handles it', stop: 'It stops here' },
+
+  /* 33 · the same 28 days, two baselines (illustration, not measured data); y values are chart pixels, lower = worse */
+  's33-baseline': {
+    title: 'The ‘usual’ each method finds in the same 28 days', legend: ['Mean ± SD', 'Median ± MAD'],
+    days: [385, 404, 375, 395, 366, 399, 380, 388, 371, 409, 375, 395, 384, 366, 404, 380, 389, 375, 399, 385, 538, 519, 547, 528, 509, 542, 523, 533],
+    badFrom: 21, median: 395, mad: [370, 419], mean: 428, sd: [362, 493],
+    badLabel: 'Stretch of clustered bad days', from: 'Day 1', to: 'Day 28',
+    notes: ['The mean baseline gets dragged toward the bad days', 'The median baseline holds its place']
+  },
+};
+
+/* ═════════════════════════════════════════════════════════════════════
+   CHART DRAWING — reads DATA above. Coordinates are in the original
+   1667-px-wide layout (viewBox), so the SVG scales with the slide.
+   ═════════════════════════════════════════════════════════════════════ */
+const C = { teal: '#0A5B52', teal2: '#367871', ink: '#091C1A', body: '#4F5A58', muted: '#7C8684', line: '#E5E7E7', red: '#8F1D24', gray: '#ACB7B6', mint: '#B8E5E0', amber: '#B8761E', cell: '#EDEEEE' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 13}" font-weight="${o.w || 400}" fill="${o.fill || C.ink}" text-anchor="${o.anchor || 'start'}"${o.ls ? ` letter-spacing="${o.ls}"` : ''}>${esc(s)}</text>`;
+const svgIn = (el, vb, inner) => { const [, , w, h] = vb.split(' ').map(Number); el.innerHTML = `<svg viewBox="${vb}" width="100%" height="100%" font-family="Inter, Pretendard, Arial, sans-serif" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${inner}</svg>`; };
+const hatch = (id, color, op = .55, gap = 7) => `<pattern id="${id}" width="${gap}" height="${gap}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${gap}" stroke="${color}" stroke-width="1.3" opacity="${op}"/></pattern>`;
+/* tiny deterministic noise so the illustration looks the same every time */
+const noise = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x) - .5; };
+
+const CHARTS = {
+  's02-year'(el, d) {
+    const on = new Set(d.visits);
+    el.innerHTML = Array.from({ length: d.days }, (_, i) => `<i${on.has(i) ? ' class="on"' : ''}></i>`).join('');
+  },
+
+  's07-trend'(el, d) {
+    const X = y => 179 + (y - 2018) * 100.17, Y = v => 471 - (v - 75) * 1.92;
+    const lab = t => t >= 100 ? (t / 100).toFixed(2) + 'M' : t * 10 + 'K';
+    let g = `<defs>${hatch('h7', C.teal2, .55, 7)}</defs>`;
+    for (const t of [75, 100, 125, 150, 175]) g += `<line x1="175" x2="1422" y1="${Y(t)}" y2="${Y(t)}" stroke="${C.line}" stroke-width="1.2"/>` + T(164, Y(t) + 4.5, lab(t), { size: 12.5, fill: C.muted, anchor: 'end' });
+    const y0 = d.years[d.years.length - 1], v0 = d.values[d.values.length - 1];
+    const proj = k => Array.from({ length: d.to - y0 + 1 }, (_, i) => [X(y0 + i), Y(v0 * Math.pow(1 + d.cagr[k], i))]);
+    const lo = proj('lo'), hi = proj('hi'), mid = proj('mid');
+    g += `<path d="M${hi.map(p => p.join(' ')).join('L')}L${lo.reverse().map(p => p.join(' ')).join('L')}Z" fill="#E6F0EE"/><path d="M${hi.map(p => p.join(' ')).join('L')}L${lo.map(p => p.join(' ')).join('L')}Z" fill="url(#h7)"/>`;
+    for (let y = 2018; y <= d.to; y++) g += T(X(y), 507, y, { size: 13, anchor: 'middle', fill: y === y0 ? C.ink : C.muted, w: y === y0 ? 700 : 400 });
+    g += `<line x1="${X(y0)}" x2="${X(y0)}" y1="262" y2="489" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="3 3"/>` + T(X(y0) - 14, 252, d.observed, { size: 13, w: 700, fill: C.teal, anchor: 'end' }) + T(X(y0) + 14, 252, d.projected, { size: 13, fill: C.muted });
+    g += `<rect x="201" y="284" width="338" height="84" fill="#fff"/>`;
+    g += `<circle cx="221" cy="302" r="4.5" fill="${C.teal}"/>` + T(241, 306.5, d.legend[0], { size: 13, fill: C.body });
+    g += `<circle cx="221" cy="329" r="6" fill="#fff" stroke="${C.teal}" stroke-width="2.4"/>` + T(241, 333.5, d.legend[1], { size: 13, fill: C.body });
+    g += `<rect x="214" y="349" width="15" height="13" fill="url(#h7)" stroke="#CFE0DD"/>` + T(241, 360.5, d.legend[2], { size: 13, fill: C.body });
+    g += `<path d="M${mid.map(p => p.join(' ')).join('L')}" fill="none" stroke="${C.teal}" stroke-width="2.3" stroke-dasharray="7 5"/>`;
+    const pts = d.years.map((y, i) => [X(y), Y(d.values[i])]);
+    g += `<path d="M${pts.map(p => p.join(' ')).join('L')}" fill="none" stroke="${C.teal}" stroke-width="2.8"/>`;
+    pts.slice(0, -1).forEach(p => { g += `<circle cx="${p[0]}" cy="${p[1]}" r="4.6" fill="${C.teal}"/>`; });
+    g += `<circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="8" fill="#fff" stroke="${C.teal}" stroke-width="2.8"/>`;
+    g += T(X(2018) + 2, Y(d.values[0]) - 15, d.first, { size: 14.5, w: 600 }) + T(X(y0) - 42, Y(v0) - 15, d.last, { size: 15, w: 700, fill: C.teal, anchor: 'middle' });
+    const top = mid[mid.length - 1][0] + 14, a = Y(v0 * Math.pow(1 + d.cagr.hi, d.to - y0)), b = Y(v0 * Math.pow(1 + d.cagr.lo, d.to - y0));
+    g += `<path d="M${top} ${a}h8V${b}h-8" fill="none" stroke="${C.teal}" stroke-width="1.6"/>` + T(top + 18, a + 9, d.range, { size: 15, w: 700, fill: C.teal }) + T(top + 18, a + 31, d.central, { size: 12, fill: C.muted });
+    g += T(179, 541, d.caption, { size: 15, fill: C.body });
+    svgIn(el, '88 230 1491 330', g);
+  },
+
+  's09-mood'(el, d) {
+    const V = [[108, 420], [565, 421], [1022, 412]];
+    let g = `<defs>${hatch('h9', C.red, .32, 7)}</defs>`;
+    V.forEach(([x]) => { g += `<rect x="${x - 5}" y="378" width="10.5" height="158" fill="#E3EEEC"/>`; });
+    /* curve: follows the line at each visit and sinks in between */
+    const curve = [];
+    for (let s = 0; s < 2; s++) {
+      const [x1, y1] = V[s], [x2, y2] = V[s + 1];
+      for (let x = x1; x <= x2; x += 3) {
+        const t = (x - x1) / (x2 - x1), base = y1 + (y2 - y1) * t;
+        const dip = d.dips[s] * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, (t - .04) / .9))), 1.6);
+        const bump = s === 1 && t < .12 ? -9 * Math.sin(Math.PI * t / .12) : 0;
+        curve.push([x, base + dip + bump + noise(x) * 6 * Math.sin(Math.PI * t)]);
+      }
+    }
+    const line = [...V].reverse();
+    g += `<path d="M${curve.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}L${line.map(p => p.join(' ')).join('L')}Z" fill="url(#h9)"/>`;
+    g += `<path d="M${curve.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#A3AAA9" stroke-width="1.7"/>`;
+    g += `<path d="M${V.map(p => p.join(' ')).join('L')}" fill="none" stroke="${C.red}" stroke-width="2.3" stroke-dasharray="7 5"/>`;
+    V.forEach(([x, y]) => { g += `<circle cx="${x}" cy="${y}" r="6.5" fill="#fff" stroke="${C.teal}" stroke-width="2.6"/>`; });
+    g += T(110, 358, d.good, { size: 14, w: 600, fill: C.teal }) + T(110, 558, d.bad, { size: 14, w: 600, fill: C.red });
+    g += T(1022, 358, d.saw, { size: 14, w: 600, fill: C.teal, anchor: 'end' }) + T(1022, 558, d.missed, { size: 14, w: 600, fill: C.red, anchor: 'end' });
+    g += T(337, 576, d.gap, { size: 13, fill: C.muted, anchor: 'middle' }) + T(794, 576, d.gap, { size: 13, fill: C.muted, anchor: 'middle' });
+    g += `<line x1="108" x2="1022" y1="586" y2="586" stroke="#D5DAD9" stroke-width="1.4"/>`;
+    V.forEach(([x], i) => { g += `<circle cx="${x}" cy="586" r="4.6" fill="${C.teal}"/>` + T(x, 607, d.visits[i], { size: 13.5, anchor: ['start', 'middle', 'end'][i] }); });
+    svgIn(el, '95 340 943 276', g);
+  },
+
+  's09-recall'(el, d) {
+    let g = T(1090, 367, d.title, { size: 13.5, w: 600 });
+    const n = d.heights.length, pitch = (1579 - 1090 - 17) / (n - 1);
+    d.heights.forEach((h, i) => { g += `<rect x="${(1090 + i * pitch).toFixed(1)}" y="${518 - h}" width="17" height="${h}" fill="${i >= n - d.redLast ? C.red : '#CDD1D0'}"/>`; });
+    g += `<line x1="1090" x2="1579" y1="518.5" y2="518.5" stroke="#C9CECD" stroke-width="1"/>`;
+    g += T(1090, 540, d.from, { size: 12.5, fill: C.muted }) + T(1579, 540, d.to, { size: 12.5, fill: C.muted, anchor: 'end' });
+    g += T(1090, 598, d.note, { size: 13.5, w: 600, fill: C.red });
+    svgIn(el, '1082 347 500 260', g);
+  },
+
+  's11-waffle'(el, d) {
+    el.innerHTML = Array.from({ length: d.total }, (_, i) => `<i${i < d.on ? ' class="on"' : ''}></i>`).join('');
+  },
+
+  's12-forest'(el, d) {
+    const X0 = 535, U = 956.5, col = { teal: C.teal2, gray: C.gray, red: '#A3454A' }, val = { teal: C.teal, gray: C.gray, red: C.red };
+    let g = '', y = 325;
+    d.groups.forEach((grp, gi) => {
+      g += T(88, y, grp.title, { size: 14, w: 600, fill: C.teal });
+      if (grp.note) g += T(1579, y, grp.note, { size: 13, fill: C.muted, anchor: 'end' });
+      g += `<line x1="88" x2="1579" y1="${y + 12}" y2="${y + 12}" stroke="${C.teal}" stroke-width="1.4"/>`;
+      let ry = y + 40;
+      grp.rows.forEach(([name, v, lo, hi, c]) => {
+        g += T(88, ry + 5.5, name, { size: 15.5 });
+        g += `<rect x="${X0}" y="${ry - 10}" width="${v * U}" height="20" fill="${col[c]}"/>`;
+        g += `<path d="M${X0 + lo * U} ${ry}H${X0 + hi * U}M${X0 + lo * U} ${ry - 6}v12M${X0 + hi * U} ${ry - 6}v12" stroke="${val[c]}" stroke-width="1.5"/>`;
+        g += T(1579, ry + 6, v.toFixed(2), { size: 17, w: 700, fill: val[c], anchor: 'end' });
+        ry += 35.5;
+      });
+      y = ry + 10;
+    });
+    svgIn(el, '88 305 1491 302', g);
+  },
+
+  /* 22 · one sparkline row (shared by the five rows) */
+  spark(el, d) {
+    const W = 500, H = 76, n = d.values.length, X = i => 12 + i * (W - 24) / (n - 1), Y = v => 5 + (1 - v) * (H - 10);
+    let g = `<rect x="0" y="${Y(d.band[1])}" width="${W}" height="${Y(d.band[0]) - Y(d.band[1])}" fill="#D9EEEA"/>`;
+    const sx = (X(d.split - 1) + X(d.split)) / 2;
+    g += `<line x1="${sx}" x2="${sx}" y1="0" y2="${H}" stroke="#9AA3A1" stroke-width="1.2" stroke-dasharray="2 3"/>`;
+    const pts = d.values.map((v, i) => [X(i), Y(v)]);
+    if (d.inRange) {
+      g += `<path d="M${pts.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#4E9488" stroke-width="1.7"/>`;
+    } else {
+      g += `<path d="M${pts.slice(0, d.split + 1).map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#4E9488" stroke-width="1.7"/>`;
+      g += `<path d="M${pts.slice(d.split).map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${C.amber}" stroke-width="1.4" opacity=".7"/>`;
+      pts.slice(d.split).forEach(p => { g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="${C.amber}"/>`; });
+    }
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">${g}</svg>`;
+  },
+
+  's23-med'(el, d) {
+    const n = d.sleep.length, x0 = 160, x1 = 724, X = i => x0 + i * (x1 - x0) / (n - 1), miss = new Set(d.missed), R = 748;
+    let g = '';
+    [[0, '8/15'], [7, '8/22'], [14, '8/29'], [27, '9/11']].forEach(([i, t]) => { g += T(X(i), 16, t, { size: 13, fill: C.muted, anchor: 'middle' }); });
+    const mx = X(d.missed[0]) - 9;
+    g += T(mx + 4, 36, d.firstMissed, { size: 13, w: 600, fill: '#3E4A48' }) + `<line x1="${mx}" x2="${mx}" y1="24" y2="372" stroke="#9AA3A1" stroke-width="1.2" stroke-dasharray="2 3"/>`;
+    const label = (r, y) => {
+      let s = T(0, y, r.name, { size: 17, w: 700, fill: '#16211F' });
+      if (r.sub) s += T(0, y + 21, r.sub, { size: 13, fill: '#77817F' });
+      if (r.legend) { let lx = 0; r.legend.forEach(([k, t]) => { s += k === 'dot' ? `<circle cx="${lx + 5}" cy="${y + 17}" r="5" fill="${k === 'dot' && r.name === 'Taken' ? '#5E9E95' : '#3E4A48'}"/>` : k === 'ring' ? `<circle cx="${lx + 5}" cy="${y + 17}" r="4.5" fill="none" stroke="${C.amber}" stroke-width="1.6"/>` : `<path d="M${lx + 5} ${y + 11}l6 6-6 6-6-6z" fill="none" stroke="#3E4A48" stroke-width="1.5"/>`; s += T(lx + 15, y + 22, t, { size: 13, fill: '#66716F' }); lx += 30 + t.length * 7; }); }
+      s += T(R, y, r.right[0], { size: 14, w: 700, fill: '#16211F' }) + T(R, y + 21, r.right[1], { size: 13, fill: '#77817F' });
+      return s;
+    };
+    /* row 1 · taken */
+    g += label(d.rows[0], 70);
+    for (let i = 0; i < n; i++) g += miss.has(i) ? `<circle cx="${X(i)}" cy="76" r="6" fill="#fff" stroke="${C.amber}" stroke-width="2"/>` : `<circle cx="${X(i)}" cy="76" r="6.5" fill="#5E9E95"/>`;
+    g += `<line x1="0" x2="928" y1="112" y2="112" stroke="#ECEFEE" stroke-width="1.5"/>`;
+    /* row 2 · sleep bars */
+    const b0 = 300, bh = 176;
+    g += `<rect x="${x0 - 10}" y="${b0 - d.sleepBand[1] * bh}" width="${x1 - x0 + 20}" height="${(d.sleepBand[1] - d.sleepBand[0]) * bh}" fill="#D9EEEA"/>`;
+    d.sleep.forEach((v, i) => { g += `<rect x="${X(i) - 6.5}" y="${b0 - v * bh}" width="13" height="${v * bh}" fill="${i < d.split ? '#5E9E95' : '#C27F2A'}"/>`; });
+    g += label(d.rows[1], 198);
+    g += `<line x1="0" x2="928" y1="316" y2="316" stroke="#ECEFEE" stroke-width="1.5"/>`;
+    /* row 3 · side effects */
+    g += label(d.rows[2], 342);
+    d.nausea.forEach(i => { g += `<circle cx="${X(i)}" cy="338" r="5" fill="#3E4A48"/>`; });
+    d.headache.forEach(i => { g += `<path d="M${X(i)} 352l6 6-6 6-6-6z" fill="none" stroke="#3E4A48" stroke-width="1.6"/>`; });
+    svgIn(el, '0 0 928 384', g);
+  },
+
+  's24-keywords'(el, d) {
+    const U = 16, bx = 144;
+    let g = `<rect x="${bx}" y="4" width="14" height="10" fill="#C9E3DF"/>` + T(bx + 20, 14, d.legend[0], { size: 13, fill: '#66716F' }) + `<rect x="${bx + 120}" y="4" width="14" height="10" fill="#2F7A70"/>` + T(bx + 140, 14, d.legend[1], { size: 13, fill: '#66716F' });
+    let y = 54;
+    d.groups.forEach(([title, rows]) => {
+      g += T(0, y, title, { size: 13.5, w: 600, fill: '#77817F' }); y += 30;
+      rows.forEach(([w, a, b, tag]) => {
+        g += T(0, y, w, { size: 17, w: 700, fill: '#16211F' });
+        g += `<rect x="${bx}" y="${y - 12}" width="${a * U}" height="12" fill="#C9E3DF"/><rect x="${bx + a * U}" y="${y - 12}" width="${b * U}" height="12" fill="#2F7A70"/>`;
+        const ex = bx + (a + b) * U + 10;
+        g += T(ex, y, a + b, { size: 15, w: 700, fill: '#16211F' });
+        if (tag) g += `<rect x="${ex + 24}" y="${y - 15}" width="${tag.length * 7.4 + 14}" height="20" rx="5" fill="#FBE7C4"/>` + T(ex + 31, y, tag, { size: 12.5, w: 700, fill: C.amber });
+        y += 36;
+      });
+      y += 6;
+    });
+    svgIn(el, '0 0 560 560', g);
+  },
+
+  's24-mood'(el, d) {
+    let g = T(0, 18, d.title, { size: 17, w: 700, fill: '#16211F' }) + T(0, 40, d.sub[0], { size: 12.5, fill: '#77817F' }) + T(0, 57, d.sub[1], { size: 12.5, fill: '#77817F' });
+    g += T(0, 104, d.avg, { size: 36, w: 700, fill: C.amber }) + T(64, 88, d.avgLabel[0], { size: 13, fill: '#3E4A48' }) + T(64, 105, d.avgLabel[1], { size: 13, fill: '#77817F' });
+    const n = d.values.length, x0 = 6, x1 = 318, X = i => x0 + i * (x1 - x0) / (n - 1), y0 = 150, y1 = 330, Y = v => y1 - (v / 10) * (y1 - y0);
+    g += `<rect x="0" y="${Y(d.band[1])}" width="324" height="${Y(d.band[0]) - Y(d.band[1])}" fill="#D9EEEA" stroke="#A9CFC8" stroke-width="1"/>`;
+    const sx = (X(d.split - 1) + X(d.split)) / 2;
+    g += `<line x1="${sx}" x2="${sx}" y1="${y0 - 10}" y2="${y1 + 10}" stroke="#9AA3A1" stroke-width="1.2" stroke-dasharray="2 3"/>`;
+    const pts = d.values.map((v, i) => [X(i), Y(v)]);
+    g += `<path d="M${pts.slice(0, d.split + 1).map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#4E9488" stroke-width="1.7"/>`;
+    g += `<path d="M${pts.slice(d.split).map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${C.amber}" stroke-width="1.4" opacity=".7"/>`;
+    pts.slice(d.split).forEach(p => { g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="${C.amber}"/>`; });
+    [[0, '8/15'], [7, '8/22'], [14, '8/29'], [27, '9/11']].forEach(([i, t], k) => { g += T(X(i), y1 + 32, t, { size: 13, fill: C.muted, anchor: k === 3 ? 'end' : k === 0 ? 'start' : 'middle' }); });
+    g += T(0, 410, d.joinTitle, { size: 17, w: 700, fill: '#16211F' });
+    [...d.join].forEach((c, i) => { const x = i * 11.4; g += c === 'v' ? `<rect x="${x}" y="424" width="8.5" height="17" rx="1.5" fill="#2F7A70"/>` : c === 'c' ? `<rect x="${x + .7}" y="424.7" width="7.1" height="15.6" rx="1.5" fill="#fff" stroke="#2F7A70" stroke-width="1.4"/>` : `<rect x="${x}" y="424" width="8.5" height="17" rx="1.5" fill="#E3E8E7"/>`; });
+    g += `<rect x="0" y="456" width="11" height="11" rx="2" fill="#2F7A70"/>` + T(16, 466, d.joinLegend[0], { size: 13, fill: '#66716F' });
+    g += `<rect x="86" y="456.5" width="10" height="10" rx="2" fill="#fff" stroke="#2F7A70" stroke-width="1.4"/>` + T(102, 466, d.joinLegend[1], { size: 13, fill: '#66716F' });
+    g += `<rect x="160" y="456" width="11" height="11" rx="2" fill="#E3E8E7"/>` + T(176, 466, d.joinLegend[2], { size: 13, fill: '#66716F' });
+    svgIn(el, '0 0 326 560', g);
+  },
+
+  's26-cost'(el, d) {
+    const red = [[155, 492], [1190, 349]], teal = [[155, 480], [1190, 448]], lim = 391;
+    const ix = red[0][0] + (red[0][1] - lim) * (red[1][0] - red[0][0]) / (red[0][1] - red[1][1]);
+    let g = `<path d="M153 325V500H1240" fill="none" stroke="#C9CECD" stroke-width="1.5"/>`;
+    g += T(141, 335, d.cost, { size: 13.5, w: 600, fill: '#3E4A48', anchor: 'end' }) + T(1222, 523, d.patients, { size: 13.5, w: 600, fill: '#3E4A48', anchor: 'middle' });
+    g += `<line x1="153" x2="1240" y1="${lim}" y2="${lim}" stroke="#9AA3A1" stroke-width="1.3" stroke-dasharray="5 4"/>` + T(166, lim - 12, d.limit, { size: 13, fill: C.muted });
+    g += `<path d="M${red.map(p => p.join(' ')).join('L')}" stroke="${C.red}" stroke-width="2.4" fill="none"/>` + T(1206, 354, d.people, { size: 14, w: 700, fill: C.red });
+    g += `<path d="M${teal.map(p => p.join(' ')).join('L')}" stroke="${C.teal}" stroke-width="2.4" fill="none"/>` + T(1206, 453, d.software, { size: 14, w: 700, fill: C.teal });
+    g += `<line x1="${ix}" x2="${ix}" y1="${lim}" y2="500" stroke="${C.red}" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="${ix}" cy="${lim}" r="6.5" fill="#fff" stroke="${C.red}" stroke-width="2.4"/>`;
+    g += T(ix, 523, d.stop, { size: 13.5, w: 700, fill: C.red, anchor: 'middle' });
+    svgIn(el, '102 315 1350 219', g);
+  },
+
+  's33-baseline'(el, d) {
+    const x0 = 925, x1 = 1566, X = i => x0 + i * (x1 - x0) / (d.days.length - 1);
+    let g = T(913, 268, d.title, { size: 14, w: 700 });
+    g += `<rect x="913" y="287" width="14" height="12" fill="#CDD2D1"/>` + T(935, 298, d.legend[0], { size: 12.5, fill: C.body });
+    g += `<rect x="1121" y="287" width="14" height="12" fill="${C.mint}"/>` + T(1143, 298, d.legend[1], { size: 12.5, fill: C.body });
+    g += `<rect x="${x0}" y="${d.sd[0]}" width="${x1 - x0}" height="${d.sd[1] - d.sd[0]}" fill="#CDD2D1"/>`;
+    g += `<rect x="${x0}" y="${d.mad[0]}" width="${x1 - x0}" height="${d.mad[1] - d.mad[0]}" fill="${C.mint}"/>`;
+    g += `<line x1="${x0}" x2="${x1}" y1="${d.median}" y2="${d.median}" stroke="#1F4F48" stroke-width="1.6"/>`;
+    g += `<line x1="${x0}" x2="${x1}" y1="${d.mean}" y2="${d.mean}" stroke="#7C8684" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+    const pts = d.days.map((y, i) => [X(i), y]);
+    g += `<path d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1]).join('L')}" fill="none" stroke="#7A8381" stroke-width="1.4"/>`;
+    pts.forEach((p, i) => { g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1]}" r="${i >= d.badFrom ? 3.6 : 3}" fill="${i >= d.badFrom ? C.red : '#4F5A58'}"/>`; });
+    g += T(1550, 353, d.badLabel, { size: 12.5, w: 700, fill: C.red, anchor: 'end' });
+    g += `<line x1="${x0}" x2="${x1}" y1="584" y2="584" stroke="#DADFDE" stroke-width="1.2"/>` + T(x0, 604, d.from, { size: 12.5, fill: C.muted }) + T(x1, 604, d.to, { size: 12.5, fill: C.muted, anchor: 'end' });
+    g += T(913, 639, d.notes[0], { size: 14, fill: C.body }) + T(913, 664, d.notes[1], { size: 14, w: 700, fill: C.teal });
+    svgIn(el, '905 250 670 420', g);
+  },
+};
+/* the five sparkline rows on slide 22 share one drawing */
+['s22-onset', 's22-duration', 's22-steps', 's22-phone', 's22-hrv'].forEach(k => { CHARTS[k] = CHARTS.spark; });
+document.querySelectorAll('[data-chart]').forEach(el => { const f = CHARTS[el.dataset.chart]; if (f) f(el, DATA[el.dataset.chart]); });
+</script>
+</body>
+</html>

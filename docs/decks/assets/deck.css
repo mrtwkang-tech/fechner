@@ -1,0 +1,56 @@
+/* ─────────────────────────────────────────────────────────────────────
+   Deck shell — shared by every deck in this folder.
+   Each slide is a fixed 1920 × 1080 canvas; deck.js sets --s so the
+   canvas zooms to fit the window. Deck-specific design lives in each
+   deck's own <style>, not here.
+   ───────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { --s: 1; }
+body.deck { margin: 0; background: #1e1f22; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* scroll view: every slide stacked, scaled to the window width */
+.deck-stage { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 24px 0 72px; }
+.slide {
+  position: relative; width: 1920px; height: 1080px; flex: none; overflow: hidden;
+  zoom: var(--s); box-shadow: 0 6px 30px rgba(0, 0, 0, .35);
+}
+.slide:focus { outline: none; }
+
+/* present view: one slide, centred, fills the screen */
+body.present { overflow: hidden; background: #000; }
+body.present .deck-stage { position: fixed; inset: 0; justify-content: center; padding: 0; gap: 0; }
+body.present .slide { display: none; box-shadow: none; }
+body.present .slide.is-current { display: block; }
+
+/* edit view: the slide being typed into gets an orange outline */
+body.editing .slide { outline: 2px dashed rgba(242, 101, 34, .45); outline-offset: 6px; caret-color: #F26522; }
+body.editing .slide:focus-within { outline-color: #F26522; }
+
+/* toolbar (added by deck.js, never saved into the file) */
+.deck-bar {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; gap: 6px; align-items: center;
+  padding: 6px; border-radius: 12px; background: rgba(20, 21, 24, .86); backdrop-filter: blur(8px);
+  font: 500 13px/1 Inter, system-ui, sans-serif; color: #e8e8ea; box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
+}
+.deck-bar button { all: unset; cursor: pointer; padding: 8px 11px; border-radius: 8px; color: inherit; white-space: nowrap; }
+.deck-bar button:hover { background: rgba(255, 255, 255, .1); }
+.deck-bar button[aria-pressed="true"] { background: #F26522; color: #fff; }
+.deck-bar .count { padding: 0 8px; opacity: .7; font-variant-numeric: tabular-nums; }
+.deck-bar .hint { padding: 0 6px; opacity: .55; font-size: 12px; }
+body.present .deck-bar { opacity: 0; transition: opacity .2s; }
+body.present .deck-bar:hover { opacity: 1; }
+.deck-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; padding: 10px 16px; border-radius: 10px;
+  background: #F26522; color: #fff; font: 600 14px/1.3 Inter, system-ui, sans-serif; box-shadow: 0 6px 24px rgba(0, 0, 0, .3);
+}
+
+/* print / Save as PDF: one slide per page, no chrome */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html { --s: 1 !important; }
+  body.deck, body.present { background: none; overflow: visible; }
+  .deck-stage, body.present .deck-stage { display: block; position: static; padding: 0; gap: 0; }
+  .slide, body.present .slide { display: block !important; zoom: 1 !important; box-shadow: none; break-after: page; page-break-after: always; }
+  .deck-bar, .deck-toast { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
