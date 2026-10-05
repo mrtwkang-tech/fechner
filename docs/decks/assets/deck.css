@@ -26,6 +26,17 @@ body.present .slide.is-current { display: block; }
 body.editing .slide { outline: 2px dashed rgba(242, 101, 34, .45); outline-offset: 6px; caret-color: #F26522; }
 body.editing .slide:focus-within { outline-color: #F26522; }
 
+/* speaker notes: hidden on the slide; N shows a copy under each slide (added by deck.js) */
+.slide aside.notes { display: none; }
+.notes-view { width: 1920px; zoom: var(--s); flex: none; margin-top: -10px; padding: 26px 40px 30px; border-radius: 0 0 14px 14px; background: #2A2C31; color: #E6E6E8; font: 400 28px/1.6 Inter, system-ui, sans-serif; }
+.notes-view .nv-h { display: flex; justify-content: space-between; margin: 0 0 10px; font-size: 22px; color: #A3A5AC; letter-spacing: .02em; }
+.notes-view .nv-h b { color: #fff; font-weight: 600; }
+.notes-view .nv-b p { margin: 0 0 12px; }
+.notes-view .nv-b b { color: #fff; }
+.notes-view .nv-b em { color: #C9B6FF; font-style: normal; }
+.notes-view .nv-b[contenteditable="true"] { outline: 2px dashed rgba(242, 101, 34, .55); outline-offset: 8px; }
+body.present .notes-view { display: none; }
+
 /* toolbar (added by deck.js, never saved into the file) */
 .deck-bar {
   position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; gap: 6px; align-items: center;
@@ -51,6 +62,6 @@ body.present .deck-bar:hover { opacity: 1; }
   body.deck, body.present { background: none; overflow: visible; }
   .deck-stage, body.present .deck-stage { display: block; position: static; padding: 0; gap: 0; }
   .slide, body.present .slide { display: block !important; zoom: 1 !important; box-shadow: none; break-after: page; page-break-after: always; }
-  .deck-bar, .deck-toast { display: none !important; }
+  .deck-bar, .deck-toast, .notes-view { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

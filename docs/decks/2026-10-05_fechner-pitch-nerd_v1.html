@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fechner — For Builders</title>
+<meta name="description" content="Fechner — a 5-minute, 7-slide explanation for engineers, CTOs and founders, with real engine constants and a speaker script.">
+<!--
+  Fechner · 5-minute version for builders (engineers, CTOs, founders)
+  ──────────────────────────────────────────────────────────────────
+  · Every slide carries its script in <aside class="notes" data-time="m:ss">. N = notes under slides,
+    S = speaker window with a timer (total 5:00).
+  · Edit: press E, click, type, Ctrl/⌘ + S. Code blocks are plain text inside <pre> — edit them like text.
+  · The constants on slide 3 are the ones in the prototype (index.html: build(), CUSUM, COVER_MIN, BAND,
+    the axis confidence). If the engine changes, change them here too.
+
+  CHANGE LOG
+  2026-10-05 · v1 · First version.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+:root {
+  --paper: #FBFAF6;
+  --ink: #16181D;
+  --body: #4B4F57;
+  --muted: #8B8F98;
+  --line: #E3E1DA;
+  --violet: #6A46F5;
+  --violet-soft: #ECE7FF;
+  --red: #B9403A;
+  --amber: #C7731C;
+  --green: #23894A;
+  --code: #15171C;
+  --c-key: #C9B9FF;
+  --c-com: #7D8590;
+  --c-num: #F2C46D;
+  --c-str: #9FD8A8;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+.slide { background: var(--paper) radial-gradient(#DCD9CF 1.2px, transparent 1.3px) 0 0 / 32px 32px; color: var(--ink); font-family: var(--sans); font-size: 26px; line-height: 1.45; }
+.slide * { margin: 0; padding: 0; box-sizing: border-box; }
+.slide ul { list-style: none; }
+.slide b { font-weight: 700; color: var(--ink); }
+.abs { position: absolute; }
+
+.kick { position: absolute; left: 120px; top: 66px; font: 700 20px/1 var(--mono); color: var(--muted); }
+.kick em { font-style: normal; color: var(--violet); }
+.logo { position: absolute; right: 120px; top: 54px; display: flex; align-items: center; gap: 10px; font: 700 24px/1 var(--mono); color: var(--ink); }
+.logo img { width: 42px; height: 42px; }
+.h { position: absolute; left: 120px; right: 120px; top: 118px; font: 800 62px/1.1 var(--sans); letter-spacing: -.025em; }
+.h span { color: var(--muted); font-weight: 700; }
+.src { position: absolute; left: 120px; right: 120px; bottom: 34px; font: 400 15px/1.5 var(--mono); color: var(--muted); }
+.label { font: 700 17px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.panel { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; }
+pre.code { background: var(--code); color: #E6E6E8; border-radius: 18px; padding: 28px 32px; font: 500 21px/1.62 var(--mono); white-space: pre; overflow: hidden; }
+pre.code .k { color: var(--c-key); }
+pre.code .c { color: var(--c-com); }
+pre.code .n { color: var(--c-num); }
+pre.code .s { color: var(--c-str); }
+
+/* 01 */
+.plot { position: absolute; left: 120px; top: 320px; }
+.cap1 { position: absolute; left: 120px; right: 120px; top: 868px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.cap1 > div { border-top: 3px solid var(--ink); padding-top: 16px; font-size: 22px; color: var(--body); line-height: 1.4; }
+.cap1 > div b { display: block; font: 700 18px/1.3 var(--mono); color: var(--violet); margin-bottom: 6px; }
+
+/* 02 */
+.ev { position: absolute; left: 120px; width: 780px; top: 330px; }
+.ev p.row { display: flex; justify-content: space-between; font-size: 24px; color: var(--body); margin-top: 22px; }
+.ev p.row b { font-family: var(--mono); }
+.ev .bar { height: 40px; background: #EDEBE4; border-radius: 9px; margin-top: 10px; position: relative; overflow: hidden; }
+.ev .bar i { position: absolute; top: 0; bottom: 0; border-radius: 9px; }
+.ev small { display: block; font: 400 17px/1.5 var(--mono); color: var(--muted); margin-top: 18px; }
+.quote { position: absolute; left: 120px; width: 780px; top: 790px; padding: 22px 28px; border-left: 6px solid var(--violet); background: #fff; font-size: 25px; line-height: 1.45; color: var(--body); }
+.quote b { color: var(--ink); }
+.twin { position: absolute; left: 990px; right: 120px; top: 330px; padding: 30px 34px; }
+.twin h3 { font: 800 30px/1.2 var(--sans); }
+.twin .who { margin-top: 26px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px; }
+.twin .who p { font-size: 21px; color: var(--body); grid-column: 1 / -1; }
+.twin .wk { display: flex; gap: 8px; }
+.twin .wk i { width: 44px; height: 44px; border-radius: 10px; background: #EDEBE4; }
+.twin .wk i.f { background: var(--violet); }
+.twin .wk i.u { outline: 3px dashed #B9A8FF; outline-offset: -3px; }
+.twin .tag { font: 700 17px/1 var(--mono); padding: 10px 12px; border-radius: 99px; }
+.twin .tag.good { background: #E1F3E7; color: var(--green); }
+.twin .tag.off { background: #FBEBDD; color: var(--amber); }
+.twin .avg { margin-top: 28px; padding-top: 20px; border-top: 1.5px solid var(--line); font-size: 22px; color: var(--body); }
+.twin .avg b { font-family: var(--mono); color: var(--red); }
+
+/* 03 */
+.eng { position: absolute; left: 120px; width: 1140px; top: 290px; font-size: 21.5px !important; line-height: 1.78 !important; }
+.out { position: absolute; left: 1290px; right: 120px; top: 300px; }
+.out .ui { padding: 26px 28px; }
+.out .ui p.t { font: 700 26px/1.25 var(--sans); }
+.out .ui p.m { font-size: 20px; color: var(--body); margin-top: 6px; }
+.out .ui p.r { font: 700 20px/1.35 var(--mono); color: var(--violet); margin-top: 14px; }
+.out .never { margin-top: 22px; }
+.out .never li { font-size: 21px; color: var(--body); padding: 12px 0; border-bottom: 1.5px solid var(--line); display: flex; gap: 12px; }
+.out .never li::before { content: "∅"; font: 700 20px/1.4 var(--mono); color: var(--red); }
+
+/* 04 */
+.gotchas { position: absolute; left: 120px; right: 120px; top: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.g { padding: 26px 30px; }
+.g .label { color: var(--red); }
+.g h3 { font: 800 31px/1.2 var(--sans); margin-top: 12px; }
+.g p { font-size: 21px; color: var(--body); margin-top: 10px; line-height: 1.45; }
+.g p.fix { font: 600 19px/1.45 var(--mono); color: var(--violet); margin-top: 12px; }
+.punch { position: absolute; left: 120px; right: 120px; top: 916px; font: 700 26px/1.3 var(--sans); }
+.punch span { font-family: var(--mono); color: var(--red); }
+
+/* 05 */
+.yaml { position: absolute; left: 120px; width: 960px; top: 300px; font-size: 22px !important; line-height: 1.75 !important; }
+.exh { position: absolute; left: 1120px; right: 120px; top: 300px; }
+.exh .panel { padding: 24px 26px; }
+.exh table { width: 100%; border-collapse: collapse; font: 500 17px/1.3 var(--mono); }
+.exh th { text-align: left; color: var(--muted); font-weight: 700; padding: 0 4px 10px; border-bottom: 1.5px solid var(--line); font-size: 14px; letter-spacing: .04em; }
+.exh td { padding: 11px 4px; border-bottom: 1.5px solid var(--line); color: var(--body); }
+.exh td.g { color: var(--green); font-weight: 700; }
+.exh td.a { color: var(--amber); font-weight: 700; }
+.exh p { font-size: 20px; color: var(--body); line-height: 1.45; margin-top: 16px; }
+.exh .llm { margin-top: 20px; padding: 22px 26px; background: var(--violet-soft); border-radius: 18px; }
+.exh .llm p { margin-top: 0; }
+.exh .llm p + p { margin-top: 10px; }
+
+/* 06 */
+.cmp { position: absolute; left: 120px; width: 1000px; top: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.cmp .panel { padding: 26px 28px; height: 560px; display: flex; flex-direction: column; }
+.cmp h3 { font: 800 28px/1.2 var(--sans); margin-top: 10px; }
+.cmp p { font-size: 20px; color: var(--body); margin-top: auto; line-height: 1.45; }
+.crowd { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; margin-top: 30px; }
+.crowd i { aspect-ratio: 1; border-radius: 50%; background: #DDDAD1; }
+.crowd i.c { background: #B9A8FF; }
+.crowd i.p { background: var(--violet); }
+.room { position: relative; height: 300px; margin-top: 16px; }
+.room .doc { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 96px; height: 96px; border-radius: 22px; background: var(--ink); color: #fff; display: grid; place-items: center; font: 700 16px/1.2 var(--mono); text-align: center; }
+.room i { position: absolute; width: 58px; height: 58px; border-radius: 50%; background: var(--violet); transform: translate(-50%, -50%); }
+.rules6 { position: absolute; left: 1170px; right: 120px; top: 300px; }
+.rules6 li { font-size: 22px; color: var(--body); padding: 13px 0; border-bottom: 1.5px solid var(--line); line-height: 1.4; }
+.rules6 li b { font-family: var(--mono); font-size: 19px; color: var(--violet); margin-right: 6px; }
+.money { position: absolute; left: 120px; right: 120px; top: 896px; padding: 20px 28px; border-radius: 16px; background: var(--ink); color: #E6E6E8; font-size: 22px; line-height: 1.4; }
+.money b { color: var(--c-key); }
+
+/* 07 */
+.st { position: absolute; top: 300px; }
+.st h3 { font: 800 30px/1.2 var(--sans); margin: 12px 0 14px; }
+.st li { display: grid; grid-template-columns: 32px 1fr; font-size: 21px; color: var(--body); padding: 12px 0; border-bottom: 1.5px solid var(--line); line-height: 1.4; }
+.st li i { font: 800 20px/1.4 var(--mono); font-style: normal; }
+.st.y li i { color: var(--green); }
+.st.n li i { color: var(--muted); }
+.st li b { color: var(--ink); }
+.askn { position: absolute; left: 1310px; right: 120px; top: 300px; padding: 28px 30px; border-radius: 20px; background: var(--code); color: #E6E6E8; }
+.askn .label { color: var(--c-key); }
+.askn .amt { font: 800 46px/1.1 var(--sans); margin: 14px 0 16px; color: #fff; }
+.askn .amt span { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 6px 14px; border: 3px dashed var(--c-key); border-radius: 10px; font: 700 20px/1 var(--mono); color: var(--c-key); }
+.askn li { font-size: 20px; line-height: 1.42; padding: 12px 0; border-top: 1.5px solid #2E333B; }
+.askn li b { color: #fff; }
+.demo { position: absolute; left: 120px; right: 120px; top: 846px; display: flex; align-items: baseline; gap: 22px; font-size: 24px; color: var(--body); }
+.demo code { font: 700 34px/1 var(--mono); color: var(--violet); }
+</style>
+</head>
+<body class="deck">
+<main class="deck-stage">
+
+<!-- ═══ 01 · The bug: a control loop sampled every 21 days ═══════════ -->
+<section class="slide" data-title="The bug">
+  <p class="kick"><em>01</em>/07 · fechner, for builders</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">fechner</p>
+  <h1 class="h">Depression care: a control loop sampled every 21 days.<br><span>And the sensor is your memory of last weekend.</span></h1>
+  <svg class="plot" width="1680" height="520" viewBox="0 0 1680 520" font-family="JetBrains Mono, monospace" aria-hidden="true">
+    <defs><pattern id="hz" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#B9403A" stroke-width="1.6" opacity=".35"/></pattern></defs>
+    <text x="0" y="22" font-size="17" font-weight="700" fill="#8B8F98">MOOD · 63 DAYS</text>
+    <line x1="0" y1="448" x2="1180" y2="448" stroke="#C9C6BC" stroke-width="2"/>
+    <!-- what actually happened -->
+    <path d="M20 190 C90 196 140 330 230 352 C320 372 360 230 410 205 C440 192 455 196 470 198 C540 206 600 300 660 330 C720 358 780 312 830 250 C860 212 900 200 920 202 C990 210 1030 300 1080 320 C1120 336 1150 260 1170 215" fill="none" stroke="#4B4F57" stroke-width="3.2"/>
+    <path d="M20 190 L470 198 L920 202 L1170 215 L1170 215 C1150 260 1120 336 1080 320 C1030 300 990 210 920 202 C900 200 860 212 830 250 C780 312 720 358 660 330 C600 300 540 206 470 198 C455 196 440 192 410 205 C360 230 320 372 230 352 C140 330 90 196 20 190 Z" fill="url(#hz)"/>
+    <!-- what the chart sees -->
+    <path d="M20 190 L470 198 L920 202" fill="none" stroke="#6A46F5" stroke-width="3" stroke-dasharray="10 8"/>
+    <circle cx="20" cy="190" r="11" fill="#6A46F5"/><circle cx="470" cy="198" r="11" fill="#6A46F5"/><circle cx="920" cy="202" r="11" fill="#6A46F5"/>
+    <text x="20" y="484" font-size="18" fill="#16181D" font-weight="700">visit</text><text x="470" y="484" font-size="18" fill="#16181D" font-weight="700" text-anchor="middle">visit</text><text x="920" y="484" font-size="18" fill="#16181D" font-weight="700" text-anchor="middle">visit</text>
+    <text x="245" y="484" font-size="16" fill="#8B8F98" text-anchor="middle">21 days</text><text x="695" y="484" font-size="16" fill="#8B8F98" text-anchor="middle">21 days</text>
+    <text x="500" y="168" font-size="18" fill="#6A46F5" font-weight="700">what the chart sees: “stable”</text>
+    <text x="300" y="404" font-size="18" fill="#B9403A" font-weight="700">what actually happened</text>
+    <!-- the sensor -->
+    <text x="1260" y="22" font-size="17" font-weight="700" fill="#8B8F98">THE SENSOR · RECALL WEIGHT</text>
+    <g fill="#CFCCC2">
+      <rect x="1260" y="436" width="14" height="4"/><rect x="1279" y="436" width="14" height="4"/><rect x="1298" y="436" width="14" height="4"/><rect x="1317" y="436" width="14" height="4"/><rect x="1336" y="436" width="14" height="4"/><rect x="1355" y="436" width="14" height="4"/><rect x="1374" y="435" width="14" height="5"/>
+      <rect x="1393" y="433" width="14" height="7"/><rect x="1412" y="430" width="14" height="10"/><rect x="1431" y="425" width="14" height="15"/><rect x="1450" y="418" width="14" height="22"/><rect x="1469" y="408" width="14" height="32"/><rect x="1488" y="394" width="14" height="46"/><rect x="1507" y="378" width="14" height="62"/>
+      <rect x="1526" y="358" width="14" height="82"/><rect x="1545" y="334" width="14" height="106"/><rect x="1564" y="306" width="14" height="134"/>
+    </g>
+    <g fill="#B9403A"><rect x="1583" y="272" width="14" height="168"/><rect x="1602" y="236" width="14" height="204"/><rect x="1621" y="204" width="14" height="236"/><rect x="1640" y="176" width="14" height="264"/></g>
+    <line x1="1260" y1="448" x2="1660" y2="448" stroke="#C9C6BC" stroke-width="2"/>
+    <text x="1260" y="484" font-size="16" fill="#8B8F98">21 days ago</text><text x="1660" y="484" font-size="16" fill="#8B8F98" text-anchor="end">visit</text>
+    <text x="1260" y="140" font-size="18" fill="#B9403A" font-weight="700">last 3–4 days ≈ most of the answer</text>
+  </svg>
+  <div class="cap1">
+    <div><b>sample rate</b>1 point per 21.2 days (prescription days per visit)</div>
+    <div><b>sensor bias</b>recall over-weights the most recent days</div>
+    <div><b>so</b>a crash and recovery between visits reads as “no change”</div>
+  </div>
+  <p class="src">HIRA Policy Trends 2020;14(2) · recall bias: PMC11083863 · curves are illustrative</p>
+  <aside class="notes" data-time="0:40">
+    <p>Quick framing. Depression treatment is a feedback controller: the psychiatrist reads a signal and adjusts a dose.</p>
+    <p>But the sampling period is <b>21 days</b>, and the sensor is the patient's memory — which over-weights the last three or four days. So you get aliasing: someone can crash and recover between visits, and the chart says “stable.”</p>
+    <p>We're fixing the sample rate and the sensor — then closing the loop every day.</p>
+  </aside>
+</section>
+
+<!-- ═══ 02 · The baseline is the model ═══════════════════════════════ -->
+<section class="slide" data-title="The baseline is the model">
+  <p class="kick"><em>02</em>/07 · why not “just train a model”</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">fechner</p>
+  <h1 class="h">The baseline is the model.<br><span>Estimate you, then compare you to you.</span></h1>
+  <div class="ev">
+    <p class="label">Variance explained · same data, same algorithm</p>
+    <p class="row">Group model <b>&lt; 5%</b></p><div class="bar"><i style="left:0;width:5%;background:#B5B2A8"></i></div>
+    <p class="row">Individual model <b>37–66%</b></p><div class="bar"><i style="left:37%;width:29%;background:var(--violet)"></i></div>
+    <p class="row">“This person's usual level” alone <b>51%</b></p><div class="bar"><i style="left:0;width:51%;background:#9D85FA"></i></div>
+    <small>Balliu et al., npj Digit Med 2024 (183 people, ≤40 weeks) · Hammelrath et al., Neurosci Appl 2026 (242 outpatients, preregistered)</small>
+  </div>
+  <p class="quote">Within-person variance is <b>2–4×</b> between-person variance — group conclusions don't transfer to one person. <span style="color:var(--muted)">Fisher et al., PNAS 2018</span></p>
+  <div class="twin panel">
+    <h3>Same value, opposite meaning</h3>
+    <div class="who"><p>Usually goes out <b>1×</b> a week · this week <b>2×</b></p><span class="wk"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></span><span class="tag good">recovering</span></div>
+    <div class="who"><p>Usually goes out <b>5×</b> a week · this week <b>2×</b></p><span class="wk"><i class="f"></i><i class="f"></i><i class="u"></i><i class="u"></i><i class="u"></i><i></i><i></i></span><span class="tag off">off usual</span></div>
+    <p class="avg">A group model sees both as <b>2 outings</b>. Our metric sees one getting better and one sliding.</p>
+  </div>
+  <aside class="notes" data-time="0:40">
+    <p>The obvious move is “collect phone data, train a big model.” It mostly doesn't work, and the literature says why: <b>within-person variance is two to four times between-person</b>.</p>
+    <p>Same data, same algorithm: group models explain under 5% of the variance; individual models 37 to 66%. One preregistered study got 51% from “this person's usual level” alone.</p>
+    <p>Two outings a week is recovery for one person and a slide for another. So for us, <b>the baseline is the model</b>.</p>
+  </aside>
+</section>
+
+<!-- ═══ 03 · The engine, constants included ══════════════════════════ -->
+<section class="slide" data-title="The engine">
+  <p class="kick"><em>03</em>/07 · the stats engine, constants included</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">fechner</p>
+  <h1 class="h">No number beats a wrong number.</h1>
+  <pre class="code eng"><span class="c">// per signal (sleep onset, duration, steps, time out, night phone, HRV)</span>
+<span class="k">baseline</span> = <span class="n">56</span> days before the last visit, <span class="k">frozen</span>   <span class="c">// never chases the slide</span>
+<span class="k">loc</span>      = median(weekdays) + w·(median(we) − median(wd))
+           w = n_we / (n_we + <span class="n">8</span>)                 <span class="c">// shrink the weekend offset</span>
+<span class="k">scale</span>    = Qn(weekdays)                    <span class="c">// Rousseeuw–Croux, 50% breakdown</span>
+<span class="k">z</span>        = (x − loc) / scale                <span class="c">// never shown to anyone</span>
+<span class="k">off</span>      = |z| &gt; <span class="n">2</span> for ≥ <span class="n">3</span> days in a row, same sign
+<span class="k">gate</span>     = coverage &lt; <span class="n">0.70</span> ? <span class="s">null</span> : z         <span class="c">// gaps are labelled, not imputed</span>
+
+<span class="c">// per axis (sleep · activity · movement · phone)</span>
+<span class="k">change</span>   = AR(1)-whitened CUSUM  φ=<span class="n">.3</span> k=<span class="n">.5</span> h=<span class="n">4</span>, fires 2 days running
+<span class="k">episode</span>  = ≥ <span class="n">2</span> different axes fire within <span class="n">7</span> days  <span class="c">// "since when"</span>
+<span class="k">conf</span>     = min(<span class="n">95</span>, 100·(.40·cov + .25·agree + .15·recency + .20·mature))</pre>
+  <div class="out">
+    <p class="label">What the patient sees</p>
+    <div class="ui panel" style="margin-top:14px">
+      <p class="t">Sleep onset 03:08</p>
+      <p class="m">usual 00:40 · since 9/8</p>
+      <p class="r">a day that comes once in 100 days · confidence 89%</p>
+    </div>
+    <p class="label" style="margin-top:30px">What it never shows</p>
+    <ul class="never"><li>z-scores or SDs</li><li>a disease name or a risk probability</li><li>a cause, or a dose recommendation</li></ul>
+  </div>
+  <p class="src">Constants as implemented in the Fechner prototype (index.html) · Qn: Rousseeuw &amp; Croux, JASA 1993 · confidence is capped at 95 — a passive estimate never earns 100</p>
+  <aside class="notes" data-time="0:55">
+    <p>Here's the actual engine, constants included.</p>
+    <p>Baseline: the 56 days before your last visit, <b>frozen</b> — if it rolled forward it would chase the decline and normalize it. Location is the weekday median with a shrunk weekend offset; scale is Rousseeuw–Croux Qn, 50% breakdown, so a cluster of bad days doesn't drag the baseline.</p>
+    <p>A day is “off” only after three consecutive days beyond 2 scale units. Change detection is an AR(1)-whitened CUSUM per axis, and we only open a change episode when <b>two different axes</b> fire within seven days.</p>
+    <p>If coverage drops under 70%, we return <b>null</b> — no number beats a wrong number. Confidence is capped at 95. And none of it reaches the user as a z-score: they see “a once-in-100-days day for you.”</p>
+  </aside>
+</section>
+
+<!-- ═══ 04 · Gotchas we designed around ═════════════════════════════ -->
+<section class="slide" data-title="Gotchas">
+  <p class="kick"><em>04</em>/07 · read the graveyard before writing code</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">fechner</p>
+  <h1 class="h">Four ways digital phenotyping fools itself.</h1>
+  <div class="gotchas">
+    <div class="g panel"><p class="label">Missingness is a signal</p><h3>Bad days have more gaps</h3><p>The watch comes off, the phone stays home — exactly when things get worse. Imputing invents calm.</p><p class="fix">→ label gaps, never impute, gate under 70%</p></div>
+    <div class="g panel"><p class="label">Confounding</p><h3>Antidepressants move sleep directly</h3><p>A dose change shifts sleep and activity on its own. Pooling before and after measures the drug, not the patient.</p><p class="fix">→ med changes are events; segments never stitched</p></div>
+    <div class="g panel"><p class="label">Circularity</p><h3>Insomnia is a diagnostic criterion</h3><p>Predicting depression from sleep re-measures the label. Great AUC, zero information.</p><p class="fix">→ sleep is descriptive only, never a predictor</p></div>
+    <div class="g panel"><p class="label">Leaky benchmarks</p><h3>DAIC-WOZ grades the interviewer</h3><p>All 189 participants reappear in E-DAIC, 104 switch train/test. Interviewer speech alone: F1 0.88 vs 0.85 for the patient.</p><p class="fix">→ personal baselines, not cross-person labels</p></div>
+  </div>
+  <p class="punch">Best subgroup AUC in a large, diverse sample: <span>0.55</span>. We'd rather say “not enough data.”</p>
+  <p class="src">Adler et al., npj Ment Health Res 2024 (n=650) · Tonon et al., JAMA Psychiatry 2026 + Xiao et al. letter · Methods Inf Med, PMID 42601029 · Burdisso et al., arXiv:2404.14463</p>
+  <aside class="notes" data-time="0:45">
+    <p>Things that kill naive digital phenotyping, which we designed around.</p>
+    <p><b>Missingness isn't random</b> — people take the watch off on bad days — so we never impute. <b>Antidepressants change sleep directly</b>, so medication changes are events and we never stitch before and after. <b>Insomnia is literally a diagnostic criterion</b>, so predicting depression from sleep is circular.</p>
+    <p>And the benchmarks leak: in DAIC-WOZ all 189 participants reappear in the follow-up set and 104 switch train and test; an interviewer-only model scores F1 0.88. We read the graveyard before writing code.</p>
+  </aside>
+</section>
+
+<!-- ═══ 05 · Fetch: a deliberately boring agent ══════════════════════ -->
+<section class="slide" data-title="Fetch">
+  <p class="kick"><em>05</em>/07 · the agent</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">fechner</p>
+  <h1 class="h">Fetch is boring on purpose.<br><span>One agent, one job: one small thing done today.</span></h1>
+  <pre class="code yaml"><span class="k">fetch</span>:
+  <span class="k">initiates</span>:    <span class="n">1</span> call / day        <span class="c"># at the time the patient picked</span>
+  <span class="k">proposes</span>:     <span class="n">1</span> step / day        <span class="c"># behavioral activation</span>
+  <span class="k">quiet_hours</span>:  <span class="s">"22:00–08:00"</span>
+  <span class="k">always_valid</span>: <span class="s">"I'll rest today"</span>    <span class="c"># no streak shame</span>
+  <span class="k">never</span>:        [diagnose, name a disease,
+                 claim a cause, show a number it made up]
+  <span class="k">crisis</span>:       bypass paywall → human + <span class="n">109</span> hotline
+  <span class="k">numbers_from</span>: engine               <span class="c"># not the LLM</span>
+  <span class="k">next</span>:         randomize among equally-safe steps
+                <span class="c"># micro-randomized, HeartSteps-style</span></pre>
+  <div class="exh">
+    <p class="label">Data exhaust · per person</p>
+    <div class="panel" style="margin-top:14px">
+      <table>
+        <tr><th>STEP</th><th>DONE</th><th>NEXT DAY</th></tr>
+        <tr><td>walk 10 min, noon</td><td>✓</td><td class="g">onset −42 min</td></tr>
+        <tr><td>text a friend</td><td>rest</td><td class="a">steps −31%</td></tr>
+        <tr><td>walk 10 min, noon</td><td>✓</td><td class="g">onset −35 min</td></tr>
+      </table>
+      <p>→ after a few weeks: <b>which steps move <i>your</i> sleep</b></p>
+    </div>
+    <div class="llm">
+      <p><b>The LLM has two jobs:</b> talk, and fill a fixed schema (meds taken, why missed, side effects, events).</p>
+      <p>Zero-shot extraction is macro-F1 0.2–0.6; fine-tuned 0.75–0.86 — so the extractor gets fine-tuned.</p>
+    </div>
+  </div>
+  <p class="src">Klasnja et al. — micro-randomized trials / HeartSteps · medRxiv 2025.08.07.25333172 (109 psychiatric phenotypes, zero-shot vs fine-tuned) · table values illustrative · randomization layer is next, not shipped</p>
+  <aside class="notes" data-time="0:45">
+    <p>Fetch is our agent, and it's boring on purpose. Its action space is tiny: <b>one outbound call a day</b> at a time the patient picked, <b>one step a day</b>, quiet hours ten to eight, “I'll rest today” is always a valid answer, and a crisis goes straight to a human and the 109 hotline — no paywall. It never names a disease or claims a cause, and every number comes from the engine, not the LLM.</p>
+    <p>The interesting part is the data exhaust: every step is an intervention with an outcome — did it happen, what did sleep and steps do the next day. Next, we randomize among equally safe steps, HeartSteps-style, so after a few weeks we know <b>which steps move your sleep</b>.</p>
+  </aside>
+</section>
+
+<!-- ═══ 06 · Rooms: the anti-group-chat ══════════════════════════════ -->
+<section class="slide" data-title="Rooms">
+  <p class="kick"><em>06</em>/07 · the social layer</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">fechner</p>
+  <h1 class="h">Rooms: the anti-group-chat.</h1>
+  <div class="cmp">
+    <div class="panel"><p class="label">Big community</p><h3>Almost everyone lurks</h3>
+      <div class="crowd" data-chart="crowd"></div>
+      <p>90-9-1: most people read, a few reply, one percent post. The ones who need it most go quiet first.</p></div>
+    <div class="panel" style="border:2px solid var(--violet)"><p class="label" style="color:var(--violet)">Fechner room</p><h3>6 people, 1 doctor, daily</h3>
+      <div class="room"><span class="doc">same<br>doctor</span><i style="left:50%;top:9%"></i><i style="left:86%;top:30%"></i><i style="left:86%;top:70%"></i><i style="left:50%;top:91%"></i><i style="left:14%;top:70%"></i><i style="left:14%;top:30%"></i></div>
+      <p>Small enough that a missing person is noticed — and cheered.</p></div>
+  </div>
+  <ul class="rules6">
+    <li><b>who</b>5–6 patients of the same doctor, same reason, anonymous</li>
+    <li><b>daily</b>share a win · one line of cheer · one pledge</li>
+    <li><b>filter</b>AI suggests softer words before self-attacking text is sent</li>
+    <li><b>crisis</b>pulled out of the room to 1:1 + 109; doctor alerted without the text</li>
+    <li><b>end</b>you graduate when treatment ends</li>
+  </ul>
+  <p class="money"><b>Business in one breath:</b> patients pay ₩7,900/mo (~$5.60). Doctors get the 30-second summary free, so doctors are distribution — and rooms form per clinic, a local network effect.</p>
+  <p class="src">Participation inequality: Nielsen, 2006 · room design from Fechner Appendix C (precedents: Supportiv, Togetherall)</p>
+  <aside class="notes" data-time="0:40">
+    <p>The social layer is the anti-group-chat. Big communities are <b>90-9-1</b>: almost everyone lurks, and the people who need it most go quiet first.</p>
+    <p>Our rooms are five or six patients of the same doctor, same reason, anonymous. Three micro-actions a day. An AI filter that softens self-attacking words; crisis signals pulled out to one-on-one. You graduate when treatment ends.</p>
+    <p>Same doctor matters: shared context for patients, and a clinic-level network effect for us. Business in one breath: patients pay $5.60 a month; doctors get the 30-second summary for free and become distribution.</p>
+  </aside>
+</section>
+
+<!-- ═══ 07 · Status, honestly — and the ask ══════════════════════════ -->
+<section class="slide" data-title="Status & ask">
+  <p class="kick"><em>07</em>/07 · status, honestly</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">fechner</p>
+  <h1 class="h">What's real. What isn't yet.<br><span>What we'd love from you.</span></h1>
+  <div class="st y" style="left:120px;width:540px">
+    <p class="label">Real today · $20K pre-seed</p><h3>Built</h3>
+    <ul>
+      <li><i>✓</i><span><b>Working prototype</b> — patient app, doctor dashboard, call, room and nudge flows, EN/KR</span></li>
+      <li><i>✓</i><span><b>Stats engine</b> on slide 3, running in it</span></li>
+      <li><i>✓</i><span><b>Protocol v0</b> over 71 signals</span></li>
+      <li><i>✓</i><span>Founders wear the watches before IRB</span></li>
+    </ul>
+  </div>
+  <div class="st n" style="left:720px;width:530px">
+    <p class="label">Not yet</p><h3>To prove</h3>
+    <ul>
+      <li><i>○</i><span>Clinical validation — IRB pilot at month 12</span></li>
+      <li><i>○</i><span>Randomization layer for steps</span></li>
+      <li><i>○</i><span>Background collection at scale (HealthKit · Health Connect)</span></li>
+      <li><i>○</i><span>Will patients pay? Target 12% by month 9</span></li>
+    </ul>
+  </div>
+  <div class="askn">
+    <p class="label">Raising · seed</p>
+    <p class="amt">$<span>fill in</span></p>
+    <ul>
+      <li><b>Intros</b> — university counseling centers, psych clinics</li>
+      <li><b>People</b> who've shipped background HealthKit / Health Connect</li>
+      <li><b>Break it</b> — try to fool our protocol</li>
+    </ul>
+  </div>
+  <p class="demo">Try it: <code>fechner.vercel.app</code><span>· three builders: Taewoo Kang · Damin Lee · Yeonseo Noh</span></p>
+  <aside class="notes" data-time="0:35">
+    <p>Status, honestly: $20K pre-seed; a working prototype — patient app, doctor dashboard, intervention flows — with the engine you just saw running in it; protocol v0 over 71 signals; and the founders wear the watches before IRB.</p>
+    <p>Not done yet: clinical validation, and the randomization layer.</p>
+    <p>We're raising a seed round, and we'd love three things from this room: intros to university counseling centers and psych clinics, people who've shipped background HealthKit or Health Connect collection, and anyone who wants to try to break our protocol. The demo is at <b>fechner.vercel.app</b>.</p>
+  </aside>
+</section>
+
+</main>
+<script src="assets/deck.js"></script>
+<script>
+/* CROWD — slide 6: 100 people in a big community, 90 read · 9 reply · 1 posts */
+const CROWD = { readers: 90, repliers: 9, posters: 1 };
+document.querySelectorAll('[data-chart="crowd"]').forEach(el => {
+  const cells = [...Array(CROWD.posters).fill('p'), ...Array(CROWD.repliers).fill('c'), ...Array(CROWD.readers).fill('')];
+  el.innerHTML = cells.map(c => `<i${c ? ` class="${c}"` : ''}></i>`).join('');
+});
+</script>
+</body>
+</html>

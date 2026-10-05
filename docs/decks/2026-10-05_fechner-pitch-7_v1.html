@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fechner — 5-Minute Pitch</title>
+<meta name="description" content="Fechner — the 7-slide, 5-minute investor pitch with a speaker script on every slide.">
+<!--
+  Fechner · 5-minute investor pitch (7 slides)
+  ────────────────────────────────────────────
+  · Every slide carries its script in <aside class="notes" data-time="m:ss">. Press N to read the
+    scripts under the slides, S for a speaker window with a timer (total 5:00).
+  · Edit: press E, click, type, Ctrl/⌘ + S. Or edit the HTML: one <section class="slide"> per slide.
+  · Colors and type: tokens in :root. The only scripted drawing is the year calendar on slide 1
+    (see YEAR at the end of the file).
+  · The raise amount on slide 7 is a blank on purpose — fill it in.
+
+  CHANGE LOG
+  2026-10-05 · v1 · First version. Built from the application and business-model decks plus public sources
+                    on Mindstrong, Pear Therapeutics and Woebot (see the playbook in docs/pitch/).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+:root {
+  --ink: #101418;
+  --body: #4A5058;
+  --muted: #8A9099;
+  --line: #E4E7EB;
+  --panel: #F5F6F8;
+  --violet: #6A46F5;        /* Fetch — the one accent */
+  --violet-soft: #EFEAFF;
+  --green: #239A4B;
+  --green-soft: #E5F5EA;
+  --red: #B9403A;           /* the graveyard */
+  --red-soft: #FBEDEC;
+  --amber: #C7731C;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+.slide { background: #fff; color: var(--ink); font-family: var(--sans); font-size: 26px; line-height: 1.45; }
+.slide * { margin: 0; padding: 0; box-sizing: border-box; }
+.slide ul { list-style: none; }
+.slide b { font-weight: 700; color: var(--ink); }
+.abs { position: absolute; }
+
+/* frame: kicker, logo, headline, source */
+.kick { position: absolute; left: 120px; top: 70px; font: 600 20px/1 var(--mono); letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.kick em { font-style: normal; color: var(--violet); }
+.logo { position: absolute; right: 120px; top: 58px; display: flex; align-items: center; gap: 10px; font: 700 26px/1 var(--sans); color: var(--ink); }
+.logo img { width: 44px; height: 44px; }
+.h { position: absolute; left: 120px; right: 120px; top: 128px; font: 800 70px/1.08 var(--sans); letter-spacing: -.025em; color: var(--ink); }
+.h span { color: var(--muted); font-weight: 700; }
+.src { position: absolute; left: 120px; right: 120px; bottom: 38px; font: 400 15px/1.5 var(--sans); color: var(--muted); border-top: 1.5px solid var(--line); padding-top: 12px; }
+
+/* shared pieces */
+.label { font: 700 17px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.card { background: var(--panel); border-radius: 22px; padding: 30px 32px; }
+.big { font: 800 84px/1 var(--sans); letter-spacing: -.03em; }
+.pill { display: inline-block; font: 700 16px/1 var(--mono); letter-spacing: .04em; padding: 8px 12px; border-radius: 99px; background: var(--violet-soft); color: var(--violet); }
+
+/* 01 · problem */
+.year-h { position: absolute; left: 120px; right: 120px; top: 356px; display: flex; justify-content: space-between; align-items: baseline; }
+.year-h p { font-size: 22px; color: var(--body); }
+.year-h p b { color: var(--violet); }
+.year { position: absolute; left: 120px; top: 400px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 26px); grid-auto-columns: 26px; gap: 5.6px; }
+.year i { border-radius: 5px; background: #EEF0F3; }
+.year i.on { background: var(--violet); }
+.memo { position: absolute; left: 120px; right: 120px; top: 640px; font-size: 25px; color: var(--body); }
+.memo b { color: var(--ink); }
+.stats1 { position: absolute; left: 120px; right: 120px; top: 716px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.stats1 > div { border-top: 3px solid var(--ink); padding-top: 20px; }
+.stats1 > div.r { border-top-color: var(--red); }
+.stats1 .big { font-size: 76px; color: var(--ink); }
+.stats1 .r .big { color: var(--red); }
+.stats1 p:not(.big) { font-size: 23px; color: var(--body); margin-top: 12px; line-height: 1.4; }
+
+/* 02 · insight */
+.waves { position: absolute; left: 120px; right: 120px; top: 330px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.wave { background: var(--panel); border-radius: 22px; padding: 28px 30px 30px; display: flex; flex-direction: column; }
+.wave .label { color: var(--red); }
+.wave h3 { font: 800 46px/1.1 var(--sans); letter-spacing: -.02em; margin-top: 16px; }
+.wave .fact { font: 600 21px/1.4 var(--sans); color: var(--ink); margin-top: 10px; }
+.wave .miss { margin-top: auto; padding-top: 22px; font-size: 22px; color: var(--body); border-top: 1.5px solid var(--line); }
+.wave .miss b { color: var(--red); }
+.wall { position: absolute; left: 120px; right: 120px; top: 650px; display: flex; align-items: center; gap: 22px; font-size: 25px; color: var(--body); }
+.wall .big { font-size: 64px; color: var(--red); }
+.insight { position: absolute; left: 120px; right: 120px; top: 770px; padding: 28px 36px; border-radius: 22px; background: var(--violet-soft); display: flex; gap: 26px; align-items: center; }
+.insight .label { color: var(--violet); flex: none; }
+.insight p:not(.label) { font: 700 34px/1.3 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.insight .label { width: 150px; line-height: 1.3; }
+
+/* 03 · solution */
+.loop { position: absolute; left: 120px; right: 120px; top: 300px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+.loop > div { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.loop .shot { height: 430px; display: flex; align-items: flex-end; justify-content: center; }
+.loop .shot img.ph { height: 430px; width: auto; filter: drop-shadow(0 18px 28px rgba(16, 20, 24, .16)); }
+.loop .shot img.dash { width: 410px; height: 280px; object-fit: cover; object-position: left top; border-radius: 14px; border: 1.5px solid var(--line); box-shadow: 0 18px 28px rgba(16, 20, 24, .12); margin-bottom: 76px; }
+.loop .n { margin-top: 22px; font: 700 18px/1 var(--mono); color: var(--violet); letter-spacing: .06em; }
+.loop h3 { font: 800 38px/1.1 var(--sans); letter-spacing: -.02em; margin-top: 10px; }
+.loop p { font-size: 21px; line-height: 1.42; color: var(--body); margin-top: 10px; max-width: 380px; }
+.loop p.q { font: 600 19px/1.3 var(--mono); color: var(--violet); margin-top: 8px; }
+.loopline { position: absolute; left: 120px; right: 120px; top: 996px; text-align: center; }
+.loopline span { position: relative; z-index: 1; background: #fff; padding: 0 18px; font: 700 17px/1 var(--mono); letter-spacing: .06em; color: var(--violet); }
+.loop p b { color: var(--ink); }
+.back { position: absolute; left: 120px; right: 120px; top: 1000px; height: 0; }
+
+/* 04 · technology */
+.t-col { position: absolute; top: 330px; }
+.t-col h3 { font: 800 32px/1.15 var(--sans); letter-spacing: -.015em; margin: 12px 0 18px; }
+.r2 p:not(.label) { font-size: 20px; color: var(--body); display: flex; justify-content: space-between; }
+.r2 p b { font-size: 20px; }
+.r2 .bar { height: 34px; background: #EEF0F3; border-radius: 8px; margin: 8px 0 22px; position: relative; overflow: hidden; }
+.r2 .bar i { position: absolute; top: 0; bottom: 0; border-radius: 8px; }
+.r2 small { display: block; font-size: 16px; color: var(--muted); line-height: 1.45; }
+.rules li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; font-size: 21px; line-height: 1.38; color: var(--body); padding: 13px 0; border-bottom: 1.5px solid var(--line); }
+.rules li:first-child { border-top: 1.5px solid var(--line); }
+.rules li i { font: 700 17px/1.6 var(--mono); color: var(--violet); font-style: normal; }
+.rules li b { color: var(--ink); }
+.ex { width: 100%; border-collapse: collapse; font-size: 18px; }
+.ex th { font: 700 14px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 6px 10px; border-bottom: 1.5px solid var(--line); }
+.ex td { padding: 12px 6px; border-bottom: 1.5px solid var(--line); color: var(--body); }
+.ex td.g { color: var(--green); font-weight: 700; }
+.ex td.a { color: var(--amber); font-weight: 700; }
+.ex-cap { font-size: 20px; line-height: 1.42; color: var(--body); margin-top: 18px; }
+.ex-cap b { color: var(--ink); }
+.strip { position: absolute; left: 120px; right: 120px; top: 896px; padding: 20px 30px; border-radius: 18px; background: var(--ink); color: #fff; font: 600 24px/1.35 var(--sans); }
+.strip b { color: #C9B9FF; }
+
+/* 05 · business */
+.b-col { position: absolute; top: 330px; }
+.b-col h3 { font: 800 30px/1.15 var(--sans); letter-spacing: -.015em; margin: 12px 0 16px; }
+.tier { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 16px 20px; border-radius: 16px; background: var(--panel); margin-bottom: 12px; }
+.tier.plus { background: var(--violet-soft); outline: 2px solid var(--violet); }
+.tier b { font-size: 24px; }
+.tier .p { font: 800 24px/1.2 var(--sans); text-align: right; }
+.tier .p small { font: 500 16px var(--sans); color: var(--muted); }
+.tier p { grid-column: 1 / -1; font-size: 18px; color: var(--body); }
+.unit { font-size: 18px; color: var(--body); margin-top: 6px; }
+.unit b { font-family: var(--mono); font-size: 17px; }
+.flow li { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1.5px solid var(--line); }
+.flow li:first-child { border-top: 1.5px solid var(--line); }
+.flow .k { font: 800 34px/1 var(--sans); letter-spacing: -.02em; color: var(--violet); }
+.flow p { font-size: 20px; line-height: 1.38; color: var(--body); }
+.flow p b { color: var(--ink); }
+.mkt .row { margin-bottom: 22px; }
+.mkt .row p { font-size: 20px; color: var(--body); line-height: 1.38; }
+.mkt .row p.v { color: var(--ink); }
+.risk { position: absolute; left: 120px; right: 120px; top: 846px; padding: 22px 30px; border-radius: 18px; border: 2px dashed var(--amber); display: flex; gap: 24px; align-items: center; font-size: 23px; color: var(--body); }
+.risk .label { color: var(--amber); flex: none; }
+.risk b { color: var(--ink); }
+.mkt .row .v { font: 800 44px/1 var(--sans); letter-spacing: -.02em; margin: 8px 0 10px; }
+.mkt .bar { height: 26px; border-radius: 7px; background: var(--violet); }
+.mkt .bar.k { background: #B8A6FA; }
+.mkt small { display: block; font-size: 16px; line-height: 1.45; color: var(--muted); }
+
+/* 06 · competition */
+.map { position: absolute; left: 190px; top: 316px; width: 980px; height: 610px; border-left: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); background:
+  linear-gradient(var(--line), var(--line)) 490px 0 / 1.5px 100% no-repeat, linear-gradient(var(--line), var(--line)) 0 305px / 100% 1.5px no-repeat; }
+.map .q { position: absolute; font: 600 17px/1.3 var(--mono); color: var(--muted); letter-spacing: .03em; }
+.map .chip { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 19px/1 var(--sans); padding: 10px 14px; border-radius: 99px; background: #fff; border: 1.5px solid #CFD4DA; color: var(--body); }
+.map .chip small { font: 600 15px var(--mono); }
+.map .chip.dead { color: var(--red); border-color: #E6B9B6; background: var(--red-soft); }
+.map .chip.us { font: 800 28px/1 var(--sans); padding: 16px 24px; background: var(--violet); color: #fff; border: 0; box-shadow: 0 12px 28px rgba(106, 70, 245, .35); }
+.ax-x { position: absolute; left: 190px; width: 980px; top: 942px; display: flex; justify-content: space-between; font-size: 18px; color: var(--muted); }
+.ax-x b { color: var(--ink); font-size: 20px; }
+.ax-y { position: absolute; left: 60px; top: 316px; height: 610px; width: 110px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; text-align: right; font-size: 18px; color: var(--muted); }
+.ax-y b { color: var(--ink); font-size: 20px; }
+.why { position: absolute; left: 1250px; right: 120px; top: 316px; }
+.why li { padding: 20px 0; border-bottom: 1.5px solid var(--line); font-size: 22px; line-height: 1.42; color: var(--body); }
+.why li:first-child { border-top: 1.5px solid var(--line); }
+.why li b { display: block; font-size: 24px; margin-bottom: 6px; }
+.why li.us b { color: var(--violet); }
+
+/* 07 · team & ask */
+.team7 { position: absolute; left: 120px; width: 720px; top: 316px; }
+.team7 li { display: grid; grid-template-columns: 76px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1.5px solid var(--line); }
+.team7 li:first-child { border-top: 1.5px solid var(--line); }
+.team7 .av { width: 76px; height: 76px; border-radius: 50%; background: var(--violet-soft); display: grid; place-items: center; font: 800 28px/1 var(--sans); color: var(--violet); }
+.team7 h4 { font: 800 28px/1.1 var(--sans); }
+.team7 h4 span { font: 600 18px var(--mono); color: var(--violet); margin-left: 10px; letter-spacing: .03em; }
+.team7 p { font-size: 19px; line-height: 1.4; color: var(--body); margin-top: 6px; }
+.done { position: absolute; left: 900px; width: 400px; top: 316px; }
+.done li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-size: 20px; line-height: 1.38; color: var(--body); padding: 10px 0; }
+.done li i { font-style: normal; font: 800 20px/1.4 var(--sans); color: var(--green); }
+.done li.o i { color: var(--muted); }
+.done li b { color: var(--ink); }
+.ask { position: absolute; left: 1360px; right: 120px; top: 316px; padding: 28px 30px; border-radius: 22px; background: var(--ink); color: #fff; }
+.ask .label { color: #B9A8FF; }
+.ask .amt { font: 800 52px/1.05 var(--sans); letter-spacing: -.02em; margin: 14px 0 6px; }
+.ask .amt span.blank { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 8px 18px; border: 3px dashed #B9A8FF; border-radius: 12px; font: 700 22px/1 var(--mono); color: #B9A8FF; }
+.ask .sub { font-size: 18px; color: #C9CCD2; }
+.ask ol { list-style: none; margin-top: 18px; border-top: 1.5px solid #343A42; }
+.ask li { display: grid; grid-template-columns: 70px 1fr; gap: 10px; font-size: 18.5px; line-height: 1.36; padding: 11px 0; border-bottom: 1.5px solid #343A42; color: #E3E5E8; }
+.ask li b { font: 700 16px/1.5 var(--mono); color: #B9A8FF; }
+.close7 { position: absolute; left: 120px; right: 120px; top: 930px; font: 800 38px/1.2 var(--sans); letter-spacing: -.02em; }
+.close7 span { color: var(--violet); }
+</style>
+</head>
+<body class="deck">
+<main class="deck-stage">
+
+<!-- ═══ 01 · Problem ═══════════════════════════════════════════════ -->
+<section class="slide" data-title="Problem">
+  <p class="kick"><em>01</em> / 07 · Problem</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">Fechner</p>
+  <h1 class="h">Depression is treated once every 21 days.<br><span>The 357 days in between go unrecorded.</span></h1>
+  <div class="year-h"><p>One patient's year — <b>8 days</b> a doctor actually sees</p><p class="label">Each square = one day</p></div>
+  <div class="year" data-chart="year"></div>
+  <p class="memo">In the visit, the only sensor is the patient's memory — and memory <b>over-weights the last 3–4 days</b>.</p>
+  <div class="stats1">
+    <div><p class="big">1.19M</p><p>Koreans treated for depression in 2025 — <b>+6.6% a year</b></p></div>
+    <div><p class="big">28%</p><p>stay on antidepressants <b>past 3 months</b></p></div>
+    <div class="r"><p class="big">26.2</p><p>suicides per 100K — <b>highest in the OECD</b> (average 10.8)</p></div>
+  </div>
+  <p class="src">Sources · HIRA Policy Trends 2020;14(2) — 21.2 prescription days per visit · HIRA 2025: 1.188M patients · HIRA 2023 (2nd) outpatient depression assessment — 84-day persistence 28.0% · OECD Health at a Glance 2025 (age-standardized, 2024) · recall bias: PMC11083863</p>
+  <aside class="notes" data-time="0:40">
+    <p>Hi, I'm Taewoo from Fechner. In Korea, a depression patient sees their psychiatrist about <b>once every 21 days</b>. That's eight observed days a year — and <b>357 days nobody records</b>.</p>
+    <p>In the visit, the doctor has one sensor: the patient's memory — and it over-weights the last three or four days. So medication gets adjusted on a blurry snapshot.</p>
+    <p>Meanwhile only <b>28%</b> stay on antidepressants past three months, and Korea has the <b>highest suicide rate in the OECD</b>.</p>
+    <p><em>Point at the calendar. Don't read the stats — let them sit.</em></p>
+  </aside>
+</section>
+
+<!-- ═══ 02 · Insight · why it's still unsolved ═══════════════════════ -->
+<section class="slide" data-title="Insight">
+  <p class="kick"><em>02</em> / 07 · Insight</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">Fechner</p>
+  <h1 class="h">Three waves tried.<br><span>Each solved one third.</span></h1>
+  <div class="waves">
+    <div class="wave"><p class="label">Measure only</p><h3>Mindstrong</h3><p class="fact">$160M raised · shut down 2023</p><p class="miss">Passive biomarkers, <b>no daily action</b>, group models</p></div>
+    <div class="wave"><p class="label">Prescribe &amp; reimburse</p><h3>Pear Therapeutics</h3><p class="fact">FDA-authorized · Chapter 11, Apr 2023</p><p class="miss">Built for doctors and payers — <b>payers never paid</b></p></div>
+    <div class="wave"><p class="label">Talk only</p><h3>Woebot</h3><p class="fact">1.5M users · consumer app closed Jun 2025</p><p class="miss">Conversation <b>without measurement or people</b></p></div>
+  </div>
+  <div class="wall"><span class="big">3.9%</span><p>— median 15-day retention of mental-health apps. <b>Every product hits this wall.</b></p></div>
+  <div class="insight"><p class="label">Our insight</p><p>Compare each person only to themselves — and close the loop every day, not every 21 days.</p></div>
+  <p class="src">Sources · Behavioral Health Business, Feb 2023 and MedTech Dive, Mar 2023 (Mindstrong) · Pear Therapeutics 8-K, Apr 7 2023 · MobiHealthNews, Apr 2025 (Woebot) · Baumel et al., JMIR 2019 — median 15-day retention 3.9%</p>
+  <aside class="notes" data-time="0:40">
+    <p>This isn't a new problem. Three waves of companies tried, and each solved a third of it.</p>
+    <p><b>Mindstrong</b> raised $160 million to measure patients passively and shut down in 2023 — measurement with no action. <b>Pear</b> had FDA-authorized therapeutics and went bankrupt waiting for payers. <b>Woebot</b> built a chatbot 1.5 million people used and closed its consumer app last year — talk, with no measurement and no people.</p>
+    <p>And every mental-health app hits the same wall: median 15-day retention is <b>3.9%</b>.</p>
+    <p>Our insight: <b>compare each person only to themselves, and close the loop every day</b> — not every 21 days.</p>
+  </aside>
+</section>
+
+<!-- ═══ 03 · Solution · the daily loop ═══════════════════════════════ -->
+<section class="slide" data-title="Solution">
+  <p class="kick"><em>03</em> / 07 · Solution</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">Fechner</p>
+  <h1 class="h">Fechner closes the loop every day.</h1>
+  <div class="loop">
+    <div><div class="shot"><img class="ph" src="assets/app-en/today.png" alt="Today screen with changes against the patient's usual"></div><p class="n">01</p><h3>Measure</h3><p>Phone, watch and a 5-minute call build <b>an 8-week personal baseline</b>.</p><p class="q">“a once-in-100-days day for you”</p></div>
+    <div><div class="shot"><img class="ph" src="assets/app-en/one-step.png" alt="Today's step screen"></div><p class="n">02</p><h3>Act</h3><p><b>Fetch</b> calls first and proposes <b>one behavioral-activation step</b> sized to today's energy.</p></div>
+    <div><div class="shot"><img class="ph" src="assets/app-en/group.png" alt="My Doctor's Room screen"></div><p class="n">03</p><h3>Belong</h3><p><b>5–6 patients of the same doctor</b>, three tiny actions a day. Nobody disappears.</p></div>
+    <div><div class="shot"><img class="dash" src="assets/app-en/doctor-summary.png" alt="Doctor dashboard, 30-second summary"></div><p class="n">04</p><h3>Report</h3><p>The patient approves one page; the doctor reads <b>21 days in 30 seconds</b>, free.</p></div>
+  </div>
+  <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path d="M1700 1004 H140" fill="none" stroke="#6A46F5" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <path d="M156 994 L140 1004 L156 1014" fill="none" stroke="#6A46F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <p class="loopline"><span>TOMORROW, AGAIN — EVERY DAY, NOT EVERY 21 DAYS</span></p>
+  <aside class="notes" data-time="0:50">
+    <p>Fechner is that daily loop.</p>
+    <p><b>One, measure.</b> Phone and watch data plus a five-minute nightly call build each patient's personal baseline over eight weeks — in plain words, “today is a once-in-100-days day for you.”</p>
+    <p><b>Two, act.</b> Fetch, our AI companion, calls first at the time the patient chose, and proposes one behavioral-activation step sized to today's energy — a ten-minute walk before lunch, not a CBT lesson.</p>
+    <p><b>Three, belong.</b> Each patient joins a room of five or six people who share the same doctor. Three tiny actions a day: share a win, cheer someone, make a pledge.</p>
+    <p><b>Four, report.</b> Before the visit the patient approves a one-page summary, and the doctor gets the last 21 days in 30 seconds — for free.</p>
+  </aside>
+</section>
+
+<!-- ═══ 04 · Technology · why it isn't a wrapper ═════════════════════ -->
+<section class="slide" data-title="Technology">
+  <p class="kick"><em>04</em> / 07 · Technology</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">Fechner</p>
+  <h1 class="h">Not a wrapper. A measurement protocol —<br><span>and a dataset nobody else has.</span></h1>
+  <div class="t-col r2" style="left:120px;width:470px">
+    <p class="label">Why personal</p><h3>The baseline is the model</h3>
+    <p>Group model <b>&lt; 5%</b></p><div class="bar"><i style="left:0;width:5%;background:#B9C0C8"></i></div>
+    <p>Individual model <b>37–66%</b></p><div class="bar"><i style="left:37%;width:29%;background:var(--violet)"></i></div>
+    <p>Personal baseline alone <b>51%</b></p><div class="bar"><i style="left:0;width:51%;background:#9D85FA"></i></div>
+    <small>Variance explained, same data and algorithm. Within-person variance is 2–4× between-person.</small>
+  </div>
+  <div class="t-col" style="left:660px;width:560px">
+    <p class="label">Protocol v0</p><h3>When is a number real?</h3>
+    <ul class="rules">
+      <li><i>01</i><span><b>8-week baseline, frozen at the last visit</b> — it can't chase the decline</span></li>
+      <li><i>02</i><span><b>Robust scale</b> (Qn) — a cluster of bad days doesn't move it</span></li>
+      <li><i>03</i><span><b>Coverage &lt; 70% → no number</b>, never imputed</span></li>
+      <li><i>04</i><span><b>Medication changes are events</b> — before and after never stitched</span></li>
+      <li><i>05</i><span><b>Change needs two signals to agree</b> within 7 days</span></li>
+    </ul>
+  </div>
+  <div class="t-col" style="left:1290px;width:510px">
+    <p class="label">Closed-loop data</p><h3>Every step is an experiment</h3>
+    <table class="ex">
+      <tr><th>Day</th><th>Step</th><th>Done</th><th>Next day</th></tr>
+      <tr><td>Mon</td><td>Walk 10 min</td><td>✓</td><td class="g">asleep 42 min earlier</td></tr>
+      <tr><td>Tue</td><td>Text a friend</td><td>rest</td><td class="a">steps −31%</td></tr>
+      <tr><td>Wed</td><td>Walk 10 min</td><td>✓</td><td class="g">asleep 35 min earlier</td></tr>
+    </table>
+    <p class="ex-cap">Per person, <b>which steps move your sleep</b>. Phenotyping had no action labels; chatbots had no measurement.</p>
+  </div>
+  <p class="strip">The LLM talks and extracts — <b>it never produces a number</b>. Public pretrained encoders; our IP is the protocol, the personal layer and the loop data.</p>
+  <p class="src">Sources · Fisher et al., PNAS 2018;115(27) · Balliu et al., npj Digital Medicine 2024;7:49 (individual R² 37–66% vs group &lt; 5%) · Hammelrath et al., Neuroscience Applied 2026;5:107006 (baseline alone R² = .51) · Table values are illustrative</p>
+  <aside class="notes" data-time="0:50">
+    <p>This is not a wrapper. The hard part isn't the LLM — it's <b>knowing when a number is real</b>.</p>
+    <p>Within-person variance in mood and behavior is two to four times between-person variance: group models explain under 5%, individual models 37 to 66%. So the baseline <em>is</em> the model.</p>
+    <p>Our core IP is a measurement protocol: a baseline frozen at the last visit so it can't chase the decline; a coverage gate — under 70% data, we show no number at all; medication changes tagged as events; change only when two signals agree.</p>
+    <p>And because every daily step is logged with what happened the next day, we're building a dataset nobody in this space has: <b>per-person, intervention-labeled outcomes</b>.</p>
+  </aside>
+</section>
+
+<!-- ═══ 05 · Business model & market ═════════════════════════════════ -->
+<section class="slide" data-title="Business model">
+  <p class="kick"><em>05</em> / 07 · Business model</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">Fechner</p>
+  <h1 class="h">Patients pay.<br><span>Doctors refer — for free.</span></h1>
+  <div class="b-col" style="left:120px;width:540px">
+    <p class="label">Pricing · patient-paid</p><h3>Freemium subscription</h3>
+    <div class="tier"><b>Free</b><span class="p">₩0</span><p>Daily call · auto log · visit prep · crisis help</p></div>
+    <div class="tier plus"><b>Plus</b><span class="p">₩7,900<small>/mo · ~$5.60</small></span><p>Wearables · My Doctor's Room · more Fetch</p></div>
+    <div class="tier"><b>Pro</b><span class="p">₩22,900<small>/mo · ~$16.40</small></span><p>Advanced interpretation · generous Fetch</p></div>
+    <p class="unit">Plus nets <b>₩3,835–5,275 − 30V</b> a month (V = one voice call)</p>
+  </div>
+  <div class="b-col" style="left:730px;width:510px">
+    <p class="label">Distribution · free</p><h3>Doctors are the channel</h3>
+    <ul class="flow">
+      <li><span class="k">125</span><p>follow-ups a week <b>per psychiatrist</b> — each a referral</p></li>
+      <li><span class="k">1.5K</span><p>students per <b>university counselor</b> (212–1,505)</p></li>
+      <li><span class="k">×N</span><p><b>Rooms form per clinic</b> — each new patient makes that clinic's rooms better</p></li>
+    </ul>
+  </div>
+  <div class="b-col mkt" style="left:1310px;width:490px">
+    <p class="label">Market</p><h3>Korea first, then the US</h3>
+    <div class="row"><p>Korea · 1.107M treated × Plus</p><p class="v">~$75M<small style="display:inline;font-size:20px;color:var(--muted)"> /yr</small></p><div class="bar k" style="width:8.6%"></div></div>
+    <div class="row"><p>US · 12.8M adults treated for depression</p><p class="v">~$870M<small style="display:inline;font-size:20px;color:var(--muted)"> /yr</small></p><div class="bar" style="width:100%"></div></div>
+    <small>Same Plus price, patient revenue only. Clinic premium (Doctor Pro) and digital-therapeutics partnerships come after year 2.</small>
+  </div>
+  <div class="risk"><p class="label">Riskiest assumption</p><p>Patients will pay <b>₩7,900 a month</b>. This round is built to test it by <b>month 9</b> — target <b>12% paid</b>.</p></div>
+  <p class="src">Sources · Fechner business-model deck (prices and costs are assumptions; ₩1,400 = $1) · 2020 National Physician Survey · KCUE 2022 · HIRA 2024 · NIMH: 21.0M US adults with a major depressive episode in 2021, 61.0% treated</p>
+  <aside class="notes" data-time="0:40">
+    <p><b>Patients are our customer, not payers.</b> The daily call and auto-logging are free. Plus is ₩7,900 a month — about $5.60 — for wearables, the room and more Fetch.</p>
+    <p>Doctors and university counseling centers use the dashboard for free — they're our distribution. One psychiatrist sees 125 follow-ups a week. And rooms form per clinic — a local network effect.</p>
+    <p>Korea is the beachhead: about a $75M market at Plus pricing. The US has 12.8 million adults treated for depression — same loop, more than ten times the market.</p>
+  </aside>
+</section>
+
+<!-- ═══ 06 · Competition ═════════════════════════════════════════════ -->
+<section class="slide" data-title="Competition">
+  <p class="kick"><em>06</em> / 07 · Competition</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">Fechner</p>
+  <h1 class="h">Everyone else fills one corner.</h1>
+  <div class="ax-y"><b>Daily action</b><span>none</span></div>
+  <div class="map">
+    <span class="q" style="left:18px;top:16px">ENGAGES, DOESN'T MEASURE</span>
+    <span class="q" style="right:18px;bottom:16px">MEASURES, NOTHING HAPPENS</span>
+    <span class="chip" style="left:16%;top:17%">Supportiv</span>
+    <span class="chip" style="left:14%;top:33%">MindCafe</span>
+    <span class="chip" style="left:35%;top:24%">CLOVA CareCall</span>
+    <span class="chip" style="left:15%;top:48%">BlueCare (DTx)</span>
+    <span class="chip dead" style="left:27%;top:41%">Woebot<small> · closed</small></span>
+    <span class="chip" style="left:27%;top:60%">ChatGPT</span>
+    <span class="chip dead" style="left:12%;top:72%">Pear<small> · closed</small></span>
+    <span class="chip" style="left:58%;top:84%">Mirah</span>
+    <span class="chip" style="left:48%;top:70%">MindsNavi</span>
+    <span class="chip" style="left:80%;top:60%">Apple Vitals</span>
+    <span class="chip dead" style="left:83%;top:84%">Mindstrong<small> · closed</small></span>
+    <span class="chip us" style="left:82%;top:17%">Fechner</span>
+  </div>
+  <div class="ax-x"><span>none</span><b>Measurement against the person's own baseline →</b><span>clinical</span></div>
+  <ul class="why">
+    <li><b>Measurement players</b>sell to clinics and payers; nothing happens to the patient on day 3</li>
+    <li><b>Engagement players</b>never measure the person against their usual — nothing to show a doctor</li>
+    <li class="us"><b>Fechner</b>detect · sustain · summarize · safety net, in one daily loop</li>
+  </ul>
+  <p class="src">“closed” = shut down, bankrupt or consumer app closed. Placement from Fechner's competitive landscape review (2026-10-01) and public sources; positions are qualitative.</p>
+  <aside class="notes" data-time="0:30">
+    <p>One axis: how well you measure a person against their own baseline. The other: whether anything happens every day.</p>
+    <p>Measurement tools sit bottom-right — they measure, and nothing happens. Chatbots and communities sit top-left — engagement without measurement.</p>
+    <p>We're the only one tying <b>detect, sustain, summarize and safety net</b> into one daily loop.</p>
+  </aside>
+</section>
+
+<!-- ═══ 07 · Team, traction & ask ════════════════════════════════════ -->
+<section class="slide" data-title="Team & ask">
+  <p class="kick"><em>07</em> / 07 · Team · traction · ask</p>
+  <p class="logo"><img src="assets/fetch-cheer.svg" alt="">Fechner</p>
+  <h1 class="h">Three builders.<br><span>One loop to prove.</span></h1>
+  <ul class="team7">
+    <li><span class="av">TK</span><div><h4>Taewoo Kang<span>COMPUTE &amp; SERVERS</span></h4><p>Backend to ML; shipped Delta to ~₩2M in 2 weeks; built an ontology system at Alcantara (EdTech)</p></div></li>
+    <li><span class="av">DL</span><div><h4>Damin Lee<span>PHONE &amp; DEVICES</span></h4><p>KAIST Bio &amp; Brain Eng.; wearable maternal–fetal ECG belt from circuit to prototype; Gold, Student Invention Exhibition</p></div></li>
+    <li><span class="av">YN</span><div><h4>Yeonseo Noh<span>SIGNAL SCIENCE &amp; PEOPLE</span></h4><p>KAIST Bio &amp; Brain Eng.; 5 semesters measuring change from baseline in a neuroplasticity lab; SfN 2026 poster</p></div></li>
+  </ul>
+  <div class="done">
+    <p class="label">With $20K pre-seed</p>
+    <ul style="margin-top:14px">
+      <li><i>✓</i><span><b>Working prototype</b> — patient app, doctor dashboard, call and room flows (EN/KR)</span></li>
+      <li><i>✓</i><span><b>Protocol v0</b> over 71 signals</span></li>
+      <li><i>✓</i><span>Founders wear the watches <b>before IRB</b></span></li>
+      <li class="o"><i>○</i><span>Interviews with patients, counselors, psychiatrists — in progress</span></li>
+    </ul>
+  </div>
+  <div class="ask">
+    <p class="label">The ask · seed</p>
+    <p class="amt">Raising $<span class="blank">fill in</span></p>
+    <p class="sub">18 months to prove the loop</p>
+    <ol>
+      <li><b>M3</b><span>Protocol v0 published · 15 interviews · 5 metrics preregistered</span></li>
+      <li><b>M6</b><span>First cohort via a university counseling center · beat 3.9% 30-day retention</span></li>
+      <li><b>M9</b><span>12% paid conversion</span></li>
+      <li><b>M12</b><span>IRB pilot · beat 24% 3-month antidepressant adherence</span></li>
+      <li><b>M18</b><span>Cumulative cash payback (target)</span></li>
+    </ol>
+  </div>
+  <p class="close7">The time between visits, <span>measured against each person's usual.</span></p>
+  <aside class="notes" data-time="0:50">
+    <p>We're three founders. I'm a full-stack builder who has shipped products to revenue. Damin builds medical devices — from wearable ECG circuits to prototypes. Yeonseo has five semesters of neuroscience research measuring change against baseline.</p>
+    <p>With a $20K pre-seed we've built a working bilingual prototype of the patient app and doctor dashboard, and written measurement protocol v0 across 71 signals.</p>
+    <p>We're raising <b>[amount]</b> to run our first cohort with a university counseling center, beat the 3.9% retention benchmark, hit 12% paid conversion, and start an IRB pilot on medication adherence.</p>
+    <p><b>Fechner: the time between visits, measured against each person's usual.</b> Thank you.</p>
+  </aside>
+</section>
+
+</main>
+<script src="assets/deck.js"></script>
+<script>
+/* YEAR — slide 1 calendar: 365 day cells, filled on visit days (day 0 = first cell; columns run top to bottom) */
+const YEAR = { days: 365, visits: [23, 68, 114, 160, 205, 251, 297, 342] };
+document.querySelectorAll('[data-chart="year"]').forEach(el => {
+  const on = new Set(YEAR.visits);
+  el.innerHTML = Array.from({ length: YEAR.days }, (_, i) => `<i${on.has(i) ? ' class="on"' : ''}></i>`).join('');
+});
+</script>
+</body>
+</html>
