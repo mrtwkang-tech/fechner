@@ -1385,6 +1385,10 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .prog i{display:block;height:100%;border-radius:7px;background:var(--primary);box-shadow:inset 0 4px 0 rgba(255,255,255,.28)}
 .clim{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--ink);background:var(--paper);border-radius:999px;padding:3px 9px 3px 4px}
 .room{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+/* 모임 방 글자 — 인스타그램 DM처럼 진한 검정. 방 안에서만 잉크 단계를 한 칸씩 진하게 */
+.room{--ink:#0C0D10;--ink2:#5B5F6A;--ink3:#8E929C}
+.room .bub .tx{color:#0C0D10}.room .bub.me .tx{color:var(--on)}
+.room .bub .tx{background:#EFEFF1}
 /* 채팅 — 인스타그램 DM 형식(모임 방 · 털어놓기): 동그란 버튼이 뜬 머리, 회색·초록 말풍선, 묶음, 가운데 시각, 알약 입력창 */
 .room-top{display:flex;align-items:center;gap:8px;padding:2px 12px 10px}
 .room-top .back,.room-top .rb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.03);flex:0 0 auto;color:var(--ink)}
