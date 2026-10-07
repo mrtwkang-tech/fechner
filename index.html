@@ -4,21 +4,18 @@
 <meta name="description" content="Fechner — 진료 사이의 시간을 그 사람의 평소와 견줘 기록하고, 오늘 할 일 하나를 대신 끝내 주는 환자 앱과 의사 진료 도구">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Serif+KR:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..900&family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ─────────────────────────────────────────────────────────────────────
-   토큰. Pretendard 와 같은 뿌리: 라틴·숫자는 Inter, 한글은 Noto Sans KR(본고딕).
+   토큰. 글자: 라틴·숫자는 Public Sans, 한글은 기기의 Apple SD Gothic Neo(없으면 Pretendard), 세리프는 Source Serif 4.
    ───────────────────────────────────────────────────────────────────── */
-/* rounded face for the interventions view — Nanum Square Round (OFL). Naver's CSS names each weight separately, so bind the weights under one family here */
-@font-face{font-family:"Nanum Round";src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundR.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Nanum Round";src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundB.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Nanum Round";src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundEB.woff2) format("woff2");font-weight:800;font-display:swap}
 :root{
-  --sans:"Inter","Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,sans-serif;
+  --sans:"Public Sans","Apple SD Gothic Neo","Pretendard Variable","Pretendard","Malgun Gothic",-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --display:"Fraunces","Noto Serif KR",ui-serif,Georgia,serif;
-  --round:"Nanum Round","Nunito","Noto Sans KR",-apple-system,sans-serif;   /* surfaces Fechner draws — where Duolingo uses its rounded face */
-  --round-num:"Nunito","Nanum Round",-apple-system,sans-serif;              /* times and numbers */
+  --display:"Source Serif 4","Apple SD Gothic Neo","Pretendard Variable","Pretendard",ui-serif,Georgia,serif;
+  --round:var(--sans);   /* surfaces Fechner draws in the interventions view */
+  --round-num:var(--sans);   /* times and numbers */
   /* Palette = Duolingo brand colours, used as-is (design.duolingo.com/identity/color).
        core       Feather Green #58CC02 · Mask Green #89E219 · Eel #4B4B4B · Snow #FFFFFF
        secondary  Macaw #1CB0F6 · Cardinal #FF4B4B · Bee #FFC800 · Fox #FF9600 · Beetle #CE82FF · Humpback #2B70C9
@@ -50,6 +47,11 @@
   --device-rim:#D5D7DB; --bezel:#000000; --ios-blue:#007AFF;
   --wall-sky:#87CEEB;   /* sky of the wallpaper the user picked (sun picture) */
   --spring:cubic-bezier(.2,1.2,.3,1);
+  /* softness — faint light, quiet shadows, slow settles */
+  --ease-soft:cubic-bezier(.22,.8,.24,1);
+  --soft-shadow:0 1px 2px rgba(17,24,39,.04),0 8px 24px rgba(17,24,39,.06);
+  --glow:radial-gradient(85% 42% at 50% 24%,color-mix(in srgb,var(--fetch) 10%,transparent),transparent 72%);
+  --ring:var(--fetch);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -606,6 +608,9 @@ dialog.fsheet{width:min(940px,calc(100vw - 32px))}
 .soft.lg{font-size:14.5px;padding:11px 16px}
 .soft[disabled]{opacity:.45;pointer-events:none}
 .soft svg{width:14px;height:14px}
+.gw .soft,.room .soft{margin-bottom:0;border-radius:999px;box-shadow:none;transition:transform .18s var(--ease-soft)}
+.gw .soft:active,.room .soft:active{transform:scale(.96);box-shadow:none}
+.gw .soft.gray,.room .soft.gray{box-shadow:0 0 0 1px rgba(17,24,39,.1)}
 .switch{position:relative;width:42px;height:26px;border-radius:999px;background:var(--line);flex:0 0 auto;transition:background .15s}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .18s var(--spring)}
 .switch[aria-checked="true"]{background:var(--link)}
@@ -741,6 +746,7 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 /* 페치 — ChatGPT Work 껍데기, 3단 열 */
 .gw{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--card)}
 .gw.chat{background:var(--bg)}
+.gw.chat:not(.vent){background:var(--glow),var(--bg)}
 .gw-top{position:relative;display:flex;align-items:center;justify-content:center;padding:10px 18px 0;min-height:52px;flex:0 0 auto}
 .gw-top .menu{position:absolute;left:16px;top:10px;width:40px;height:40px;border-radius:50%;background:var(--card);box-shadow:0 2px 12px rgba(0,0,0,.09),0 0 0 1px rgba(0,0,0,.03);display:grid;place-items:center;color:var(--ink);transition:transform .1s}
 .gw-top .menu:active{transform:scale(.92)}
@@ -759,8 +765,8 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .gw-sug button .okc svg{width:16px;height:16px}
 .gw-sug button .sk{width:24px;height:24px;color:var(--ink3);display:grid;place-items:center;flex:0 0 auto}
 .gw-sug button .sk svg{width:20px;height:20px}
-.gw-in{background:var(--card);border-radius:24px;box-shadow:0 6px 28px rgba(0,0,0,.11),0 0 0 1px rgba(0,0,0,.04);padding:12px 12px 10px}
-.gw-in input{width:100%;border:0;background:transparent;font-size:15px;font-weight:500;color:var(--ink);padding:2px 6px}
+.gw-in{background:var(--card);border-radius:26px;box-shadow:var(--soft-shadow),0 0 0 1px rgba(17,24,39,.05);padding:12px 12px 10px}
+.gw-in input{width:100%;border:0;background:transparent;font-size:16px;font-weight:400;color:var(--ink);padding:2px 6px}
 .gw-in input::placeholder{color:var(--ink3)}
 .gw-in .r{display:flex;align-items:center;gap:8px;margin-top:10px}
 .gw-in .r>button{color:var(--ink);display:grid;place-items:center;transition:transform .1s;flex:0 0 auto}
@@ -773,9 +779,9 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .gw-in .send svg{width:19px;height:19px}
 .gw-in .send.on{background:var(--fetch)}
 .gw-chat{display:flex;flex-direction:column;gap:12px;padding:4px 6px}
-.gw-me{align-self:flex-end;background:var(--primary-tint);color:var(--ink);font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;max-width:88%;animation:msgin .2s var(--spring)}
+.gw-me{align-self:flex-end;background:var(--primary-tint);color:var(--ink);font-weight:500;font-size:15px;line-height:1.5;padding:10px 16px;border-radius:20px 20px 6px 20px;max-width:88%;animation:msgin .32s var(--ease-soft)}
 .gw-me img{width:20px;height:20px;border-radius:6px}
-.gw-a{font-size:14px;line-height:1.6;color:var(--ink);animation:msgin .25s var(--spring)}
+.gw-a{font-size:15px;line-height:1.6;color:var(--ink);animation:msgin .36s var(--ease-soft)}
 .gw-a b{font-weight:700}
 .gw-a ol{margin:6px 0 0 18px}.gw-a li{margin-bottom:4px}
 .gw-hl{font-family:var(--display);font-size:19px;font-weight:600;line-height:1.36;letter-spacing:-.01em;text-wrap:balance}
@@ -785,18 +791,18 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .gw-sg b{display:block;font-size:14.5px;font-weight:700;line-height:1.45}
 .gw-sg small{display:block;font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.5}
 .gw-chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0}
-.gw-chips button{font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;background:var(--track);color:var(--ink);transition:transform .08s}
+.gw-chips button{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--track) 55%,var(--card));color:var(--ink);transition:transform .18s var(--ease-soft)}
 .gw-chips button:active{transform:scale(.95)}
 .gw-act{display:flex;gap:8px}
-.gw-act button{width:34px;height:34px;border-radius:50%;background:var(--track);display:grid;place-items:center;color:var(--ink);transition:transform .1s}
+.gw-act button{width:32px;height:32px;border-radius:50%;background:transparent;box-shadow:0 0 0 1px rgba(17,24,39,.08);display:grid;place-items:center;color:var(--ink2);transition:transform .18s var(--ease-soft)}
 .gw-act button:active{transform:scale(.9)}
 .gw-act button svg{width:15px;height:15px}
 .gw-act2{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
 /* 페치가 말한다 — 큰 자리는 3D 걱정돌, 말풍선은 테두리 + 아래 턱(듀오링고 말풍선). 지난 답은 2D 얼굴 */
 .gw-says{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end;margin:2px 0 4px}
 .gw-says.work{margin-top:18px;padding:0 4px}
-.gw-bub{position:relative;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:10px 14px;color:var(--ink);margin-bottom:6px}
-.gw-bub::before{content:"";position:absolute;left:-8px;bottom:14px;width:13px;height:13px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg);border-radius:0 0 0 3px}
+.gw-bub{position:relative;background:var(--card);border-radius:20px;padding:12px 16px;color:var(--ink);margin-bottom:6px;filter:drop-shadow(0 1px 1px rgba(17,24,39,.05)) drop-shadow(0 6px 14px rgba(17,24,39,.07))}
+.gw-bub::before{content:"";position:absolute;left:-5px;bottom:14px;width:12px;height:12px;background:var(--card);transform:rotate(45deg);border-radius:0 0 0 2px}
 .gw-bub b{display:block;font-size:15px;font-weight:700;line-height:1.45}
 .gw-bub span{display:block;font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.5}
 .gw-turn{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start}
@@ -870,7 +876,7 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .call .cap{font-size:13px;color:var(--ink3);margin-top:6px}
 .msgs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .msg{max-width:84%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.5;animation:msgin .2s var(--spring)}
-@keyframes msgin{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes msgin{from{opacity:0;transform:translateY(6px)}}
 .msg.ai{background:var(--card);border-top-left-radius:5px;align-self:flex-start;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.05)}
 .msg.me{background:var(--primary-tint);color:var(--ink);border-top-right-radius:5px;align-self:flex-end;margin:0;max-width:84%}
 .qr{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:10px}
@@ -1084,10 +1090,10 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 /* ── 페치 입력칸 — 포커스하면 탭바가 내려가고 키보드 위로 입력창이 붙는다. 예시는 입력창 위 한 줄 ───── */
 .gw-sugrow{display:none;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 2px 8px;margin:0 -14px;padding-left:14px;padding-right:14px}
 .gw-sugrow::-webkit-scrollbar{display:none}
-.gw-sugrow button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);background:var(--card);padding:8px 12px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px}
+.gw-sugrow button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);background:var(--card);padding:8px 13px;border-radius:999px;box-shadow:0 0 0 1px rgba(17,24,39,.09)}
 .gw-sugrow button svg{width:14px;height:14px;color:var(--fetch)}
 .gw-in{transition:box-shadow .15s}
-.gw-in:focus-within{box-shadow:inset 0 0 0 2px var(--link),0 6px 28px rgba(0,0,0,.11)}
+.gw-in:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--fetch) 20%,transparent),var(--soft-shadow)}
 .gw-ctx{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
 .gw-in input:focus{outline:0}
 .gw-in .r>.gw-tk{display:inline-flex}
@@ -1191,7 +1197,7 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .bub .nk{font-size:12px;font-weight:600;color:var(--ink2);margin:0 0 3px 14px}
 .bub .lb{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);margin:0 0 3px 12px}
 .bub .lb .to{font-weight:700;color:var(--ink)}.bub .lb .to i{font-style:normal}
-.bub .tx{background:var(--track);border-radius:20px;padding:9px 14px;font-size:15px;line-height:1.42;color:var(--ink);overflow-wrap:anywhere}
+.bub .tx{background:color-mix(in srgb,var(--track) 55%,var(--card));border-radius:20px;padding:10px 14px;font-size:15px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
 .bub .tx b{font-weight:800}
 .bub.fe .tx{background:var(--fetch-tint)}
 .bub{position:relative}
@@ -1255,13 +1261,13 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .bub.single,.bub.g-first{margin-top:8px}
 .bub.me{align-self:flex-end;grid-template-columns:minmax(0,1fr)}
 .bub.me .col{align-items:flex-end}
-.bub.me .tx{background:var(--primary);color:var(--on)}
+.bub.me .tx{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 86%,#fff),var(--primary));color:var(--on)}
 .bub.me .lb{margin:0 12px 3px 0}
 .bub.hide .tx{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink3);font-size:13px;display:flex;gap:6px;align-items:center}
 .bub .col>.help-list{align-self:stretch}
 .room-scroll .seen{align-self:flex-end;font-size:11.5px;font-weight:600;color:var(--ink3);margin:3px 6px 0}
-.ig-bar{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:999px;padding:5px 8px 5px 5px}
-.ig-cam{width:38px;height:38px;border-radius:50%;background:var(--primary);color:var(--on);display:grid;place-items:center;flex:0 0 auto}
+.ig-bar{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:5px 8px 5px 5px;box-shadow:var(--soft-shadow),0 0 0 1px rgba(17,24,39,.06)}
+.ig-cam{width:38px;height:38px;border-radius:50%;background:var(--primary-tint);color:var(--primary);display:grid;place-items:center;flex:0 0 auto}
 .ig-cam svg{width:18px;height:18px}
 .ig-acts button.done{opacity:.4}
 .ig-bar input{flex:1;min-width:0;border:0;background:transparent;font-size:15px;color:var(--ink);padding:8px 2px}
@@ -1295,22 +1301,23 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .gw-top .menu.new{left:auto;right:16px}
 .gw-title{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;color:var(--ink);padding-top:10px}
 .gw-title svg{width:16px;height:16px;color:var(--ink2)}
-.fx-prep{background:var(--card);border-radius:18px;padding:10px 12px 4px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.fx-prep{background:var(--card);border-radius:20px;padding:10px 14px 4px;box-shadow:var(--soft-shadow),0 0 0 1px rgba(17,24,39,.04)}
 .fx-prep .h{font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:2px}
 .fx-prep .r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .fx-prep .h+.r{border-top:0}
 .fx-prep .r b{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.35}
 .fx-prep .r .soft{flex:0 0 auto}
 .fx-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.fx-doors button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:10px 10px 9px;color:var(--ink);transition:transform .08s}
-.fx-doors button:active{transform:translateY(2px);border-bottom-width:2px}
+.fx-doors button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border-radius:18px;padding:12px 11px 11px;color:var(--ink);box-shadow:var(--soft-shadow),0 0 0 1px rgba(17,24,39,.05);transition:transform .18s var(--ease-soft)}
+.fx-doors button:active{transform:scale(.97)}
 .fx-doors svg{width:18px;height:18px;color:var(--fetch)}
 .fx-doors b{font-size:14px;font-weight:700}.fx-doors small{font-size:11.5px;color:var(--ink3);line-height:1.35}
 .fx-recent{align-self:flex-start;font-size:13px;font-weight:600;color:var(--ink2);padding:2px 4px}
 .fx-starters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 8px}
 .fx-starters::-webkit-scrollbar{display:none}
-.fx-starters button{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--ink);background:var(--card);padding:8px 12px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px}
+.fx-starters button{flex:0 0 auto;font-size:13px;font-weight:600;color:var(--ink);background:var(--card);padding:8px 13px;border-radius:999px;box-shadow:0 0 0 1px rgba(17,24,39,.09)}
 .gw-in .send.stop i{width:12px;height:12px;border-radius:3px;background:var(--on);display:block}
+.gw-in .gw-free{flex:1;min-width:0;font-size:12.5px;color:var(--ink3);padding-left:6px}
 .gw.vent .vent-sos{flex:0 0 auto}
 .gw .vent-chat{gap:10px}
 /* 서랍 — 시트(z 15)보다 아래, 탭 막대(z 10)보다 위 */
@@ -1498,7 +1505,7 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
   border:none;
   outline:none;
   cursor:pointer;
-  font:inherit;                    /* Inter + Noto Sans KR from the page */
+  font:inherit;                    /* the page font */
   color:var(--ink2);
   transform:scale(1);
   transition:
@@ -5225,7 +5232,7 @@ function mascot(state = 'calm', size = 84) {
     : state === 'worry' ? '<path d="M41 61q7-4 14 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>'
     : state === 'sleepy' ? '<circle cx="48" cy="59" r="3.5" fill="var(--ink)"/>' : '<path d="M40 57q8 7 16 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>';
   const arms = state === 'cheer' ? '<path d="M15 46L5 32M81 46l10-14" stroke="var(--fetch)" stroke-width="7" stroke-linecap="round"/>' : '<path d="M14 58L6 66M82 58l8 8" stroke="var(--fetch)" stroke-width="7" stroke-linecap="round"/>';
-  const zz = state === 'sleepy' ? '<text x="70" y="27" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="var(--fetch)">z</text><text x="80" y="17" font-family="Nunito,sans-serif" font-weight="900" font-size="10" fill="var(--fetch)">z</text>' : '';
+  const zz = state === 'sleepy' ? '<text x="70" y="27" font-family="Public Sans,sans-serif" font-weight="900" font-size="14" fill="var(--fetch)">z</text><text x="80" y="17" font-family="Public Sans,sans-serif" font-weight="900" font-size="10" fill="var(--fetch)">z</text>' : '';
   /* 엄지 홈 — 밝은 타원(Beetle 15%) 위쪽 가장자리에 얇은 그늘 호를 둬서 오목하게 읽힌다. 24px 미만에서는 생략 */
   const dent = size >= 24 ? '<ellipse cx="48" cy="73" rx="9.5" ry="5" fill="var(--fetch-tint)" opacity=".55"/><path d="M39 71.5q9-4.5 18 0" stroke="var(--ink)" stroke-opacity=".15" stroke-width="2" fill="none" stroke-linecap="round"/>' : '';
   return `<svg width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true">${arms}<path d="M47 17C67 16 81 27 85 45C88 59 87 72 80 79C72 86 24 86 16 79C9 72 8 58 11 45C15 27 29 18 47 17Z" fill="var(--fetch)"/><ellipse cx="33" cy="29" rx="9" ry="4.5" fill="var(--on)" opacity=".35" transform="rotate(-22 33 29)"/>
@@ -9012,7 +9019,7 @@ function boot(T) {
   const flap = new T.Mesh(new T.ShapeGeometry(fs), flat('--macaw')); flap.position.z = .019;
   env.add(new T.Mesh(new T.BoxGeometry(.46, .3, .035), toon('--snow')), flap); env.position.set(0, OFF - .26, .86); env.rotation.x = -.12; body.add(env);
   const zc = document.createElement('canvas'); zc.width = zc.height = 64;
-  { const g = zc.getContext('2d'); g.fillStyle = tok('--beetle'); g.font = '900 54px Nunito, Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('z', 32, 36); }
+  { const g = zc.getContext('2d'); g.fillStyle = tok('--beetle'); g.font = '900 54px "Public Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('z', 32, 36); }
   const zt = new T.CanvasTexture(zc); zt.colorSpace = T.SRGBColorSpace;
   const zz = [0, 1].map(i => { const sp = new T.Sprite(new T.SpriteMaterial({ map: zt, transparent: true, depthWrite: false })); sp.scale.setScalar(i ? .2 : .27); tiltG.add(sp); return sp; });
   const sc = document.createElement('canvas'); sc.width = sc.height = 64;
