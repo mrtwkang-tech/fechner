@@ -1176,6 +1176,55 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .onb-weeks i.on{background:var(--fetch);box-shadow:0 4px 12px color-mix(in srgb,var(--fetch) 40%,transparent);transform:translateY(-2px)}
 .help-trust{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px;text-align:left}
 .help-trust i{font-style:normal}.help-trust b{font-size:15px;font-weight:700;color:var(--link)}
+/* 알아낸 것 — 은은하게 빛나는 카드와 징검다리 돌. 카드 색은 그 관찰의 축 색(--ac) 하나에서만 섞는다 */
+.ins-card{position:relative;border-radius:24px;padding:16px 18px;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--ac) 12%,var(--card)),var(--card) 62%);box-shadow:0 1px 2px rgba(17,24,39,.04),0 10px 30px color-mix(in srgb,var(--ac) 14%,transparent),0 0 0 1px color-mix(in srgb,var(--ac) 16%,transparent)}
+.ins-card+.ins-card{margin-top:12px}
+.ins-card.big{width:100%;padding:22px 20px;box-shadow:0 2px 4px rgba(17,24,39,.04),0 22px 60px color-mix(in srgb,var(--ac) 28%,transparent),0 0 0 1px color-mix(in srgb,var(--ac) 22%,transparent);animation:inspop .7s var(--ease-soft) both}
+@keyframes inspop{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.ins-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 10px 4px 8px;border-radius:999px;background:color-mix(in srgb,var(--ac) 14%,var(--card));color:color-mix(in srgb,var(--ac) 65%,var(--ink))}
+.ins-chip svg{width:13px;height:13px}
+.ins-t{margin-top:10px;font-size:17.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;text-wrap:pretty}
+.ins-t b{font-weight:800;color:color-mix(in srgb,var(--ac) 55%,var(--ink))}
+.ins-card.big .ins-t{font-size:21px}
+.ins-s{margin-top:6px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.ins-ev{margin-top:8px;font-size:12.5px;color:var(--ink3)}
+.ins-a{display:flex;align-items:center;gap:12px;margin-top:14px}
+.ins-a .link{width:auto;padding:0;font-size:13px;color:var(--ink3)}
+.ins-sec{font-size:13px;font-weight:700;color:var(--ink2);margin:22px 4px 10px}
+.ins-path{padding:16px 16px 12px}
+.ip-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ip-top b{display:block;font-size:16px;font-weight:700}.ip-top small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.ip-track{position:relative;height:88px;margin-top:8px}
+.ip-track::before{content:"";position:absolute;left:0;right:0;top:36px;height:18px;border-radius:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--macaw) 10%,var(--card)),color-mix(in srgb,var(--macaw) 20%,var(--card)))}
+.ip-stone{position:absolute;top:33px;width:24px;height:20px;margin-left:-12px;border-radius:52% 48% 46% 50%/58% 56% 44% 42%;background:color-mix(in srgb,var(--ac) 72%,var(--card));box-shadow:0 3px 8px color-mix(in srgb,var(--ac) 32%,transparent);display:grid;place-items:center;color:var(--on)}
+.ip-stone svg{width:12px;height:12px}
+.ip-stone.new{animation:stoneglow 2.4s ease-in-out infinite}
+@keyframes stoneglow{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ac) 20%,transparent),0 3px 8px color-mix(in srgb,var(--ac) 32%,transparent)}}
+.ip-today{position:absolute;top:8px;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--fetch)}
+.ip-end{position:absolute;top:62px;font-size:11.5px;color:var(--ink3);line-height:1.3}
+.ip-end.l{left:0}.ip-end.r{right:0;text-align:right}
+.ip-end b{display:block;font-size:12.5px;color:var(--ink2)}
+.ins-read{margin-top:12px}
+.ins-read p{font-size:14.5px;line-height:1.6;color:var(--ink)}
+.ins-read b{font-weight:700}
+.ins-lock{margin-top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,var(--fetch) 10%,var(--card)),var(--card) 65%)}
+.ins-lock b{font-size:15px}.ins-lock span{font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.ins-lock .soft{margin-top:4px}
+.ins-strip{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:12px;padding:14px 16px;border-radius:22px;text-align:left;color:var(--ink);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--fetch) 12%,var(--card)),var(--card) 65%);box-shadow:var(--soft-shadow),0 0 0 1px color-mix(in srgb,var(--fetch) 14%,transparent)}
+.ins-strip .tx{flex:1;min-width:0}.ins-strip b{display:block;font-size:15px}.ins-strip small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.ins-strip .dots{display:flex;gap:3px}.ins-strip .dots i{width:14px;height:12px;border-radius:52% 48% 46% 50%/58% 56% 44% 42%;background:color-mix(in srgb,var(--ac) 72%,var(--card))}
+.ins-strip>svg{width:16px;height:16px;color:var(--ink3)}
+.insx{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;color:var(--ink);background:radial-gradient(90% 46% at 50% 26%,color-mix(in srgb,var(--fetch) 13%,transparent),transparent 72%),linear-gradient(180deg,var(--card),color-mix(in srgb,var(--fetch) 4%,var(--card)));animation:fade .45s var(--ease-soft)}
+.insx.out{animation:obout .45s var(--ease-soft) forwards;pointer-events:none}
+.insx-in{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;padding:0 22px}
+.insx-stage{position:relative;display:grid;place-items:center;margin-top:84px}
+.insx-stage::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--fetch) 22%,transparent),transparent 66%);animation:obglow 5s ease-in-out infinite}
+.insx-stage>.f3d{position:relative}
+.insx-stage.sm{margin:24px 0 14px}.insx-stage.sm::before{width:150px;height:150px}
+.insx-cap{margin-top:14px;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.insx-sub{margin-top:6px;font-size:14px;color:var(--ink3)}
+.insx-note{margin-top:14px;font-size:13px;color:var(--ink3)}
+.insx .onb-foot{width:100%}
 
 /* ── 오늘 · 데일리콜 카드 (통화 탭을 합침) ─────────────────────────── */
 .callc .who{display:flex;gap:10px;align-items:center}
@@ -2291,6 +2340,7 @@ const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 
   wallet: { coins: { haenam: 3, ieum: 2, seuseuro: 1 }, bonus: 0, freeUsed: 0, paid: 0, used: 0, earned: {}, log: [] },
   sub: { tier: 'free', org: 'maum' },   // 요금제 — 직접 고른 것과 기관 지원 중 높은 쪽을 쓴다
   nick: null, voice: 'warm', trust: null, metAt: null, onb: null,   // 첫 만남에서 고른 것 · 진행 중이면 onb
+  ins: { opened: [], nope: [], visit: [], day: null },   // 알아낸 것 — 연 것 · 맞지 않다고 한 것 · 진료에 담은 것 · 봉투를 받은 날
   carry: {}, letOpen: false, callHistOpen: false,
   group: { msgs: [], flags: [], soft: 0, redirect: 0, draft: null, cheer: null }, riskShare: true,
   notes: {}, reminders: {}, toPatient: {}, ack: {}, rel: [], lang: 'ko' });
@@ -2396,6 +2446,95 @@ const rebuild = () => { for (const k in MODELS) delete MODELS[k]; };
 <script>
 /* 영어 사전 — I18N 번역층이 읽는다. 열쇠는 화면에 그려진 한국어 문장(숫자는 #), 값은 영어 */
 const I18N_EN = {
+"휴대폰": "Phone",
+/* 알아낸 것 — 2026-10 */
+"페치가 알아낸 것": "What Fetch learned",
+"알아낸 게 하나 있어요": "I found something",
+"지난 진료 이후 기록에서 찾았어요": "From your records since the last visit",
+"봉투 열기": "Open the envelope",
+"나중에 볼게요": "Later",
+"깬 뒤 기분이 낮은 시간은": "After you wake, your low-mood stretch lasts",
+"정도예요": "or so",
+"그 뒤로는 올라가는 편이에요": "After that, it tends to lift",
+"#일 중 #일 기록 · 아침에 직접 누른 점수": "Logged {2} of {1} days · scores you tapped in the morning",
+"나랑 안 맞아요": "Doesn't fit me",
+"다음 진료까지 놓인 돌 #개": "Stones laid before your next visit: #",
+"다음 진료까지 놓인 돌": "Stones laid before your next visit",
+"#개 · 진료까지 #일": "# · # days to your visit",
+"다음 진료까지 #개": "# before your next visit",
+"오늘 새로 하나": "One new today",
+"다 봤어요": "Done",
+"모아 둔 것 보기": "See them all",
+"진료에 담았어요": "Added to your visit",
+"진료 한 장에 담았어요": "Added to your visit page",
+"진료 한 장에서 뺐어요": "Removed from your visit page",
+"알아낸 것": "What Fetch learned",
+"지난 진료(#/#) 이후 놓인 돌 #개를 이어 읽어 봤어요.": "I read the {3} stones laid since your last visit ({1}/{2}) in order.",
+"먼저 움직인 건 잠이었어요.": "Sleep moved first.",
+"먼저 움직인 건 걸음이었어요.": "Steps moved first.",
+"먼저 움직인 건 집 밖 시간이었어요.": "Time out of the house moved first.",
+"먼저 움직인 건 새벽 휴대폰이었어요.": "Late-night phone use moved first.",
+"도움이 된 날도 있었어요.": "Some days helped.",
+"저녁 약을 먹은 날은 잠든 시각이": "On days you took your evening medicine, you fell asleep",
+"한 걸음을 한 날은 잠든 시각이": "On days you took your step, you fell asleep",
+"빨랐어요": "earlier",
+"늦었어요": "later",
+"집 밖에 #시간 넘게 있던 날은 기분 점수가": "On days you were out for over # hour, your mood score was",
+"높았어요": "higher",
+"낮았어요": "lower",
+"새벽 휴대폰이 #분 이하였던 날은": "On nights with # min or less of late phone use, you slept",
+"더 잤어요": "longer",
+"덜 잤어요": "less",
+"이 순서를 진료 한 장에 담아 갈 수 있어요. 원인이라는 뜻은 아니에요.": "You can take this order to your visit page. It doesn't mean one caused the other.",
+"잘 지켜 온 것": "What you kept up",
+"저녁 약을": "You took your evening medicine on",
+"#일 중 #일": "{2} of {1} days",
+"챙겼어요": "",
+"지난 진료 이후 · 알림에 답한 기록": "Since the last visit · from your replies to reminders",
+"한 걸음 뒤에 가장 많이 남긴 느낌": "The feeling you left most after a step",
+"이번 달 페치와": "This month you talked with Fetch on",
+"이야기했어요": "",
+"데일리콜 · 음성과 채팅": "Daily call · voice and chat",
+"나의 평소에서": "From your usual",
+"#일 대 #일 · 최근 #주": "# days vs # · last # weeks",
+"기분이 괜찮았던 날": "Of the days your mood was okay,",
+"#일 중 #일은": "{2} of {1}",
+"잠이 평소 범위였어요": "had sleep in your usual range",
+"한 걸음을 한 날이었어요": "were days you took your step",
+"집 밖에 #시간 넘게 있던 날이었어요": "were days you were out for over # hour",
+"다른 날은 #일 중 #일 · 최근 #주": "Other days: {2} of {1} · last {3} weeks",
+"비슷한 리듬의 사람들": "People with a similar rhythm",
+"비슷한 리듬": "Similar rhythm",
+"잠이 먼저 움직이는 리듬": "A rhythm where sleep moves first",
+"걸음이 먼저 움직이는 리듬": "A rhythm where steps move first",
+"집 밖 시간이 먼저 움직이는 리듬": "A rhythm where time out moves first",
+"새벽 휴대폰이 먼저 움직이는 리듬": "A rhythm where late-night phone use moves first",
+"기준선이 있는 예시 #명 중 #명이 같은 순서였어요.": "{2} of {1} example patients with a baseline showed the same order.",
+"그다음엔 잠이 움직였어요.": "Then sleep moved.",
+"그다음엔 걸음이 움직였어요.": "Then steps moved.",
+"그다음엔 집 밖 시간이 움직였어요.": "Then time out moved.",
+"그다음엔 새벽 휴대폰이 움직였어요.": "Then late-night phone use moved.",
+"진단이 아니에요 · 먼저 움직인 신호의 이름이에요": "Not a diagnosis · it names the signal that moved first",
+"같은 사람 안에서 날을 나눠 보거나, 비슷한 리듬의 예시 기록과 순서를 견줘 본 거예요. 원인이라는 뜻은 아니고, 진단하지 않아요.": "These split your own days, or compare the order with example records of a similar rhythm. They don't show causes, and nothing here is a diagnosis.",
+"지난 진료 이후, 나의 평소와 견주고 비슷한 리듬의 사람들 패턴도 참고해요.": "Since the last visit, compared with your usual, with patterns from people with a similar rhythm for reference.",
+"페치와 알아낸 것": "Learned with Fetch",
+"징검다리 읽기 · 비슷한 리듬의 사람들": "Stepping-stone reading · people with a similar rhythm",
+"놓인 돌을 이어 읽고, 먼저 움직인 신호가 같은 사람들의 순서를 보여 줘요. 플러스부터예요.": "Reads your stones in order and shows the order for people whose first signal matched yours. From Plus.",
+"숨긴 카드 #개 다시 보기": "Show # hidden cards",
+"알려 줘서 고마워요. 다시 보여 주지 않을게요": "Thanks for telling me. I won't show it again",
+"#:# 알아낸 것 · 봉투": "#:# What Fetch learned · envelope",
+"알아낸 것 · 봉투": "What Fetch learned · envelope",
+"페치가 기록에서 알아낸 것 하나를 가져와요. 누르면 앱에서 봉투가 열려요. 하루 한 번, 힘든 날은 쉬어요.": "Fetch brings one thing it learned from your records. Tap to open the envelope in the app. Once a day, and never on a hard day.",
+"오늘 위험 신호 없음": "No risk signs today",
+"오늘은 위험 신호가 있었어요 → 보내지 않아요": "There were risk signs today → not sent",
+"오늘 하나는 이미 열어 봤어요 → 내일 다시": "Today's one is already opened → again tomorrow",
+"오늘 페치가 가져오는 것 #/#": "What Fetch brings today #/#",
+"근거가 있는 관찰만 · 성격 꼬리표는 붙이지 않아요": "Only observations with evidence · no personality labels",
+"알아낸 게 하나 있어요. 봉투를 열어 볼래요?": "I found something. Want to open the envelope?",
+"페치: 알아낸 게 하나 있어요. 봉투를 열어 볼래요?": "Fetch: I found something. Want to open the envelope?",
+"오늘 했어요": "Done today",
+"그래서 지금은 아무것도 보내지 않아요. 오른쪽 iPhone도 조용해요.": "So nothing is sent right now. The iPhone on the right stays quiet too.",
+"그래도 미리 보기": "Preview anyway",
 /* 첫 만남 — 2026-10 */
 "페치와 처음 만나기": "Meeting Fetch",
 "#월 #일": "#/#",
@@ -3256,7 +3395,7 @@ const I18N_EN = {
 "기준선 없음": "No baseline",
 "기준선(#주)을 채우는 중이라 평소 범위 띠는 그리지 않습니다.": "The baseline (# weeks) is still filling, so the usual-range band is not drawn.",
 "기준선(#주)을 채우는 중입니다. 원값만 표시합니다": "The baseline (# weeks) is still filling. Showing raw values only",
-"기준선은 환자 본인의 #주 기록으로만 세웁니다. 집단 평균은 쓰지 않습니다. 커버리지 #% 미만이면 수치를 내지 않습니다. 메시지, 통화 내용, 사진, 정확한 위치는 수집하지 않습니다.": "The baseline is built only from the patient's own # weeks of records. No group averages. Below #% coverage, no numbers are shown. Messages, call content, photos and exact locations are not collected.",
+"기준선은 환자 본인의 #주 기록으로 세우고, 비슷한 리듬의 환자 패턴은 진단이 아닌 참고로 따로 보여 줍니다. 커버리지 #% 미만이면 수치를 내지 않습니다. 메시지, 통화 내용, 사진, 정확한 위치는 수집하지 않습니다.": "The baseline is built from the patient's own # weeks of records; patterns from patients with a similar rhythm are shown separately as reference, not diagnosis. Below #% coverage, no numbers are shown. Messages, call content, photos and exact locations are not collected.",
 "기타": "Other",
 "길찾기 열기": "Open directions",
 "김서연 선생님": "Dr. Seoyeon Kim",
@@ -4312,7 +4451,6 @@ const I18N_EN = {
 "지난 진료": "Last visit",
 "지난 진료 이후": "Since the last visit",
 "지난 진료 이후 · #/#부터": "Since the last visit · from #/#",
-"지난 진료 이후, 나의 평소. 다른 사람과는 비교하지 않아요.": "Since the last visit, my usual. Never compared with anyone else.",
 "지난 진료 전": "Before the last visit",
 "지난 통화 · 이번 달 #일 이야기했어요": "Past calls · talked # days this month",
 "지난주보다 나아졌어요?": "Am I better than last week?",
@@ -6464,7 +6602,7 @@ let navDir = 'tab';
 const push = (name, arg) => { S.stack.push({ name, arg }); save(); navDir = 'push'; renderP(); };
 const pop = () => { S.stack.pop(); save(); navDir = 'pop'; renderP(); };
 const goTab = k => { S.tab = k; S.stack = []; if (k !== 'fetch') { S.task = null; S.dayOpen = false; } save(); navDir = 'tab'; renderP(); };
-const SCREENS = { step: () => pStep, med: () => pMed, settings: () => pSettings, signal: () => pSignal, room: () => pRoom, vent: () => pVent, plans: () => pPlans };
+const SCREENS = { step: () => pStep, med: () => pMed, settings: () => pSettings, signal: () => pSignal, room: () => pRoom, vent: () => pVent, plans: () => pPlans, insights: () => pInsights };
 function renderP() {
   if (!TABS.some(t => t[0] === S.tab)) S.tab = 'today';
   S.stack = S.stack.filter(x => SCREENS[x.name]);
@@ -6476,6 +6614,7 @@ function renderP() {
   v.innerHTML = f(m, top && top.arg); navDir = 'tab';
   attachGlass($('#tabbar'), isFetch ? ($('#gw-scroll') || v) : chat ? ($('#room-scroll') || $('#vent-scroll') || v) : v);
   bindP(m);
+  if (S.tab === 'today' && !top) setTimeout(() => insReveal(), 900);   // 오늘 탭을 열면 하루 한 번 봉투가 온다
 }
 
 /* ── 재화 — 유능성·관계성·자율성 활동이 코인이 되고, 코인은 페치 사용권이 된다 ─────────────
@@ -6737,9 +6876,116 @@ function goodDayActs(m) {
   }
   return { rows, feels: Object.entries(feels).sort((a, b) => b[1] - a[1]), good };
 }
+/* ── 알아낸 것 — 내 기록에서 근거가 있는 관찰만 카드로 만든다. 성격 꼬리표는 붙이지 않는다.
+   내 평소에서 나온 관찰과 잘 지켜 온 것은 모든 요금제에서, 비슷한 리듬의 사람들 패턴과 징검다리 읽기는 플러스부터.
+   페치가 하루 한 장씩 봉투로 전해 주고(위험 신호가 있던 날은 쉰다), 지난 진료부터 다음 진료까지 징검다리 돌로 쌓인다.
+   문장은 [앞 · 수치 · 뒤]로 나눠 두어 영어 보기에서도 조각마다 옮긴다 ── */
+const INS_AX = { sleep: ['잠', 'moon', '--humpback'], act: ['활동', 'foot', '--feather'], move: ['집 밖', 'sun', '--fox'], phone: ['휴대폰', 'phone', '--macaw'], mood: ['기분', 'smile', '--fetch'], kept: ['잘 지켜 온 것', 'check', '--feather'], crowd: ['비슷한 리듬', 'spark', '--fetch'] };
+const PATTERN_NAME = { sleep: '잠이 먼저 움직이는 리듬', act: '걸음이 먼저 움직이는 리듬', move: '집 밖 시간이 먼저 움직이는 리듬', phone: '새벽 휴대폰이 먼저 움직이는 리듬' };
+const NEXT_MOVED = { sleep: '그다음엔 잠이 움직였어요.', act: '그다음엔 걸음이 움직였어요.', move: '그다음엔 집 밖 시간이 움직였어요.', phone: '그다음엔 새벽 휴대폰이 움직였어요.' };
+const FIRST_MOVED = { sleep: '먼저 움직인 건 잠이었어요.', act: '먼저 움직인 건 걸음이었어요.', move: '먼저 움직인 건 집 밖 시간이었어요.', phone: '먼저 움직인 건 새벽 휴대폰이었어요.' };
+const INS_MINE = {
+  '저녁 약을 먹은 날': ['sleep', '저녁 약을 먹은 날은 잠든 시각이', ['빨랐어요', '늦었어요']],
+  '한 걸음을 한 날': ['act', '한 걸음을 한 날은 잠든 시각이', ['빨랐어요', '늦었어요']],
+  '집 밖에 1시간 이상 있던 날': ['move', '집 밖에 1시간 넘게 있던 날은 기분 점수가', ['높았어요', '낮았어요']],
+  '새벽 휴대폰이 30분 이하였던 날': ['phone', '새벽 휴대폰이 30분 이하였던 날은', ['더 잤어요', '덜 잤어요']]
+};
+const GOOD_ROW = { '잠이 평소 범위였던 날': '잠이 평소 범위였어요', '한 걸음을 한 날': '한 걸음을 한 날이었어요', '집 밖에 1시간 넘게 있던 날': '집 밖에 1시간 넘게 있던 날이었어요' };
+const insS = () => S.ins || (S.ins = FRESH().ins);
+/* 같은 리듬 — 기준선이 있는 예시 환자들에게서 가장 먼저 움직인 신호가 같은 사람을 센다. 진단이 아니라 순서의 이름이다 */
+function crowdOf(m) {
+  const order = x => [...x.episode.fires].sort((a, b) => a.t0 - b.t0).map(f => f.axis).filter((a, i, arr) => arr.indexOf(a) === i);
+  const mine = order(m); if (!mine.length) return null;
+  const peers = PATIENTS.map(p => model(p.id)).filter(x => x.ready && x.episode.fires.length), same = peers.filter(x => order(x)[0] === mine[0]);
+  const nx = {}; same.filter(x => x.P.id !== m.P.id).forEach(x => { const n = order(x)[1]; if (n) nx[n] = (nx[n] || 0) + 1; });
+  const next = Object.entries(nx).sort((a, b) => b[1] - a[1])[0];
+  return { first: mine[0], second: mine[1] || null, n: peers.length, k: same.length, next: next ? next[0] : mine[1] || null };
+}
+function insAll(m) {
+  if (!m.ready) return [];
+  const out = [], mag = s => (String(s).match(/[+−-](.+)$/) || [, s])[1], ga = goodDayActs(m), c = m.am && m.am.cur;
+  if (m.med.total && m.med.taken / m.med.total >= .6) out.push({ id: 'kept-med', kind: 'kept', ax: 'kept', t: ['저녁 약을', `${m.med.total}일 중 ${m.med.taken}일`, '챙겼어요'], ev: '지난 진료 이후 · 알림에 답한 기록' });
+  m.insights.forEach(i => { const d = INS_MINE[i.label]; if (!d) return; out.push({ id: 'mine-' + d[0], kind: 'mine', ax: d[0], t: [d[1], mag(i.txt), d[2][i.help ? 0 : 1]], ev: `${i.n} · 최근 6주` }); });
+  if (ga.rows[0] && GOOD_ROW[ga.rows[0].label]) { const r = ga.rows[0]; out.push({ id: 'mine-good', kind: 'mine', ax: 'mood', t: ['기분이 괜찮았던 날', `${r.na}일 중 ${r.a}일은`, GOOD_ROW[r.label]], ev: `다른 날은 ${r.nb}일 중 ${r.b}일 · 최근 6주` }); }
+  if (ga.feels[0]) out.push({ id: 'kept-feel', kind: 'kept', ax: 'kept', t: ['한 걸음 뒤에 가장 많이 남긴 느낌', ga.feels[0][0], ''], ev: `최근 6주 · ${ga.feels[0][1]}번` });
+  if (m.calls.length >= 5) out.push({ id: 'kept-call', kind: 'kept', ax: 'kept', t: ['이번 달 페치와', `${m.calls.length}일`, '이야기했어요'], ev: '데일리콜 · 음성과 채팅' });
+  if (c && c.len != null) out.push({ id: 'mine-am', kind: 'mine', ax: 'mood', today: true, t: ['깬 뒤 기분이 낮은 시간은', amLenKo(c.len), '정도예요'], sub: c.shape === 'rise' ? ['그 뒤로는 올라가는 편이에요'] : null, ev: `${c.n}일 중 ${c.k}일 기록 · 아침에 직접 누른 점수` });
+  if (!out.some(x => x.today)) { const f = out.find(x => x.kind === 'mine'); if (f) f.today = true; }
+  /* 받은 날 — 오늘 것은 오늘, 나머지는 지난 진료부터 어제까지 고르게 놓인 돌 */
+  const rest = out.filter(x => !x.today), span = TODAY - DAY - m.P.last;
+  rest.forEach((x, k) => { x.at = m.P.last + Math.round((k + 1) * span / (rest.length + 1) / DAY) * DAY; });
+  out.forEach(x => { if (x.today) x.at = TODAY; });
+  const cr = crowdOf(m);
+  if (cr && cr.k >= 2) out.push({ id: 'crowd-' + cr.first, kind: 'crowd', ax: 'crowd', plus: true, t: ['', PATTERN_NAME[cr.first], ''], sub: [`기준선이 있는 예시 ${cr.n}명 중 ${cr.k}명이 같은 순서였어요.`, cr.next ? NEXT_MOVED[cr.next] : ''], ev: '진단이 아니에요 · 먼저 움직인 신호의 이름이에요' });
+  return out.sort((a, b) => (a.at ?? 9e15) - (b.at ?? 9e15));
+}
+const insT = c => `${c.t[0] ? `<span>${c.t[0]}</span> ` : ''}<b>${esc(c.t[1])}</b>${c.t[2] ? ` <span>${c.t[2]}</span>` : ''}`;
+function insCard(c, o = {}) {
+  const ax = INS_AX[c.ax], inV = insS().visit.includes(c.id);
+  return `<div class="ins-card${o.big ? ' big' : ''}" style="--ac:var(${ax[2]})"><span class="ins-chip">${I[ax[1]]}<span>${ax[0]}</span></span>
+    <p class="ins-t">${insT(c)}</p>${c.sub ? `<p class="ins-s">${c.sub.filter(Boolean).map(s => `<span>${s}</span>`).join(' ')}</p>` : ''}<p class="ins-ev">${c.ev}</p>
+    ${o.noAct ? '' : `<div class="ins-a"><button type="button" class="soft ${inV ? '' : 'gray'}" data-insv="${c.id}" aria-pressed="${inV}">${inV ? I.check + '진료에 담았어요' : '진료 때 이야기할래요'}</button><button type="button" class="link" data-insn="${c.id}">나랑 안 맞아요</button></div>`}</div>`;
+}
+/* 징검다리 — 지난 진료에서 다음 진료까지 개울 위에 놓인 돌. 오늘 놓인 돌은 은은하게 빛난다 */
+function insPath(m, stones) {
+  const P = m.P, span = P.next - P.last, x = t => (6 + clamp((t - P.last) / span, 0, 1) * 88).toFixed(1), frac = clamp((TODAY - P.last) / span, 0, 1);
+  return `<div class="card ins-path"><div class="ip-top"><div><b>다음 진료까지 놓인 돌</b><small class="num">${stones.length}개 · 진료까지 ${m.dNext}일</small></div>${obRing(frac, 46, 6)}</div>
+    <div class="ip-track"><span class="ip-today" style="left:${x(TODAY)}%">오늘</span>${stones.map(c => `<i class="ip-stone${c.today && insS().day === TODAY ? ' new' : ''}" style="left:${x(c.at)}%;--ac:var(${INS_AX[c.ax][2]})" title="${md(c.at)}">${I[INS_AX[c.ax][1]]}</i>`).join('')}
+      <span class="ip-end l"><b class="num">${md(P.last)}</b>지난 진료</span><span class="ip-end r"><b class="num">${md(P.next)}</b>다음 진료</span></div></div>`;
+}
+/* 징검다리 읽기(플러스) — 놓인 돌을 순서대로 이어 한 문단으로 */
+function insReading(m, stones) {
+  const cr = crowdOf(m), helps = stones.filter(c => c.kind === 'mine' && ['빨랐어요', '높았어요', '더 잤어요'].includes(c.t[2]));
+  return `<div class="card ins-read"><div class="ct" style="margin-bottom:6px"><h2>징검다리 읽기</h2><span class="pill mute">플러스</span></div>
+    <p><span>지난 진료(${md(m.P.last)}) 이후 놓인 돌 ${stones.length}개를 이어 읽어 봤어요.</span> ${cr ? `<span>${FIRST_MOVED[cr.first]}</span> ` : ''}${helps.length ? `<span>도움이 된 날도 있었어요.</span> ${helps.slice(0, 2).map(c => `<span>${c.t[0]}</span> <b>${esc(c.t[1])}</b> <span>${c.t[2]}</span>`).join(' · ')}` : ''}</p>
+    <p class="fine" style="margin-top:8px">이 순서를 진료 한 장에 담아 갈 수 있어요. 원인이라는 뜻은 아니에요.</p></div>`;
+}
+function pInsights(m) {
+  const st = insS(), all = insAll(m).filter(c => !st.nope.includes(c.id)), stones = all.filter(c => c.kind !== 'crowd'), crowd = all.filter(c => c.kind === 'crowd');
+  const kept = stones.filter(c => c.kind === 'kept'), mine = stones.filter(c => c.kind === 'mine'), plus = subHas('crowd');
+  const lock = plus || noUpsell() ? '' : `<div class="card ins-lock"><b>징검다리 읽기 · 비슷한 리듬의 사람들</b><span>놓인 돌을 이어 읽고, 먼저 움직인 신호가 같은 사람들의 순서를 보여 줘요. 플러스부터예요.</span><button type="button" class="soft gray" id="go-plans">요금제 보기</button></div>`;
+  return `${subhdr('알아낸 것')}<div class="sec" style="padding-top:10px">${insPath(m, stones)}${plus ? insReading(m, stones) : lock}
+    ${kept.length ? `<div class="ins-sec">잘 지켜 온 것</div>${kept.map(c => insCard(c)).join('')}` : ''}
+    ${mine.length ? `<div class="ins-sec">나의 평소에서</div>${mine.map(c => insCard(c)).join('')}` : ''}
+    ${plus && crowd.length ? `<div class="ins-sec">비슷한 리듬의 사람들</div>${crowd.map(c => insCard(c)).join('')}` : ''}
+    <p class="fine" style="padding:14px 4px 0">같은 사람 안에서 날을 나눠 보거나, 비슷한 리듬의 예시 기록과 순서를 견줘 본 거예요. 원인이라는 뜻은 아니고, 진단하지 않아요.</p>
+    ${st.nope.length ? `<button type="button" class="link" id="ins-unhide">숨긴 카드 ${st.nope.length}개 다시 보기</button>` : ''}</div>`;
+}
+/* 리듬 탭 맨 위 — 놓인 돌 몇 개와 오늘 새로 온 것 */
+function insStrip(m) {
+  const st = insS(), stones = insAll(m).filter(c => c.kind !== 'crowd' && !st.nope.includes(c.id)); if (!stones.length) return '';
+  const nw = stones.find(c => c.today);
+  return `<button type="button" class="ins-strip tap" id="go-ins"><span class="dots" aria-hidden="true">${stones.slice(-6).map(c => `<i style="--ac:var(${INS_AX[c.ax][2]})"></i>`).join('')}</span><span class="tx"><b>알아낸 것</b><small><span>다음 진료까지 ${stones.length}개</span>${nw ? ' · <span>오늘 새로 하나</span>' : ''}</small></span>${I.chev}</button>`;
+}
+function insVisit(id) { const st = insS(), on = !st.visit.includes(id); st.visit = on ? [...st.visit, id] : st.visit.filter(x => x !== id); save(); renderP(); toast(on ? '진료 한 장에 담았어요' : '진료 한 장에서 뺐어요'); }
+function insNope(id) { const st = insS(); st.nope = [...new Set([...st.nope, id])]; st.visit = st.visit.filter(x => x !== id); save(); renderP(); toast('알려 줘서 고마워요. 다시 보여 주지 않을게요'); }
+/* 봉투 — 페치가 굴러 들어와 봉투를 내밀고, 열면 빛나는 카드 한 장. 하루 한 번, 위험 신호가 있던 날은 쉰다 */
+function insReveal(force) {
+  const m = M0(), st = insS(); if (!m.ready || S.onb || $('#insx') || $('#call') || $('#screen .sheet-bg') || S.view !== 'app') return;
+  if (!force && (st.day === TODAY || noUpsell())) return;
+  const c = insAll(m).find(x => x.today && !st.nope.includes(x.id)); if (!c) return;
+  st.day = TODAY; st.opened = [...new Set([...st.opened, c.id])]; save();
+  const slot = 'insx' + Date.now() % 1e5, el = document.createElement('div'); el.className = 'insx'; el.id = 'insx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '페치가 알아낸 것');
+  const env = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>';
+  el.innerHTML = `<div class="sbar">${sbarHTML('20:48')}</div><div class="insx-in" id="insx-in"><div class="insx-stage">${fetch3d(slot, 'fetch', 170)}</div><p class="insx-cap">알아낸 게 하나 있어요</p><p class="insx-sub">지난 진료 이후 기록에서 찾았어요</p>
+    <div class="onb-foot"><button type="button" class="onb-go" id="insx-open"><span>봉투 열기</span>${env}</button><button type="button" class="onb-skip" id="insx-later">나중에 볼게요</button></div></div>`;
+  $('#screen').appendChild(el);
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 480); renderP(); };
+  $('#insx-later', el).onclick = close;
+  $('#insx-open', el).onclick = () => {
+    const stones = insAll(m).filter(x => x.kind !== 'crowd' && !st.nope.includes(x.id));
+    $('#insx-in', el).innerHTML = `<div class="insx-stage sm">${fetch3d(slot, 'cheer', 92, 'data-then="calm" data-hold="1800"')}</div>${insCard(c, { big: true })}
+      <p class="insx-note">다음 진료까지 놓인 돌 ${stones.length}개</p>
+      <div class="onb-foot"><button type="button" class="onb-go" id="insx-done"><span>다 봤어요</span></button><button type="button" class="onb-skip" id="insx-all">모아 둔 것 보기</button></div>`;
+    el.querySelector('[data-insv]').onclick = e => { insVisit(c.id); const b = e.currentTarget, on = insS().visit.includes(c.id); b.classList.toggle('gray', !on); b.setAttribute('aria-pressed', String(on)); b.innerHTML = on ? I.check + I18N.tx('진료에 담았어요') : I18N.tx('진료 때 이야기할래요'); };
+    el.querySelector('[data-insn]').onclick = () => { insNope(c.id); close(); };
+    $('#insx-done', el).onclick = close;
+    $('#insx-all', el).onclick = () => { close(); S.tab = 'rhythm'; S.stack = [{ name: 'insights' }]; save(); navDir = 'push'; renderP(); };
+  };
+}
 function pRhythm(m) {
   const since = m.P.last, sigs = RHYTHM_SIGS.map(id => sigOf(m, id)).filter(Boolean), night = sigOf(m, 'night'), td = m.today || {};
-  const head = `<div class="ph"><div><h1>리듬</h1><p class="sub">지난 진료 이후, 나의 평소. 다른 사람과는 비교하지 않아요.</p></div></div>`;
+  const head = `<div class="ph"><div><h1>리듬</h1><p class="sub">지난 진료 이후, 나의 평소와 견주고 비슷한 리듬의 사람들 패턴도 참고해요.</p></div></div>`;
   /* 19쪽 「오늘의 리듬」: nothing to log, the day is kept anyway */
   const cap = [['onset', '잠든 시각'], ['dur', '수면'], ['steps', '걸음'], ['out', '집 밖']].map(([id, lab]) => { const g = sigOf(m, id), v = td[id]; return `<span><small>${lab}</small><b class="num">${!g || g.gated === 'off' ? '꺼짐' : v != null ? esc(g.fmt(v)) : '–'}</b></span>`; }).join('');
   const capture = `<div class="rcap"><div class="rcap-h"><b>오늘 남은 하루</b><span>따로 적지 않아도 남았어요</span><button type="button" class="link" id="go-settings3">허용한 항목</button></div><div class="rcap-v">${cap}</div></div>`;
@@ -6790,7 +7036,7 @@ function pRhythm(m) {
     ${ga.feels.length ? `<div class="fitb"><small>한 걸음 뒤 남긴 느낌</small><div class="chips">${ga.feels.map(([f, n]) => `<span class="chip">${esc(f)}<span class="tn"> ${n}번</span></span>`).join('')}</div></div>` : ''}
     ${ga.rows.length ? `<div class="fitb"><small>기분이 괜찮았던 날에 더 많았던 것</small>${ga.rows.map(x => `<div class="fr"><b>${x.label}</b><span class="tn">괜찮았던 날 ${x.na}일 중 ${x.a}일 · 다른 날 ${x.nb}일 중 ${x.b}일</span></div>`).join('')}</div>` : ''}
     ${ga.feels.length || ga.rows.length ? '<p class="fine" style="margin-top:8px">같은 사람 안에서 날을 나눠 본 것이고, 원인은 아니에요. 다음 한 걸음을 고를 때 참고할게요.</p>' : '<div class="empty">한 걸음 뒤에 느낌을 남기면 나에게 맞는 걸 여기서 찾아 드려요</div>'}</div>`;
-  return `${head}<div class="sec">${rhythmWeather(m, sigs, pickId)}${capture}${story}${rows}${amCard(m)}${fit}${mine}${medc}</div>`;
+  return `${head}<div class="sec">${insStrip(m)}${rhythmWeather(m, sigs, pickId)}${capture}${story}${rows}${amCard(m)}${fit}${mine}${medc}</div>`;
 }
 /* ── 이번 주 리듬 날씨 — 네 지표를 페치 얼굴 넷으로. 좋아짐은 반짝, 달라짐은 구름, 그 사이는 평온 ── */
 const sigMood = g => g.gated || isNaN(g.recentVal) ? 'usual' : moodOfZ(g.out, goodSide(g) > 0);
@@ -7185,6 +7431,7 @@ function pVisit(m) {
     body = `<div class="card onecard"><div class="ct" style="margin-bottom:4px"><h2>진료실에서 보여줄 한 장</h2><span class="fine">${md(m.P.next)} ${dow(m.P.next)}</span></div>
     <div class="og"><small>이야기하고 싶은 것</small>${talk.length ? talk.map(x => `<div>${esc(String(x).replace(/^이야기하고 싶은 것: /, ''))}</div>`).join('') : '<div class="mute">고른 것 없음</div>'}</div>
     <div class="og"><small>지난 진료 이후</small>${kept.map(x => `<div>${mark(x)}${esc(x.text)}</div>`).join('') || '<div class="mute">남긴 줄 없음</div>'}</div>
+    ${(() => { const all = insAll(m), L = insS().visit.map(id => all.find(c => c.id === id)).filter(Boolean); return L.length ? `<div class="og"><small>페치와 알아낸 것</small>${L.map(c => `<div>${insT(c)}</div>`).join('')}</div>` : ''; })()}
     <div class="og"><small>불편했던 것</small><div>${P.fx.length ? esc(P.fx.join(' · ')) : '없음'}</div>${P.skipWhy && P.skipWhy !== '말하고 싶지 않아요' ? `<div class="mute">약을 건너뛴 이유 · ${esc(P.skipWhy)}</div>` : ''}</div>
     <div class="og"><small>PHQ-9 · 자기보고</small><div>${md(phq[0])}<span class="tn"> · ${phq[1]}점</span></div></div>
     <p class="fine" style="margin-top:10px">진단명, 위험 확률, 약 조정 권고는 만들지 않아요. 대화 원문과 정확한 위치는 가지 않아요.</p>
@@ -7570,6 +7817,7 @@ function bindP(m) {
   on('go-wallet', walletSheet); on('gw-tk', walletSheet);
   on('go-plans', openPlans); on('pl-code', codeSheet); on('pl-unlink', () => { S.sub = { ...(S.sub || {}), org: null }; save(); renderAll(); toast('연결을 끊었어요 · 시연'); });
   all('[data-buy]', b => buySheet(b.dataset.buy)); all('[data-pk]', b => buySheet(b.dataset.pk));
+  on('go-ins', () => push('insights')); all('[data-insv]', b => insVisit(b.dataset.insv)); all('[data-insn]', b => insNope(b.dataset.insn)); on('ins-unhide', () => { insS().nope = []; save(); renderP(); });
   ['go-help', 'go-help2'].forEach(id => on(id, () => openVent(m)));   // 털어놓기 — 안마다 여는 자리만 다르다
   on('st-hidenums', () => { S.hideNums = !S.hideNums; save(); renderP(); });
   on('st-risk', () => { S.riskShare = !S.riskShare; save(); rebuild(); renderAll(); });
@@ -8430,7 +8678,7 @@ function dLife(m) {
       : `<div class="cwrap" style="position:relative" data-sig="${s.id}">${lineChart(sl(s), s.lo, s.hi, { onset: s.onset, marks: R > 28 ? [m.P.last] : [], floor: s.unit === 'min' || s.unit === 'n' ? 0 : null, label: s.name })}</div>
          <div class="val"><b class="num ${s.out ? 'out' : ''}">${s.fmt(s.recentVal)}</b><span>${s.out ? `평소 대비 ${s.dif(s.recentVal, s.ref.wd.m)}` : '평소 범위 안'}</span></div>`}</div>`).join('')}
   </div></div>
-  <p class="fine">기준선은 환자 본인의 8주 기록으로만 세웁니다. 집단 평균은 쓰지 않습니다. 커버리지 70% 미만이면 수치를 내지 않습니다. 메시지, 통화 내용, 사진, 정확한 위치는 수집하지 않습니다.</p></div>`;
+  <p class="fine">기준선은 환자 본인의 8주 기록으로 세우고, 비슷한 리듬의 환자 패턴은 진단이 아닌 참고로 따로 보여 줍니다. 커버리지 70% 미만이면 수치를 내지 않습니다. 메시지, 통화 내용, 사진, 정확한 위치는 수집하지 않습니다.</p></div>`;
 }
 function dMed(m) {
   const mm = m.med, rec = m.recent, sd = m.sig.find(s => s.id === 'dur'), on = m.sig.find(s => s.id === 'onset');
@@ -8674,6 +8922,7 @@ const ND_SC = [
   { id: 'two', u: 'day', at: () => 11 * 60 + 56, c: '--seuseuro', ic: I.phone, t: '걷는 중에 전화가 오면', s: '걷기는 작은 원(minimal)으로 비켜서고, 통화가 끝나면 다시 돌아와요.' },
   { id: 'habit', u: 'day', at: () => 13 * 60 + 20, c: '--fox', ic: I.spark, t: '인스타그램을 열 때', s: '스크롤 전에 페치가 한 가지를 먼저 권해요. 그대로 봐도 괜찮아요.' },
   { id: 'group', u: 'day', at: () => 15 * 60 + 10, c: '--ieum', ic: I.heart, t: '모임 · 응원이 왔어요', s: '방 친구의 응원이 아일랜드로 도착해요. 바로 답하면 이음 +1.' },
+  { id: 'insight', u: 'eve', at: () => 19 * 60 + 40, c: '--fetch', ic: I.spark, t: '알아낸 것 · 봉투', s: '페치가 기록에서 알아낸 것 하나를 가져와요. 누르면 앱에서 봉투가 열려요. 하루 한 번, 힘든 날은 쉬어요.' },
   { id: 'med', u: 'eve', at: () => toMin(S.medTime), c: '--haenam', fg: '--eel', ic: I.pill, t: '저녁 약 · Live Activity', s: '아일랜드에 알약이 떠요. 펼쳐서 한 번에 적으면 해냄 +1. 못 챙긴 날도 괜찮다고 말해요.' },
   { id: 'lockcall', u: 'eve', at: () => toMin(S.callTime), c: '--fetch', ic: I.tCall, t: '데일리콜 · 잠금 화면 전화', s: '매일 같은 시각, 진짜 전화처럼 울려요. 밀어서 받으면 페치가 목소리로 물어요. 말로 답해도, 눌러서 답해도 돼요.' },
   { id: 'callisland', u: 'eve', at: () => toMin(S.callTime), c: '--fetch', ic: I.call, t: '다른 앱을 쓰는 중에 온 전화', s: '화면을 가리지 않고 아일랜드가 펼쳐져요. 거절해도 괜찮아요.' },
@@ -8687,6 +8936,7 @@ const ND_STACK = [['Fechner', '1시간 전', '+1 이음 · 민트초코 님이 �
 function ndState(id) {
   if (id === 'walk') return S.step === 'done' ? 'done' : S.step === 'rest' ? 'rest' : '';
   if (id === 'med') return S.med === true ? 'done' : '';
+  if (id === 'insight') return insS().day === TODAY ? 'done' : '';
   if (id === 'lockcall' || id === 'callisland') return S.call ? 'done' : (S.skipToday || []).includes('call') ? 'rest' : '';
   if (id === 'group') return missionDone('ieum') ? 'done' : '';
   return '';
@@ -8727,6 +8977,12 @@ function ndChecks(id) {
     add(true, '방 친구가 보낸 응원 · 이름은 닉네임만');
     add(!d, d ? '오늘 이음 +1은 이미 받았어요 · 응원은 그대로 전해요' : '바로 답하면 이음 +1 (하루 한 번)');
     add(true, '방 대화 원문은 선생님께 가지 않아요');
+  } else if (id === 'insight') {
+    const hard = noUpsell(), seen = insS().day === TODAY;
+    add(!hard, hard ? '오늘은 위험 신호가 있었어요 → 보내지 않아요' : '오늘 위험 신호 없음');
+    add(!seen, seen ? '오늘 하나는 이미 열어 봤어요 → 내일 다시' : '오늘 페치가 가져오는 것 0/1');
+    add(true, '근거가 있는 관찰만 · 성격 꼬리표는 붙이지 않아요');
+    if (hard || seen) go = false;
   } else if (id === 'stack') {
     ND_STACK.forEach(([, , b]) => add(b.length <= 40, `${b.length}자 · 「${b.slice(0, 13)}…」`));
     add(true, '한 줄에 한 가지 · 끝은 코인이나 사람 이름');
@@ -9227,7 +9483,11 @@ async function ndQuiet(run) {
   SND.play('noti');
 }
 
-const ND_RUN = { stack: ndStack, walk: ndWalk, two: ndTwo, habit: ndHabit, group: ndGroup, med: ndMed, lockcall: ndLockCall, callisland: ndCallIsland, quiet: ndQuiet };
+async function ndInsight(run) {
+  ndSet(SC('insight').at()); ndLock(); await nw(900); if (run !== ND.run) return;
+  ndNotify('페치', '알아낸 게 하나 있어요. 봉투를 열어 볼래요?', { open: () => { setView('app'); S.stack = []; goTab('today'); setTimeout(() => insReveal(true), 500); } });
+}
+const ND_RUN = { insight: ndInsight, stack: ndStack, walk: ndWalk, two: ndTwo, habit: ndHabit, group: ndGroup, med: ndMed, lockcall: ndLockCall, callisland: ndCallIsland, quiet: ndQuiet };
 function playNudge(id, force) {
   if (!ND_RUN[id]) return;
   ndMount(); ndStop(); const run = ++ND.run; NC = null;
