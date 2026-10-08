@@ -2372,7 +2372,7 @@ const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 
   ins: { opened: [], nope: [], visit: [], day: null }, ride: false,   // 알아낸 것 — 연 것 · 맞지 않다고 한 것 · 진료에 담은 것 · 봉투를 받은 날
   carry: {}, letOpen: false, callHistOpen: false,
   group: { msgs: [], flags: [], soft: 0, redirect: 0, draft: null, cheer: null }, riskShare: true,
-  notes: {}, reminders: {}, toPatient: {}, ack: {}, rel: [], lang: 'ko' });
+  notes: {}, reminders: {}, toPatient: {}, ack: {}, rel: [], lang: 'en' });
 let S = FRESH();
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(FRESH(), s); } catch (e) {}
 /* 예전 저장값 — 지갑의 「오늘 남은 무료」를 「오늘 쓴 무료」로 옮긴다(요금제마다 하루 무료 수가 달라서) */
@@ -5001,8 +5001,10 @@ const I18N_EN = {
    ═════════════════════════════════════════════════════════════════════ */
 const I18N = (() => {
   const q = new URLSearchParams(location.search).get('lang');
-  const lang = q === 'en' || q === 'ko' ? q : (S.lang === 'en' ? 'en' : 'ko');
-  if (S.lang !== lang) { S.lang = lang; save(); }
+  // English unless Korean was picked (button or ?lang=ko); an auto-saved 'ko' from before English became the default doesn't count
+  const lang = q === 'en' || q === 'ko' ? q : (S.langSet && S.lang === 'ko' ? 'ko' : 'en');
+  if (lang === q) S.langSet = true;
+  if (S.lang !== lang || lang === q) { S.lang = lang; save(); }
   document.documentElement.lang = lang;
   const HANGUL = /[가-힣ㄱ-ㆎ]/, ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
   const dict = new Map(Object.entries(typeof I18N_EN === 'object' ? I18N_EN : {})), miss = new Map();
@@ -5042,7 +5044,7 @@ const I18N = (() => {
   }
   /* 셸의 언어 버튼 — 다른 언어 이름을 보여 주고, 누르면 그 언어로 새로 그린다 */
   const btn = document.getElementById('lang');
-  if (btn) { btn.textContent = lang === 'en' ? '한국어' : 'English'; btn.onclick = () => { S.lang = lang === 'en' ? 'ko' : 'en'; save(); const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); }; }
+  if (btn) { btn.textContent = lang === 'en' ? '한국어' : 'English'; btn.onclick = () => { S.lang = lang === 'en' ? 'ko' : 'en'; S.langSet = true; save(); const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); }; }
   return { lang, tx, walk, miss, dict, dump: () => [...miss].map(([k, v]) => ({ k, ...v })) };
 })();
 </script>
@@ -9972,7 +9974,7 @@ $('#sbar-app').innerHTML = sbarHTML('20:48');
 $('#screen').insertAdjacentHTML('beforeend', kbdHTML());
 $('#screen').style.setProperty('--kbd-h', $('#screen .kbd').offsetHeight + 'px');
 const APP_DI = island($('#screen'));
-$('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; VOX.stop(); EAR.stop(); try { localStorage.removeItem(KEY); localStorage.removeItem(PH_KEY); } catch (e) {} PH = {}; S = FRESH(); S.lang = I18N.lang;
+$('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; VOX.stop(); EAR.stop(); try { localStorage.removeItem(KEY); localStorage.removeItem(PH_KEY); } catch (e) {} PH = {}; const ls = S.langSet; S = FRESH(); S.lang = I18N.lang; S.langSet = ls;
   convReset(VENT); for (const k in MEMBERS.me) delete MEMBERS.me[k]; Object.assign(MEMBERS.me, ME0);
   rebuild(); APP_DI.rest(); setView('app'); renderAll(); if (typeof nudgeReset === 'function') nudgeReset(); obStart(); };
 window.addEventListener('resize', fitDevices);
