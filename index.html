@@ -2154,8 +2154,29 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
 .todo-r b{display:block;font-size:14.5px}.todo-r small{display:block;font-size:12.5px;color:var(--ink2);margin-top:1px}
 .fxs-hd{display:flex;gap:14px;align-items:center}
 
+/* 발표 메모 — 화면 양옆(환자 앱 · 개입) 또는 위 띠(의사 대시보드) */
+.pn{flex:0 1 300px;min-width:190px;max-width:320px;align-self:center;display:flex;flex-direction:column;gap:12px;color:var(--sh-ink);font-size:14.5px;line-height:1.6}
+.pn .pn-k{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sh-sub)}
+.pn h3{font-family:var(--display);font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.pn ul{list-style:none;display:grid;gap:10px}
+.pn li{position:relative;padding-left:14px}
+.pn li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.pn-r li::before,.pn-s .pn-c+.pn-c li::before{background:var(--fox)}
+.pn-try{font-size:13.5px;color:var(--sh-sub);border-top:1px solid var(--sh-line);padding-top:10px}
+.pn-try b{color:var(--sh-ink)}
+.pn.in{animation:pnIn .35s var(--ease-soft)}
+@keyframes pnIn{from{opacity:0;transform:translateY(6px)}}
+.stage[data-view="nudge"] .nudge-col{order:1}.stage[data-view="nudge"] .pn-r{order:2}
+@media (min-width:1260px){.stage[data-view="nudge"] .nudge-col{flex:0 0 auto;flex-wrap:nowrap}}
+@media (max-width:1259px){.stage[data-view="nudge"] .pn{display:none!important}}
+.pn-s{max-width:none;flex-direction:row;flex-wrap:wrap;gap:12px 36px;align-self:auto;padding:2px 2px 18px}
+.pn-s .pn-c{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.pn-s h3{font-size:21px}
+@media (max-width:980px){.pn-l,.pn-r{display:none!important}}
+@media (prefers-reduced-motion:reduce){.pn.in{animation:none}}
+
 @media print{
-  body{background:var(--card);padding:0}.top,.app-col,.nudge-col,.doc .list,.subnav,.dh .acts,.caption,.dbar,.alert .aa,.ackline .lnk{display:none!important}.stage .doc-col{display:flex!important}
+  body{background:var(--card);padding:0}.top,.pn,.app-col,.nudge-col,.doc .list,.subnav,.dh .acts,.caption,.dbar,.alert .aa,.ackline .lnk{display:none!important}.stage .doc-col{display:flex!important}
   .doc{grid-template-columns:1fr;border:0;box-shadow:none;min-height:0}.dbody{overflow:visible}
 }
 </style>
@@ -2171,10 +2192,13 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
     </div>
     <button type="button" class="tbtn" id="lang" data-i18n-skip>English</button>
     <button type="button" class="tbtn" id="fetch-open">페치</button>
+    <button type="button" class="tbtn" id="pn-tog" aria-pressed="true" data-i18n-skip>설명</button>
     <button type="button" class="tbtn" id="pal-open">팔레트</button>
     <button type="button" class="tbtn" id="reset">처음 상태로</button>
   </header>
+  <div class="pn pn-s" id="pn-s" hidden data-i18n-skip></div>
   <main class="stage" id="stage" data-view="app">
+    <aside class="pn pn-l" id="pn-l" hidden data-i18n-skip></aside>
     <section class="app-col" aria-label="환자 앱">
       <div class="dev-fit"><div class="device"><i class="b-act"></i><i class="b-vup"></i><i class="b-vdn"></i><i class="b-pwr"></i><i class="b-cam"></i>
         <div class="screen" id="screen">
@@ -2186,6 +2210,7 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
       </div></div>
       <span class="caption">환자 앱 · 이수아 님의 iPhone 17 Pro</span>
     </section>
+    <aside class="pn pn-r" id="pn-r" hidden data-i18n-skip></aside>
     <section class="nudge-col" aria-label="개입 · 알림과 전화">
       <div class="nd-list" id="nd-list"></div>
       <div class="nd-dev">
@@ -6124,7 +6149,255 @@ const I18N_EN = {
 "iPhone은 기기 안에서 기준을 넘었는지만 받습니다": "iPhone only reports whether an on-device threshold was crossed",
 "iPhone에서는 받을 수 없습니다": "Not available on iPhone",
 "iPhone은 기준 넘음만": "iPhone: threshold only",
-"iPhone은 앱 사용 시간을 기기 밖으로 내주지 않아, 기기 안에서 정한 기준을 넘었는지만 알 수 있어요": "iPhone doesn't let app usage time leave the device, so only whether an on-device threshold was crossed is known"
+"iPhone은 앱 사용 시간을 기기 밖으로 내주지 않아, 기기 안에서 정한 기준을 넘었는지만 알 수 있어요": "iPhone doesn't let app usage time leave the device, so only whether an on-device threshold was crossed is known",
+"진료 사이": "Between visits",
+"메뉴": "Menu",
+"카드 펴기": "Show cards",
+"카드 접기": "Hide cards",
+"오늘 할 것": "Today's list",
+"더하기": "Add",
+"음성으로 이야기": "Talk by voice",
+"안전 확인": "Safety check",
+"털어놓기 안전 신호 #회 · #/#": "Let-it-out safety signal ×# · #/#",
+"다음 진료 순": "By next visit",
+"진료 전에 열어 보기": "Open before the visit",
+"타임라인": "Timeline",
+"증량 뒤 아침 두통·속 불편이 이어지는지": "Whether morning headaches or an upset stomach continue after the dose increase",
+"데일리콜에서 묻는 중": "Being asked in the daily call",
+"걸음 수 · 활동 · 워치가 있으면 잠든 시각 · 수면 단계 · 심박": "Steps · activity · with a watch, sleep onset · sleep stages · heart rate",
+"잠은 평소와 달라질 때 가장 먼저 움직이는 신호인 경우가 많아요. 워치가 없으면 휴대폰이 가만히 있던 밤 시간으로 잠을 짐작해요.": "Sleep is often the first signal to move away from usual. Without a watch, sleep is estimated from the night hours the phone lay still.",
+"운동 기록의 내용과 건강 기록 문서는 가져오지 않아요": "Workout details and health record documents are never read",
+"#분에 한 번 · 약 # m · 집 안팎 · 등록한 장소에 도착·출발한 시각": "Once every # min · about # m · in or out of home · arrival and departure times at registered places",
+"집 밖에 있던 시간 · 이동 거리와 하루의 뼈대(수업·출근)는 기분과 함께 움직이곤 해요.": "Time out of home, distance travelled and the day's structure (classes, work) tend to move with mood.",
+"좌표는 휴대폰 안에서 하루 숫자로 바꾼 뒤 지워요. 지나간 길은 서버로 가지 않아요": "Coordinates become daily numbers on the phone and are then deleted. The routes you took never reach the server",
+"#분에 한 번, 약 # m로 확인하고 휴대폰 안에서 숫자로만 바꿔요.": "Checked once every # min at about # m, and turned into numbers on the phone only.",
+"Android는 앱 종류별 사용 분 · 내가 고른 앱만 이름으로 · iPhone은 정한 시간을 넘었는지만": "Android: minutes by app category · only the apps you pick by name · iPhone: only whether a set limit was passed",
+"#월 #일 (목) · 진료 D-#": "{1}/{2} (Thu) · visit in {3} days",
+"따로 적지 않아도 채워져요": "Fills in without typing",
+"#:#에 페치가 걸어요 · 길어야 #분": "Fetch calls at #:# · # min at most",
+"지금 받기": "Answer now",
+"채팅으로 받기": "Answer by chat",
+"잠금 화면에서 이렇게 와요": "This is how it arrives on the lock screen",
+"#:# 통화에서 물어볼게요": "Fetch will ask on the #:# call",
+"먼저 적기": "Log it now",
+"#개 중 #개 지켰어요": "Kept {2} of {1}",
+"잠 · 걸음 · 집 밖 시간은 자동으로 쌓여요. 평소와 견준 것은 「진료 사이」에서 봐요.": "Sleep, steps and time out of home build up automatically. See how they compare with usual in \"Between visits\".",
+"지금 가장 나은 쪽을 골라요. 이 화면을 연 것은 기록하지 않아요.": "Pick whatever feels best right now. Opening this screen is not recorded.",
+"페치에게 털어놓기": "Let it out to Fetch",
+"숫자 없이 들어 줘요 · 대화는 이 기기에만 남아요": "Just listens, no scores · the chat stays on this device",
+"지금 바로 전화하기": "Call right now",
+"# 자살예방상담 · #-# 정신건강위기상담 · #시간": "{1} suicide prevention · {2}-{3} mental-health crisis line · {4} hours",
+"믿는 사람 정해 두기": "Choose a trusted person",
+"힘들 때 바로 연락할 한 사람": "One person to reach right away on a hard day",
+"페치는 #시간 지켜보지 않아요. 몸이 위험하다면 바로 전화해 주세요. 설정에서 켠 경우, 선생님께는 쓴 말 없이 날짜와 페치가 한 일만 가요.": "Fetch does not watch # hours a day. If you are in physical danger, call right away. If you turned it on in Settings, your doctor gets only the date and what Fetch did, never your words.",
+"안전 확인을 선생님께 알림 · 통화와 털어놓기": "Tell my doctor about safety checks · calls and Let it out",
+"안전 확인 알림": "Safety check alert",
+"선생님께 보이는 것": "What my doctor sees",
+"끄면 진료 요약에서 빠져요": "Switched off, it leaves the visit summary",
+"잠 · 걸음 · 집 밖 · 이동이 평소와 달라진 것": "Changes from usual in sleep, steps, time out and travel",
+"먹은 날 · 거른 날과 내가 고른 이유 · 불편 보고": "Taken and skipped days with the reason I picked · side-effect reports",
+"기분 점수와 자주 나온 이야기의 횟수 · 원문 없음": "Mood scores and how often topics came up · no transcripts",
+"해 본 날 수만 · 어떤 걸음인지는 가지 않아요": "Only the number of days tried · not which step",
+"제시간에 간 횟수 · 쉬어 간 이유는 내가 고른 말만": "How often I was on time · reasons for skipping only in words I picked",
+"진료 준비에서 줄마다 뺄 수도 있어요. 대화 원문과 정확한 위치는 어떤 경우에도 가지 않아요.": "You can also remove single lines in visit prep. Transcripts and exact locations are never sent.",
+"기록이 끊기지 않게": "Keep records going",
+"삼성 · 샤오미는 며칠 안 연 앱을 재워요 · 한 번만 바꿔 두면 돼요": "Samsung and Xiaomi put unopened apps to sleep · change it once",
+"위치 점": "Location points",
+"#분에 한 번 · 약 # m · 휴대폰 안에서만": "Once every # min · about # m · on the phone only",
+"하루 숫자로 계산": "Turned into daily numbers",
+"새벽 #시 기준 · 집에 있던 비율 · 집 밖 · 이동 거리 · 들른 장소 수": "Day starts at # a.m. · share of time at home · time out · distance · places visited",
+"하루 숫자와 덮음률뿐 · 집 밖 — · 이동 거리 · 걸음 · 잠 · 일정 지킴 · 콜 기분 · 복약": "Only daily numbers and coverage · time out — · distance · steps · sleep · schedule kept · call mood · medication",
+"하루 숫자와 덮음률뿐 · 집 밖 #분 · 이동 거리 · 걸음 · 잠 · 일정 지킴 · 콜 기분 · 복약": "Only daily numbers and coverage · time out # min · distance · steps · sleep · schedule kept · call mood · medication",
+"화면 사용은 Android에서 앱 종류별 분과, 내가 고른 앱만 이름으로 가요. iPhone은 정한 시간을 넘었는지만 알아요. 서버에는 사람당 하루 한 줄(#KB 이하)만 가요.": "On Android, screen use is sent as minutes per app category, with names only for the apps you pick. On iPhone, Fechner only knows whether a set limit was passed. The server gets one line per person per day (# KB or less).",
+"Android 통화·문자 기록": "Android call and text logs",
+"입력한 글자": "What you type",
+"알림 내용": "Notification content",
+"백그라운드 마이크·주변 소리": "Background microphone or surrounding sound",
+"위치 좌표의 서버 전송": "Sending location coordinates to the server",
+"채팅 닫기": "Close chat",
+"오늘은 쉬어도 돼요": "It's okay to rest today",
+"잘 쉬는 것도 오늘 할 일이에요. 밤 통화도 #분만 할게요.": "Resting well counts as today's task. Tonight's call will take just # min.",
+"하고 싶으면 하나만": "Just one, if you feel like it",
+"다시 골라 보기": "Pick again",
+"#:#에 페치가 걸어요 · 오늘은 #분만": "Fetch calls at #:# · just # min today",
+"다음 진료까지 #일": "# days until the next visit",
+"다시 받기": "Answer again",
+"아직 적지 않았어요": "Not logged yet",
+"#/# 진료 이후 · 진료 D-#": "Since the #/# visit · next visit in # days",
+"평소를 잰 #주, 지난 진료, 오늘, 다음 진료": "The # weeks that set the usual, the last visit, today, the next visit",
+"진료 전 #주": "# weeks before the visit",
+"#/# 진료": "#/# visit",
+"선생님이 남긴 것": "From your doctor",
+"설트랄린을 #mg으로 올렸어요. 아침에 머리가 무겁거나 속이 불편하면 통화에서 말해 주세요. #주쯤 지나면 보통 줄어들어요.": "I raised sertraline to # mg. If your head feels heavy or your stomach is upset in the morning, mention it on the call. It usually eases after about # weeks.",
+"다음 진료까지 볼 것 · 증량 뒤 아침 두통·속 불편이 이어지는지": "To watch until the next visit · whether morning headaches or an upset stomach continue after the increase",
+"데일리콜에서 한 번씩 물어봐요": "Fetch asks about it in the daily call now and then",
+"평소와 달라진 것": "Changed from usual",
+"지난 진료 이후 평소 범위를 벗어난 신호가 없어요.": "No signal has left its usual range since the last visit.",
+"한 축으로 보기": "See on one axis",
+"통화 기분": "Call mood",
+"#/# #점": "#/# · score #",
+"막대가 높을수록 좋은 날": "Taller bars mean better days",
+"채움 먹음 · 테두리 건너뜀": "Filled: taken · outline: skipped",
+"채움 한 날 · 옅음 쉰 날": "Filled: done · faint: rested",
+"채움 지킴": "Filled: kept",
+"진료 준비하기 · #분": "Prepare for the visit · # min",
+"기록된 날 #% · 기록이 모자란 항목은 값을 만들지 않아요": "#% of days recorded · no values for items with too little data",
+"설정에서 믿는 사람을 정할 수 있어요 · 시연": "You can choose a trusted person in Settings · demo",
+"생활 · 평소 #:#–#:# · #/#부터 · 처방 변경(#/#) #일 뒤 시작": "Life · usual {1}:{2}–{3}:{4} · since {5}/{6} · began {9} days after the prescription change ({7}/{8})",
+"생활 · 평소 #.#–#.#시간 · #/#부터 · 처방 변경(#/#) #일 뒤 시작": "Life · usual {1}.{2}–{3}.{4} h · since {5}/{6} · began {9} days after the prescription change ({7}/{8})",
+"생활 · 평소 #,#–#,#보 · #/#부터 · 처방 변경(#/#) #일 뒤 시작": "Life · usual {1},{2}–{3},{4} steps · since {5}/{6} · began {9} days after the prescription change ({7}/{8})",
+"생활 · 평소 #시간 #분–#시간 #분 · #/#부터 · 처방 변경(#/#) #일 뒤 시작": "Life · usual {1}h {2}m–{3}h {4}m · since {5}/{6} · began {9} days after the prescription change ({7}/{8})",
+"생활 · 평소 #분–#분 · #/#부터 · 처방 변경(#/#) #일 뒤 시작": "Life · usual {1}–{2} min · since {3}/{4} · began {7} days after the prescription change ({5}/{6})",
+"기본 #": "# base",
+"판단에 쓰는 핵심 #": "# core for judgement",
+"축 #": "# axes",
+"화면 #": "# screen",
+"기본": "Base",
+"워치": "Watch",
+"OS별": "By OS",
+"◎ 받음 · △ 정한 시간을 넘었는지만 · ◇ 연구 동의한 분만 · × 안 됨": "◎ collected · △ only whether a set limit was passed · ◇ research participants only · × not available",
+"은 iPhone과 Android 모두, 휴대폰만으로, 앱이 꺼져 있어도 쌓이는 것만이에요.": " covers only what builds up on both iPhone and Android, from the phone alone, even with the app closed.",
+"판단에 쓰는 핵심": "Core for judgement",
+"분": "min",
+"개": "count",
+"모델용": "For models",
+"휴대폰 안에만": "Stays on the phone",
+"품질": "Quality",
+"범주": "category",
+"예/아니오": "yes/no",
+"보": "steps",
+"보/시간": "steps/h",
+"시간": "hours",
+"워치 있으면": "With a watch",
+"회": "times",
+"지금 #ms": "Now # ms",
+"회/분": "per min",
+"고른 앱만 이름과 시간이 남아요. 나머지는 종류별 시간만이에요. iPhone은 정한 시간을 넘었는지만 알아요.": "Only the apps you pick keep their name and time. The rest are counted by category. On iPhone, only whether a set limit was passed is known.",
+"먹음/거름": "taken/skipped",
+"했음/쉼": "done/rested",
+"음절/초": "syllables/s",
+"변동계수": "coefficient of variation",
+"초": "s",
+"연구 동의": "Research consent",
+"글자/초": "characters/s",
+"회·분·명": "times · min · people",
+"회·명": "times · people",
+"받지 않는 것": "Never collected",
+"위치는 #분에 한 번, 약 # m로 재요. 좌표는 휴대폰 안에서 숫자로 바꾼 뒤 지우고, 서버에는 하루 숫자와 덮음률만 가요. iPhone은 스크린타임 숫자를 앱 밖으로 내주지 않아 폰 사용은 Android 기준이에요. 워치가 없는 iPhone의 잠은 집에서 가장 길게 가만히 있던 「밤 정지」로 추정해요. 연구 센서는 Apple이 승인한 연구(IRB)에 동의한 분만 받아요.": "Location is checked once every # min at about # m. Coordinates become numbers on the phone and are deleted; the server gets only daily numbers and coverage. iPhone does not let Screen Time numbers leave the device, so phone use is based on Android. On an iPhone without a watch, sleep is estimated from the longest still period at home at night. Research sensors are collected only from people who joined an Apple-approved study (IRB).",
+"선생님 요약에서 빼요": "Leaves your doctor's summary",
+"선생님 요약에 다시 담아요": "Back in your doctor's summary",
+"삼성 · 샤오미 휴대폰은 며칠 열지 않은 앱을 재워서 기록이 비곤 해요. 한 번만 바꿔 두면 돼요.": "Samsung and Xiaomi phones put apps to sleep after a few days unopened, which leaves gaps. Change it once.",
+"삼성 갤럭시": "Samsung Galaxy",
+"설정 → 배터리 → 백그라운드 사용 한도": "Settings → Battery → Background usage limits",
+"「절전 예외 앱」에 Fechner 추가": "Add Fechner to \"Never sleeping apps\"",
+"앱 정보 → 배터리 → 「제한 없음」": "App info → Battery → \"Unrestricted\"",
+"걸음 · 수면은 삼성 헬스 → 설정 → Health Connect에서 공유를 켜 두면 들어와요.": "Steps and sleep come in once sharing is on in Samsung Health → Settings → Health Connect.",
+"샤오미": "Xiaomi",
+"설정 → 앱 → Fechner": "Settings → Apps → Fechner",
+"「자동 시작」 켜기": "Turn on \"Autostart\"",
+"배터리 절약 → 「제한 없음」": "Battery saver → \"No restrictions\"",
+"설정 열기 · 시연": "Open settings · demo",
+"페치와 이야기": "Talking with Fetch",
+"끝내기": "End",
+"페치 메뉴": "Fetch menu",
+"페치의 일기": "Fetch's journal",
+"데일리콜 기록": "Daily call history",
+"오늘 이야기 무제한 · 마음숲 지원": "Unlimited chats today · covered by Maeumsup",
+"오늘은 닫기": "Close for today",
+"오늘은 무엇을 위한": "What is today",
+"하루일까요?": "going to be for?",
+"하나 고르기": "Pick one",
+"#:#에 전화할게요.": "I'll call at #:#.",
+"진료 사이 #주째,": "Week # between visits,",
+"수아 님과": "with Sua",
+"읽기": "Read",
+"마음": "Mind",
+"요즘 나에게 가장 다정했던 사람은 누구였어요?": "Who has been kindest to you lately?",
+"짧은 질문": "Quick question",
+"고집 덕분에 버틴 적이 있었어요?": "Has stubbornness ever helped you hold on?",
+"이야기하기": "Talk",
+"따로 적지 않아도 채워져요. 하나만 해도 괜찮아요.": "It fills in without typing. Doing just one is fine.",
+"한 걸음 고르기": "Pick a step",
+"아직 고르지 않았어요": "Not picked yet",
+"페치가 전화해요": "Fetch will call",
+"기록 더하기": "Add a record",
+"수아 님, 무슨 이야기든 괜찮아요. 털어놓아도, 내 기록을 물어봐도, 할 일을 맡겨도 돼요.": "Sua, anything is fine. Let it out, ask about your records, or hand me a task.",
+"진료실에서 할 이야기를 #분만 준비해요. 선생님 화면에 가는 것과 같은 줄이에요.": "Take # minutes to prepare what to say at the visit. These are the same lines your doctor will see.",
+"선생님께 보이는 것 · 설정에서 통째로 끄고 켜기": "What my doctor sees · switch whole groups in Settings",
+"진료 사이 #주째, 수아 님과": "Week # between visits, with Sua",
+"#/# 진료에서 설트랄린을 #mg → #mg로 바꿨어요. 그 뒤로 #일이 지났어요.": "At the #/# visit, sertraline went from # mg to # mg. # days have passed since.",
+"통화에서는 ‘논문’, ‘지도교수’ 이야기가 자주 나왔어요.": "\"Thesis\" and \"advisor\" came up often on the calls.",
+"이번 주 한 걸음은 쉬어 갔어요. 쉬어 간 것도 기록이에요.": "This week's steps were rest days. Resting is a record too.",
+"늦게 잠든 날에도 #일 동안 이야기를 이어 왔어요. 그 꾸준함이 이 기록을 만들었어요.": "Even on late nights, you kept talking for # days. That steadiness made this record.",
+"페치가 기록으로 쓴 이야기예요. 진단이 아니에요. 원인은 진료에서 선생님과 함께 봐요.": "Fetch wrote this from the records. It is not a diagnosis. Look at the causes with your doctor at the visit.",
+"진료 준비에 담기": "Add to visit prep",
+"오늘 할 한 걸음을": "Pick one step",
+"하나 골라요.": "for today.",
+"마음 돌보기": "Caring for the mind",
+"사람과 이어지기": "Reconnecting with people",
+"고르기": "Pick",
+"이번 달 #일 이야기했어요. 원문은 남지 않고 정리된 항목만 있어요.": "We talked on # days this month. No transcripts are kept, only the organized items.",
+"수아 님 & 페치": "Sua & Fetch",
+"함께한 지 #일": "Together for # days",
+"밝게": "Bright",
+"페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 판단은 선생님과 해요.": "Fetch is an AI. It is not a counselor or a doctor and does not diagnose. Decisions are made with your doctor.",
+"사진은 이 기기 안에서만 보여 줘요 · 시연": "Photos are shown on this device only · demo",
+"내 기록 묻기": "Ask about my records",
+"수아 님, 듣고 있어요. 오늘은 어떤 하루였어요?": "I'm listening, Sua. How was your day?",
+"오늘의 한 걸음을 골랐어요": "Today's step is picked",
+"약 먹고 불편한 건 없었어요?": "Any discomfort after taking your meds?",
+"없었어요": "None",
+"속이 메스꺼웠어요": "I felt nauseous",
+"머리가 아팠어요": "I had a headache",
+"낮에 졸렸어요": "I was drowsy during the day",
+"잠이 잘 안 왔어요": "I couldn't sleep well",
+"지난 진료에서 선생님이 「@」를 궁금해하셨어요. 요즘은 어때요?": "At the last visit, your doctor wanted to know about \"@\". How has it been lately?",
+"나아졌어요": "Better",
+"그대로예요": "About the same",
+"더 심해졌어요": "Worse",
+"아까 한 걸음 하고 나서 어땠어요?": "How did you feel after your step earlier?",
+"가벼워졌어요": "Lighter",
+"차분해졌어요": "Calmer",
+"피곤했어요": "Tired",
+"선생님 질문": "Doctor's question",
+"털어놓기 안전 신호 #회 · 환자 동의로 전달": "Let-it-out safety signal ×# · shared with the patient's consent",
+"지난 진료(#/#) 이후를 한 화면에 — 생활 신호, 복약, 통화 순서. 위에서 아래로 같은 날짜를 따라 읽어요.": "Everything since the last visit (#/#) on one screen: life signals, medication, then calls. Read down the same date from top to bottom.",
+"데일리콜에서 묻기": "Ask in the daily call",
+"통화에서 묻지 않아요": "Not asked in calls",
+"묶음": "Group",
+"단위": "Unit",
+"쓰임": "Use",
+"워치 있을 때": "With a watch",
+"연구 동의 때": "With research consent",
+"음성 대화 · #·#-# 안내, 페치가 곁에 머묾": "Voice chat · {1} and {2}-{3} shown, Fetch stayed close",
+"털어놓기 안전 신호": "Let-it-out safety signal",
+"끝났어요": "Done",
+"채팅 #분": "Chat # min",
+"#/# 약 변경(#mg → #mg) #일 뒤부터예요. 약 때문인지는 선생님이 함께 봐요": "Started {5} days after the medication change on {1}/{2} ({3}mg → {4}mg). Your doctor will look at whether the medication is involved",
+"이 변화는 진료 준비에도 담기": "Also add this change to visit prep",
+"평소 = 지난 진료 전 #주의 나": "Usual = me in the # weeks before the last visit",
+"#가지 모두 #/# 약 변경(#mg → #mg) 뒤에 시작했어요. 약 때문인지 생활 때문인지는 선생님이 함께 봐요.": "All {1} began after the {2}/{3} medication change ({4}mg → {5}mg). Whether it is the medication or daily life, your doctor will look at it with you.",
+"#/#부터 (약 변경 #일 뒤)": "since {1}/{2} ({3} days after the medication change)",
+"진료에 담기": "Add to visit",
+"— 기준선이 있는 예시 #명 중 #명이 같은 순서로 움직였어요.": "— {2} of {1} sample people with a baseline moved in the same order.",
+"진단도 예측도 아니에요. 먼저 움직인 신호의 이름일 뿐이고, 나에게 그대로 일어난다는 뜻이 아니에요.": "This is neither a diagnosis nor a prediction. It only names the signal that moved first; it does not mean the same will happen to you.",
+"오늘은 접어 둘게요": "I'll put it away for today",
+"몸 깨우기": "Waking the body",
+"리듬 되찾기": "Getting the rhythm back",
+"#/# 무렵부터 잠드는 시각이 평소보다 늦어졌어요.": "Since around #/#, you have been falling asleep later than usual.",
+"#/# 무렵부터 수면 시간이 평소보다 짧아졌어요.": "Since around #/#, your sleep has been shorter than usual.",
+"#/# 무렵부터 걸음 수가 평소보다 줄었어요.": "Since around #/#, your steps have dropped below usual.",
+"#/# 무렵부터 집 밖 시간이 평소보다 줄었어요.": "Since around #/#, your time out of home has dropped below usual.",
+"#/# 무렵부터 새벽 휴대폰이 평소보다 늘었어요.": "Since around #/#, your late-night phone use has risen above usual.",
+"평소는 #:#–#:#, 요즘은 #:#이에요.": "Usually #:#–#:#, lately #:#.",
+"평소는 #.#–#.#시간, 요즘은 #시간 #분이에요.": "Usually #.#–#.# h, lately #h #m.",
+"평소는 #,#–#,#보, 요즘은 #,#보이에요.": "Usually #,#–#,# steps, lately #,# steps.",
+"평소는 #시간 #분–#시간 #분, 요즘은 #분이에요.": "Usually #h #m–#h #m, lately # min.",
+"평소는 #분–#분, 요즘은 #시간 #분이에요.": "Usually #–# min, lately #h #m.",
+"나의 징검다리": "My stepping stones",
+"마이크를 쓸 수 없어요 · 채팅으로 이어가도 돼요": "The microphone isn't available · you can keep going in chat",
+"데일리콜 오늘 쉼": "Daily call · resting today",
+"환자 답 「@」 · #/# 통화": "Patient's answer \"@\" · #/# call",
 };
 </script>
 <script>
@@ -7775,7 +8048,7 @@ const REL_RE = /답장(이|을)? ?(늦|없|안)|답이 ?없|읽씹|안 ?읽(어|
 /* 하루 곡선의 '낮은 시간'에 올라온 무거운 생각 — 반박하지 않고 판단을 미룬다(걱정 미루기) */
 const AG_HOLD_RE = /망했|망한|다 싫|의미 ?없|최악|못 하겠|우울|힘들|지쳐|지친|막막|불안|외로|외롭|혼자|쓸모 ?없|한심|인생|ruined|hopeless|pointless|can'?t\s*do\s*(this|anything)|worthless|useless|hate\s*my\s*life|lonely|alone|anxious|exhausted|depress/i;
 const AG_DATA_RE = /잠|수면|취침|걸음|운동|기분 ?점수|(?<!요)약(?!속)|복용|복약|휴대폰|진료|일정|정렬|캘린더|알바|이직|일자리|지난주|비교|sleep|steps?|walk|meds?|medication|pill|dose|phone|screen|visit|compar/i;   // 기록을 묻는 말 — 속마음 넘기기에서 뺀다
-const AG_TALK_RE = /지쳤|속상|서럽|서러|슬퍼|슬프|괴로|기분이 ?(나빠|안 ?좋|별로|엉망|최악)|얘기하고 싶|이야기하고 싶|털어놓|들어 ?줘|talk\s*to\s*(someone|you)|need\s*to\s*talk|\bvent\b|\bsad\b|feel\s*(bad|terrible|awful|down|low|empty)/i;   // 판단 보류 낱말 밖의 속마음 — 털어놓기로 넘긴다
+const AG_TALK_RE = /지쳤|속상|서럽|서러|슬퍼|슬프|괴로|기분이 ?(나빠|안 ?좋|별로|엉망|최악)|얘기하고 싶|이야기하고 싶|털어놓|들어 ?줘|talk\s*to\s*(someone|you)|need\s*to\s*talk|\bvent\b|\bsad\b|feel\s*(bad|terrible|awful|down|low|empty)|worn\s*out|so\s*tired|drained|burn(ed|t)\s*out/i;   // 판단 보류 낱말 밖의 속마음 — 털어놓기로 넘긴다
 
 function answerF(m, q, nowMin = NOW_MIN) {
   const ag = m.agent || interpretF(m), flags = m.flags || {};
@@ -8744,7 +9017,7 @@ const QA = () => [
 const SYN = [[/논문/, '논문'], [/교수/, '지도교수'], [/실험/, '실험'], [/룸메/, '룸메이트'], [/지쳤|지친|피곤/, '지친다'], [/막막/, '막막하다'], [/불안|걱정/, '불안하다'], [/후련|시원/, '후련하다'], [/수영/, '수영'], [/식물|화분/, '식물'], [/드라마/, '드라마']];
 const addKw = (c, w) => { if (!c.kw.includes(w)) c.kw.push(w); };
 function openCall(mode) { CS = { mode, i: 0, msgs: [], kw: [], fx: [], sec: 0, over: false }; const el = document.createElement('div'); el.className = 'call live'; el.id = 'call'; el.setAttribute('role', 'dialog'); $('#screen').appendChild(el); advance();
-  ctimer = setInterval(() => { CS.sec++; const t = $('#ctime'), b = $('#cbar'); if (t) t.textContent = `${String(Math.floor(CS.sec / 60)).padStart(2, '0')}:${String(CS.sec % 60).padStart(2, '0')}`; if (b) b.style.width = Math.min(100, CS.sec / 3) + '%'; }, 1000); }
+  clearInterval(ctimer); ctimer = setInterval(() => { if (!CS) return clearInterval(ctimer); CS.sec++; const t = $('#ctime'), b = $('#cbar'); if (t) t.textContent = `${String(Math.floor(CS.sec / 60)).padStart(2, '0')}:${String(CS.sec % 60).padStart(2, '0')}`; if (b) b.style.width = Math.min(100, CS.sec / 3) + '%'; }, 1000); }
 function advance() { const Q = QA(), k = Q.findIndex((q, i) => i >= CS.i && (!q.when || q.when(CS))); if (k < 0) { CS.over = true; CS.msgs.push(['ai', '고마워요. 오늘 이야기는 여기까지 정리해 둘게요. 내일 한 걸음은 오늘 들은 것에 맞춰 골라 둘게요.']); } else { CS.i = k; CS.msgs.push(['ai', nickify(Q[k].ask(CS))]); } drawCall(); }
 function drawCall() {
   const el = $('#call'); if (!el) return; const Q = QA(), q = CS.over ? null : Q[CS.i], voice = CS.mode === 'voice';
@@ -9249,7 +9522,7 @@ function pCatalog(m) {
   const live = id => { const s = id && sigOf(m, id); return s && !s.gated && !isNaN(s.recentVal) ? s.fmt(s.recentVal) : ''; };
   const g = Object.entries(CAT_AX).map(([k, [ko, enN]]) => { const rs = rows.filter(r => r[3] === k); if (!rs.length) return '';
     return `<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 2px"><h2 data-en="${enN}">${ko}</h2><span class="fine num">${rs.length}</span></div>${rs.map(r => { const v = live(r[10]);
-      return `<div class="cat-r"><div class="cat-n"><b data-en="${esc(r[2])}">${esc(r[1])}</b><code>${r[0]}</code></div><div class="cat-m"><span>${esc(r[4])}</span><span>iPhone ${CAT_G[r[6]]}</span><span>Android ${CAT_G[r[7]]}</span><span class="pill ${r[5] === 'B' ? '' : 'mute'}">${CAT_TIER[r[5]]}</span>${r[8] === 'C' ? '<span class="pill good">판단에 쓰는 핵심</span>' : `<span class="pill mute">${CAT_USE[r[8]]}</span>`}${r[9] === 'D' ? '<span class="pill mute">휴대폰 안에만</span>' : ''}${v ? `<span class="pill good num">지금 ${esc(v)}</span>` : ''}</div></div>`; }).join('')}${k === 'phone' ? namedApps() : ''}</div>`; }).join('');
+      return `<div class="cat-r"><div class="cat-n"><b data-en="${esc(r[2])}">${esc(r[1])}</b><code>${r[0]}</code></div><div class="cat-m"><span>${esc(r[4])}</span><span>iPhone ${CAT_G[r[6]]}</span><span>Android ${CAT_G[r[7]]}</span><span class="pill ${r[5] === 'B' ? '' : 'mute'}">${CAT_TIER[r[5]]}</span>${r[8] === 'C' ? '<span class="pill good">판단에 쓰는 핵심</span>' : `<span class="pill mute">${CAT_USE[r[8]]}</span>`}${r[9] === 'D' ? '<span class="pill mute">휴대폰 안에만</span>' : ''}${v ? `<span class="pill good num"><span>지금</span> <span>${esc(v)}</span></span>` : ''}</div></div>`; }).join('')}${k === 'phone' ? namedApps() : ''}</div>`; }).join('');
   return `${subhdr('무엇을 재나요')}<div class="sec" style="padding-top:10px">
     <div class="card"><p class="s">${KE(`하루 숫자 ${CATALOG.length}가지를 재요. 하루는 새벽 4시부터 다음 날 4시까지예요.`, `Fechner keeps ${CATALOG.length} daily numbers. A day runs from 4 a.m. to 4 a.m.`)}</p>
       <p class="cat-funnel num">${CATALOG.length} <i>→</i> 기본 ${n('B')} <i>→</i> 판단에 쓰는 핵심 ${CATALOG.filter(r => r[8] === 'C').length} <i>→</i> 축 4 <i>→</i> 화면 1</p>
@@ -9658,6 +9931,7 @@ function pFetchVoice(m) {
     <div class="fxv-eq ${V.listening || V.st === 'talk' ? 'on' : ''}" aria-hidden="true">${Array.from({ length: 5 }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div></div>`;
 }
 function fxSay(text) {
+  text = I18N.tx(text);   // 영어 보기면 말과 자막 모두 영어로
   const V = S.fxVoice || (S.fxVoice = {}); V.st = 'talk'; V.cap = text; V.n = (V.n || 0) + 1;
   window.FetchWorld?.set('talk'); renderP();
   return VOX.say(text, p => { const el = $('#fxv-cap'); if (el) { el.hidden = false; el.innerHTML = `<span class="on">${esc(text.slice(0, p))}</span>${esc(text.slice(p))}`; } }).then(() => { if (S.fxMode !== 'voice') return; V.st = 'listen'; window.FetchWorld?.set('listen'); const eq = $('#screen .fxv-eq'); if (eq && !V.listening) eq.classList.remove('on'); });
@@ -9722,7 +9996,7 @@ function fxFetchSheet() {
   sheet(`<div class="fxs-hd">${mascot('cheer', 64)}<div><h2>${esc(nick())} 님 &amp; 페치</h2><p class="p">함께한 지 ${Math.round((TODAY - (S.metAt || M0().P.start)) / DAY) + 1}일</p></div></div>
     <div class="ct" style="margin:14px 0 6px"><h2 style="font-size:15px">페치 목소리</h2></div><div class="chips">${vs.map(([k, l]) => `<button type="button" class="chip ${S.voice === k ? 'on' : ''}" data-vs="${k}">${l}</button>`).join('')}</div>
     <p class="fine" style="margin-top:10px">페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 판단은 선생님과 해요.</p>`,
-    bg => bg.querySelectorAll('[data-vs]').forEach(b => b.onclick = () => { S.voice = b.dataset.vs; save(); bg.querySelectorAll('[data-vs]').forEach(x => x.classList.toggle('on', x === b)); VOX.say('이렇게 이야기할게요.'); }));
+    bg => bg.querySelectorAll('[data-vs]').forEach(b => b.onclick = () => { S.voice = b.dataset.vs; save(); bg.querySelectorAll('[data-vs]').forEach(x => x.classList.toggle('on', x === b)); VOX.say(I18N.tx('이렇게 이야기할게요.')); }));
 }
 function bindFx(m) {
   const on = (id, fn) => { const e = $('#' + id); if (e) e.onclick = fn; };
@@ -9763,7 +10037,7 @@ function bindFx(m) {
   on('fxv-cant', () => { VOX.stop(); EAR.stop(); S.fxVoice = null; fxGo('chat'); });
   all('[data-fxvq]', b => fxHeard(m, b.dataset.fxvq));
 }
-const WORK_RE = [[/약속|예약|약국/, null], [/장보기|장바구니|식료품|마트/, 'grocery'], [/조명|아침 빛|불 켜/, 'light'], [/메일|교수|미팅/, 'mail'], [/나가|산책|카페|공원|밖|외출|맛집/, 'out'], [/과제|lms|무들|마감|루틴|할 일/i, 'lms'], [/친구|안부|연락/, 'friend'], [/알바/, 'alba'], [/이직|공고|채용|직장|일자리/, 'job'], [/알람|기상/, 'alarm'], [/휴대폰|폰|내려놓/, 'phone'], [/복약|약 ?(시간|알림)|저녁 약/, 'med'], [/질문|진료|선생님|물어볼/, 'agenda']];
+const WORK_RE = [[/약속|예약|약국|appointment|reservation|pharmacy/i, null], [/장보기|장바구니|식료품|마트|grocer|shopping list/i, 'grocery'], [/조명|아침 빛|불 켜|\blights?\b|\blamp\b/i, 'light'], [/메일|교수|미팅|e-?mail|professor|meeting/i, 'mail'], [/나가|산책|카페|공원|밖|외출|맛집|go(ing)? out(side)?|for a walk|\bcafe\b|coffee shop|\bpark\b/i, 'out'], [/과제|lms|무들|마감|루틴|할 일|assignment|homework|deadline|moodle|to-?do/i, 'lms'], [/친구|안부|연락|\bfriends?\b|check in on/i, 'friend'], [/알바|part-?time|\bshift\b/i, 'alba'], [/이직|공고|채용|직장|일자리|\bjobs?\b|hiring|linkedin|career/i, 'job'], [/알람|기상|\balarm\b|wake[- ]?up/i, 'alarm'], [/휴대폰|폰|내려놓|phone down|screen time/i, 'phone'], [/복약|약 ?(시간|알림)|저녁 약|(med|medication|pill) reminder|evening (meds|dose|pill)/i, 'med'], [/질문|진료|선생님|물어볼|(ask|tell|question for) (the|my) doctor|next visit/i, 'agenda']];   // English alternatives so the English view routes tasks too
 function workFromText(m, v) { if (REL_RE.test(v)) { S.fetchMode = 'chat'; askFetch(m, v); return; }   // 관계 불안은 안부 초안(확인)으로 보내지 않고 묻기로
   const hit = WORK_RE.find(([re]) => re.test(v)), w = hit && hit[1] && WORKS.find(x => x.id === hit[1]);
   if (w) { if (!linkOn(w.app)) { toast(linkOffTxt(w.app)); return; } if (S.works[w.id]?.done) { toast('오늘 이미 해냈어요'); return; } openTask(w.id); return; }
@@ -9890,7 +10164,7 @@ function bindP(m) {
   all('[data-ex]', b => { if (gi) gi.value = b.dataset.ex; $('#gw-send').click(); });
   on('gw-send', () => { const v = gi ? gi.value.trim() : ''; if (!v) return;
     if (S.fetchView !== 'thread' && !S.task) return homeSend(m, v);
-    if (S.fetchMode === 'chat') askFetch(m, v); else workFromText(m, v); });
+    if (S.fetchMode === 'chat') { if (S.tab === 'fetch' && fxKind(m, v) === 'work') return workFromText(m, v); askFetch(m, v); } else workFromText(m, v); });   // one chat: a task inside a question thread still opens the task
   all('[data-ctx]', b => { const c = b.dataset.ctx; if (c === 'now') doNow(m, m.now.btn.act); else if (c === 'day') { S.planDay = S.planDay === 'tomorrow' ? 'today' : 'tomorrow'; save(); renderP(); } else if (c.startsWith('sig:')) { if (!spendFetch()) return; const r = askSig(m, c.slice(4)); S.chat.push({ q: sigOf(m, c.slice(4)).name, a: r.a, work: r.work || null, at: Date.now() }); if (S.chat.length > 30) S.chat.shift(); S.fetchView = 'thread'; thSaveAsk(); save(); renderP(); } });
   all('[data-chip]', b => askChip(m, b.dataset.chip));
   all('[data-ema]', b => { S.ema = { t: TODAY, id: b.dataset.emaId, v: +b.dataset.ema }; save(); rebuild(); renderP(); toast('알려 줘서 고마워요'); }); on('ema-skip', () => { S.ema = { t: TODAY, id: 'skip', v: null }; save(); renderP(); });
@@ -10097,7 +10371,12 @@ function bindVent(m, on, all) {
   const vi = $('#vent-in'), vs = vi && ($('#vent-scroll') || $('#gw-scroll'));   // 털어놓기 화면일 때만 맨 아래로
   if (vs) vs.scrollTop = vs.scrollHeight;
   if (vi) { if (typeof kbBind === 'function') kbBind(vi, vs); vi.oninput = () => $('#vent-send')?.classList.toggle('on', !!vi.value.trim()); vi.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('#vent-send')?.click(); if (e.key === 'Escape') vi.blur(); }; }
-  on('vent-send', () => { const v = vi ? vi.value : ''; if (v.trim()) ventSend(m, v); });
+  on('vent-send', () => { const v = vi ? vi.value : ''; if (!v.trim()) return;
+    // one chat in the Fetch tab: a clear task or a question about the records leaves the venting thread
+    if (S.tab === 'fetch' && !S.stack.length) { const k = fxKind(m, v);
+      if (k === 'work') { S.fetchMode = 'chat'; S.fetchView = 'thread'; return workFromText(m, v); }
+      if (k === 'ask' && AG_DATA_RE.test(v) && answerF(m, v).kind !== 'fallback') { S.chat = []; S.askId = null; return askFetch(m, v); } }
+    ventSend(m, v); });
   on('vent-stop', () => VENT.ctl && VENT.ctl.abort()); on('vent-call', helpSheet);
   on('vent-clear', () => { if (VENT.id) thDel(VENT.id); convReset(VENT); renderP(); });
   all('[data-vstart]', b => ventSend(m, b.dataset.vstart));
@@ -11471,6 +11750,224 @@ function obFinish() {
   APP_DI.show('compact', `<span class="lead">${mascot('cheer', 20)}</span><span class="trail" style="color:var(--on)">${I18N.tx('평소가 생겼어요')}</span>`, { w: 250 });
   setTimeout(() => APP_DI.rest(), 2800);
 }
+/* ── 발표 메모 — 지금 보이는 화면의 기능(왼쪽)과 필요(오른쪽)를 빈 공간에 띄운다.
+   환자 앱 · 개입은 화면 양옆, 의사 대시보드는 위쪽 띠. 줄마다 [한국어, 영어] — 번역층을 거치지 않고 언어에 맞는 쪽을 쓴다 ── */
+const PN = {
+  today: { t: ['오늘', 'Today'],
+    d: [['지금 할 것 하나만 크게 보여 줘요. 진료가 다가오면 진료 준비, 아니면 오늘의 한 걸음이에요.', 'Shows one thing to do now, large: visit prep when a visit is near, otherwise today\'s step.'],
+      ['아래 세 줄(데일리콜 · 약 · 고정 일정)은 알아서 채워져요. 적을 것이 없어요.', 'The three lines below (daily call, meds, fixed schedule) fill themselves. Nothing to type.'],
+      ['오른쪽 위 「지금 힘들어요」는 어느 화면에서나 한 번에 닿아요.', '"I\'m struggling" at the top right is one tap away on every screen.']],
+    w: [['무기력한 날에는 고를 것이 많을수록 아무것도 못 해요. 화면이 하나만 권해요.', 'On a low-energy day, more choices mean nothing gets done. The screen suggests just one.'],
+      ['기록이 자동이라 앱을 열지 않은 날에도 진료 사이의 시간이 남아요.', 'Because recording is automatic, the time between visits is kept even on days the app stays closed.']],
+    x: ['첫 카드의 버튼을 눌러 보세요.', 'Tap the button on the first card.'] },
+  between: { t: ['진료 사이', 'Between visits'],
+    d: [['지난 진료부터 다음 진료까지를 한 줄 시간축에 펼쳐요. 약을 바꾼 날에는 핀이 꽂혀요.', 'Lays out the time from the last visit to the next on one axis, with a pin on the day the medication changed.'],
+      ['선생님이 남긴 말, 평소와 달라진 신호, 잠 · 걸음 · 집 밖 시간 같은 줄기를 겹쳐 보여 줘요.', 'Stacks the doctor\'s note, the signals that moved away from usual, and lanes such as sleep, steps and time outside.'],
+      ['비슷한 리듬을 보인 사람들의 패턴은 참고로만 보여 주고, 진단이 아니라고 적어요.', 'Patterns from people with a similar rhythm appear only as a reference, labelled as not a diagnosis.']],
+    w: [['지금은 몇 주가 「요즘 어떠셨어요?」 한 질문으로 압축돼요. 기억 대신 기록으로 돌아봐요.', 'Today, weeks get squeezed into one question, "How have you been?" Here people look back with records, not memory.'],
+      ['약을 바꾼 직후의 변화는 따로 표시해 진료로 넘겨요. 원인을 앱이 짐작하지 않아요.', 'Changes right after a medication change are marked and passed to the visit. The app does not guess the cause.'],
+      ['환자도 의사가 볼 것과 같은 것을 먼저 봐요.', 'Patients see first what their doctor will see.']],
+    x: ['줄기 하나를 눌러 평소 범위와 비교해 보세요.', 'Tap a lane to compare it with the usual range.'] },
+  'fx-home': { t: ['페치', 'Fetch'],
+    d: [['해 질 녘 숲의 징검다리 위에 페치가 있어요. 카드를 넘기며 오늘 할 이야기를 골라요.', 'Fetch stands on stepping stones in a dusk forest. Swipe the cards to pick what to talk about today.'],
+      ['카드: 오늘의 한 걸음 · 데일리콜 · 페치의 일기 · 마음 질문 · 가벼운 질문.', 'Cards: today\'s step, the daily call, Fetch\'s journal, a reflective question and a light question.'],
+      ['아래 버튼: +(일 맡기기 · 진료 준비) · 채팅 · 목소리.', 'Bottom buttons: + (hand off a task, visit prep), chat and voice.']],
+    w: [['속마음은 「털어놓기」 버튼으로 시작되지 않아요. 가벼운 질문에서 진중한 이야기로 자연스럽게 이어지게 했어요.', 'People rarely open up by pressing a "vent" button. Light questions lead naturally into serious ones.'],
+      ['매일 오고 싶은 곳이어야 기록과 회복 행동이 몇 주 동안 이어져요.', 'Records and recovery steps only last for weeks if this is a place people want to come back to every day.']],
+    x: ['카드를 옆으로 넘기고, 질문 카드의 버튼을 눌러 보세요.', 'Swipe the cards, then tap the button on a question card.'] },
+  'fx-chat': { t: ['페치와 대화', 'Chat with Fetch'],
+    d: [['털어놓기 · 기록 묻기 · 일 맡기기를 고르지 않아요. 보낸 말을 보고 페치가 알아서 나눠요.', 'No modes to pick. Fetch reads each message and decides whether it is venting, a question about the records or a task.'],
+      ['「요즘 왜 늦게 자지?」에는 내 기록으로 답하고, 맡긴 일은 실행 직전까지 준비해요.', '"Why am I sleeping late?" gets an answer from the person\'s own records; a task gets prepared up to the point of sending.'],
+      ['위험한 표현에는 109 · 1577-0199를 바로 안내하고 곁에 머물러요.', 'Risky words bring up 109 and 1577-0199 right away, and Fetch stays with the person.']],
+    w: [['힘든 사람에게 어떤 기능을 쓸지 고르게 하면 그 자체가 벽이 돼요.', 'Asking someone who is struggling to choose a feature is itself a barrier.'],
+      ['자기 기록에 대해 물을 수 있어야 숫자가 자기 이야기가 돼요.', 'Being able to ask about their own records turns numbers into their own story.']],
+    x: ['「오늘 좀 지쳤어」, 「요즘 왜 늦게 자지?」, 「교수님께 미팅 메일 보내 줘」를 차례로 보내 보세요.', 'Send "I\'m so exhausted today", "Why am I sleeping late?" and "Email my professor about a meeting" one by one.'] },
+  'fx-choose': { t: ['한 걸음 고르기', 'Pick today\'s step'],
+    d: [['몸 깨우기 · 사람과 이어지기 · 리듬 되찾기 · 마음 돌보기 가운데 오늘 할 것 하나를 골라요.', 'Pick one thing for today from waking the body, reconnecting with people, getting the rhythm back and caring for the mind.'],
+      ['고른 걸음은 페치 홈과 오늘 탭 첫 카드에 같은 것으로 떠요.', 'The chosen step shows up both on the Fetch home and as the first card on Today.']],
+    w: [['행동활성화: 활동이 줄면 기분이 가라앉고, 그래서 활동이 또 줄어요. 이 고리를 작은 활동 쪽에서 끊어요.', 'Behavioral activation: less activity lowers mood, which lowers activity further. A small step breaks the loop from the activity side.'],
+      ['정해 주지 않고 스스로 고르게 해요. 내가 고른 것이어야 해 볼 마음이 생겨요.', 'Fetch does not assign the step. People are more likely to try what they picked themselves.']],
+    x: ['카드를 넘겨 하나를 「고르기」 해 보세요.', 'Swipe and tap "Pick" on one card.'] },
+  'fx-voice': { t: ['목소리로 이야기', 'Talk by voice'],
+    d: [['페치가 말하면 자막이 따라 채워지고, 내가 말하면 페치가 들어요.', 'Captions fill in as Fetch speaks, and Fetch listens when the person talks.'],
+      ['말하기 어려우면 아래 문장을 눌러 답할 수 있어요.', 'If talking is hard, the person can tap a ready-made reply instead.']],
+    w: [['글을 쓸 힘이 없는 날에도 말은 할 수 있어요.', 'On days with no energy to type, talking can still work.'],
+      ['전화처럼 익숙한 방식이라 앱이 낯선 사람도 쓸 수 있어요.', 'It works like a phone call, so even people who find apps unfamiliar can use it.']],
+    x: ['「오늘 좀 지쳤어요」를 눌러 보세요.', 'Tap "I\'m a bit worn out today".'] },
+  'fx-journal': { t: ['페치의 일기', 'Fetch\'s journal'],
+    d: [['진료 사이의 기록을 페치가 이야기로 써요. 약을 바꾼 일, 늦어진 잠, 해 본 한 걸음이 담겨요.', 'Fetch writes the records between visits as a story: the medication change, later nights, the steps that were tried.'],
+      ['「진료 준비에 담기」로 다음 진료에 가져가요.', '"Add to visit prep" carries it into the next visit.']],
+    w: [['숫자보다 이야기가 지난 몇 주를 떠올리게 해요.', 'A story brings back the past weeks better than numbers do.'],
+      ['진료실에서 꺼낼 말의 첫 문장이 되어 줘요.', 'It gives the person a first sentence to say in the consulting room.']] },
+  'fx-menu': { t: ['페치 메뉴', 'Fetch menu'],
+    d: [['페치의 일기 · 한 걸음 · 알아낸 것 · 데일리콜 기록 · 지난 대화 · 믿는 사람 · 페치 설정이 모여 있어요.', 'Fetch\'s journal, steps, what Fetch learned, daily call history, past chats, trusted person and Fetch settings live here.']],
+    w: [['자주 쓰지 않는 것은 메뉴 안에 두어 홈을 조용하게 지켜요.', 'Less frequent things stay in the menu so the home stays quiet.']] },
+  'fx-plus': { t: ['더하기', 'Plus menu'],
+    d: [['일 맡기기 · 진료 준비 · 기록 더하기를 여기서 시작해요.', 'Hand off a task, start visit prep or add a record from here.']],
+    w: [['페치는 권하는 데서 그치지 않아요. 미뤄 둔 일을 보내기 직전까지 준비해 첫 걸음의 저항을 낮춰요.', 'Fetch does more than suggest. It prepares a put-off task up to the point of sending, which lowers the effort of starting.'],
+      ['무엇이든 밖으로 보내기 전에는 꼭 보여 주고 확인을 받아요.', 'Nothing leaves the phone before the person has seen and approved it.']] },
+  'fx-todo': { t: ['오늘 할 것', 'Today\'s list'],
+    d: [['고른 한 걸음 · 데일리콜 · 저녁 약을 한 곳에서 봐요.', 'The chosen step, the daily call and the evening dose in one place.']],
+    w: [['할 것이 몇 개인지 보이면 하루가 덜 막막해요.', 'Seeing how few things there are makes the day feel more manageable.']] },
+  's-settings': { t: ['설정', 'Settings'],
+    d: [['「선생님께 보이는 것」: 생활 데이터 · 복약 · 데일리콜 · 한 걸음 · 고정 일정을 따로 켜고 꺼요.', '"What my doctor sees": life data, medication, daily calls, steps and fixed schedule each switch on or off.'],
+      ['휴대폰을 떠나는 것과 받지 않는 것을 그대로 보여 줘요.', 'Shows exactly what leaves the phone and what is never collected.'],
+      ['Android는 「기록이 끊기지 않게」에서 제조사 절전 예외를 안내해요.', 'On Android, "Keep records going" explains the maker\'s battery-saver exceptions.']],
+    w: [['공유 범위를 환자가 정해야 안심하고 정직하게 기록해요.', 'When patients set what is shared, they record honestly.'],
+      ['스위치를 끄면 의사 요약에서 실제로 빠져요.', 'Switching one off really removes it from the doctor\'s summary.']],
+    x: ['스위치 하나를 끄고 의사 대시보드를 열어 보세요.', 'Switch one off, then open the doctor dashboard.'] },
+  's-catalog': { t: ['무엇을 재나요', 'What Fechner measures'],
+    d: [['하루 단위 지표 107개를 단위 · 계산 창 · 등급과 함께 공개해요.', 'Lists all 107 daily metrics with their unit, window and tier.'],
+      ['107 → 기본 67 → 판단에 쓰는 핵심 8 → 축 4 → 화면 1.', '107 → 67 base → 8 core metrics used for judgement → 4 axes → 1 screen.'],
+      ['받지 않는 8가지와 「하루는 새벽 4시부터」도 적어 둬요.', 'Also lists the 8 things never collected, and that a day starts at 4 a.m.']],
+    w: [['기본 수집은 iPhone과 Android 모두에서 특별 승인 없이 되는 것만이에요.', 'Base collection uses only what both iPhone and Android allow without special approval.'],
+      ['무엇을 재는지 투명해야 동의가 의미 있고, 의료진에게는 숫자의 근거가 돼요.', 'Transparency makes consent meaningful and gives clinicians the basis for every number.']] },
+  's-anchors': { t: ['고정 일정', 'Fixed schedule'],
+    d: [['집, 수업 시간표, 일어나는 시각처럼 잘 안 바뀌는 일정을 한 번 등록해요. 시간표는 캡처로 넣을 수 있어요.', 'Register things that rarely change, such as home, the class timetable and wake time. A timetable can be added from a screenshot.'],
+      ['일정 전에 집에서 움직임이 없으면 알림을 보내고, 10분 뒤 전화해요. 말투는 내가 골라요.', 'If there is no movement at home before a class, a notification goes out and a call follows 10 minutes later, in the tone the person chose.']],
+    w: [['수업 · 출근 같은 하루의 뼈대가 흔들리는 일은 진료실에서 잘 드러나지 않아요.', 'A slipping daily structure, like missing classes or work, rarely shows up in the consulting room.'],
+      ['내가 정한 일정에서만 서두르자고 말해요. 다그치지 않아요.', 'Fetch only hurries people about schedules they set themselves, and never scolds.']] },
+  's-prep': { t: ['진료 준비', 'Visit prep'],
+    d: [['페치가 지난 진료 이후를 초안으로 정리하고, 환자는 맞는 것만 남겨요.', 'Fetch drafts what happened since the last visit; the patient keeps only what is right.'],
+      ['하고 싶은 말과 물어볼 것을 더해 선생님께 보내요.', 'The patient adds what they want to say or ask, then sends it to the doctor.']],
+    w: [['짧은 진료를 지난 몇 주 설명에 다 쓰지 않도록, 들어가기 전에 정리돼 있어요.', 'The short visit is not spent reconstructing the past weeks; that is done beforehand.'],
+      ['환자가 확인한 요약이라 의사도 믿고 쓸 수 있어요.', 'Because the patient confirmed it, the doctor can rely on it.']] },
+  's-signal': { t: ['신호 자세히', 'Signal detail'],
+    d: [['한 신호를 그 사람의 평소 범위(최근 8주)와 겹쳐 보여요.', 'Shows one signal against the person\'s usual range from the last 8 weeks.'],
+      ['같은 방향으로 사흘 이상 이어질 때만 「범위 밖」이라고 해요. 기록이 70%에 못 미치면 값을 만들지 않아요.', 'Only three or more days in the same direction count as "out of range". Below 70% coverage, no value is produced.']],
+    w: [['하루 튀는 값에 흔들리지 않고, 이어진 변화만 짚어요.', 'One odd day does not trigger anything; only sustained change is flagged.'],
+      ['빈 데이터를 추측으로 채우지 않아야 의사가 믿을 수 있어요.', 'Gaps are never filled with guesses, so doctors can trust what they see.']] },
+  's-med': { t: ['복약', 'Medication'],
+    d: [['알림에 답한 기록으로 먹은 날 · 거른 날과 그 이유를 남겨요. 답이 없던 날은 비워 둬요.', 'Answers to reminders record taken and skipped days and why. Days without an answer stay blank.'],
+      ['오늘 불편한 것을 고르면 선생님께 전해져요.', 'Side effects picked today are passed to the doctor.']],
+    w: [['의사는 환자의 말 외에 근거가 적어 부작용과 악화를 구분하기 어려워요.', 'With little to go on beyond what patients say, doctors struggle to tell side effects from worsening.'],
+      ['못 챙긴 날을 탓하지 않아야 정직한 기록이 남아요.', 'Not blaming missed doses keeps the record honest.']] },
+  's-step': { t: ['오늘의 한 걸음', 'Today\'s step'],
+    d: [['고른 걸음을 했는지, 쉬기로 했는지 남겨요. 지난 2주는 해 본 날만 표시해요.', 'Records whether the step was done or the person chose to rest. The last two weeks show only the days it was tried.'],
+      ['선생님께는 했는지와 느낌만 가요. 어떤 걸음이었는지는 가지 않아요.', 'The doctor sees only whether it was done and how it felt, not what the step was.']],
+    w: [['「오늘은 쉬어요」도 스스로 고른 선택으로 존중해요.', '"I\'ll rest today" is respected as a choice too.'],
+      ['행동과 기분의 변화를 같은 시간축에서 볼 수 있게 돼요.', 'Activity and mood can then be seen on the same timeline.']] },
+  's-vent': { t: ['털어놓기', 'Let it out'],
+    d: [['숫자 없이 들어 주는 대화예요. 대화는 이 기기에만 남아요.', 'A conversation that just listens, with no scores. It stays on this device.']],
+    w: [['힘든 이야기를 꺼낼 곳이 있어야 다음 진료까지 버틸 수 있어요.', 'Having somewhere to say hard things helps people hold on until the next visit.']] },
+  's-plans': { t: ['요금제', 'Plans'],
+    d: [['무료 · 라이트 · 플러스 · 무제한. 병원이나 상담센터 코드가 있으면 기관이 플러스를 내요.', 'Free, Lite, Plus and Unlimited. With a clinic or counseling-center code, the institution pays for Plus.']],
+    w: [['털어놓기, 채팅 데일리콜, 진료 준비와 요약, 위기 연락처는 늘 무료예요. 힘든 날의 도움을 돈으로 막지 않아요.', 'Letting it out, the chat daily call, visit prep and summary, and crisis contacts are always free. Help on a bad day is never behind a paywall.']] },
+  's-insights': { t: ['알아낸 것', 'What Fetch learned'],
+    d: [['나의 평소에서 알아낸 것, 잘 지켜 온 것, 비슷한 리듬의 사람들(플러스)을 보여 줘요.', 'Shows findings from the person\'s own usual, what they kept up, and people with a similar rhythm (Plus).']],
+    w: [['원인이라고 말하지 않고, 진단하지 않아요. 먼저 움직인 신호의 이름으로만 불러요.', 'It never claims a cause or a diagnosis. Patterns are named only by the signal that moved first.']] },
+  hard: { t: ['지금 힘들어요', 'I\'m struggling'],
+    d: [['세 갈래: 페치에게 털어놓기 · 지금 바로 전화하기(109 · 1577-0199) · 닫기.', 'Three ways out: let it out to Fetch, call now (109 or 1577-0199), or close.'],
+      ['이 화면을 연 것은 기록하지 않아요.', 'Opening this screen is not recorded.']],
+    w: [['가장 힘든 순간에 메뉴를 찾게 하지 않아요. 어느 화면에서든 한 번에 닿아요.', 'Nobody should hunt through menus at their worst moment. It is one tap from every screen.']] },
+  help: { t: ['위기 연락', 'Crisis contacts'],
+    d: [['109 자살예방상담 · 1577-0199 정신건강위기상담 · 몸이 위험할 때와 누군가 위험하게 할 때의 번호 · 믿는 사람. 모두 24시간이에요.', '109 suicide prevention, 1577-0199 mental-health crisis line, emergency numbers and the trusted person. All 24 hours.']],
+    w: [['페치는 24시간 지켜보지 않아요. 사람에게 바로 이어지는 길이 먼저예요.', 'Fetch does not watch 24 hours a day. A direct line to people comes first.']] },
+  batt: { t: ['기록이 끊기지 않게', 'Keep records going'],
+    d: [['삼성 · 샤오미의 절전이 앱을 재우지 않게 하는 짧은 3단계예요.', 'Three short steps so Samsung or Xiaomi battery saving does not put the app to sleep.']],
+    w: [['기록이 비면 그날은 판단을 보류해요. 빈칸을 줄이는 것이 정확도의 시작이에요.', 'Days with gaps are left out of any judgement, so fewer gaps means more accurate summaries.']] },
+  call: { t: ['데일리콜', 'Daily call'],
+    d: [['매일 정한 시각에 페치가 전화해요. 기분 · 잠 · 약 · 불편한 점 · 선생님이 부탁한 질문 하나 · 한 걸음을 물어요.', 'Fetch calls at the chosen time each day and asks about mood, sleep, meds, side effects, one question from the doctor and the step.'],
+      ['말로 답해도, 눌러서 답해도 돼요. 길어야 5분이에요.', 'Answer by voice or by tapping. Five minutes at most.']],
+    w: [['병원이 환자와 매일 연락할 수는 없어요. 매일의 연락은 소프트웨어가 맡고, 판단은 의사에게 남겨요.', 'Clinics cannot contact every patient daily. Software handles the daily contact; judgement stays with the doctor.'],
+      ['앱을 열지 않아도 전화가 오면 기록이 남아요.', 'The call comes to the person, so records are kept without opening the app.']] },
+  onb: { t: ['페치와 처음 만나기', 'First meeting with Fetch'],
+    d: [['페치가 굴러 들어와 이름, 연결 코드, 다음 진료, 권한, 데일리콜 시각, 고정 일정을 한 화면에 하나씩 물어요.', 'Fetch rolls in and asks one thing per screen: name, connection code, next visit, permissions, call time and fixed schedule.']],
+    w: [['처음부터 많은 것을 요구하지 않아요. 질문 하나에 답 하나.', 'It never asks for much at once: one question, one answer.']] },
+  'onb-code': { t: ['연결 코드', 'Connection code'],
+    d: [['다니는 병원이나 상담센터의 코드를 넣으면 담당 선생님 화면과 이어지고, 기관이 비용을 내요.', 'A clinic or counseling-center code links the app to the doctor\'s dashboard and makes the institution pay.']],
+    w: [['환자가 돈을 내지 않아도 되어야 치료 중인 누구나 쓸 수 있어요.', 'Patients should not have to pay, so anyone in treatment can use it.']] },
+  'onb-perm': { t: ['권한 안내', 'Permissions'],
+    d: [['권한마다 무엇을 받는지, 왜 필요한지, 받지 않는 것을 먼저 보여 준 뒤 OS 창을 띄워요.', 'For each permission it shows what is collected, why, and what is not, before the system prompt appears.'],
+      ['위치는 10분에 한 번 약 100 m. 좌표는 휴대폰 안에서 하루 숫자로 바꾼 뒤 지워요.', 'Location is checked every 10 minutes at about 100 m; coordinates become daily numbers on the phone and are then deleted.']],
+    w: [['이유를 먼저 들어야 동의가 의미 있어요. 거절해도 앱은 쓸 수 있어요.', 'Consent means something only when the reason comes first. The app still works if a permission is declined.']] },
+  'onb-call': { t: ['데일리콜 시각', 'Daily call time'],
+    d: [['매일 몇 시에 전화할지와 페치의 목소리를 골라요. 밤 10시부터는 울리지 않아요.', 'Pick the daily call time and Fetch\'s voice. It never rings after 10 p.m.']],
+    w: [['내가 정한 시각이어야 받을 마음이 생겨요.', 'People answer calls at a time they chose.']] },
+  'onb-anc': { t: ['고정 일정', 'Fixed schedule'],
+    d: [['시간표 캡처 · 직접 넣기 · 아직 없어요(기상 시각 하나부터) · 나중에 중에서 골라요.', 'Choose a timetable screenshot, enter it by hand, start with just a wake time, or skip for now.']],
+    w: [['일정이 없는 사람도 기상 시각 하나로 시작해, 두 주를 지키면 다음 일정을 더해요.', 'People without a timetable start with a wake time and add more after two kept weeks.']] },
+  'onb-base': { t: ['처음 8주', 'The first 8 weeks'],
+    d: [['처음 8주는 평소를 익히는 기간이에요. 그동안은 판단하지 않고 모으기만 해요.', 'The first 8 weeks learn the person\'s usual. Nothing is judged; data is only collected.']],
+    w: [['변화는 그 사람의 평소에 견줘야 의미가 있어요.', 'Change only means something against the person\'s own usual.']] },
+  'onb-trust': { t: ['믿는 사람', 'Trusted person'],
+    d: [['힘든 날 연락할 사람 한 명을 정해 둬요. 위기 화면에 바로 떠요.', 'Name one person to reach on a hard day. They appear on the crisis screen.']],
+    w: [['힘들 때는 누구에게 연락할지 떠올리는 것조차 어려워요.', 'On a hard day, even thinking of whom to call is difficult.']] },
+  'onb-jump': { t: ['8주 뒤로', 'Eight weeks later'],
+    d: [['시연에서는 평소가 생긴 8주 뒤의 오늘로 건너가요.', 'The demo jumps eight weeks ahead to a day when the usual is ready.']],
+    w: [['평소가 쌓인 뒤에야 비교와 요약이 의미 있어져요.', 'Comparisons and summaries only make sense once the usual has built up.']] },
+  nudge: { t: ['개입 · 알림과 전화', 'Interventions · notifications & calls'],
+    d: [['앱 밖에서 페치가 먼저 다가가는 하루예요. 왼쪽 돌을 누르면 오른쪽 iPhone에서 그 시각 그대로 일어나요.', 'A day in which Fetch reaches out from outside the app. Tap a stone on the left and it plays out on the iPhone at that time.'],
+      ['데일리콜은 하루 한 번, 일정 전화는 따로 하루 한 번까지. 밤 10시부터 아침 8시는 조용히.', 'One daily call a day, at most one schedule call on top. Quiet from 10 p.m. to 8 a.m.']],
+    w: [['기록과 회복 행동은 앱 안에서만 일어나지 않아요. 앱을 열지 않는 날이 가장 중요한 날일 수 있어요.', 'Recording and recovery do not only happen inside the app. The days the app stays closed may matter most.']] },
+  'nd-anchor': { t: ['수업에 늦을 것 같을 때', 'Running late for class'],
+    d: [['등록한 수업 전에 집에서 움직임이 없으면 알림을 보내고, 10분 뒤 전화해요.', 'No movement at home before a registered class sends a notification, then a call 10 minutes later.'],
+      ['「지금 갈게」 · 「가기 싫어」 · 「다른 이유」 세 갈래로 이어져요.', 'The call branches into "Going now", "I don\'t want to" and "Something else".']],
+    w: [['하루의 뼈대를 지키는 가장 작은 개입이에요. 내가 고른 말투로, 다그치지 않아요.', 'The smallest intervention that protects the day\'s structure, in the tone the person chose, never scolding.']] },
+  'nd-stack': { t: ['잠금 화면 알림', 'Lock-screen notification'],
+    d: [['짧고 다정하게, 한 줄에 한 가지. 누르면 바로 할 수 있는 버튼이 펼쳐져요.', 'Short and kind, one thing per line. A tap opens buttons to act right away.']],
+    w: [['알림이 부담이 되면 결국 꺼요. 꺼지지 않을 만큼만 보내요.', 'Notifications that feel like a burden get turned off, so Fetch sends few.']] },
+  'nd-walk': { t: ['점심 전 10분 걷기', 'A 10-minute walk before lunch'],
+    d: [['걷는 동안 남은 시간이 다이내믹 아일랜드와 잠금 화면에 남아요.', 'The remaining time stays in the Dynamic Island and on the lock screen while walking.']],
+    w: [['걷기는 우울 증상을 줄이는 데 도움이 된다는 근거가 쌓인 활동이에요. 시작한 걸음을 끝까지 이어 가게 도와요.', 'Walking is backed by growing evidence for reducing depressive symptoms. This helps a started walk reach its end.']] },
+  'nd-two': { t: ['걷는 중에 온 전화', 'A call during the walk'],
+    d: [['걷기는 작은 원으로 비켜서고, 통화가 끝나면 다시 돌아와요.', 'The walk shrinks to a small circle and comes back after the call.']],
+    w: [['페치가 사람의 하루를 가로막지 않아요.', 'Fetch never gets in the way of the person\'s day.']] },
+  'nd-med': { t: ['저녁 약', 'Evening dose'],
+    d: [['아일랜드에 알약이 떠요. 펼쳐서 한 번에 기록해요.', 'A pill appears in the Dynamic Island; expand it to record in one tap.']],
+    w: [['기록이 쉬워야 거른 날까지 정직하게 남아요. 못 챙긴 날도 괜찮다고 말해요.', 'Easy recording keeps even missed doses honest. Fetch says a missed day is okay.']] },
+  'nd-lockcall': { t: ['데일리콜 · 잠금 화면 전화', 'Daily call · lock-screen call'],
+    d: [['매일 같은 시각, 진짜 전화처럼 울려요. 밀어서 받으면 페치가 목소리로 물어요.', 'It rings like a real phone call at the same time each day. Slide to answer and Fetch asks by voice.']],
+    w: [['앱을 열 필요가 없어야 매일 이어져요.', 'It lasts day after day because the app never has to be opened.']] },
+  'nd-callisland': { t: ['다른 앱을 쓰는 중에 온 전화', 'A call while using another app'],
+    d: [['화면을 가리지 않고 다이내믹 아일랜드가 펼쳐져요.', 'The Dynamic Island expands without covering the screen.']],
+    w: [['거절해도 괜찮아요. 받을 수 있을 때 받게 해요.', 'Declining is fine. People answer when they can.']] },
+  'nd-quiet': { t: ['밤 10시 이후', 'After 10 p.m.'],
+    d: [['응원이 와도 화면을 켜지 않고 소리도 내지 않아요. 아침 8시 요약으로 모아 둬요.', 'Messages arriving at night stay silent and dark, gathered into an 8 a.m. summary.']],
+    w: [['잠은 가장 먼저 흔들리는 신호인 경우가 많아요. 밤에는 깨우지 않아요.', 'Sleep is often the first thing to slip, so Fetch never wakes anyone at night.']] },
+  'doc-sum': { t: ['의사 대시보드 · 요약', 'Doctor dashboard · Summary'],
+    d: [['환자 목록은 안전 확인이 필요한 사람이 맨 위, 그다음 진료가 가까운 순이에요.', 'Patients needing a safety check come first, then by next visit.'],
+      ['지난 진료 이후 평소와 달라진 것, 처방 변경 뒤 며칠째에 시작됐는지, 데일리콜의 답을 모아요.', 'Shows what moved away from usual since the last visit, how many days after a prescription change it began, and the daily call answers.'],
+      ['「데일리콜에서 묻기」로 다음 콜에서 물어볼 것 하나를 정해요.', '"Ask in the daily call" sets one question for the next call.']],
+    w: [['몇 주를 몇 분 안에 다시 볼 수 있어요. 진료 시간을 판단과 대화에 써요.', 'Weeks can be reviewed in minutes, leaving the visit for judgement and conversation.'],
+      ['판단과 처방은 의사의 몫이에요. 화면은 진단하지 않아요.', 'Judgement and prescribing stay with the doctor. The screen does not diagnose.']] },
+  'doc-tl': { t: ['의사 대시보드 · 타임라인', 'Doctor dashboard · Timeline'],
+    d: [['지난 진료부터 오늘까지 잠 · 활동 · 복약 · 데일리콜을 한 시간축에 놓아요. 처방 변경 구간은 따로 표시해요.', 'Puts sleep, activity, medication and daily calls on one axis from the last visit to today, with the prescription change marked.']],
+    w: [['부작용과 악화를 구분하려면 언제 무엇이 먼저 움직였는지가 필요해요.', 'Telling side effects from worsening needs to know what moved first, and when.']] },
+  'doc-rec': { t: ['의사 대시보드 · 진료 기록', 'Doctor dashboard · Visit history'],
+    d: [['지난 진료 기록과, 이 환자의 휴대폰에서 받는 측정 항목 사전을 함께 봐요.', 'Past visit notes alongside the metric dictionary for this patient\'s phone.']],
+    w: [['어떤 근거로 나온 숫자인지 의사가 직접 확인할 수 있어야 해요.', 'Doctors need to be able to check what every number is based on.']] }
+};
+function pnKey() {
+  if (S.view === 'doctor') return 'doc-' + (S.dtab || 'sum');
+  if (S.view === 'nudge') return ND.sel && PN['nd-' + ND.sel] ? 'nd-' + ND.sel : 'nudge';
+  if ($('#onb') && S.onb) { const id = (OB_STEPS[S.onb.i] || {}).id || '', k = 'onb-' + (id.startsWith('perm') ? 'perm' : id); return PN[k] ? k : 'onb'; }
+  if ($('#call')) return 'call';
+  const sh = [...document.querySelectorAll('#screen .sheet-bg')].pop();
+  if (sh) { if ($('#help-close', sh)) return 'help'; if ($('#hard-close', sh)) return 'hard'; if ($('#batt-go', sh)) return 'batt'; if ($('.todo', sh) && !$('.fxs-hd', sh)) return 'fx-todo'; }
+  const top = S.stack[S.stack.length - 1];
+  if (top) return PN['s-' + top.name] ? 's-' + top.name : S.tab;
+  if (S.tab === 'fetch') { if (S.fxMenu) return 'fx-menu'; if (S.fxPlus) return 'fx-plus'; const k = 'fx-' + (S.fxMode || 'home'); return PN[k] ? k : 'fx-home'; }
+  return PN[S.tab] ? S.tab : 'today';
+}
+const PN_L = { what: ['이 화면이 하는 일', 'What it does'], why: ['왜 필요한가', 'Why it matters'], try: ['눌러 보기', 'Try'], btn: ['설명', 'Notes'] };
+let pnLast = '', pnT = 0;
+function pnRender(force) {
+  const on = !S.pnOff, k = pnKey(), strip = S.view === 'doctor', l = $('#pn-l'), r = $('#pn-r'), s = $('#pn-s');
+  l.hidden = r.hidden = !on || strip; s.hidden = !on || !strip;
+  if (!on || (!force && k === pnLast)) return; pnLast = k;
+  const n = PN[k], en = I18N.lang === 'en' ? 1 : 0, L = x => PN_L[x][en], li = a => a.map(p => `<li>${esc(p[en])}</li>`).join('');
+  const what = `<span class="pn-k">${L('what')}</span><h3>${esc(n.t[en])}</h3><ul>${li(n.d)}</ul>`;
+  const why = `<span class="pn-k">${L('why')}</span><ul>${li(n.w)}</ul>${n.x ? `<p class="pn-try"><b>${L('try')}</b> ${esc(n.x[en])}</p>` : ''}`;
+  const show = (el, html) => { el.innerHTML = html; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
+  if (strip) show(s, `<div class="pn-c">${what}</div><div class="pn-c">${why}</div>`); else { show(l, what); show(r, why); }
+}
+// Any render in the stage may change the screen; re-key after it settles
+new MutationObserver(ms => { if (ms.every(m => m.target.closest?.('.pn'))) return; clearTimeout(pnT); pnT = setTimeout(() => pnRender(), 60); })
+  .observe($('#stage'), { subtree: true, childList: true, attributes: true, attributeFilter: ['data-view', 'aria-pressed'] });
+$('#pn-tog').textContent = PN_L.btn[I18N.lang === 'en' ? 1 : 0];
+$('#pn-tog').setAttribute('aria-pressed', String(!S.pnOff));
+$('#pn-tog').onclick = () => { S.pnOff = !S.pnOff; save(); $('#pn-tog').setAttribute('aria-pressed', String(!S.pnOff)); pnRender(true); };
 /* ── 셸 ─────────────────────────────────────────────────────────── */
 const VIEWS = ['app', 'nudge', 'doctor'];
 function setView(v) {
@@ -11494,6 +11991,7 @@ $('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = 
 window.addEventListener('resize', fitDevices);
 setView(S.view); renderAll();
 if (S.onb) obRender(0);
+pnRender(true);
 </script>
 <script type="module">
 /* ═════════════════════════════════════════════════════════════════════
