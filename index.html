@@ -1026,6 +1026,62 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .feel button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 4px;font-size:13px;font-weight:600;color:var(--ink2);transition:transform .08s}
 .feel button:active{transform:scale(.93)}
 .feel button.on{border-color:var(--link);background:var(--link-tint);color:var(--ink)}
+/* 한 걸음 — 근거 한 줄 · 정한 시각 · 시작 버튼 */
+.st-ev{font-size:12.5px;line-height:1.5;color:var(--ink);background:var(--paper);border-radius:12px;padding:8px 10px;margin-top:8px}
+.st-ev i{display:block;font-style:normal;font-size:11px;color:var(--ink3);margin-top:1px}
+.st-plan{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--primary) 10%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--primary) 35%,transparent)}
+.st-plan svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px;color:color-mix(in srgb,var(--primary) 70%,var(--ink))}
+.st-plan b{display:block;font-size:13.5px;font-weight:700}.st-plan small{display:block;font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.45}
+.st-acts{display:grid;gap:8px;margin-top:14px}.st-acts .row2{display:flex;gap:8px}.st-acts .row2 .btn{flex:1}
+/* ① 언제 할까요 — 시각 · 크기 · 페치가 읽어 주는 계획 · 막힐 때 대비 */
+.spl-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.spl-opts button,.spl-size button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 11px;text-align:left;transition:transform .08s}
+.spl-opts button:active,.spl-size button:active{transform:scale(.97)}
+.spl-opts b{font-size:13.5px;font-weight:700;color:var(--ink)}.spl-opts span{font-size:12px;color:var(--ink3)}
+.spl-opts button[aria-pressed="true"],.spl-size button[aria-pressed="true"]{border-color:var(--link);background:var(--link-tint)}
+.spl-size{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:6px;align-items:stretch;margin-top:10px}
+.spl-size small{align-self:center;font-size:12px;font-weight:700;color:var(--ink3);padding-right:2px}
+.spl-size button{font-size:13px;font-weight:700;color:var(--ink);padding:8px 9px}.spl-size em{font-style:normal;font-size:11px;font-weight:500;color:var(--ink3);line-height:1.35}
+.spl-tip{font-size:12px;color:color-mix(in srgb,var(--primary) 70%,var(--ink));margin-top:6px}
+.spl-say{display:flex;gap:10px;align-items:center;margin-top:12px;padding:11px 12px;border-radius:16px;background:var(--paper)}
+.spl-say .av{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center}
+.spl-say p{font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
+.spl-bar{margin-top:12px}.spl-bar small{display:block;font-size:12px;font-weight:700;color:var(--ink3)}
+.spl-bar div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.spl-bar button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.spl-bar button[aria-pressed="true"]{border-color:var(--link);background:var(--link-tint);color:var(--ink)}
+.spl-cope{font-size:13px;font-weight:700;color:var(--ink);margin-top:8px;line-height:1.45}.spl-cope:empty{display:none}
+/* ④⑤ 확인 · 돌아보기 */
+.sv-ok{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--paper);font-size:13px;font-weight:700;color:var(--ink2)}
+.sv-ok svg{width:18px;height:18px;flex:0 0 auto}
+.sv-ok.auto{background:color-mix(in srgb,var(--primary) 12%,var(--card));color:var(--ink)}.sv-ok.auto svg{color:color-mix(in srgb,var(--primary) 75%,var(--ink))}
+.sv-min,.sv-ms{grid-template-columns:repeat(3,1fr);margin-top:8px}
+.sv-q{display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-top:12px}
+.kind-l{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.kind-l button{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px}
+.kind-l b{display:block;font-size:14px;font-weight:700;color:var(--ink)}.kind-l span{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+/* ③ 한 걸음 하는 중 — 가운데 페치, 시간 링, 실시간 숫자, 1분마다 한 줄 */
+.sgo{min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:58px 22px 28px;background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 9%,var(--bg)),var(--bg) 60%)}
+.sgo-top{align-self:stretch;display:flex;justify-content:space-between;align-items:center}
+.sgo-x{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--ink2);box-shadow:0 2px 8px rgba(0,0,0,.08)}.sgo-x svg{width:18px;height:18px}
+.sgo-cat{font-size:12.5px;font-weight:700;color:var(--ink2);padding:5px 11px;border-radius:999px;background:var(--card)}
+.sgo-h{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-top:14px;color:var(--ink)}
+.sgo-sz{font-size:13px;color:var(--ink2);margin-top:4px}
+.sgo-ring{position:relative;width:230px;height:230px;margin-top:18px}
+.sgo-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.sgo-ring .tr{fill:none;stroke:var(--track);stroke-width:12}
+.sgo-ring .pg{fill:none;stroke:var(--primary);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .9s linear}
+.sgo-ring .mk{fill:var(--card);stroke:var(--primary);stroke-width:3}
+.sgo-fx{position:absolute;inset:0;display:grid;place-items:center}
+.sgo-time{font-family:var(--round-num);font-size:15px;color:var(--ink3);margin-top:12px}.sgo-time b{font-size:30px;font-weight:900;color:var(--ink)}
+.sgo-live{font-size:16px;font-weight:800;color:color-mix(in srgb,var(--primary) 70%,var(--ink));margin-top:4px;min-height:22px}
+.sgo-coach{font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:10px;min-height:44px;max-width:300px}
+.sgo-floor{font-size:12.5px;font-weight:800;color:var(--ink);background:var(--card);border-radius:999px;padding:6px 12px;margin-top:4px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--primary) 45%,transparent)}
+.sgo-btns{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:18px}
+.sgo-demo{font-size:11px;color:var(--ink3);margin-top:8px}
+.sgo-pick{align-self:stretch;display:flex;flex-direction:column;gap:8px;margin-top:24px;text-align:left}
+.sgo-pick small{font-size:12.5px;font-weight:700;color:var(--ink3)}
+.sgo-pick button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px;font-size:14.5px;font-weight:700;color:var(--ink);text-align:left}
 .stepcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .stepcal div{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:13px;color:var(--ink3);background:var(--track);font-weight:500}
 .stepcal div.d{background:var(--primary);color:var(--on);font-weight:700}
@@ -2163,10 +2219,13 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
 .fxch-wrap{position:absolute!important;left:0;right:0;bottom:118px}
 .fxch-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 12%}.fxch-track::-webkit-scrollbar{display:none}
 .fxch-cell{flex:0 0 76%;scroll-snap-align:center;padding:0 6px}
-.cloud{height:196px;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:18px 20px;color:var(--ink);background:var(--card);border-radius:24px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.cloud{min-height:196px;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:18px 20px;color:var(--ink);background:var(--card);border-radius:24px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
 .cloud b{font-size:12.5px;font-weight:700;color:var(--ink3)}
 .cloud p{font-size:20px;font-weight:700;line-height:1.35;margin-top:6px}
 .cloud small{display:block;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.cloud .ev{display:block;font-style:normal;font-size:12px;line-height:1.45;color:var(--ink);margin-top:8px;padding:7px 9px;border-radius:10px;background:var(--paper)}
+.cloud .ev i{display:block;font-style:normal;font-size:11px;color:var(--ink3);margin-top:1px}
+.cloud .pr{display:block;font-size:11.5px;font-weight:700;color:color-mix(in srgb,var(--primary) 70%,var(--ink));margin-top:7px;line-height:1.4}
 .fxch-go{display:block;width:calc(100% - 36px);margin:14px auto 0;padding:13px;border-radius:16px;background:var(--primary);color:var(--on);font-size:15px;font-weight:700;box-shadow:0 4px 0 var(--primary-lip)}
 .fxch-go:active{transform:translateY(4px);box-shadow:none}
 .fxch-dots{display:flex;justify-content:center;gap:9px;margin-top:14px}.fxch-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55)}.fxch-dots i.on{background:#fff}
@@ -2738,6 +2797,7 @@ function generate(P) {
       }
       d.step = R.p(.72 - .35 * s) ? 'done' : 'rest';
       d.feel = d.step === 'done' ? ['가벼워요', '차분해요', '뿌듯해요', '그저 그래요'][Math.floor(R.r() * 4)] : null;
+      d.stepAuto = d.step === 'done' && Math.floor(d.t / DAY) % 10 < 7;   // 센서로 확인된 날(시연) — 난수를 더 쓰지 않아 시드 데이터가 그대로다
     } else d.mode = null;
     const ob = amObsAt(P.id, t); if (ob) d.am = amDay(A, ob.len, ob.top);
     days.push(d);
@@ -2811,7 +2871,7 @@ function amHold(m, now, t = TODAY) {
 /* 개인 상태 — localStorage. 환자 앱은 PATIENTS[0], 의사 메모는 환자별 */
 const KEY = 'fechner-v3';
 const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 'sua', range: 28, filter: 'all', q: '',
-  call: null, step: null, stepPick: 0, feel: null, med: null, medTime: '21:00', fx: [], callTime: '21:30', ndPlan: { [TODAY]: { k: 'lunch', at: TODAY - DAY + 22 * 36e5 } }, ndMem: null,
+  call: null, step: null, stepId: null, stepPlan: null, stepLog: {}, feel: null, med: null, medTime: '21:00', fx: [], callTime: '21:30', ndPlan: { [TODAY]: { k: 'lunch', at: TODAY - DAY + 22 * 36e5 } }, ndMem: null,
   perms: { sleep: true, activity: true, phone: true, place: true, heart: true },
   share: { life: true, med: true, call: true, step: true, am: true, anc: true }, agenda: ['약을 바꾸고 나서 아침에 머리가 무거운 게 계속 갈까요?'],
   works: {}, chat: [], fetchMode: 'work', fetchView: 'home', askId: null, threads: null, emo: null, ema: null, recDay: null, planDay: 'today', aligned: null, task: null, habits: ['baemin', 'insta', 'youtube'], links: {}, routines: [], saved: [], alarm: null, phoneRem: false, workPick: null,
@@ -2846,7 +2906,7 @@ function build(P) {
     if (S.med != null) today.med = S.med;
     if (S.fx.length) today.fx = [...new Set([...today.fx, ...S.fx])];
     if (S.visitFx && S.visitFx.length) today.fx = [...new Set([...today.fx, ...S.visitFx])];   // approved in 진료 준비
-    if (S.step) { today.step = S.step; today.feel = S.feel; }
+    if (S.step) { today.step = S.step; today.feel = S.feel; today.stepAuto = !!(S.stepLog && S.stepLog[TODAY] && S.stepLog[TODAY].auto); }
   }
   const perms = mine ? S.perms : { sleep: true, activity: true, phone: true, place: true, heart: true };
   const share = mine ? S.share : { life: true, med: true, call: true, step: true };
@@ -2907,7 +2967,7 @@ function build(P) {
   const mid = P.last + Math.floor((TODAY - P.last) / 2 / DAY) * DAY, P1 = [P.last + DAY, mid], P2 = [mid + DAY, TODAY];
   const cnt = (w, [a, b]) => recent.filter(d => d.t >= a && d.t <= b && d.kw && d.kw.includes(w)).length;
   const kw = Object.fromEntries(Object.entries(P.lex).map(([g, ws]) => [g, ws.map(w => { const a = cnt(w, P1), b = cnt(w, P2); return { w, a, b, n: a + b, isNew: a <= 1 && b >= 4 }; }).filter(x => x.n).sort((x, y) => y.n - x.n)]));
-  const steps = { done: days.filter(d => d.step === 'done').length, week: recent.filter(d => d.t > TODAY - 7 * DAY && d.step === 'done').length,
+  const steps = { done: days.filter(d => d.step === 'done').length, week: recent.filter(d => d.t > TODAY - 7 * DAY && d.step === 'done').length, auto: recent.filter(d => d.t > TODAY - 7 * DAY && d.step === 'done' && d.stepAuto).length,
     streak: (() => { let n = 0; for (let i = days.length - 1; i >= 0 && days[i].step === 'done'; i--) n++; return n; })() };
   const core = sig.filter(s => !s.ext);   // 확장 신호는 따로 보여 주는 곳에서만
   const live = core.filter(s => s.on), coverage = live.length ? mean(live.map(s => s.cover)) : 0;
@@ -4016,7 +4076,6 @@ const I18N_EN = {
 "내일 아침 #:# · 잠금 화면": "Tomorrow morning #:# · lock screen",
 "내일 아침 #:# · 잠금 화면 타일 미리 보기": "Tomorrow morning #:# · lock-screen tile preview",
 "내일 아침 #시 알람": "Alarm for # am tomorrow",
-"내일 아침 같은 시각에 일어나기": "Wake up at the same time tomorrow",
 "내일 아침 창문 열기": "Open the window tomorrow morning",
 "내일 아침은 쉬어 가요. 그것도 괜찮아요": "Tomorrow morning is a rest. That's okay too",
 "내일 아침은 여기서 시작해요.": "Tomorrow morning starts here.",
@@ -4221,7 +4280,6 @@ const I18N_EN = {
 "목요일": "Thursday",
 "몸": "Body",
 "몸은 어땠어요?": "How was your body?",
-"몸을 크게 쓰지 않아도 되는 걸음이에요. 힘든 날에도 할 수 있는 크기로 뒀어요.": "A step that doesn't need much from your body. Sized so you can do it even on hard days.",
 "몸이 곧 얼굴이에요. 위가 조금 좁고 바닥이 평평한 납작 조약돌(가로 # : 세로 #.# : 깊이 #.#)에 짧은 둥근 팔 둘. 귀 · 다리 · 꼬리는 없어요. 움직일 땐 구르거나 통통 튀어요.": "Its body is its face. A flat pebble, a little narrower at the top with a flat bottom (width # : height #.# : depth #.#), with two short round arms. No ears, legs or tail. It rolls or bounces when it moves.",
 "몸이 먼저 깨야 하는 아침이에요.": "A morning when your body needs to wake up first.",
 "몸이 무거워요": "My body feels heavy",
@@ -5147,7 +5205,6 @@ const I18N_EN = {
 "친구": "Friends",
 "친구에게 안부": "Check in with a friend",
 "친구에게 안부 한 줄": "A line to check in with a friend",
-"친구에게 짧게 안부 보내기": "Send a friend a short hello",
 "친구한테 연락할까": "Should I reach out to a friend?",
 "카드": "Cards",
 "카메라": "Camera",
@@ -5361,7 +5418,6 @@ const I18N_EN = {
 "해냄(유능성) · XP 금색": "Did it (competence) · XP gold",
 "해당 없음": "Not applicable",
 "해당 환자가 없습니다": "No matching patients",
-"해보고 어땠는지만 골라요. 즐겁지 않았어도 괜찮아요.": "Just pick how it went. It's okay if it wasn't fun.",
 "해보고 어땠는지만 남겨요.": "Just note how it went.",
 "했는지와 느낌": "Whether you did it, and how it felt",
 "했어요": "Done",
@@ -5373,7 +5429,6 @@ const I18N_EN = {
 "형태": "Shape",
 "혼자 견디지 않아도 돼요. 번호를 누르거나 휴대폰으로 직접 걸면 바로 연결돼요. 모두 #시간이에요.": "You don't have to get through this alone. Tap a number, or dial it on your phone, to connect right away. All are open # hours.",
 "혼자라는 느낌": "Feeling alone",
-"혼자서": "Alone",
 "화": "Tue",
 "화면 시연": "Screen demo",
 "화면 이벤트·수면 에폭·심박 샘플도 같은 방식이에요. 서버에는 사람당 하루 한 줄(#KB 이하)만 가요.": "Screen events, sleep epochs and heart-rate samples work the same way. Only one line per person per day (#KB or less) goes to the server.",
@@ -6543,7 +6598,6 @@ const I18N_EN = {
 "사진은 이 기기 안에서만 보여 줘요 · 시연": "Photos are shown on this device only · demo",
 "내 기록 묻기": "Ask about my records",
 "수아 님, 듣고 있어요. 오늘은 어떤 하루였어요?": "I'm listening, Sua. How was your day?",
-"오늘의 한 걸음을 골랐어요": "Today's step is picked",
 "약 먹고 불편한 건 없었어요?": "Any discomfort after taking your meds?",
 "없었어요": "None",
 "속이 메스꺼웠어요": "I felt nauseous",
@@ -7078,6 +7132,75 @@ const I18N_EN = {
 "내일 정할래요": "I'll decide tomorrow",
 "좋아요. 그때 되면 제가 먼저 말 걸게요.": "Great. When it's time, I'll come find you first.",
 "그래요, 내일 같이 정해요.": "Okay, let's decide together tomorrow.",
+"아침 바깥 햇빛 #분": "# minutes of morning sun outside",
+"내일 같은 시각에 일어나기": "Wake at the same time tomorrow",
+"친구에게 한 줄": "One line to a friend",
+"#분 몸 풀기": "#-minute loosen-up",
+"공원·녹지 #분": "# minutes in a park",
+"미뤄 둔 일 #분": "# minutes on something you put off",
+"작은 친절 하나": "One small kindness",
+"인스타 하루 #분으로": "Instagram at # minutes a day",
+"자기 전 조명 낮추기": "Dim the lights before bed",
+"신발 신고 건물 밖까지": "Shoes on, out of the building",
+"창문 열고 햇빛 쪽으로 #분": "Window open, # min facing the sun",
+"알람 하나만 맞추기": "Just set one alarm",
+"이모티콘 하나": "Just one emoji",
+"#분 스트레칭": "#-minute stretch",
+"나무 있는 길로 지나가기": "Walk past some trees",
+"파일 열어 두기만": "Just open the file",
+"고맙다는 말 한 줄": "One line of thanks",
+"오늘만 #분 늦게 열기": "Open it # minutes later, just today",
+"휴대폰 밝기만 낮추기": "Just turn down your phone brightness",
+"해 보며 #분 걷기": "# minutes walking in the sun",
+"주말에도 같은 시각": "Same time on weekends too",
+"짧게 통화하기": "A short call",
+"#분 요가": "#-minute yoga",
+"#분 한 번": "One #-minute block",
+"이번 주에 세 번": "Three times this week",
+"일주일 동안 #분": "# minutes a day for a week",
+"자기 #시간 전부터": "Starting # hour before bed",
+"BMJ # · #개 연구": "BMJ # · # studies",
+"인턴 #,#명 · #": "#,# interns · #",
+"대학생 #명 · #": "# university students · #",
+"#,#명 분석 · #": "Analysis of #,# people · #",
+"행동활성화 연구": "Behavioral activation research",
+"무작위 시험 · #": "Randomized trial · #",
+"#만 #천 명 · #": "{1}{2},000 people · {3}",
+"언제 할까요?": "When will you do it?",
+"날짜와 시각을 정해 두면 실제로 하게 될 가능성이 커져요.": "Setting a date and time makes it more likely you'll actually do it.",
+"크기": "Size",
+"뭐가 막을 것 같아요? 골라도 되고 넘겨도 돼요": "What might get in the way? Pick one or skip it",
+"이렇게 할게요": "Let's do it like this",
+"언제 할지 정하면 페치가 미리 준비해 둘게요.": "Pick a time and Fetch will get things ready.",
+"언제 할지 정하기": "Pick a time",
+"지금 시작 · #분부터": "Start now · from # min",
+"오늘은 작게": "Smaller today",
+"#분짜리로 시작": "Start the #-minute version",
+"언제 할지 바꾸기": "Change the time",
+"이미 했어요 · 직접 적기": "Already did it · note it yourself",
+"해낸 것 하나": "Get one thing done",
+"즐겁지 않았어도 괜찮아요.": "It's okay if it wasn't fun.",
+"잠드는 시각이 #:# 무렵으로 밀렸어요. 아침 빛이 몸의 시계를 앞으로 당겨요.": "Falling asleep has slipped to around #:#. Morning light pulls your body clock earlier.",
+"요즘 기분이 평소보다 낮았어요. 한 줄이면 충분해요. 답이 오지 않아도 보낸 것으로 완료예요.": "Your mood has been lower than usual. One line is plenty. It counts once it's sent, reply or not.",
+"힘든 날에도 할 수 있는 크기예요. 앉은 자리에서 해도 돼요.": "Small enough for a hard day. You can do it sitting down.",
+"오늘 몸이 많이 처졌다고 했어요. 앉은 자리에서 할 수 있는 크기로 뒀어요.": "You said your body felt really heavy today, so I kept it small enough to do sitting down.",
+"집 밖에 있던 시간이 줄었어요. 나무 있는 곳 #분이면 돼요.": "Time outside has dropped. # minutes somewhere green is enough.",
+"나무 있는 곳에서는 처음 #분이 가장 효과가 컸어요.": "Somewhere green, the first # minutes did the most.",
+"해낸 느낌이 기분을 끌어올려요. #분만 하고 멈춰도 완료예요.": "Getting something done lifts mood. Stopping after # minutes still counts.",
+"미뤄 둔 일은 #분만 손대도 마음이 가벼워져요.": "Touching a put-off task for just # minutes makes it feel lighter.",
+"남을 위한 작은 일이 내 기분과 연결감을 같이 올려요.": "A small thing for someone else lifts your mood and your sense of connection.",
+"끊기보다 줄이는 쪽이 효과가 있었어요. 제한은 언제든 풀 수 있어요.": "Cutting back worked better than quitting. You can lift the limit anytime.",
+"잠드는 시각이 밀렸어요. 밤 빛을 줄이면 몸이 밤인 줄 알아요.": "Falling asleep has slipped later. Less light at night tells your body it's night.",
+"밤에 밝은 빛을 줄이면 잠과 기분에 같이 도움이 돼요.": "Less bright light at night helps both sleep and mood.",
+"가볍게 걸어도 기분이 따라와요. 근거가 가장 많은 걸음이에요.": "Even a light walk lifts mood. It's the step with the most evidence behind it.",
+"아침 빛은 밤잠과 낮 기분을 같이 도와요.": "Morning light helps both night sleep and daytime mood.",
+"일어나는 시각이 일정하면 다음 날 기분이 덜 흔들려요.": "A steady wake time keeps the next day's mood steadier.",
+"최근 #일 · 했는지만 · 자동 확인 #일": "Last # days · whether it happened · # confirmed automatically",
+"언제 할지": "When",
+"지금 할 시간이에요": "Time to do it now",
+"오늘은 쉬어 가요. 그것도 괜찮아요": "Resting today. That's okay too",
+"자동 확인 #일": "# confirmed automatically",
+"한 걸음 · 최근 #일 · 했는지만 · 자동 확인 #일": "Step · last # days · whether it happened · # confirmed automatically",
 };
 </script>
 <script>
@@ -8877,13 +9000,13 @@ const goTab = k => { if (k === 'rhythm') k = 'between'; if (k === 'visit') { S.t
   S.tab = k; S.stack = []; if (k !== 'fetch') { S.task = null; S.dayOpen = false; S.fxMenu = false; S.fxPlus = false; } save(); navDir = 'tab'; renderP(); };
 /* 페치 대화 — 페치 탭의 채팅으로 */
 const fetchOpen = () => fxGo('chat');
-const SCREENS = { step: () => pStep, med: () => pMed, settings: () => pSettings, signal: () => pSignal, vent: () => pVent, plans: () => pPlans, insights: () => pInsights, anchors: () => pAnchors, catalog: () => pCatalog, prep: () => pVisit };
+const SCREENS = { step: () => pStep, stepgo: () => pStepGo, med: () => pMed, settings: () => pSettings, signal: () => pSignal, vent: () => pVent, plans: () => pPlans, insights: () => pInsights, anchors: () => pAnchors, catalog: () => pCatalog, prep: () => pVisit };
 function renderP() {
   if (!TABS.some(t => t[0] === S.tab)) S.tab = S.tab === 'rhythm' || S.tab === 'visit' ? 'between' : 'today';
   S.stack = S.stack.filter(x => SCREENS[x.name]);
-  const m = M0(), v = $('#view'), top = S.stack[S.stack.length - 1], isFetch = S.tab === 'fetch' && !top, chat = top && top.name === 'vent', full = isFetch || chat;
+  const m = M0(), v = $('#view'), top = S.stack[S.stack.length - 1], isFetch = S.tab === 'fetch' && !top, chat = top && top.name === 'vent', sgo = top && top.name === 'stepgo', full = isFetch || chat;
   const fxFull = isFetch && ((S.fxMode && S.fxMode !== 'home') || S.fxMenu);
-  $('#screen').classList.remove('typing'); $('#screen').classList.toggle('notab', !!(chat || fxFull)); $('#screen').classList.toggle('fxon', isFetch);
+  $('#screen').classList.remove('typing'); $('#screen').classList.toggle('notab', !!(chat || fxFull || sgo)); $('#screen').classList.toggle('fxon', isFetch);
   renderTabbar($('#tabbar'), TABS, S.tab, k => { goTab(k); $('#view').scrollTop = 0; });
   const f = top ? SCREENS[top.name]() : { today: pToday, fetch: pFetchTab, between: pBetween }[S.tab];
   v.className = 'view ' + (full ? 'fetch ' : '') + (S.hideNums ? 'nonum ' : '') + (navDir === 'push' ? 'push' : navDir === 'pop' ? 'popb' : ''); void v.offsetWidth;
@@ -9057,7 +9180,7 @@ const rareTxt = z => (rarity(z) || {}).text || '';
 const dayTypeKo = s => s.ref && s.ref.corrected ? (isWe(TODAY) ? '주말' : '평일') : '전체';
 const pairOf = (m, s, mag) => { if (s.gated) return ''; const wk = `${md(TODAY - 6 * DAY)}–${md(TODAY)}`, base = `8주 · ${md(m.P.last - 56 * DAY)}–${md(m.P.last)}`; const a = mag(s.recentVal), b = mag(s.ref.wd.m), mx = Math.max(a, b, 1); return cmp([['이번 주', wk, s.fmt(s.recentVal), Math.max(34, a / mx * 100), 'a ' + devCls(s)], ['평소', base, s.fmt(s.ref.wd.m), Math.max(34, b / mx * 100), 'z']]); };
 const magOf = id => id === 'onset' ? (x => Math.max(1, x + 240)) : (x => Math.max(0, x));
-const stepPickOf = m => { const L = STEPS(m); return L[Math.min(S.stepPick, L.length - 1)]; };
+const stepPickOf = m => stepById(m, S.stepId || STEPS(m)[0].id);
 const gname = m => m.P.name.slice(1) + ' 님';
 
 /* ── 오늘 — 개입 우선 홈: 지금 할 것 → 이렇게 권한 이유 → 오늘의 기록 → 잠·활동 ── */
@@ -9087,7 +9210,8 @@ const topBtns = () => `<button type="button" class="help-chip tap" id="go-hard">
 /* 이 걸음을 고른 근거 — 평소와 달라진 신호 하나를 말로. 약 변경 뒤에 시작했으면 그것도 같이 */
 const SIG_OF_ACT = { 'work:alarm': ['onset', 'dur'], 'work:light': ['onset'], 'work:out': ['out', 'steps'], 'work:phone': ['night'], step: ['out', 'steps'] };
 function whyOf(m, act) {
-  const ids = SIG_OF_ACT[act] || (m.now.evidence || []), s = ids.map(id => sigOf(m, id)).find(x => x && !x.gated && x.out);
+  const sid = act.startsWith('step') ? (S.stepId || stepPickOf(m).id) : null, STEP_SIG = { walk: ['out', 'steps'], green: ['out', 'steps'], sun: ['onset', 'dur'], wake: ['onset', 'dur'], dim: ['onset', 'dur'], sns: ['night'] };
+  const ids = sid ? STEP_SIG[sid] || [] : SIG_OF_ACT[act] || (m.now.evidence || []), s = ids.map(id => sigOf(m, id)).find(x => x && !x.gated && x.out);   // 걸음마다 근거가 되는 신호만
   if (!s) return null;
   const up = s.recentVal > s.ref.wd.m, w = VISIT_WORDS[s.id] || ['늘었어요', '줄었어요'];
   return { s, text: `${josaKo(agHeadName(s), '이/가')} 평소보다 ${w[up ? 0 : 1]}${s.onset ? ` · ${md(s.onset)}부터` : ''}`, am: afterMed(m, s) };
@@ -9100,7 +9224,10 @@ function nowPick(m) {
   const list = nextSteps(m).filter(c => c.act !== 'call' && c.act !== 'med' && c.act !== 'step');
   /* 페치 탭에서 고른 오늘의 한 걸음이 있으면 그게 먼저 — 한 걸음은 한 곳에서만 정해진다 */
   const pick = typeof fxChosen === 'function' ? fxChosen(m) : null;
-  if (pick && !S.step) list.unshift({ k: '오늘 고른 한 걸음', title: pick.t, sub: pick.why, act: 'step', label: '했어요' });
+  if (pick && !S.step) { const p = stepPlanOf(pick.id), late = stepLate(p), soon = p && p.day === TODAY && NOW_MIN >= p.at - 15;
+    list.unshift(!p ? { k: '오늘 고른 한 걸음', title: pick.t, sub: '언제 할지 정하면 페치가 미리 준비해 둘게요.', act: 'step', label: '언제 할지 정하기' }
+      : late ? { k: '오늘은 작게', title: pick.t, sub: KE(`오늘은 2분짜리로 할래요? ${pick.mini}`, `Two-minute version today? ${pick.mini}`), act: 'step:mini', label: '2분짜리로 시작' }
+      : { k: p.day > TODAY ? KE(`내일 ${hhmm(p.at)} · ${p.cue[0]}`, `Tomorrow ${hhmm(p.at)} · ${p.cue[1]}`) : soon ? '지금 할 시간이에요' : KE(`${hhmm(p.at)} · ${p.cue[0]}`, `${hhmm(p.at)} · ${p.cue[1]}`), title: pick.t, sub: KE(`준비해 뒀어요 · ${pick.prep[0]}`, `Ready · ${pick.prep[1]}`), act: 'step', label: '지금 시작 · 2분부터' }); }
   if (!list.length) return { mode: 'done', callLeft: !S.call && !(S.skipToday || []).includes('call') };
   return { mode: 'do', c: list[(S.nextPick || 0) % list.length], n: list.length };
 }
@@ -9751,30 +9878,214 @@ function endCall() { clearInterval(ctimer);
   $('#call')?.remove(); CS = null; renderAll(); }
 
 /* ── 한 걸음 ──────────────────────────────────────────────────────── */
-function STEPS(m) { const s = sigOf(m, 'onset'), st = sigOf(m, 'steps'), o = sigOf(m, 'out'), list = [];
-  if (m.flags.less) { const r = o && !o.gated && o.out ? o : st; list.push({ t: '점심 전 10분 걷기', tags: ['10분', '혼자서', '밖으로'], why: `이번 주 ${r.id === 'out' ? '집 밖에 있던 시간' : '걸음'}이 평소의 ${Math.round(r.recentVal / r.ref.wd.m * 100)}% 정도라, 해가 있는 낮에 짧게 나가는 걸 먼저 골랐어요.` }); }
-  if (m.flags.late) list.push({ t: '내일 아침 같은 시각에 일어나기', tags: ['아침', '알람 하나'], why: `잠드는 시각이 평소 ${hhmm(s.ref.wd.m)}에서 ${hhmm(s.recentVal)} 무렵으로 밀렸어요. 일어나는 시각부터 먼저 맞춰 봐요.` });
-  list.push({ t: '창문 열고 5분 앉아 있기', tags: ['5분', '집에서'], why: '몸을 크게 쓰지 않아도 되는 걸음이에요. 힘든 날에도 할 수 있는 크기로 뒀어요.' }, { t: '친구에게 짧게 안부 보내기', tags: ['2분', '연결'], why: '한 줄이면 충분해요. 답이 오지 않아도 보낸 것으로 완료예요.' }); return list; }
+/* ── 한 걸음 — 우울에 도움이 된다는 근거가 있는 걸음 10개(근거가 강한 순).
+   고르면 ① 언제 할지 정하고(if-then) ② 페치가 준비해 두고 ③ 2분부터 시작하고 ④ 센서로 확인하고 ⑤ 두 번 눌러 돌아본다.
+   걸음마다 최소(2분) · 보통 · 더 세 크기. 고른 걸음은 번호가 아니라 id로 기억한다(조건이 바뀌어도 그대로) ── */
+const STEP_CAT = { body: ['몸 깨우기', 'Wake the body'], rhythm: ['리듬 되찾기', 'Find the rhythm'], people: ['사람과 이어지기', 'Reach someone'], mind: ['마음 돌보기', 'Care for the mind'], done: ['해낸 것 하나', 'Get one thing done'] };
+const STEP_DEF = {
+  walk: { cat: 'body', t: '10분 걷기', mins: 10, run: 'walk', mini: '신발 신고 건물 밖까지', plus: '20분 걷기', say: ['정문까지 10분 걸어요', 'walk to the front gate for ten minutes'], ev: ['가볍게 걸어도 우울이 줄었어요', 'Even light walking eased depression', 'BMJ 2024 · 218개 연구'], prep: ['정문까지 왕복 10분 길과 걷기 노래 세 곡을 골라 뒀어요', 'I picked a ten-minute loop to the front gate and three walking songs'], out: true },
+  sun: { cat: 'rhythm', t: '아침 바깥 햇빛 5분', mins: 5, run: 'timer', mini: '창문 열고 햇빛 쪽으로 1분', plus: '해 보며 15분 걷기', say: ['바깥에서 햇빛 5분 쬐어요', 'get five minutes of sunlight outside'], ev: ['아침 밝은 빛이 가짜 빛보다 효과가 컸어요', 'Bright morning light beat sham light', 'JAMA Psychiatry 2016'], prep: ['일어나면 알림 대신 햇빛 타이머가 먼저 떠요', 'When you wake up, a sunlight timer comes up first'], win: [5 * 60, 11 * 60], out: true },
+  wake: { cat: 'rhythm', t: '내일 같은 시각에 일어나기', mins: 2, run: 'task:alarm', mini: '알람 하나만 맞추기', plus: '주말에도 같은 시각', say: ['알람 하나 맞춰요', 'set one alarm'], ev: ['기상 시각이 들쭉날쭉할수록 다음 날 기분이 낮았어요', 'More irregular wake times, lower mood the next day', '인턴 2,115명 · 2021'], prep: ['알람 앱에서 평소 기상 시각을 맞출 준비를 해 뒀어요', 'The alarm app is ready with your usual wake time'] },
+  friend: { cat: 'people', t: '친구에게 한 줄', mins: 2, run: 'task:friend', mini: '이모티콘 하나', plus: '짧게 통화하기', say: ['친구에게 한 줄 보내요', 'send a friend one line'], ev: ['털어놓을 사람이 있으면 우울 위험이 낮았어요', 'Having someone to confide in lowered depression risk', 'Am J Psychiatry 2020'], prep: ['보낼 한 줄 초안을 써 뒀어요. 이름만 고르면 돼요', 'I drafted one line. Just pick the name'], ppl: true },
+  move: { cat: 'body', t: '3분 몸 풀기', mins: 3, run: 'move', mini: '1분 스트레칭', plus: '10분 요가', say: ['3분만 몸을 풀어요', 'loosen up for three minutes'], ev: ['요가·근력 운동도 우울을 줄였고, 꾸준히 하기 가장 쉬웠어요', 'Yoga and strength work eased depression and were easiest to keep up', 'BMJ 2024'], prep: ['앉아서도 되는 동작 세 개를 골라 뒀어요', 'I picked three moves you can do sitting down'] },
+  green: { cat: 'mind', t: '공원·녹지 5분', mins: 5, run: 'timer', mini: '나무 있는 길로 지나가기', plus: '20분 산책', say: ['나무 있는 곳에서 5분 있어요', 'spend five minutes somewhere green'], ev: ['녹지에서는 처음 5분의 기분 효과가 가장 컸어요', 'Mood gains in green space were biggest in the first five minutes', '1,252명 분석 · 2010'], prep: ['걸어서 6분, 가까운 공원 길을 찾아 뒀어요', 'I found the way to a park six minutes away'], out: true },
+  task: { cat: 'done', t: '미뤄 둔 일 5분', mins: 5, run: 'focus', mini: '파일 열어 두기만', plus: '25분 한 번', say: ['미뤄 둔 일을 5분만 해요', 'spend five minutes on something you put off'], ev: ['해낸 느낌을 준 활동이 다음 기분을 끌어올렸어요', 'Activities that felt like getting something done lifted later mood', '행동활성화 연구'], prep: ['미뤄 둔 일 후보 세 개를 골라 뒀어요', 'I lined up three things you put off'] },
+  kind: { cat: 'people', t: '작은 친절 하나', mins: 2, run: 'kind', mini: '고맙다는 말 한 줄', plus: '이번 주에 세 번', say: ['작은 친절 하나 해요', 'do one small kindness'], ev: ['친절한 행동이 우울을 줄이고 연결감을 높였어요', 'Acts of kindness eased depression and raised connection', '무작위 시험 · 2022'], prep: ['오늘 할 수 있는 친절 두 가지를 골라 뒀어요', 'I picked two kindnesses you could do today'], ppl: true },
+  sns: { cat: 'mind', t: '인스타 하루 30분으로', mins: 1, run: 'set:sns', mini: '오늘만 15분 늦게 열기', plus: '일주일 동안 30분', say: ['인스타 하루 30분 제한을 걸어요', 'cap Instagram at 30 minutes a day'], ev: ['하루 30분 제한 3주로 우울과 외로움이 줄었어요. 끊기보다 줄이는 쪽이 나았어요', 'A 30-minute cap for three weeks eased depression and loneliness; cutting back beat quitting', '대학생 143명 · 2018'], prep: ['스크린 타임 제한 화면까지 열어 둘게요', 'I will open Screen Time right at the limit'] },
+  dim: { cat: 'rhythm', t: '자기 전 조명 낮추기', mins: 1, run: 'set:dim', mini: '휴대폰 밝기만 낮추기', plus: '자기 1시간 전부터', say: ['조명을 낮춰요', 'dim the lights'], ev: ['밤에 밝은 빛을 쬐면 우울 위험이 약 30% 높았어요', 'Bright light at night came with about 30% higher depression risk', '8만 6천 명 · 2023'], prep: ['밤 10시 반부터 조명을 30%로 낮출 예약을 준비해 뒀어요', 'Your lights are ready to dim to 30% at 10:30 p.m.'], win: [17 * 60, 24 * 60] } };
+const STEP_BAR = [['lazy', '귀찮을 것 같아요', "I might not feel like it"], ['time', '시간이 없을 것 같아요', "I might not have time"], ['other', '', '']];
+const stepBar3 = d => d.out ? ['밖에 나가기 싫을 것 같아요', "I might not want to go out", '그러면 복도나 계단에서 해요', 'Then do it in the hallway or on the stairs'] : d.ppl ? ['사람이 신경 쓰일 것 같아요', 'People might feel like too much', '그러면 이모티콘 하나만 보내요', 'Then send just one emoji'] : ['집중이 안 될 것 같아요', "I might not be able to focus", '그러면 2분만, 타이머만 켜 둬요', 'Then just two minutes with the timer on'];
+const stepItem = (m, id) => { const d = STEP_DEF[id]; if (!d) return null; return { id, ...d, tags: [`${d.mins}분`, STEP_CAT[d.cat][0]], why: stepWhy(m, id) }; };
+function stepWhy(m, id) {
+  const s = sigOf(m, 'onset'), st = sigOf(m, 'steps'), o = sigOf(m, 'out'), late = m.flags.late, less = m.flags.less, low = m.mood.last7 != null && m.mood.m != null && m.mood.last7 < m.mood.m;
+  const r = less ? (o && !o.gated && o.out ? o : st) : null, pct = r ? Math.round(r.recentVal / r.ref.wd.m * 100) : 0;
+  return {
+    walk: less ? `이번 주 ${r.id === 'out' ? '집 밖에 있던 시간' : '걸음'}이 평소의 ${pct}% 정도라, 해가 있는 낮에 짧게 나가는 걸 먼저 골랐어요.` : '가볍게 걸어도 기분이 따라와요. 근거가 가장 많은 걸음이에요.',
+    sun: late ? `잠드는 시각이 ${hhmm(s.recentVal)} 무렵으로 밀렸어요. 아침 빛이 몸의 시계를 앞으로 당겨요.` : '아침 빛은 밤잠과 낮 기분을 같이 도와요.',
+    wake: late ? `잠드는 시각이 평소 ${hhmm(s.ref.wd.m)}에서 ${hhmm(s.recentVal)} 무렵으로 밀렸어요. 일어나는 시각부터 먼저 맞춰 봐요.` : '일어나는 시각이 일정하면 다음 날 기분이 덜 흔들려요.',
+    friend: low ? '요즘 기분이 평소보다 낮았어요. 한 줄이면 충분해요. 답이 오지 않아도 보낸 것으로 완료예요.' : '한 줄이면 충분해요. 답이 오지 않아도 보낸 것으로 완료예요.',
+    move: S.call?.energy === '낮음' ? '오늘 몸이 많이 처졌다고 했어요. 앉은 자리에서 할 수 있는 크기로 뒀어요.' : '힘든 날에도 할 수 있는 크기예요. 앉은 자리에서 해도 돼요.',
+    green: less ? '집 밖에 있던 시간이 줄었어요. 나무 있는 곳 5분이면 돼요.' : '나무 있는 곳에서는 처음 5분이 가장 효과가 컸어요.',
+    task: low ? '해낸 느낌이 기분을 끌어올려요. 5분만 하고 멈춰도 완료예요.' : '미뤄 둔 일은 5분만 손대도 마음이 가벼워져요.',
+    kind: '남을 위한 작은 일이 내 기분과 연결감을 같이 올려요.',
+    sns: '끊기보다 줄이는 쪽이 효과가 있었어요. 제한은 언제든 풀 수 있어요.',
+    dim: late ? '잠드는 시각이 밀렸어요. 밤 빛을 줄이면 몸이 밤인 줄 알아요.' : '밤에 밝은 빛을 줄이면 잠과 기분에 같이 도움이 돼요.' }[id];
+}
+/* 오늘 권할 걸음 4~5개 — 달라진 신호와 시간대에 맞춰 근거 순으로 */
+function STEPS(m) {
+  const low = m.mood.last7 != null && m.mood.m != null && m.mood.last7 < m.mood.m, ns = sigOf(m, 'night'), night = ns && !ns.gated && ns.out && ns.recentVal > ns.ref.wd.m;
+  const ok = id => { const w = STEP_DEF[id].win; return !w || (NOW_MIN >= w[0] && NOW_MIN < w[1]) || (w[0] < 12 * 60 && NOW_MIN >= 17 * 60); };   // 아침 걸음은 저녁에 「내일 아침」으로 고를 수 있다
+  const G = [m.flags.less && ['walk', 'green'], m.flags.late && ['wake', 'sun', 'dim'], low && ['friend', 'task', 'kind'], S.call?.energy === '낮음' && ['move', 'sun'], night && ['sns', 'dim']].filter(Boolean), want = [];
+  for (let i = 0; i < 3; i++) G.forEach(g => g[i] && want.push(g[i]));   // 신호 묶음마다 하나씩 돌아가며 — 한 종류로 쏠리지 않게
+  want.push('walk', 'friend', 'move', 'task', 'sun', 'green', 'kind', 'dim', 'sns', 'wake');
+  const ids = [...new Set(want)].filter(ok).slice(0, 5);
+  if (S.stepId && STEP_DEF[S.stepId] && !ids.includes(S.stepId)) ids[ids.length - 1] = S.stepId;   // 오늘 고른 걸음은 목록에서 사라지지 않는다
+  return ids.map(id => stepItem(m, id));
+}
+const stepById = (m, id) => stepItem(m, id) || STEPS(m)[0];
+/* ① 언제 — 오늘 일정에서 고를 수 있는 순간. 지난 시각이면 내일로 */
+function stepCues(id) {
+  const d = STEP_DEF[id], now = NOW_MIN, L = [['now', '지금 바로', 'Right now', now, 0]];
+  const cls = ancDue(TODAY).filter(a => a.kind !== 'wake' && a.id !== 'wake').map(a => [a, mn(a.h) + (a.dur || 60)]).filter(([, e]) => e > now + 10).sort((x, y) => x[1] - y[1])[0];
+  const wakeA = ancA().items.find(a => a.id === 'wake'), wakeAt = wakeA ? mn(wakeA.h) + 10 : 7 * 60 + 40;
+  const pool = d.win && d.win[0] < 12 * 60 ? [['wake', '일어나면', 'when you wake up', wakeAt]]
+    : d.win ? [['bed', '자기 전에', 'before bed', 22 * 60 + 30]]
+    : [...(cls ? [['class', `${cls[0].n} 끝나고`, `after ${I18N.tx(cls[0].n)}`, cls[1]]] : []), ['lunch', '점심 전에', 'before lunch', 11 * 60 + 50], ['home', '집에 오면', 'when you get home', 18 * 60], ['dinner', '저녁 먹고 나서', 'after dinner', 19 * 60 + 30]];
+  pool.forEach(([k, ko, en, at]) => L.push([k, ko, en, at, at > now + 10 ? 0 : 1]));   // 지난 순간은 내일로 — 「내일」은 보여 줄 때 붙인다
+  if (d.win && (now < d.win[0] || now >= d.win[1])) L.shift();   // 아침 햇빛을 밤에 「지금 바로」 할 수는 없다
+  return L.slice(0, 4);
+}
+const stepPlanOf = id => { const p = S.stepPlan; return p && p.id === id && p.day >= TODAY ? p : null; };
+const stepLate = p => p && p.day === TODAY && NOW_MIN > p.at + 30;
+/* 지난 기록에 맞춘 크기 — 최소를 세 번 연달아 했으면 보통을 권한다 */
+const stepSizeOf = id => { const L = Object.values(S.stepLog || {}).filter(x => x.id === id).slice(-3); return L.length === 3 && L.every(x => x.size === 'mini') ? 'base' : 'mini'; };
+const stepSizeTxt = (d, z) => z === 'mini' ? d.mini : z === 'plus' ? d.plus : `${d.t}`;
+function stepPlanSheet(id) {
+  const m = M0(), d = STEP_DEF[id], cues = stepCues(id), size0 = stepSizeOf(id), tip = size0 === 'base' ? KE('지난번엔 2분짜리를 세 번 했어요. 오늘은 보통으로 해 볼래요?', 'You did the two-minute version three times. Try the regular one today?') : '';
+  let ci = 0, bar = null, size = size0;
+  const say = () => { const c = cues[ci]; return KE(`${c[4] ? '내일 ' : ''}${c[1]}, ${d.say[0]}.`, `${ndCap(c[2])}${c[4] ? ' tomorrow' : ''}, ${d.say[1]}.`); };
+  const b3 = stepBar3(d);
+  const bg = sheet(`<h2>언제 할까요?</h2><p class="p">${esc(d.t)} · 날짜와 시각을 정해 두면 실제로 하게 될 가능성이 커져요.</p>
+    <div class="spl-opts">${cues.map((c, i) => `<button type="button" data-ci="${i}" aria-pressed="${i === 0}"><b>${esc(KE(`${c[4] ? '내일 ' : ''}${c[1]}`, `${ndCap(c[2])}${c[4] ? ' tmrw' : ''}`))}</b><span class="num">${hhmm(c[0] === 'now' ? NOW_MIN : c[3])}</span></button>`).join('')}</div>
+    <div class="spl-size"><small>크기</small>${['mini', 'base', 'plus'].map(z => `<button type="button" data-sz="${z}" aria-pressed="${z === size}">${esc(z === 'mini' ? KE('2분짜리', 'Two-minute') : z === 'base' ? KE('보통', 'Regular') : KE('더', 'More'))}<em>${esc(stepSizeTxt(d, z))}</em></button>`).join('')}</div>${tip ? `<p class="spl-tip">${esc(tip)}</p>` : ''}
+    <div class="spl-say"><span class="av">${mascot('talk', 30)}</span><p id="spl-say">${esc(say())}</p></div>
+    <div class="spl-bar"><small>뭐가 막을 것 같아요? 골라도 되고 넘겨도 돼요</small><div>${[STEP_BAR[0], STEP_BAR[1], ['other', b3[0], b3[1]]].map(([k, ko, en]) => `<button type="button" data-bar="${k}">${esc(KE(ko, en))}</button>`).join('')}</div><p class="spl-cope" id="spl-cope"></p></div>
+    <button type="button" class="btn" id="spl-ok" style="width:100%;margin-top:12px">이렇게 할게요</button>`, bg => {
+    bg.querySelectorAll('[data-ci]').forEach(b => b.onclick = () => { ci = +b.dataset.ci; bg.querySelectorAll('[data-ci]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#spl-say', bg).textContent = say(); });
+    bg.querySelectorAll('[data-sz]').forEach(b => b.onclick = () => { size = b.dataset.sz; bg.querySelectorAll('[data-sz]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+    bg.querySelectorAll('[data-bar]').forEach(b => b.onclick = () => { const on = bar !== b.dataset.bar; bar = on ? b.dataset.bar : null; bg.querySelectorAll('[data-bar]').forEach(x => x.setAttribute('aria-pressed', String(on && x === b)));
+      $('#spl-cope', bg).textContent = !bar ? '' : bar === 'lazy' ? KE(`그러면 「${d.mini}」만 해요. 그것도 완료예요.`, `Then just do "${I18N.tx(d.mini)}". That counts.`) : bar === 'time' ? KE('그러면 2분만 해도 완료로 칠게요.', 'Then two minutes counts as done.') : KE(b3[2] + '.', b3[3] + '.'); });
+    $('#spl-ok', bg).onclick = () => { const c = cues[ci]; bg.remove();
+      S.stepId = id; S.stepChosen = TODAY; S.step = null; S.feel = null;
+      S.stepPlan = { id, day: TODAY + c[4] * DAY, at: c[3], cue: [c[1], c[2]], bar, size }; save(); rebuild(); renderAll();
+      if (c[0] === 'now') return stepStart(id, size);
+      rcptBar(KE(`${hhmm(c[3])} · ${d.t}`, `${hhmm(c[3])} · ${I18N.tx(d.t)}`), KE(`준비해 뒀어요 · ${d.prep[0]}`, `Ready · ${d.prep[1]}`)); };
+  });
+  return bg;
+}
+/* ③ 시작 — 타이머가 있는 걸음은 「하는 중」 화면으로, 페치가 대신 준비하는 걸음은 그 일로 바로 */
+function stepStart(id, size = 'mini') {
+  const d = STEP_DEF[id]; if (!d) return;
+  S.stepId = id; S.stepChosen = TODAY; save();
+  if (d.run === 'task:friend') return openTask('friend');
+  if (d.run === 'task:alarm') return openTask('alarm');
+  if (d.run === 'set:sns' || d.run === 'set:dim') return stepSetSheet(id);
+  if (d.run === 'kind') return stepKindSheet();
+  push('stepgo', { id, size });
+}
+/* 설정만 하면 되는 걸음 — 스크린 타임 제한 · 조명 예약(시연) */
+function stepSetSheet(id) {
+  const d = STEP_DEF[id], sns = id === 'sns';
+  sheet(`<h2>${esc(d.t)}</h2><p class="p">${esc(sns ? KE('스크린 타임에 인스타그램 하루 30분 제한을 걸어요. 넘으면 한 번 멈춰 묻고, 언제든 풀 수 있어요.', 'Screen Time gets a 30-minute daily limit on Instagram. Past it, you get a pause, and you can lift it anytime.') : KE('오늘 밤 10시 반부터 방 조명을 30%로 낮추고, 휴대폰은 따뜻한 색으로 바꿔요.', 'From 10:30 tonight the room lights dim to 30% and the phone switches to warm tones.'))}</p>
+    <div class="appgo" style="margin-top:10px"><span class="tap">${appIcon(sns ? 'insta' : 'hue', 's30')}<span>${esc(sns ? KE('인스타그램 · 하루 30분', 'Instagram · 30 min a day') : KE('조명 · 22:30부터 30%', 'Lights · 30% from 22:30'))}</span></span></div>
+    <button type="button" class="btn" id="ss-set" style="width:100%;margin-top:14px">${esc(sns ? KE('제한 걸기', 'Set the limit') : KE('예약하기', 'Schedule it'))}</button><button type="button" class="link" id="ss-mini">${esc(KE(`오늘은 작게 · ${d.mini}`, `Smaller today · ${d.mini}`))}</button>`,
+    bg => { $('#ss-set', bg).onclick = () => { bg.remove(); stepDone({ id, size: 'base', mins: 1, auto: true, pend: true }); };
+      $('#ss-mini', bg).onclick = () => { bg.remove(); stepDone({ id, size: 'mini', mins: 1, auto: false }); }; });
+}
+/* 작은 친절 — 실제 사람과 상황에서 고른 두 가지 */
+function stepKindSheet() {
+  const fr = S.trust?.name || '민서', ideas = [[`${fr}에게 고마웠던 것 한 줄 보내기`, `Text ${I18N.tx(fr)} one thing you were thankful for`], ['룸메이트 몫까지 간식 하나 사 두기', 'Pick up a snack for your roommate too']];
+  sheet(`<h2>작은 친절 하나</h2><p class="p">${esc(KE('크지 않아도 돼요. 했으면 어떤 걸 했는지만 골라요.', "It doesn't have to be big. If you did one, pick which."))}</p>
+    <div class="kind-l">${ideas.map(([ko, en], i) => `<button type="button" data-kd="${i}"><b>${esc(KE(ko, en))}</b>${i === 0 ? `<span>${esc(KE('초안은 페치가 써 둘게요', 'Fetch will draft it'))}</span>` : ''}</button>`).join('')}<button type="button" data-kd="2"><b>${esc(KE('다른 친절을 했어요', 'I did a different kindness'))}</b></button></div>`,
+    bg => bg.querySelectorAll('[data-kd]').forEach(b => b.onclick = () => { bg.remove(); if (b.dataset.kd === '0') { S.stepId = 'kind'; save(); return openTask('friend'); } stepDone({ id: 'kind', size: 'base', mins: 2, auto: false }); }));
+}
+/* ③ 「하는 중」 화면 — 가운데 페치, 시간 링, 실시간 숫자, 1분마다 한 줄. 2분 지점부터는 그만둬도 완료. 시연은 10배 빠르게 흐른다 */
+const STEP_MOVES = [['목·어깨 천천히 돌리기', 'Slow neck and shoulder rolls'], ['벽 짚고 팔굽혀펴기 열 번', 'Ten wall push-ups'], ['의자에서 앉았다 일어나기 열 번', 'Ten sit-to-stands from a chair']];
+const STEP_COACH = {
+  walk: [['좋아요. 어깨 힘 빼고, 편한 속도로요.', 'Good. Drop your shoulders, go at an easy pace.'], ['주변 소리 하나만 골라서 들어 봐요.', 'Pick one sound around you and listen.'], ['벌써 반 왔어요. 돌아가는 길도 걷기예요.', "Halfway already. The way back counts too."], ['거의 다 왔어요. 끝나면 기분이 어떤지만 봐요.', "Almost there. After, just notice how you feel."]],
+  timer: [['해나 나무 쪽을 봐요. 눈은 편하게요.', 'Look toward the sun or the trees. Keep your eyes soft.'], ['숨 한 번 크게 쉬어요.', 'Take one big breath.'], ['여기 있는 것만으로 충분해요.', 'Being here is enough.']],
+  focus: [['딱 5분이에요. 어디서 멈춰도 괜찮아요.', 'Just five minutes. You can stop anywhere.'], ['막히면 다음 한 줄만 써요.', 'If you get stuck, write just the next line.'], ['거의 다 했어요. 어디까지 왔는지만 기억해 둬요.', 'Almost done. Just remember where you got to.']] };
+const STEP_TASKS = () => { const iss = (M0().kw.issue || [])[0]?.w; return [[iss === '논문' ? '논문 그림 하나 고치기' : '과제 파일 열기', iss === '논문' ? 'Fix one figure in your thesis' : 'Open the assignment file'], ['교수님 미팅 메일 답장', 'Reply to the advisor meeting email'], ['LMS 이번 주 읽기 자료 열기', "Open this week's LMS reading"]]; };
+let SG = null;
+function pStepGo(m, arg = {}) {
+  const id = arg.id || S.stepId || 'walk', d = STEP_DEF[id] || STEP_DEF.walk, size = arg.size || 'mini';
+  const goal = (size === 'mini' ? 2 : size === 'plus' ? d.mins * 2 : d.mins) * 60;
+  if (!SG || SG.id !== id || SG.size !== size) SG = { id, size, goal, sec: 0, task: d.run === 'focus' ? null : true, t: null };
+  const C = 2 * Math.PI * 92, tick = Math.min(1, 120 / goal), a = tick * 2 * Math.PI - Math.PI / 2;
+  return `<div class="sgo" data-run="${d.run}">
+    <div class="sgo-top"><button type="button" class="sgo-x" id="sgo-x" aria-label="${KE('닫기', 'Close')}">${FX_SVG.x}</button><span class="sgo-cat">${esc(KE(...STEP_CAT[d.cat]))}</span></div>
+    <h1 class="sgo-h">${esc(d.t)}</h1><p class="sgo-sz">${esc(size === 'mini' ? KE(`2분짜리 · ${d.mini}`, `Two-minute · ${d.mini}`) : size === 'plus' ? KE(`더 · ${d.plus}`, `More · ${d.plus}`) : KE(`보통 · ${d.mins}분`, `Regular · ${d.mins} min`))}</p>
+    ${d.run === 'focus' && SG.task == null ? `<div class="sgo-pick"><small>${KE('뭘 할까요? 하나만 골라요', 'What will it be? Pick one')}</small>${STEP_TASKS().map(([ko, en], i) => `<button type="button" data-tk="${i}">${esc(KE(ko, en))}</button>`).join('')}</div>` : `
+    <div class="sgo-ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" class="tr"/><circle cx="100" cy="100" r="92" class="pg" id="sgo-pg" stroke-dasharray="0 ${C.toFixed(1)}" transform="rotate(-90 100 100)"/><circle class="mk" cx="${(100 + 92 * Math.cos(a)).toFixed(1)}" cy="${(100 + 92 * Math.sin(a)).toFixed(1)}" r="5"/></svg>
+      <div class="sgo-fx">${fetch3d('stepgo', d.run === 'move' ? 'breathe' : 'cheer', 112, 'data-then="talk" data-hold="1400"')}</div></div>
+    <div class="sgo-time num"><b id="sgo-t">0:00</b> / ${mmss(goal)}</div>
+    <div class="sgo-live" id="sgo-live">${esc(stepLive(d, 0))}</div>
+    <p class="sgo-coach" id="sgo-coach">${esc(stepCoach(d, 0))}</p>
+    <p class="sgo-floor" id="sgo-floor" hidden>${KE('여기까지만 해도 완료예요', 'You can stop here and it counts')}</p>
+    <div class="sgo-btns"><button type="button" class="btn" id="sgo-done">${I.check}${KE('끝냈어요', 'Done')}</button><button type="button" class="btn ghost" id="sgo-stop">${KE('여기까지', "That's it for now")}</button></div>
+    <p class="sgo-demo">${KE('시연에서는 10배 빠르게 흘러요', 'The demo runs ten times faster')}</p>`}</div>`;
+}
+const stepLive = (d, sec) => d.run === 'walk' ? KE(`걸음 ${Math.round(sec * 1.8).toLocaleString()}보`, `${Math.round(sec * 1.8).toLocaleString()} steps`)
+  : d.run === 'move' ? KE(STEP_MOVES[Math.min(2, Math.floor(sec / 60))][0], STEP_MOVES[Math.min(2, Math.floor(sec / 60))][1])
+  : d.run === 'focus' ? (SG && SG.task != null ? KE(...STEP_TASKS()[SG.task]) : '')
+  : KE(`${d.out ? '집 밖' : '여기'}에서 ${Math.floor(sec / 60)}분`, `${Math.floor(sec / 60)} min ${d.out ? 'outside' : 'here'}`);
+const stepCoach = (d, sec) => { if (d.run === 'move') return KE('천천히요. 숨 참지 말고요.', "Slowly. Don't hold your breath."); const L = STEP_COACH[d.run] || STEP_COACH.timer; return KE(...L[Math.min(L.length - 1, Math.floor(sec / 60) % L.length)]); };
+function bindStepGo() {
+  const root = $('#view .sgo'); if (!root || !SG) return;
+  const d = STEP_DEF[SG.id], C = 2 * Math.PI * 92;
+  $('#sgo-x').onclick = () => { clearInterval(SG.t); SG = null; pop(); };
+  root.querySelectorAll('[data-tk]').forEach(b => b.onclick = () => { SG.task = +b.dataset.tk; renderP(); });
+  if (!$('#sgo-done')) return;
+  clearInterval(SG.t); const g = SG;   // the timer holds its own session, so a late tick after closing does nothing
+  const draw = () => { const s = g.sec, pg = $('#sgo-pg'); if (!pg) return; pg.setAttribute('stroke-dasharray', `${(C * Math.min(1, s / g.goal)).toFixed(1)} ${C.toFixed(1)}`); $('#sgo-t').textContent = mmss(Math.min(s, g.goal));
+    $('#sgo-live').textContent = stepLive(d, s); $('#sgo-coach').textContent = stepCoach(d, s); $('#sgo-floor').hidden = s < 120;
+    const f = $('#view .sgo-fx .f3d'); if (f && d.run === 'move') f.dataset.state = Math.floor(s / 60) % 2 ? 'cheer' : 'breathe'; };
+  g.t = setInterval(() => { if (SG !== g || !$('#view .sgo')) { clearInterval(g.t); return; } g.sec += 10; draw(); if (g.sec >= g.goal) { clearInterval(g.t); $('#sgo-coach').textContent = KE('다 했어요. 끝냈어요를 눌러 주세요.', 'All done. Tap Done.'); } }, 1000);
+  draw();
+  const end = () => { clearInterval(g.t); const s = g.sec; if (s < 60) { SG = null; pop(); toast(KE('여기까지도 괜찮아요. 시작한 게 제일 어려웠어요', 'This much is fine too. Starting was the hardest part')); return; }
+    SG = null; pop(); stepDone({ id: g.id, size: s >= g.goal ? g.size : 'mini', mins: Math.max(1, Math.round(s / 60)), auto: true, task: g.task }); };
+  $('#sgo-done').onclick = end; $('#sgo-stop').onclick = end;
+}
+/* ④ 확인 — 센서·기록으로 먼저 확인하고, 알 수 없을 때만 묻는다 */
+function stepVerify(x) {
+  const d = STEP_DEF[x.id], n = Math.round(x.mins * 60 * 1.8 + 40);
+  if (!x.auto) return KE('직접 적었어요', 'You noted it yourself');
+  return { walk: KE(`걸음이 ${n.toLocaleString()}보 늘었어요 · 걸음 수로 확인`, `${n.toLocaleString()} more steps · confirmed by step count`), sun: KE(`집 밖에서 ${x.mins}분 · 위치로 확인`, `${x.mins} min outside · confirmed by location`),
+    green: KE(`공원에 ${x.mins}분 있었어요 · 위치로 확인`, `${x.mins} min in the park · confirmed by location`), move: KE(`${x.mins}분 다 했어요 · 타이머로 확인`, `${x.mins} min done · confirmed by the timer`),
+    task: KE(`${x.mins}분 집중했어요 · 타이머로 확인`, `${x.mins} focused min · confirmed by the timer`), friend: KE('보냈어요 · 보낸 기록으로 확인', 'Sent · confirmed by the sent message'),
+    kind: KE('보냈어요 · 보낸 기록으로 확인', 'Sent · confirmed by the sent message'), wake: KE('알람을 맞췄어요 · 내일 아침 첫 화면 켠 시각으로 확인해요', 'Alarm set · tomorrow\'s first unlock will confirm it'),
+    sns: KE('제한을 걸었어요 · 내일 사용 시간으로 확인해요', 'Limit set · tomorrow\'s screen time will confirm it'), dim: KE('예약했어요 · 오늘 밤 조명 상태로 확인해요', 'Scheduled · tonight\'s light level will confirm it') }[x.id] || '';
+}
+/* ⑤ 돌아보기 — 느낌 하나와 해낸 느낌 하나. 직접 적는 경우엔 몇 분 했는지부터 */
+function stepDone(x, o = {}) {
+  const d = STEP_DEF[x.id] || {}, v = stepVerify(x), self = !x.auto;
+  let feel = null, mastery = null, mins = x.mins;
+  const fin = () => { S.step = 'done'; S.feel = feel; S.stepId = x.id; S.stepChosen = TODAY; S.stepLog = { ...(S.stepLog || {}), [TODAY]: { id: x.id, size: x.size, mins, auto: !!x.auto, pend: !!x.pend, feel, mastery } }; save(); rebuild(); renderAll(); earn('step');
+    const back = (M0().days.slice(-2)[0] || {}).step !== 'done';
+    rcptBar(back ? KE('다시 왔네요', 'Welcome back') : KE('한 걸음 했어요', 'Step done'), feel ? KE(`느낌 「${feel}」까지 남겼어요`, `Saved with "${I18N.tx(feel)}"`) : KE('해 본 것만으로 충분해요', 'Trying it was enough')); };
+  sheet(`<div class="sv-ok ${x.auto ? 'auto' : ''}">${I.check}<span>${esc(v)}</span></div>
+    ${self ? `<h2>${KE('몇 분쯤 했어요?', 'About how long?')}</h2><div class="feel sv-min">${[2, 5, 10].map(n => `<button type="button" data-mn="${n}">${n === 10 ? KE('10분 이상', '10+ min') : KE(`${n}분`, `${n} min`)}</button>`).join('')}</div>` : ''}
+    <h2 style="margin-top:12px">하고 나니 어땠어요?</h2><p class="p">즐겁지 않았어도 괜찮아요.</p><div class="feel" style="margin-top:10px">${FEELS.map(f => `<button type="button" data-f="${f}">${f}</button>`).join('')}</div>
+    <small class="sv-q">${KE('해낸 느낌이 있었어요?', 'Did it feel like you got something done?')}</small><div class="feel sv-ms">${[['lot', '많이', 'A lot'], ['bit', '조금', 'A little'], ['no', '아니요', 'Not really']].map(([k, ko, en]) => `<button type="button" data-ms="${k}">${esc(KE(ko, en))}</button>`).join('')}</div>
+    <button type="button" class="btn" id="sv-ok" style="width:100%;margin-top:14px">${KE('적기', 'Save')}</button><button type="button" class="link" id="sv-skip">${KE('건너뛰기', 'Skip')}</button>`,
+    bg => { const pick = (sel, set) => bg.querySelectorAll(sel).forEach(b => b.onclick = () => { bg.querySelectorAll(sel).forEach(y => y.classList.toggle('on', y === b)); set(b); });
+      pick('[data-mn]', b => mins = +b.dataset.mn); pick('[data-f]', b => feel = b.dataset.f); pick('[data-ms]', b => mastery = b.dataset.ms);
+      $('#sv-ok', bg).onclick = () => { bg.remove(); fin(); }; $('#sv-skip', bg).onclick = () => { bg.remove(); feel = null; mastery = null; fin(); }; });
+}
+/* 「이미 했어요」 — 직접 적기. 몇 분 했는지부터 묻는다 */
+const stepSelf = () => stepDone({ id: S.stepId || stepPickOf(M0()).id, size: 'base', mins: 5, auto: false });
+const stepUndo = () => { S.step = null; S.feel = null; if (S.stepLog) delete S.stepLog[TODAY]; save(); rebuild(); renderAll(); };
 /* 한 걸음과 같이 여는 앱 — 페치는 그 앱의 해당 화면까지 열어 준다(시연) */
 const STEP_APPS = [['run', '10분 걷기 시작'], ['bike', '가까운 자전거'], ['music', '걷기 플레이리스트']];
 const APP_GO = { run: ['나이키 런 클럽에서 10분 걷기를 시작했어요', '끝나면 한 걸음에 바로 적혀요 · 시연'], bike: ['카카오 T 바이크에서 가까운 자전거를 찾았어요', '걸어서 3분 · 시연'], music: ['멜론에서 걷기 플레이리스트를 틀었어요', '노래 세 곡 동안만 걸어요 · 시연'],
   pharm: ['CVS에 리필을 요청했어요', '준비되면 알려 줘요 · 시연'] };
 const linkOffTxt = k => I18N.lang === 'en' ? `${I18N.tx(APPS[k][2])} is turned off` : `${APPS[k][2]} 연결이 꺼져 있어요`;   // any app — the dictionary can't hold every name
 function appLink(k) { if (!linkOn(k)) { toast(linkOffTxt(k)); return; } const g = APP_GO[k]; if (g) rcptBar(g[0], g[1]); }
-function pStep(m) { const list = STEPS(m), pick = list[Math.min(S.stepPick, list.length - 1)], st = S.step, cal = m.days.slice(-14).map(d => `<div class="${d.t === TODAY ? 't ' : ''}${d.step === 'done' ? 'd' : d.step === 'rest' ? 'r' : ''}" title="${md(d.t)}">${new Date(d.t).getUTCDate()}</div>`).join('');
+function pStep(m) { const list = STEPS(m), pick = stepPickOf(m), st = S.step, p = S.stepChosen === TODAY ? stepPlanOf(pick.id) : null, log = (S.stepLog || {})[TODAY], cal = m.days.slice(-14).map(d => `<div class="${d.t === TODAY ? 't ' : ''}${d.step === 'done' ? 'd' : d.step === 'rest' ? 'r' : ''}" title="${md(d.t)}">${new Date(d.t).getUTCDate()}</div>`).join('');
   return `${subhdr('한 걸음', m.steps.week ? `<span class="pill good tn">이번 주 ${m.steps.week}일 해 봤어요</span>` : '')}
-  <div class="sec" style="padding-top:10px"><div class="step-hero"><div class="k">오늘의 한 걸음</div><h2>${esc(pick.t)}</h2>
-    <div class="chips">${pick.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div><p class="p" style="margin-top:10px">${pick.why}</p>
-    ${st === 'done' ? `<div style="display:flex;gap:8px;margin-top:14px;align-items:center"><span class="soft">${I.check}완료 · ${S.feel || '느낌 기록 안 함'}</span><button type="button" class="link" id="st-undo" style="width:auto">되돌리기</button></div>` : st === 'rest' ? `<div style="display:flex;gap:8px;margin-top:14px;align-items:center"><span class="soft gray">오늘은 쉬어 가요. 그것도 괜찮아요.</span><button type="button" class="link" id="st-undo" style="width:auto">되돌리기</button></div>` : `<div style="display:flex;gap:8px;margin-top:14px"><button type="button" class="btn" id="st-done" style="flex:1">${I.check}했어요</button><button type="button" class="btn ghost" id="st-rest" style="flex:1">오늘은 쉬어요</button></div>`}</div></div>
-  ${st ? '' : `<div class="sec"><div class="sec-h"><b>다른 걸음으로 바꾸기</b></div><div class="alts">${list.map((x, i) => `<button type="button" data-pick="${i}" aria-pressed="${i === S.stepPick}"><b>${x.t}</b><span>${x.tags.join(' · ')}</span></button>`).join('')}</div></div>`}
-  ${st ? '' : `<div class="sec"><div class="sec-h"><b>같이 쓰면 쉬워요</b></div><div class="appgo">${STEP_APPS.filter(([k]) => linkOn(k)).map(([k, t]) => `<button type="button" class="tap" data-applnk="${k}">${appIcon(k, 's30')}<span>${t}</span></button>`).join('')}</div></div>`}
+  <div class="sec" style="padding-top:10px"><div class="step-hero"><div class="k">${esc(STEP_CAT[pick.cat][0])}</div><h2>${esc(pick.t)}</h2>
+    <div class="chips"><span class="chip">${esc(KE(`2분짜리 · ${pick.mini}`, `Two-minute · ${pick.mini}`))}</span><span class="chip">${esc(KE(`더 · ${pick.plus}`, `More · ${pick.plus}`))}</span></div><p class="p" style="margin-top:10px">${pick.why}</p>
+    <p class="st-ev">${esc(KE(pick.ev[0], pick.ev[1]))}<i>${esc(pick.ev[2])}</i></p>
+    ${p && !st ? `<div class="st-plan">${I.alarm}<span><b>${esc(KE(`${p.day > TODAY ? '내일 ' : ''}${hhmm(p.at)} · ${p.cue[0]}`, `${p.day > TODAY ? 'Tomorrow ' : ''}${hhmm(p.at)} · ${p.cue[1]}`))}</b><small>${esc(KE(`준비해 뒀어요 · ${pick.prep[0]}`, `Ready · ${pick.prep[1]}`))}</small></span></div>` : ''}
+    ${st === 'done' ? `<div style="display:flex;gap:8px;margin-top:14px;align-items:center"><span class="soft">${I.check}완료 · ${S.feel || '느낌 기록 안 함'}${log ? ` · ${log.auto ? KE('자동 확인', 'confirmed automatically') : KE('직접 적음', 'noted yourself')}` : ''}</span><button type="button" class="link" id="st-undo" style="width:auto">되돌리기</button></div>`
+      : st === 'rest' ? `<div style="display:flex;gap:8px;margin-top:14px;align-items:center"><span class="soft gray">오늘은 쉬어 가요. 그것도 괜찮아요.</span><button type="button" class="link" id="st-undo" style="width:auto">되돌리기</button></div>`
+      : `<div class="st-acts"><button type="button" class="btn" id="st-go">${p ? `${I.check}지금 시작 · 2분부터` : '언제 할지 정하기'}</button><div class="row2">${p ? '<button type="button" class="btn ghost" id="st-plan">언제 할지 바꾸기</button>' : ''}<button type="button" class="btn ghost" id="st-rest">오늘은 쉬어요</button></div><button type="button" class="link" id="st-done">이미 했어요 · 직접 적기</button></div>`}</div></div>
+  ${st ? '' : `<div class="sec"><div class="sec-h"><b>다른 걸음으로 바꾸기</b></div><div class="alts">${list.map(x => `<button type="button" data-pick="${x.id}" aria-pressed="${x.id === pick.id}"><b>${esc(x.t)}</b><span>${esc(STEP_CAT[x.cat][0])} · ${esc(KE(`2분짜리 · ${x.mini}`, `Two-minute · ${x.mini}`))}</span></button>`).join('')}</div></div>`}
+  ${st || pick.id !== 'walk' ? '' : `<div class="sec"><div class="sec-h"><b>같이 쓰면 쉬워요</b></div><div class="appgo">${STEP_APPS.filter(([k]) => linkOn(k)).map(([k, t]) => `<button type="button" class="tap" data-applnk="${k}">${appIcon(k, 's30')}<span>${t}</span></button>`).join('')}</div></div>`}
   <div class="sec"><div class="card"><div class="ct"><h2>지난 2주</h2><span class="fine">해 본 날만 표시해요</span></div><div class="stepcal">${cal}</div></div></div>
   <div class="sec"><p class="fine">선생님 화면에는 했는지와 느낌만 전해져요. 어떤 걸음이었는지는 전해지지 않아요.</p></div>`; }
 const FEELS = ['가벼워요', '차분해요', '뿌듯해요', '피곤해요', '그저 그래요', '불안해요', '답답해요', '모르겠어요'];
-function feelSheet() {
-  const finish = f => { S.feel = f; S.step = 'done'; save(); rebuild(); renderAll(); earn('step'); rcptBar('한 걸음 했어요', f ? `느낌 「${f}」까지 남겼어요` : '해 본 것만으로 충분해요'); };
-  sheet(`<h2>하고 나니 어땠어요?</h2><p class="p">해보고 어땠는지만 골라요. 즐겁지 않았어도 괜찮아요.</p><div class="feel" style="margin-top:12px">${FEELS.map(f => `<button type="button" data-f="${f}">${f}</button>`).join('')}</div><button type="button" class="link" id="f-skip">건너뛰기</button>`,
-    bg => { bg.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { bg.remove(); finish(b.dataset.f); }); $('#f-skip', bg).onclick = () => { bg.remove(); finish(null); }; }); }
+const feelSheet = () => stepSelf();
 function moodSheet() {
   sheet(`<h2>지금 기분이 어떠세요?</h2><p class="p">점수가 아니라 느낌 하나만 골라요. 선생님께는 가지 않아요.</p><div class="feel" style="margin-top:12px">${FEELS.map(f => `<button type="button" data-f="${f}" class="${S.emo === f ? 'on' : ''}">${f}</button>`).join('')}</div>${S.emo ? '<button type="button" class="link" id="emo-clear">지우기</button>' : ''}`,
     bg => { bg.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { bg.remove(); S.emo = b.dataset.f; save(); rebuild(); renderP(); if (!earn('emo')) toast('적어 줘서 고마워요'); }); const c = $('#emo-clear', bg); if (c) c.onclick = () => { bg.remove(); S.emo = null; save(); rebuild(); renderP(); }; }); }
@@ -9840,7 +10151,7 @@ function summaryRowsKeyed(m) { const rows = [], add = (k, r) => rows.push({ k, r
     if (m.mood.lo != null && (m.mood.last7 < m.mood.lo || m.mood.last7 > m.mood.hi)) add('call:mood', { src: '통화', w: true, tx: '통화 속 기분 점수', sm: `평소 ${Math.max(0, Math.round(m.mood.lo))}–${Math.min(10, Math.round(m.mood.hi))}점`, a: `${m.mood.m}`, b: m.mood.last7.toFixed(1) }); }
   const ac = m.am && m.am.cur, ap = m.am && m.am.prev;   // 하루 곡선 — 환자가 켠 2주 관찰. 칸 분류에는 넣지 않는다
   if (!PARK.amCurve && m.share.am !== false && ac && ac.len != null) add('am:trough', { src: '아침 기록', w: !!ap && ap.len != null && ac.len - ap.len >= 20, tx: '깬 뒤 기분이 낮은 시간', sm: `${md(ac.from)}–${md(ac.to)} · ${ac.n}일 중 ${ac.k}일 · 환자가 직접 누른 점수${ac.shape === 'fall' ? ' · 저녁이 더 낮은 편' : ac.shape === 'flat' ? ' · 하루 내내 비슷' : ''}`, a: ap && ap.len != null ? amLenKo(ap.len) : '', b: amLenKo(ac.len) });
-  if (m.share.step) add('step', { src: '한 걸음', w: false, tx: '제안한 걸음 실행', sm: '최근 7일 · 했는지만', a: '', b: `${m.steps.week}/7일` });
+  if (m.share.step) add('step', { src: '한 걸음', w: false, tx: '제안한 걸음 실행', sm: `최근 7일 · 했는지만 · 자동 확인 ${m.steps.auto || 0}일`, a: '', b: `${m.steps.week}/7일` });
   if (m.share.anc !== false) { const T = ancTerm(m), why = mine ? Object.values((ancA().log || {})[TODAY] || {}).map(r => r.st === 'skip' && r.why).filter(Boolean) : [];   // 고정 일정 — 도착 기록만, 쉬어 간 이유는 환자가 고른 말만
     if (T.due) add('anc:kept', { src: '일정', w: T.rate != null && T.rate < .7, tx: '등록한 일정 지킴', sm: `${md(T.from)}부터 · 도착 기록만${why.length ? ` · 쉬어 간 이유(환자가 고름): ${why.join(', ')}` : ''}`, a: '', b: `${T.kept}/${T.due}회` }); }
   return rows; }
@@ -10260,7 +10571,7 @@ function planOf(m, t) {
     const sub = `고정 일정 · ${ancPlN(a.place)}${r && r.arr ? ` · ${r.arr} 도착` : r && r.st && r.st !== 'kept' ? ` · ${ANC_ST[r.st]}` : ''}`;
     if (hit) Object.assign(hit, { sub, anc: a.id }); else L.push({ h: a.h, n: a.n, sub, kind: 'cal', anc: a.id, ico: ANC_KIND[a.kind][1], end: mn(a.h) + (a.dur || 30) }); });
   if (tom && linkOn('alarmy')) L.push({ h: S.alarm || (ancA().items.find(x => x.kind === 'wake') || {}).h || '08:30', n: '기상 알람', sub: S.alarm ? '알라미 · 맞춰 둠' : '알라미 · 평소 기상', app: 'alarmy', kind: 'work', id: 'alarm', done: !!S.alarm });
-  const pick = stepPickOf(m); L.push({ h: m.flags.less ? '12:30' : '17:30', n: pick.t, sub: '한 걸음', kind: 'step', done: !tom && (S.step === 'done' || S.step === 'rest') });
+  const pick = stepPickOf(m), sp = S.stepChosen === TODAY && stepPlanOf(pick.id); L.push({ h: sp && sp.day === t ? hhmm(sp.at) : m.flags.less ? '12:30' : '17:30', n: pick.t, sub: '한 걸음', kind: 'step', done: !tom && (S.step === 'done' || S.step === 'rest') });
   if (!tom && m.flags.prof && linkOn('gmail')) L.push({ h: '16:00', n: '교수님께 미팅 메일', sub: '지메일 · 초안 있음', app: 'gmail', kind: 'work', id: 'mail', done: !!S.works.mail?.done });
   if (tom && cal.some(([, n]) => /면담/.test(n))) L.push({ h: '10:30', n: '면담 전 질문 정리', sub: '페치 · 진료 탭 질문에서', app: 'visit', kind: 'work', id: 'agenda', done: !!S.works.agenda?.done });
   L.push({ h: S.medTime, n: `저녁 약 · ${m.P.med}`, sub: '복약 기록', kind: 'med', done: !tom && S.med === true });
@@ -10349,7 +10660,9 @@ function runTask(m, w, payload) { const sub = w.doneTxt(payload); S.works[w.id] 
   if (w.id === 'phone') S.phoneRem = true; if (w.id === 'med' && payload) S.medTime = payload; if (w.id === 'agenda' && payload) payload.split('|').forEach(q => { if (!S.agenda.includes(q)) S.agenda.push(q); });
   if (w.id === 'lms') S.routines.push(payload); if (w.id === 'alarm') S.alarm = payload;
   S.task = { id: w.id, done: true, payload, at: Date.now() }; thPut({ id: `work-${w.id}-${TODAY}`, kind: 'work', at: thNow(), title: wTitle(w), sub, app: w.app, wid: w.id }); save(); rebuild(); renderAll();
-  if (w.id !== 'absent') earn(w.id === 'friend' ? 'friend' : w.id === 'alarm' || w.id === 'lms' ? 'routine' : 'work'); }   // 결석 메일에는 코인을 주지 않는다
+  if (w.id !== 'absent') earn(w.id === 'friend' ? 'friend' : w.id === 'alarm' || w.id === 'lms' ? 'routine' : 'work');
+  const sid = S.stepChosen === TODAY && S.step !== 'done' ? S.stepId : null;   // 한 걸음으로 고른 일을 맡겨서 끝냈으면 걸음도 끝난 것
+  if (sid && ((w.id === 'friend' && (sid === 'friend' || sid === 'kind')) || (w.id === 'alarm' && sid === 'wake'))) setTimeout(() => stepDone({ id: sid, size: 'base', mins: 2, auto: true, pend: sid === 'wake' }), 400); }   // 결석 메일에는 코인을 주지 않는다
 function openTask(id) { if (id === 'help') return helpSheet(); const w = WORKS.find(x => x.id === id); if (!w) return; if (!linkOn(w.app)) { toast(linkOffTxt(w.app)); appsSheet(); return; }
   S.task = { id, at: Date.now(), payload: id === 'med' ? medSlot() : null }; S.fetchMode = 'work'; S.fetchView = 'thread'; S.tab = 'fetch'; S.fxMode = 'chat'; S.stack = []; save(); navDir = 'tab'; renderP(); }
 /* 묻기 — 페치가 먼저 말한다. 걱정돌이 말풍선으로 머리말을 건네고, 대화가 시작되면 3D 페치는 가장 최근 답 옆으로 옮겨 간다(같은 자리 이름이라 끊기지 않음) */
@@ -10557,10 +10870,10 @@ const FX_SVG = {
 const FX_QUICK = ['오늘 가장 오래 본 하늘은 무슨 색이었어요?', '요즘 제일 맛있게 먹은 건 뭐예요?', '이번 주에 미뤄 둔 일 하나만 꼽는다면?', '고집 덕분에 버틴 적이 있었어요?', '요즘 듣는 노래 하나만 알려 줄래요?'];
 const FX_DEEP = ['요즘 나를 가장 지치게 하는 건 뭘까요?', '요즘 나에게 가장 다정했던 사람은 누구였어요?', '지금 마음에 가장 오래 남아 있는 장면은 뭐예요?', '스스로에게 조금 더 너그러워도 되는 일이 있다면?'];
 const FX_STEP_CAT = [[/걷기|걸/, '몸 깨우기'], [/일어나|알람|아침/, '리듬 되찾기'], [/친구|안부|연락/, '사람과 이어지기'], [/창문|앉아|숨|쉬/, '마음 돌보기']];
-const fxCat = t => (FX_STEP_CAT.find(([re]) => re.test(t)) || [0, '오늘의 한 걸음'])[1];
+const fxCat = t => { const d = Object.values(STEP_DEF).find(x => x.t === t); return d ? STEP_CAT[d.cat][0] : (FX_STEP_CAT.find(([re]) => re.test(t)) || [0, '오늘의 한 걸음'])[1]; };
 const fxDay = () => Math.round(TODAY / DAY);
 const fxWorld = (shot, st = 'calm') => `<div class="fworld" data-shot="${shot}" data-wstate="${st}"><div class="fw-fallback">${mascot(st === 'cheer' ? 'cheer' : 'calm', 120)}</div></div>`;
-const fxChosen = m => S.stepChosen === TODAY ? STEPS(m)[Math.min(S.stepPick || 0, STEPS(m).length - 1)] : null;
+const fxChosen = m => S.stepChosen === TODAY ? stepById(m, S.stepId) : null;
 /* 페치 말풍선 — 지금 할 것. 오늘 탭 첫 카드와 같은 고르기(nowPick) · 같은 버튼(id · data-now)이라 두 곳이 늘 같다 */
 function fxNow(m) {
   const N = nowPick(m), K = (ic, t) => `<div class="k">${ic}<span>${t}</span></div>`;
@@ -10579,7 +10892,7 @@ function fxRows(m) {
   const row = (ic, t, sub, a) => `<div class="stl"><span class="ic">${ic}</span><div class="tx"><b>${t}</b><span>${sub}</span></div><div class="a">${a}</div></div>`;
   const out = [pick
     ? row(FX_SVG.compass, esc(pick.t), S.step === 'done' ? `했어요${S.feel ? ' · ' + esc(S.feel) : ''}` : S.step ? '오늘은 쉬어 가요' : fxCat(pick.t),
-      S.step === 'done' ? '<button type="button" class="link" data-fxc="done">취소</button>' : S.step ? '' : '<button type="button" class="soft sm" data-fxc="done">했어요</button><button type="button" class="link" data-fxc="skip">쉬기</button>')
+      S.step === 'done' ? '<button type="button" class="link" data-fxc="done">취소</button>' : S.step ? '' : `<button type="button" class="soft sm" data-fxc="go">${stepPlanOf(pick.id) ? '시작' : '언제 할지'}</button><button type="button" class="link" data-fxc="skip">쉬기</button>`)
     : row(FX_SVG.compass, '한 걸음', '오늘은 무엇을 위한 하루일까요?', '<button type="button" class="soft sm" data-fxc="choose">고르기</button>')];
   out.push(row(FX_SVG.stone, '일 맡기기', '메일 초안 · 알람 · 나갈 곳 고르기를 페치가 준비해요', '<button type="button" class="soft gray sm" data-fxp="work">맡기기</button>'));
   if (callLeft) out.push(row(I.call, '데일리콜', `${S.callTime} · 오늘 어땠는지 들으러 갈게요`, '<button type="button" class="soft gray sm" data-fxc="call">지금 받기</button>'));
@@ -10629,11 +10942,11 @@ function pFetchChat(m) {
 }
 /* 한 걸음 고르기 — 장면 위 전체 화면, 구름 모양 카드에서 하나 */
 function pFetchChoose(m) {
-  const L = STEPS(m), i = Math.min(S.fxPick ?? (S.stepPick || 0), L.length - 1);
+  const L = STEPS(m), i = Math.min(S.fxPick ?? Math.max(0, L.findIndex(x => x.id === S.stepId)), L.length - 1);
   return `<div class="fxh choose">${fxWorld('close', 'listen')}
     <div class="fxch-top"><span class="fxch-sun">${FX_SVG.sun}</span><button type="button" class="fxh-ic" id="fxch-x" aria-label="닫기">${FX_SVG.x}</button></div>
     <h1 class="fxch-h">오늘 할 한 걸음을<br>하나 골라요.</h1>
-    <div class="fxch-wrap"><div class="fxch-track" id="fxch-track">${L.map((s, k) => `<div class="fxch-cell" data-k="${k}"><div class="cloud"><b>${fxCat(s.t)}</b><p>${esc(s.t)}</p><small>${s.tags.map(esc).join(' · ')}</small></div></div>`).join('')}</div>
+    <div class="fxch-wrap"><div class="fxch-track" id="fxch-track">${L.map((s, k) => `<div class="fxch-cell" data-k="${k}"><div class="cloud"><b>${fxCat(s.t)}</b><p>${esc(s.t)}</p><small>${esc(KE(`2분짜리 · ${s.mini}`, `Two-minute · ${s.mini}`))}</small><em class="ev">${esc(KE(s.ev[0], s.ev[1]))}<i>${esc(s.ev[2])}</i></em><span class="pr">${esc(KE(`페치가 준비 · ${s.prep[0]}`, `Fetch prepares · ${s.prep[1]}`))}</span></div></div>`).join('')}</div>
       <button type="button" class="fxch-go" id="fxch-go">고르기</button><div class="fxch-dots" id="fxch-dots">${L.map((s, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div></div>
     <div class="fxh-bot"><span class="fxch-path">${FX_SVG.compass}<i class="${fxChosen(m) ? 'on' : ''}"></i><i></i></span><span></span><button type="button" class="fxh-ic" id="fx-chat" aria-label="채팅">${FX_SVG.chat}</button><button type="button" class="fxh-ic" id="fx-mic" aria-label="음성">${FX_SVG.mic}</button></div></div>`;
 }
@@ -10705,7 +11018,7 @@ function fxTodoSheet(m) {
     ${row(S.step === 'done', pick ? esc(pick.t) : '한 걸음 고르기', pick ? (S.step === 'done' ? '했어요' : S.step === 'rest' ? '오늘은 쉬어요' : fxCat(pick.t)) : '아직 고르지 않았어요', pick ? (S.step ? '' : 'done') : 'choose')}
     ${row(!!call, `데일리콜 · ${S.callTime}`, call ? '이야기했어요' : (S.skipToday || []).includes('call') ? '오늘은 쉬어요' : '페치가 전화해요', call ? '' : 'call')}
     ${row(med === true, `저녁 약 · ${esc(m.P.med)}`, med === true ? '먹었어요' : med === false ? '건너뛰었어요' : '통화에서 물어볼게요', '')}</div>`,
-    bg => bg.querySelectorAll('[data-todo]').forEach(b => b.onclick = () => { bg.remove(); const a = b.dataset.todo; if (a === 'choose') fxGo('choose'); else if (a === 'done') feelSheet(); else if (a === 'call') openCall(callMode()); }));
+    bg => bg.querySelectorAll('[data-todo]').forEach(b => b.onclick = () => { bg.remove(); const a = b.dataset.todo; if (a === 'choose') fxGo('choose'); else if (a === 'done') doNow(M0(), 'step'); else if (a === 'call') openCall(callMode()); }));
 }
 function fxCallsSheet(m) {
   const L = m.recent.filter(d => d.t <= TODAY).slice(-7).reverse();
@@ -10735,20 +11048,20 @@ function bindFx(m) {
   on('fxch-x', () => fxGo('home')); on('fxj-x', () => fxGo('home'));
   on('fxj-prep', () => { goTab('visit'); });
   all('[data-fxc]', b => { const a = b.dataset.fxc;
-    if (a === 'choose') fxGo('choose', { fxPick: S.stepPick || 0 }); else if (a === 'journal') fxGo('journal'); else if (a === 'start') fxStart(b.dataset.q);
-    else if (a === 'call') openCall(callMode()); else if (a === 'done') { if (S.step === 'done') { S.step = null; S.feel = null; save(); rebuild(); renderAll(); } else feelSheet(); }
+    if (a === 'choose') fxGo('choose', { fxPick: Math.max(0, STEPS(M0()).findIndex(x => x.id === S.stepId)) }); else if (a === 'journal') fxGo('journal'); else if (a === 'start') fxStart(b.dataset.q);
+    else if (a === 'call') openCall(callMode()); else if (a === 'done') { if (S.step === 'done') stepUndo(); else stepSelf(); } else if (a === 'go') doNow(M0(), 'step');
     else if (a === 'skip') { S.step = 'rest'; S.feel = null; save(); rebuild(); renderAll(); toast('오늘은 쉬어 가요. 그것도 괜찮아요'); } else if (a === 'path') goTab('between'); });
   all('[data-fxp]', b => { const a = b.dataset.fxp; S.fxPlus = false; save();
     if (a === 'work') fxGo('chat', { fetchMode: 'work', fetchView: 'thread', task: null }); else if (a === 'prep') goTab('visit'); else if (a === 'add') { renderP(); addSelfSheet(); } else { renderP(); toast('사진은 이 기기 안에서만 보여 줘요 · 시연'); } });
   all('[data-fxm]', b => { const a = b.dataset.fxm; S.fxMenu = false; save();
-    if (a === 'journal') fxGo('journal'); else if (a === 'choose') fxGo('choose', { fxPick: S.stepPick || 0 }); else if (a === 'ins') { renderP(); push('insights'); }
+    if (a === 'journal') fxGo('journal'); else if (a === 'choose') fxGo('choose', { fxPick: Math.max(0, STEPS(M0()).findIndex(x => x.id === S.stepId)) }); else if (a === 'ins') { renderP(); push('insights'); }
     else if (a === 'calls') { renderP(); fxCallsSheet(m); } else if (a === 'hist') { fxGo('chat'); openDrawer(M0()); }
     else if (a === 'fetch') { renderP(); fxFetchSheet(); } else if (a === 'plan') { renderP(); push('safety'); } else { renderP(); push('settings'); } });
   const ct = $('#fxch-track');
   if (ct) { const cells = [...ct.children], i0 = Math.min(S.fxPick || 0, cells.length - 1); requestAnimationFrame(() => { ct.scrollLeft = cells[i0] ? cells[i0].offsetLeft - (ct.clientWidth - cells[i0].clientWidth) / 2 : 0; });
     ct.onscroll = () => { const c = ct.scrollLeft + ct.clientWidth / 2; let k = 0, best = 1e9; cells.forEach((el, j) => { const d = Math.abs(el.offsetLeft + el.clientWidth / 2 - c); if (d < best) { best = d; k = j; } });
       if (k !== S.fxPick) { S.fxPick = k; document.querySelectorAll('#fxch-dots i').forEach((d, j) => d.classList.toggle('on', j === k)); } };
-    on('fxch-go', () => { S.stepPick = S.fxPick || 0; S.stepChosen = TODAY; S.step = null; S.feel = null; save(); rebuild(); window.FetchWorld?.set('cheer'); fxGo('home'); rcptBar('오늘의 한 걸음을 골랐어요', STEPS(M0())[S.stepPick].t); }); }
+    on('fxch-go', () => { const L = STEPS(M0()), it = L[Math.min(S.fxPick || 0, L.length - 1)]; window.FetchWorld?.set('cheer'); fxGo('home'); stepPlanSheet(it.id); }); }
   /* 음성 */
   on('fxv-end', () => { VOX.stop(); EAR.stop(); S.fxVoice = null; fxGo('home'); });
   on('fxv-mic', () => { const V = S.fxVoice || {}; if (V.listening) { EAR.stop(); V.listening = false; renderP(); } else fxListen(m); });
@@ -10793,7 +11106,7 @@ function addSelfSheet() { sheet(`<h2>무엇을 적을까요?</h2><div class="opt
 function doNow(m, act) {
   if (act === 'med') { S.med = true; save(); rebuild(); renderAll(); rcptBar('저녁 약을 적어 뒀어요', '적어 줘서 고마워요'); earn('med'); }
   else if (act === 'call') openCall(callMode());
-  else if (act === 'step') feelSheet();
+  else if (act === 'step' || act === 'step:mini') { const pick = stepPickOf(m), p = S.stepChosen === TODAY && stepPlanOf(pick.id); p ? stepStart(pick.id, act === 'step:mini' ? 'mini' : p.size || 'mini') : stepPlanSheet(pick.id); }
   else if (act.startsWith('rest:')) { const k = act.slice(5); S.skipToday = [...new Set([...(S.skipToday || []), k])]; save(); rebuild(); renderAll();
     if (k === 'med') rcptBar('알겠어요', '나중에 적어도 괜찮아요'); else { rcptBar('오늘은 쉬어 가요', '잘 쉬는 것도 오늘 할 일이에요'); earn('rest'); } }
   else if (act.startsWith('work:')) openTask(act.slice(5));
@@ -10829,8 +11142,10 @@ function bindP(m) {
   on('am-preview', () => amPreview(m)); on('sh-am', () => { S.share.am = S.share.am === false; save(); rebuild(); renderAll(); toast(S.share.am ? '하루 곡선을 선생님께 보여 줘요' : '하루 곡선은 선생님께 가지 않아요'); });
   all('[data-corr]', b => { SIGV.corr = b.dataset.corr === '1'; renderP(); });
   on('fold-f', () => { SIGV.open = !SIGV.open; renderP(); });
-  on('st-done', feelSheet); on('st-rest', () => { S.step = 'rest'; S.feel = null; save(); rebuild(); renderAll(); earn('rest'); }); on('st-undo', () => { S.step = null; S.feel = null; save(); rebuild(); renderAll(); });
-  all('[data-pick]', b => { S.stepPick = +b.dataset.pick; save(); renderP(); });
+  if ($('#view .sgo')) bindStepGo();
+  on('st-done', stepSelf); on('st-rest', () => { S.step = 'rest'; S.feel = null; save(); rebuild(); renderAll(); earn('rest'); }); on('st-undo', stepUndo);
+  on('st-go', () => doNow(m, 'step')); on('st-plan', () => stepPlanSheet(stepPickOf(m).id));
+  all('[data-pick]', b => { S.stepId = b.dataset.pick; save(); renderP(); });
   on('md-yes', () => doNow(m, 'med')); on('md-no', () => { S.med = false; save(); rebuild(); renderAll(); earn('med'); }); on('md-clear', () => { S.med = null; save(); rebuild(); renderAll(); });
   all('[data-fx]', b => { const f = b.dataset.fx; S.fx = S.fx.includes(f) ? S.fx.filter(x => x !== f) : [...S.fx, f]; save(); rebuild(); renderAll(); });
   const mt = $('#md-time'); if (mt) mt.onchange = () => { S.medTime = mt.value; save(); rebuild(); renderP(); };
@@ -12431,7 +12746,7 @@ function ndUnlock() {
 }
 function ndWidgets() {
   const m = ND.min, face = m >= 21 * 60 + 40 || m < 6 * 60 ? 'sleepy' : m < 10 * 60 ? 'cheer' : 'calm', w = W(), fresh = ND.day > 0;   // next morning is a new day
-  const list = STEPS(M0()), pick = list[Math.min(S.stepPick, list.length - 1)];
+  const pick = stepPickOf(M0());
   const st = fresh ? pick.t : S.step === 'done' ? '오늘 한 걸음 했어요' : S.step === 'rest' ? '오늘은 쉬어 가요' : pick.t;
   const call = fresh ? S.callTime : S.call ? '이야기함' : (S.skipToday || []).includes('call') ? '오늘 쉼' : S.callTime;
   const got = fresh ? 0 : Object.keys(w.earned).filter(k => k !== 'bonus').length, c = 2 * Math.PI * 31, fr = Math.min(1, got / 3);
@@ -12681,7 +12996,7 @@ async function walkDone(run) {
   if (ND.act?.k !== 'walk') return;
   ND.act = null; ND.ticks.forEach(clearInterval); ND.ticks = []; ND.onIsland = null; ndLA();
   const first = S.step !== 'done';
-  if (first) { S.step = 'done'; S.feel = '가벼워요'; earn('step'); ndSync(); }
+  if (first) { S.step = 'done'; S.feel = null; S.stepId = 'walk'; S.stepChosen = TODAY; S.stepLog = { ...(S.stepLog || {}), [TODAY]: { id: 'walk', size: 'base', mins: 10, auto: true, feel: null, mastery: null } }; earn('step'); ndSync(); }
   if (ND.surf !== 'home') { ndNotify('페치', first ? '해냈어요. 오늘의 한 걸음 · +1 해냄' : '오늘의 한 걸음 · 이미 적어 뒀어요'); return; }
   await ND.island.show('expanded', `<div class="ex la cheer">${f3('nd-cheer', 'cheer', 64)}<b>해냈어요</b><small>${coin('haenam', 18)}${first ? '+1 해냄 · 오늘의 한 걸음' : '오늘의 한 걸음 · 이미 적어 뒀어요'}</small></div>`, { h: 150 });
   await nw(2400); if (run === ND.run) ND.island.rest();
@@ -13438,8 +13753,8 @@ const PN = {
       ['자기 기록에 대해 물을 수 있어야 숫자가 자기 이야기가 돼요.', 'Being able to ask about their own records turns numbers into their own story.']],
     x: ['「오늘 좀 지쳤어」, 「요즘 왜 늦게 자지?」, 「교수님께 미팅 메일 보내 줘」를 차례로 보내 보세요.', 'Send "I\'m so exhausted today", "Why am I sleeping late?" and "Email my professor about a meeting" one by one.'] },
   'fx-choose': { t: ['한 걸음 고르기', 'Pick today\'s step'],
-    d: [['몸 깨우기 · 사람과 이어지기 · 리듬 되찾기 · 마음 돌보기 가운데 오늘 할 것 하나를 골라요.', 'Pick one thing for today from waking the body, reconnecting with people, getting the rhythm back and caring for the mind.'],
-      ['고른 걸음은 페치 홈과 오늘 탭 첫 카드에 같은 것으로 떠요.', 'The chosen step shows up both on the Fetch home and as the first card on Today.']],
+    d: [['우울에 도움이 된다는 근거가 있는 걸음 10개 가운데, 오늘 달라진 신호와 시간대에 맞는 4~5개를 보여 줘요. 카드마다 2분짜리 버전, 근거 한 줄, 페치가 미리 준비해 둘 것이 있어요.', 'Of ten steps with evidence for depression, it shows the four or five that fit today\'s signals and the time of day. Each card has a two-minute version, one line of evidence and what Fetch will prepare.'],
+      ['고르면 바로 「언제 할까요?」를 물어요. 시각과 크기를 정하고, 막힐 것 같은 일 하나에 대비책을 붙여요.', 'Picking one goes straight to "When will you do it?": a time, a size, and a plan for one thing that might get in the way.']],
     w: [['행동활성화: 활동이 줄면 기분이 가라앉고, 그래서 활동이 또 줄어요. 이 고리를 작은 활동 쪽에서 끊어요.', 'Behavioral activation: less activity lowers mood, which lowers activity further. A small step breaks the loop from the activity side.'],
       ['정해 주지 않고 스스로 고르게 해요. 내가 고른 것이어야 해 볼 마음이 생겨요.', 'Fetch does not assign the step. People are more likely to try what they picked themselves.']],
     x: ['카드를 넘겨 하나를 「고르기」 해 보세요.', 'Swipe and tap "Pick" on one card.'] },
@@ -13497,10 +13812,15 @@ const PN = {
     w: [['의사는 환자의 말 외에 근거가 적어 부작용과 악화를 구분하기 어려워요.', 'With little to go on beyond what patients say, doctors struggle to tell side effects from worsening.'],
       ['못 챙긴 날을 탓하지 않아야 정직한 기록이 남아요.', 'Not blaming missed doses keeps the record honest.']] },
   's-step': { t: ['오늘의 한 걸음', 'Today\'s step'],
-    d: [['고른 걸음을 했는지, 쉬기로 했는지 남겨요. 지난 2주는 해 본 날만 표시해요.', 'Records whether the step was done or the person chose to rest. The last two weeks show only the days it was tried.'],
-      ['선생님께는 했는지와 느낌만 가요. 어떤 걸음이었는지는 가지 않아요.', 'The doctor sees only whether it was done and how it felt, not what the step was.']],
-    w: [['「오늘은 쉬어요」도 스스로 고른 선택으로 존중해요.', '"I\'ll rest today" is respected as a choice too.'],
-      ['행동과 기분의 변화를 같은 시간축에서 볼 수 있게 돼요.', 'Activity and mood can then be seen on the same timeline.']] },
+    d: [['정한 시각과 페치가 준비해 둔 것이 보이고, 주 버튼은 「지금 시작 · 2분부터」예요. 「이미 했어요」는 몇 분 했는지부터 묻는 직접 적기예요.', 'It shows the planned time and what Fetch prepared. The main button is "Start now · from 2 min". "Already did it" asks how many minutes first.'],
+      ['걸음 수 · 위치 · 타이머 · 보낸 기록으로 먼저 확인하고, 선생님 화면에는 「자동 확인」 날짜 수만 가요. 어떤 걸음이었는지는 가지 않아요.', 'Step count, location, the timer or the sent message confirm it first. The doctor sees only how many days were confirmed automatically, not what the step was.']],
+    w: [['우울하면 계획만으로는 실행이 약해요. 그래서 정하기에 준비와 시작을 바로 붙였어요(if-then d=.65, 날짜·시각 적기 +4.2%p).', 'With depression, planning alone is weak, so preparing and starting are attached right to it (if-then d=.65; writing a date and time +4.2 pts).'],
+      ['「오늘은 쉬어요」도 스스로 고른 선택으로 존중해요. 연속 기록과 벌점은 두지 않아요.', '"I\'ll rest today" is respected as a choice too. No streaks, no penalties.']] },
+  's-stepgo': { t: ['한 걸음 하는 중', 'Doing the step'],
+    d: [['가운데 페치, 시간 링, 실시간 숫자(걸음 수 · 동작 이름 · 고른 일), 1분마다 한 줄. 2분 지점부터는 그만둬도 완료예요.', 'Fetch in the middle, a time ring, a live number (steps, the move, the chosen task) and one line a minute. From two minutes on, stopping still counts.'],
+      ['끝나면 센서로 확인한 결과를 보여 주고, 느낌 하나와 「해낸 느낌」 하나만 물어요.', 'At the end it shows what the sensors confirmed, then asks for one feeling and one "felt like I got it done".']],
+    w: [['시작이 가장 어려워요. 처음 몇 분에 효과가 가장 커서, 2분짜리부터 시작하게 했어요.', 'Starting is the hardest part, and the first minutes do the most, so it starts at two minutes.']],
+    x: ['「끝냈어요」를 눌러 확인과 돌아보기를 보세요. 시연은 10배 빠르게 흘러요.', 'Tap "Done" to see the check and the reflection. The demo runs ten times faster.'] },
   's-vent': { t: ['털어놓기', 'Let it out'],
     d: [['숫자 없이 들어 주는 대화예요. 대화는 이 기기에만 남아요.', 'A conversation that just listens, with no scores. It stays on this device.']],
     w: [['힘든 이야기를 꺼낼 곳이 있어야 다음 진료까지 버틸 수 있어요.', 'Having somewhere to say hard things helps people hold on until the next visit.']] },
