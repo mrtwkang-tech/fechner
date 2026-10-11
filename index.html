@@ -7024,6 +7024,8 @@ const I18N_EN = {
 "회기 전 척도의 #번 문항이에요.": "It's item # of the pre-session scale.",
 "안전 신호 #회 · 처리 중": "Safety signal ×# · in progress",
 "회기 전 척도 #번 문항은 학생이 상담사에게 보낸 답이에요.": "Item # of the pre-session scale is an answer the student sent to the counselor.",
+"#/#–#/# 관찰 · #일 중 #일 · 환자가 직접 누른 #단계 점수(#·#·#·#) · 통화 공유가 꺼져 있어 저녁 통화 점수는 뺐습니다": "{1}/{2}–{3}/{4} observation · {6} of {5} days · scores the patient tapped on a {7}-step scale ({8}·{9}·{10}·{11}) · call sharing is off, so evening call scores are left out",
+"하루 곡선 · 깬 뒤 두 시간": "Daily curve · two hours after waking",
 };
 </script>
 <script>
@@ -9379,7 +9381,7 @@ const amAbout = t => hhmm(Math.round(t / 10) * 10);   // 'HH:MM쯤' — 깬 시�
    의사 화면(o.doc)은 날마다의 선과 눈금을 더하고 Humpback으로, 환자 화면은 중앙값만 잉크색으로 */
 function amChart(m, o = {}) {
   const A = m.am, c = A && A.cur; if (!c) return '';
-  const doc = !!o.doc, W = doc ? 560 : 340, H = doc ? 170 : 136, padL = doc ? 34 : 12, padR = 14, padT = 12, padB = 26, f = n => n.toFixed(1);
+  const doc = !!o.doc, eve = o.eve !== false, W = doc ? 560 : 340, H = doc ? 170 : 136, padL = doc ? 34 : 12, padR = 14, padT = 12, padB = 26, f = n => n.toFixed(1);
   const mw = (W - padL - padR) * .72, X = t => padL + mw * t / 120, XE = W - padR - 22, Y = v => H - padB - (clamp(v, 1, 9) - 1) / 8 * (H - padT - padB);
   const ink = doc ? 'var(--doc)' : 'var(--ink)', lowC = doc && o.warn ? 'var(--attn)' : doc ? 'var(--doc)' : 'var(--ink2)', len = c.len == null ? null : Math.min(c.len, 120);
   const path = p => { let d = '', pen = false; p.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${f(X(AM_T[i]))} ${f(Y(v))} `; pen = true; }); return d.trim(); };
@@ -9387,15 +9389,15 @@ function amChart(m, o = {}) {
   if (len) g += `<rect x="${f(X(0))}" y="${f(Y(AM_CUT))}" width="${f(X(len) - X(0))}" height="${f(Y(1) - Y(AM_CUT))}" fill="${lowC}" opacity=".12"/>`
     + `<text x="${f(X(0) + 6)}" y="${f(Y(1) - 6)}" font-size="11.5" font-weight="700" fill="${lowC}">${c.len > 120 ? '두 시간 넘게 낮음' : `낮은 시간 ${amLenKo(c.len)}`}</text>`;
   g += `<line x1="${padL}" x2="${f(X(120))}" y1="${f(Y(AM_CUT))}" y2="${f(Y(AM_CUT))}" stroke="var(--ink3)" stroke-dasharray="4 4"/><text x="${f(X(120) + 5)}" y="${f(Y(AM_CUT) + 14)}" font-size="10.5" fill="var(--ink3)">보통</text>`
-    + `<line x1="${f((X(120) + XE) / 2 + 6)}" x2="${f((X(120) + XE) / 2 + 6)}" y1="${padT}" y2="${f(Y(1))}" stroke="var(--line)" stroke-dasharray="2 3"/>`;
+    + (eve ? `<line x1="${f((X(120) + XE) / 2 + 6)}" x2="${f((X(120) + XE) / 2 + 6)}" y1="${padT}" y2="${f(Y(1))}" stroke="var(--line)" stroke-dasharray="2 3"/>` : '');
   if (doc) c.rows.filter(r => r.ok).forEach(r => { g += `<path d="${path(r.p)}" fill="none" stroke="var(--ink3)" stroke-width="1" opacity=".45"/>`; });
   if (A.prev) g += `<path d="${path(A.prev.med)}" fill="none" stroke="var(--ink3)" stroke-width="1.8" stroke-dasharray="5 4"/>`
-    + (A.prev.medE != null ? `<circle cx="${f(XE)}" cy="${f(Y(A.prev.medE))}" r="4" fill="var(--card)" stroke="var(--ink3)" stroke-width="1.6"/>` : '');
+    + (eve && A.prev.medE != null ? `<circle cx="${f(XE)}" cy="${f(Y(A.prev.medE))}" r="4" fill="var(--card)" stroke="var(--ink3)" stroke-width="1.6"/>` : '');
   g += `<path d="${path(c.med)}" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
     + c.med.map((v, i) => v == null ? '' : `<circle cx="${f(X(AM_T[i]))}" cy="${f(Y(v))}" r="4.2" fill="${ink}"/>`).join('')
-    + (c.medE != null ? `<circle cx="${f(XE)}" cy="${f(Y(c.medE))}" r="4.2" fill="${ink}"/>` : '')
-    + [[X(0), '깬 직후', 'start'], [X(60), '1시간', 'middle'], [X(120), '2시간', 'middle'], [XE, '저녁 통화', 'middle']].map(([x, l, a]) => `<text x="${f(x)}" y="${H - 8}" font-size="11.5" text-anchor="${a}" fill="var(--ink3)">${l}</text>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="하루 곡선 · 깬 뒤 두 시간과 저녁 통화" style="display:block;font-family:inherit">${g}</svg>`;
+    + (eve && c.medE != null ? `<circle cx="${f(XE)}" cy="${f(Y(c.medE))}" r="4.2" fill="${ink}"/>` : '')
+    + [[X(0), '깬 직후', 'start'], [X(60), '1시간', 'middle'], [X(120), '2시간', 'middle'], ...(eve ? [[XE, '저녁 통화', 'middle']] : [])].map(([x, l, a]) => `<text x="${f(x)}" y="${H - 8}" font-size="11.5" text-anchor="${a}" fill="var(--ink3)">${l}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${eve ? '하루 곡선 · 깬 뒤 두 시간과 저녁 통화' : '하루 곡선 · 깬 뒤 두 시간'}" style="display:block;font-family:inherit">${g}</svg>`;
 }
 function amCard(m) {
   const A = m.am; if (!A) return '';
@@ -11212,7 +11214,7 @@ function dMed(m) {
   <div>${mm.fx.slice(-6).reverse().map(x => `<div class="evt"><span class="d">${md(x.t)}</span><span><b>${x.f}</b> — 환자 보고</span></div>`).join('') || '<div class="fine">기간 내 보고된 불편이 없습니다</div>'}</div></div>`;
 }
 function dCall(m) {
-  if (!m.share.call) return `<div class="blk"><div class="blk-h"><h2>통화</h2></div><p class="fine" style="background:var(--paper);padding:12px;border-radius:9px">환자가 통화 기록 공유를 껐습니다.</p>${amBlock(m)}</div>`;
+  if (!m.share.call) return `<div class="blk"><div class="blk-h"><h2>통화</h2></div><p class="fine" style="background:var(--paper);padding:12px;border-radius:9px">환자가 통화 기록 공유를 껐습니다.</p>${PARK.amCurve ? '' : amBlock(m)}</div>`;
   const all = Object.values(m.kw).flat(), max = Math.max(1, ...all.map(x => x.n)), W = 220, G = [['issue', '반복된 주제'], ['emo', '감정 표현'], ['like', '관심사']];
   const bars = G.map(([g, l]) => m.kw[g] && m.kw[g].length ? `<div class="g">${l}</div>` + m.kw[g].map(x => `<b style="font-weight:600">${x.w}</b><div class="bars"><i style="width:${x.a / max * W}px;background:var(--doc-tint2)"></i><i style="width:${x.b / max * W}px;background:var(--doc);margin-left:-6px"></i><span class="num" style="font-weight:600">${x.n}</span>${x.isNew ? '<span class="new">최근 새로 등장</span>' : ''}</div>`).join('') : '').join('');
   const mo = m.mood, cnt = k => m.modes.filter(x => x.mode === k).length, out7 = mo.lo != null && (mo.last7 < mo.lo || mo.last7 > mo.hi);
@@ -11231,12 +11233,14 @@ function amBlock(m) {
   const A = m.am; if (!A || !A.cur) return '';
   const line = '<div style="border-top:1px solid var(--line)"></div>';
   if (m.share.am === false) return `${line}<div class="blk-h"><h2 style="font-size:15px">하루 곡선</h2></div><p class="fine" style="background:var(--paper);padding:12px;border-radius:9px">환자가 하루 곡선 공유를 껐습니다.</p>`;
-  const c = A.cur, p = A.prev, warn = !!p && p.len != null && c.len != null && c.len - p.len >= 20;
-  const shape = { rise: '깬 직후가 가장 낮고 올라옴', fall: '저녁이 더 낮음', flat: '하루 내내 비슷' }[c.shape];
-  return `${line}<div class="blk-h"><div><h2 style="font-size:15px">하루 곡선 · 깬 뒤 두 시간과 저녁</h2><p>${md(c.from)}–${md(c.to)} 관찰 · ${c.n}일 중 ${c.k}일 · 환자가 직접 누른 4단계 점수(2·4·6·8)와 통화 점수(0–10)</p></div>
+  const c = A.cur, p = A.prev, warn = !!p && p.len != null && c.len != null && c.len - p.len >= 20, eve = m.share.call !== false;
+  /* 통화 공유를 껐으면 저녁 통화 점수를 그리지 않고, 모양도 아침 탭 값만으로 다시 센다(「저녁이 더 낮음」은 통화 점수에서만 나온다) */
+  const sh = eve ? { k: c.shape, n: c.agree } : (() => { const cnt = { flat: 0, rise: 0, fall: 0 }; c.rows.filter(r => r.ok).forEach(r => cnt[amShape(r.p, null)]++); const k = ['rise', 'fall'].reduce((a, b) => cnt[b] > cnt[a] ? b : a, 'flat'); return { k, n: cnt[k] }; })();
+  const shape = { rise: '깬 직후가 가장 낮고 올라옴', fall: '저녁이 더 낮음', flat: '하루 내내 비슷' }[sh.k];
+  return `${line}<div class="blk-h"><div><h2 style="font-size:15px">하루 곡선 · 깬 뒤 두 시간과 저녁</h2><p>${md(c.from)}–${md(c.to)} 관찰 · ${c.n}일 중 ${c.k}일 · ${eve ? '환자가 직접 누른 4단계 점수(2·4·6·8)와 통화 점수(0–10)' : '환자가 직접 누른 4단계 점수(2·4·6·8) · 통화 공유가 꺼져 있어 저녁 통화 점수는 뺐습니다'}</p></div>
     <div class="legend"><span><i style="width:16px;height:3px;border-radius:2px;background:var(--doc)"></i>이번 관찰 중앙값</span>${p ? `<span><i style="width:16px;border-top:2px dashed var(--ink3)"></i>지난 관찰 ${md(p.from)}–${md(p.to)}</span>` : ''}<span><i style="width:16px;height:1px;background:var(--ink3)"></i>날마다</span><span><i style="width:12px;height:10px;border-radius:2px;background:${warn ? 'var(--attn-tint)' : 'var(--doc-tint)'}"></i>기준 5 아래에 머문 시간</span></div></div>
-    <div class="kpi"><div><small>깬 뒤 기분이 낮은 시간</small><span class="big num" style="color:${warn ? 'var(--attn)' : 'inherit'}">${amLenKo(c.len)}</span></div>${p ? `<div><small>지난 관찰 ${md(p.from)}–${md(p.to)}</small><b class="num">${amLenKo(p.len)}</b></div>` : ''}<div><small>모양</small><b>${shape} · ${c.k}일 중 ${c.agree}일</b></div><div><small>깬 직후 ‘많이 낮아요’</small><b class="num">${c.low}일</b></div></div>
-    <div class="scroll-x"><div style="min-width:480px;max-width:640px">${amChart(m, { doc: true, warn })}</div></div>
+    <div class="kpi"><div><small>깬 뒤 기분이 낮은 시간</small><span class="big num" style="color:${warn ? 'var(--attn)' : 'inherit'}">${amLenKo(c.len)}</span></div>${p ? `<div><small>지난 관찰 ${md(p.from)}–${md(p.to)}</small><b class="num">${amLenKo(p.len)}</b></div>` : ''}<div><small>모양</small><b>${shape} · ${c.k}일 중 ${sh.n}일</b></div><div><small>깬 직후 ‘많이 낮아요’</small><b class="num">${c.low}일</b></div></div>
+    <div class="scroll-x"><div style="min-width:480px;max-width:640px">${amChart(m, { doc: true, warn, eve })}</div></div>
     <p class="fine">진단 기준이 아니라 이 환자의 하루 모양입니다. 깬 시각은 수면 기록(잠든 시각 + 수면 시간)에서 계산하고, 수면 기록이 없는 아침은 그리지 않습니다. 환자에게는 알림 없이 잠금 화면 타일로만 묻습니다.</p>`;
 }
 function dRec(m) {
@@ -13161,11 +13165,15 @@ const PN = {
     w: [['몇 주를 몇 분 안에 다시 볼 수 있어요. 진료 시간을 판단과 대화에 써요.', 'Weeks can be reviewed in minutes, leaving the visit for judgement and conversation.'],
       ['판단과 처방은 의사의 몫이에요. 화면은 진단하지 않아요.', 'Judgement and prescribing stay with the doctor. The screen does not diagnose.']] },
   'doc-tl': { t: ['의사 대시보드 · 타임라인', 'Doctor dashboard · Timeline'],
-    d: [['지난 진료부터 오늘까지 잠 · 활동 · 복약 · 데일리콜을 한 시간축에 놓아요. 처방 변경 구간은 따로 표시해요.', 'Puts sleep, activity, medication and daily calls on one axis from the last visit to today, with the prescription change marked.']],
-    w: [['부작용과 악화를 구분하려면 언제 무엇이 먼저 움직였는지가 필요해요.', 'Telling side effects from worsening needs to know what moved first, and when.']] },
+    d: [['지난 진료부터 오늘까지 잠 · 활동 · 복약 · 데일리콜을 한 시간축에 놓아요. 처방 변경 구간은 따로 표시해요.', 'Puts sleep, activity, medication and daily calls on one axis from the last visit to today, with the prescription change marked.'],
+      ['생활 신호 아래 「측정 항목 사전」을 펼치면 이 환자의 휴대폰에서 받는 항목과 등급이 나와요.', 'Open "Measurement dictionary" under the life signals to see what this patient\'s phone collects, with grades.']],
+    w: [['부작용과 악화를 구분하려면 언제 무엇이 먼저 움직였는지가 필요해요.', 'Telling side effects from worsening needs to know what moved first, and when.'],
+      ['어떤 근거로 나온 숫자인지 의사가 직접 확인할 수 있어야 해요.', 'Doctors need to be able to check what every number is based on.']] },
   'doc-rec': { t: ['의사 대시보드 · 진료 기록', 'Doctor dashboard · Visit history'],
-    d: [['지난 진료 기록과, 이 환자의 휴대폰에서 받는 측정 항목 사전을 함께 봐요.', 'Past visit notes alongside the metric dictionary for this patient\'s phone.']],
-    w: [['어떤 근거로 나온 숫자인지 의사가 직접 확인할 수 있어야 해요.', 'Doctors need to be able to check what every number is based on.']] }
+    d: [['진료 때마다 남긴 기록과 처방 변경을 최근 것부터 봐요. 요약 탭에 적은 진료 메모는 지난 진료 아래에 붙어요.', 'Visit notes and prescription changes, newest first. The visit memo written on the Summary tab sits under the last visit.'],
+      ['PHQ-9는 진료 접수 때 환자가 쓴 값이에요. Fechner가 계산하지 않아요.', 'PHQ-9 values are what the patient filled in at check-in. Fechner does not calculate them.']],
+    w: [['처방을 바꾼 날을 알아야 생활 변화가 처방 뒤 며칠째에 시작됐는지 볼 수 있어요.', 'Knowing the date of each prescription change is what lets the dashboard say how many days after it a change began.'],
+      ['척도의 출처를 밝혀 두면 앱이 계산한 숫자와 섞이지 않아요.', 'Stating where scale scores come from keeps them apart from numbers the app computes.']] }
 };
 /* 상담사 모드 설명 — 화면마다 하는 일 · 필요한 까닭 · 눌러 볼 것 */
 Object.assign(PN, {
