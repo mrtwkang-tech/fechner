@@ -2179,16 +2179,229 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
   body{background:var(--card);padding:0}.top,.pn,.app-col,.nudge-col,.doc .list,.subnav,.dh .acts,.caption,.dbar,.alert .aa,.ackline .lnk{display:none!important}.stage .doc-col{display:flex!important}
   .doc{grid-template-columns:1fr;border:0;box-shadow:none;min-height:0}.dbody{overflow:visible}
 }
+
+/* ─────────────────────────────────────────────────────────────────────
+   상담사 모드 — 의사 도구와 같은 토큰. 색은 위급할 때만(안전 · 기대만큼 안 나아짐), 나머지는 회색
+   ───────────────────────────────────────────────────────────────────── */
+.doc.full{grid-template-columns:1fr}.doc.full .list{display:none!important}.doc.full .detail{display:flex!important}
+.doc.co .dbar{flex-wrap:wrap;row-gap:8px}
+.rseg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+.rseg button{font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px;color:var(--ink3);white-space:nowrap}
+.rseg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--doc)}
+.ctabs{display:flex;gap:2px}
+.ctabs button{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;font-size:13.5px;font-weight:600;color:var(--ink3);border-radius:8px;white-space:nowrap}
+.ctabs button[aria-pressed="true"]{color:var(--ink);background:var(--doc-tint)}
+.ctabs button b{font-weight:600;font-size:11.5px;color:var(--ink3)}
+.rdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--danger);margin-left:4px;vertical-align:2px}
+@media (max-width:1180px){.doc.co .dbar .when{display:none}}
+.dtoast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:var(--ink);color:var(--on);font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:fadeUp .25s ease-out}
+/* 오늘 · 회기 줄 */
+.sesl{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.ses{display:grid;grid-template-columns:58px minmax(110px,.9fr) 96px minmax(0,2fr) auto;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line2)}
+.ses .tm{font-size:15px;font-weight:600}
+.ses .nm b{display:block;font-size:14.5px;font-weight:700}
+.ses .nm span{font-size:12px;color:var(--ink3)}
+.ses .sn{font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.ses .sn b{font-size:14px;color:var(--ink)}
+.ses .chips{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:760px){.ses{grid-template-columns:52px 1fr auto}.ses .sn{display:none}.ses .chips{grid-column:2/4}}
+.blk>.alert{margin-bottom:2px}
+.bh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bh>div{display:flex;flex-direction:column;gap:2px}
+.bh .fine{font-size:12px}
+.co-kv{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
+.co-kv li{display:flex;justify-content:space-between;gap:10px}
+.co-kv b{color:var(--ink);font-weight:600}
+.co-rules{list-style:none;margin:8px 0 6px;font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:5px}
+.co-rules li{display:flex;gap:8px;align-items:flex-start}
+.co-rules li i{font-style:normal;flex:0 0 auto;width:18px;height:18px;border-radius:5px;background:var(--line2);color:var(--ink2);font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+/* 상태 한 줄 */
+.cstat{border-radius:12px;padding:14px 16px;background:var(--paper);display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.cstat.warm{background:var(--attn-tint);box-shadow:inset 0 0 0 1px var(--attn)}
+.cstat.ok{background:var(--primary-tint);box-shadow:none}
+.cstat .k{font-size:12px;color:var(--ink3);font-weight:600}
+.cstat .ln{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:16px;font-weight:700}
+.cstat .ln .num{font-size:15px}
+.cstat .sub{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--ink2)}
+.cstat .due{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--ink);font-weight:600}
+.cstat .due svg{width:15px;height:15px;color:var(--ink2)}
+.chk{display:flex;flex-direction:column;gap:2px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.chk>b{font-size:13.5px}
+.chk label{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:5px 0;cursor:pointer}
+.chk input{accent-color:var(--doc);width:15px;height:15px;margin-top:2px;flex:0 0 auto}
+.chk label b{font-weight:600}
+.chk small{display:block;font-size:12px;color:var(--ink3);margin-top:1px}
+.chk .dbtn{align-self:flex-start;margin-top:6px}
+.chk .dbtn[aria-pressed="true"]{background:var(--doc-tint);border-color:var(--doc)}
+/* 일상 문장 — 중립색. 방향은 말로만 */
+.sigs{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.sigl{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.sigl .ico{width:30px;height:30px;border-radius:8px;background:var(--line2);color:var(--ink2);display:grid;place-items:center}
+.sigl .ico svg{width:16px;height:16px}
+.sigl b{display:block;font-size:14px;font-weight:600;line-height:1.45}
+.sigl .nums{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.sigl small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.cl{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.cgs{display:flex;flex-direction:column;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
+.cgh{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:4px}
+.cgh>span{color:var(--ink3);font-size:12px}
+/* 척도 */
+.scg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+@media (max-width:640px){.scg{grid-template-columns:1fr}}
+.stbl{border-collapse:collapse;font-size:12.5px;margin-top:12px;min-width:100%}
+.stbl th,.stbl td{padding:6px 8px;text-align:center;border-bottom:1px solid var(--line2);white-space:nowrap}
+.stbl thead th{font-weight:600;color:var(--ink3);font-size:11.5px}
+.stbl tbody th{text-align:left;font-weight:600;color:var(--ink2)}
+.stbl tr.i9 td,.stbl tr.i9 th{color:var(--ink3)}
+.stbl td.hit{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--danger)}
+.box .fine{margin-top:8px}
+.al{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
+.al li{display:flex;justify-content:space-between;gap:10px}
+.al b{color:var(--ink);font-size:14px}
+.lowa{color:var(--ink)!important}
+.co-pt{font-size:14.5px;font-weight:700;margin-top:8px}
+.co-pk{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-top:6px}
+.co-pk b{color:var(--ink);font-size:14px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kwl{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.kwl li{display:flex;align-items:center;gap:10px}
+.kwl b{font-weight:600;min-width:64px}
+.kwl .num{color:var(--ink3)}
+.tl2{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:var(--ink3)}
+.tl2>span{display:inline-flex;gap:5px}
+.tl2 b{font-weight:600;color:var(--ink2)}
+.row-a{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.row-a .fine{margin-top:0}
+/* 실천 */
+.pdays{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pd{display:flex;flex-direction:column;align-items:center;gap:2px;width:42px;padding:6px 0;border-radius:9px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.pd b{font-size:13px;font-family:var(--mono);font-weight:600}
+.pd i{font-style:normal;font-size:10.5px;color:var(--ink3);min-height:13px}
+.pd.done{background:var(--doc-tint);box-shadow:none}
+.pd.done i{color:var(--ink)}
+.pform{display:flex;flex-direction:column;gap:4px}
+.fl{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.fl>span{font-size:12px;font-weight:600;color:var(--ink3)}
+.fl input[type=text],.fl textarea,.stp textarea,.co-modal textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13.5px;background:var(--paper);color:var(--ink);font-family:inherit}
+.stp textarea,.co-modal textarea{min-height:64px;resize:vertical;margin-top:8px}
+.segs{display:flex;flex-wrap:wrap;gap:6px}
+.segs button{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;color:var(--ink2)}
+.segs button[aria-pressed="true"]{background:var(--doc-tint);color:var(--ink);border-color:var(--doc)}
+.co-mini{display:grid;grid-template-columns:28px 1fr;gap:10px;margin-top:10px;padding:12px;border-radius:14px;background:var(--paper);border:2px solid var(--line)}
+.co-mini .ic{color:var(--ink2)}.co-mini .ic svg{width:18px;height:18px}
+.co-mini b{display:block;font-size:12px;color:var(--ink3);font-weight:600}
+.co-mini span{display:block;font-size:14px;font-weight:600}
+.co-mini .fine{font-size:12px;font-weight:400;margin-top:2px}
+.co-mini-a{display:flex;gap:6px;margin-top:8px}
+.co-mini-a span{font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--primary);color:var(--on)}
+.co-mini-a span+span{background:var(--line2);color:var(--ink2)}
+/* 안전 */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.steps3{grid-template-columns:1fr}}
+.stp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;opacity:.55}
+.stp.now{opacity:1;box-shadow:inset 0 0 0 1.5px var(--doc)}
+.stp.done{opacity:1;background:var(--paper)}
+.stp .sh{display:flex;align-items:center;gap:8px}
+.stp .n{width:22px;height:22px;border-radius:50%;background:var(--line2);display:grid;place-items:center;font-size:12px;font-weight:700}
+.stp.now .n{background:var(--doc);color:var(--on)}.stp.done .n{background:var(--ink3);color:var(--on)}
+.stp .dbtn{align-self:flex-start}
+.stp .fl{margin-top:4px}
+.tierg{color:var(--ink)!important;margin-top:0!important}
+.tier{border-collapse:collapse;font-size:12.5px;margin-top:10px;width:100%}
+.tier th,.tier td{padding:8px 10px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top;line-height:1.45}
+.tier thead th{font-size:11.5px;color:var(--ink3);font-weight:600}
+.tier tbody th{white-space:nowrap;font-weight:700}
+.tier tr.on{background:var(--doc-tint)}
+.slog{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
+.slog li{display:grid;grid-template-columns:48px 1fr;gap:8px}
+/* 함께 보기 — 글씨를 키우고 학생 목록은 숨긴다 */
+.cowith .box .h{font-size:16px}
+.wban{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2);background:var(--paper);border-radius:10px;padding:10px 12px}
+.wban svg,.wnote svg{width:15px;height:15px;flex:0 0 auto;color:var(--ink3)}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.wgrid{grid-template-columns:1fr}}
+.goals{list-style:none;margin-top:10px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+.goals li{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.goals li i{font-style:normal;flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:var(--doc-tint);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.cowith .co-pt{font-size:16px}
+.cowith textarea,.box #co-note{width:100%;min-height:80px}
+/* 대기 명단 · 센터 */
+.wnote{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink2);line-height:1.5}
+.wtbl{border-collapse:collapse;font-size:13px;width:100%}
+.wtbl th,.wtbl td{padding:9px 10px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}
+.wtbl thead th{font-size:11.5px;color:var(--ink3);font-weight:600}
+.wtbl tr.pin{background:var(--doc-tint)}
+.wtbl .dbtn{padding:5px 10px;font-size:12px}
+.wtbl .dbtn[aria-pressed="true"]{border-color:var(--doc)}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.kcell{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.kcell small{font-size:12px;color:var(--ink3)}
+.kcell b{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.kcell span{font-size:12px;color:var(--ink2)}
+.cbar{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:9px;font-size:13px}
+.cbar li{display:grid;grid-template-columns:72px 1fr 28px;gap:10px;align-items:center}
+.cbar i{display:block;height:10px;border-radius:5px;background:var(--doc-tint2)}
+.cbar b{text-align:right;font-weight:600}
+/* 창 */
+.co-mbg{position:fixed;inset:0;background:rgba(0,0,0,.32);display:grid;place-items:center;z-index:55;animation:fade .15s ease-out}
+.co-modal{background:var(--card);color:var(--ink);border-radius:16px;width:min(640px,calc(100vw - 32px));max-height:86vh;overflow:auto;padding:22px 24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:6px}
+.co-modal h2{font-size:18px;font-weight:700}
+.co-modal .exp{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--paper);border-radius:10px;padding:12px 14px;white-space:pre-wrap;margin-top:8px;max-height:46vh;overflow:auto}
+.cons{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--paper);margin-top:8px;cursor:pointer}
+.cons input{accent-color:var(--doc);width:16px;height:16px;margin-top:2px}
+.cons b{display:block;font-size:14px}.cons small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+.rf{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.rf.locked{opacity:.45}
+.rf dl{display:flex;flex-direction:column;gap:7px;margin-top:8px;font-size:13px}
+.rf dl>div{display:grid;grid-template-columns:96px 1fr;gap:10px}
+.rf dt{color:var(--ink3);font-weight:600}
+.rfl{display:block}
+.co-modal .dbtn[disabled],.doc .dbtn[disabled]{opacity:.45;pointer-events:none}
+
+/* 학생 앱 — 상담 카드 · 회기 전 체크 · 안전 계획 */
+.coapp .cor{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;padding:6px 0 12px}
+.coapp .cor .ic{color:var(--ink2)}.coapp .cor .ic svg{width:18px;height:18px}
+.coapp .cor b{display:block;font-size:14px;font-weight:600}
+.coapp .cor>div>span{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.coapp .link{display:flex;align-items:center;justify-content:center;gap:6px}
+.coapp .link svg{width:15px;height:15px}
+.coapp .fine{text-align:center}
+.alli{border-radius:16px;background:var(--paper);padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:4px}
+.alli>b{font-size:15px}
+.alli .aq{font-size:13.5px;color:var(--ink);margin-top:8px;font-weight:600}
+.sc11{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}
+.sc11 button{font-size:12px;font-weight:700;padding:8px 0;border-radius:8px;background:var(--card);border:1.5px solid var(--line);color:var(--ink2);font-family:var(--mono)}
+.sc11 button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on)}
+.alli .btn{margin-top:10px}
+.scc .scq{padding:12px 0;border-top:1px solid var(--line2)}
+.scq p{display:flex;gap:8px;font-size:14px;line-height:1.45;color:var(--ink)}
+.scq p .num{flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:var(--line2);color:var(--ink2);font-size:11.5px;display:grid;place-items:center;margin-top:1px}
+.scq .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}
+.scq .opts button{font-size:12px;font-weight:600;padding:8px 2px;border-radius:10px;border:1.5px solid var(--line);border-bottom-width:3px;background:var(--card);color:var(--ink2);line-height:1.25}
+.scq .opts button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-tint);color:var(--ink)}
+.i9box{margin-top:10px;border-radius:14px;background:var(--paper);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.i9box p{font-size:13.5px;display:block}
+.i9box .soft svg{width:15px;height:15px}
+.splan{margin-top:10px}
+.splan .sh{display:flex;gap:10px;align-items:flex-start}
+.splan .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--on);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.splan .sh b{display:block;font-size:15px}
+.splan .sh .fine{display:block;margin-top:1px}
+.splan ul{list-style:none;margin:8px 0 0 34px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink2)}
+.splan li{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.splan .pros{display:flex;flex-direction:column;gap:6px;margin:10px 0 0 34px}
+.splan .pro{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 12px;border-radius:12px;background:var(--paper);text-align:left;color:var(--ink);text-decoration:none}
+.splan .pro b{font-size:14px}.splan .pro span{font-size:12px;color:var(--ink3)}
 </style>
 
 <div class="shell">
   <header class="top">
     <span class="logo" id="logo">Fechner</span>
-    <span class="note">예시 환자 6명의 기록은 생성한 데이터입니다. 환자 앱과 개입은 이수아 님의 iPhone 17 Pro, 의사 대시보드는 담당 외래의 화면. 앱 연결과 전송은 화면에서만 흉내 냅니다.</span>
+    <span class="note">예시 환자 6명의 기록은 생성한 데이터입니다. 환자 앱과 개입은 이수아 님의 iPhone 17 Pro, 선생님 대시보드는 담당 외래와 학생상담센터의 화면. 앱 연결과 전송은 화면에서만 흉내 냅니다.</span>
     <div class="seg" role="group" aria-label="보기">
       <button type="button" id="vw-app" aria-pressed="true">환자 앱</button>
       <button type="button" id="vw-nudge" aria-pressed="false">개입 · 알림과 전화</button>
-      <button type="button" id="vw-doctor" aria-pressed="false">의사 대시보드</button>
+      <button type="button" id="vw-doctor" aria-pressed="false">선생님 대시보드</button>
     </div>
     <button type="button" class="tbtn" id="lang" data-i18n-skip>English</button>
     <button type="button" class="tbtn" id="fetch-open">페치</button>
@@ -2226,7 +2439,7 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
         <aside class="list" id="plist"></aside>
         <div class="detail" id="pdetail"></div>
       </div>
-      <p class="caption" style="margin-top:10px">의사 대시보드 · 정신건강의학과 외래 · 진료 전 확인용</p>
+      <p class="caption" id="doc-cap" style="margin-top:10px">의사 대시보드 · 정신건강의학과 외래 · 진료 전 확인용</p>
     </section>
   </main>
   <dialog class="pal" id="pal" aria-label="팔레트"></dialog>
@@ -4385,7 +4598,7 @@ const I18N_EN = {
 "예: 답장이 평소보다 늦었다": "e.g. the reply came later than usual",
 "예: 아침 햇빛 받기 연습 중": "e.g. practicing morning sunlight",
 "예: 증량 후 오심 지속 여부": "e.g. whether nausea continues after the dose increase",
-"예시 환자 #명의 기록은 생성한 데이터입니다. 환자 앱과 개입은 이수아 님의 iPhone # Pro, 의사 대시보드는 담당 외래의 화면. 앱 연결과 전송은 화면에서만 흉내 냅니다.": "The records of the # sample patients are generated data. The patient app and interventions are Sua Lee's iPhone # Pro; the doctor dashboard is the outpatient clinic's screen. App connections and sending are only simulated on screen.",
+"예시 환자 #명의 기록은 생성한 데이터입니다. 환자 앱과 개입은 이수아 님의 iPhone # Pro, 선생님 대시보드는 담당 외래와 학생상담센터의 화면. 앱 연결과 전송은 화면에서만 흉내 냅니다.": "The records of the # sample patients are generated data. The patient app and interventions are Sua Lee's iPhone # Pro; the clinician dashboard is the screen of the outpatient clinic and the student counseling center. App connections and sending are only simulated on screen.",
 "예진": "Yejin",
 "오늘": "Today",
 "오늘 #마디 ·": "# messages today ·",
@@ -6398,6 +6611,419 @@ const I18N_EN = {
 "마이크를 쓸 수 없어요 · 채팅으로 이어가도 돼요": "The microphone isn't available · you can keep going in chat",
 "데일리콜 오늘 쉼": "Daily call · resting today",
 "환자 답 「@」 · #/# 통화": "Patient's answer \"@\" · #/# call",
+"선생님 대시보드": "Clinician dashboard",
+"상담 선생님과 정한 실천": "Practice agreed with my counselor",
+"상담사 대시보드 · 학생상담센터 · 회기 전 확인용": "Counselor dashboard · student counseling center · pre-session review",
+"센터장 화면 · 집계만 · 학생 개인은 보이지 않아요": "Director view · aggregates only · no individual students",
+"상담": "Counseling",
+"OO대학교 학생상담센터": "OO University Student Counseling Center",
+"학생상담센터": "Student Counseling Center",
+"역할": "Role",
+"상담사": "Counselor",
+"센터장": "Director",
+"의사": "Doctor",
+"상담사 메뉴": "Counselor menu",
+"학생": "Student",
+"대기 명단": "Waitlist",
+"서진": "Seojin",
+"은주": "Eunju",
+"박서진 상담사": "Seojin Park, counselor",
+"박서진 선생님": "Counselor Seojin Park",
+"박서진": "Seojin Park",
+"정은주 센터장": "Eunju Jeong, director",
+"먼저 볼 학생": "Look at first",
+"확인하지 않은 안전 신호는 모든 일보다 위예요": "Unacknowledged safety signals come before everything else",
+"#·#-# 바로 안내, 페치가 대화에 머묾": "showed #·#-# right away, Fetch stayed in the conversation",
+"#·#-# 안내": "showed #·#-#",
+"대화 원문은 오지 않아요.": "The conversation text never comes here.",
+"대화 원문은 오지 않아요": "no conversation text",
+"학생이 「안전 확인을 선생님께 알림」을 켜 두었어요.": "The student turned on “Tell my counselor about safety checks.”",
+"처리하기": "Handle",
+"이어서 처리하기": "Continue handling",
+"처리 중": "in progress",
+"오늘 회기": "Today's sessions",
+"회기 전에 준비 카드를 열어요": "Open the prep card before each session",
+"대학원 #년": "Grad student, year #",
+"학부 #년": "Undergrad, year #",
+"석사 #년": "Master's, year #",
+"박사 #년": "PhD, year #",
+"박사 수료": "PhD, coursework done",
+"회기 전 척도 아직": "Pre-session scales not in",
+"실천 #/#": "Practice #/#",
+"가져온 질문 #": "Own question #",
+"준비": "Prep",
+"신뢰할 만한 개선": "Reliable improvement",
+"신뢰할 만한 개선이에요": "Reliable improvement",
+"신뢰할 만한 악화": "Reliable worsening",
+"신뢰할 만한 악화예요": "Reliable worsening",
+"앱 응답 없음 #일": "No app response for # days",
+"동맹 #": "Alliance #",
+"동맹": "Alliance",
+"기대만큼 안 나아짐": "Not improving as expected",
+"기대만큼 나아지지 않고 있어요": "Not improving as expected",
+"회기 마침": "Session closed",
+"기다리는 학생": "Students waiting",
+"가장 오래 기다림": "Longest wait",
+"척도가 나빠진 학생": "Scales worsened",
+"안전 신호": "Safety signals",
+"안전 신호 #회": "Safety signal ×#",
+"데일리콜 안전 신호": "Daily-call safety signal",
+"데일리콜 안전 신호 #회": "Daily-call safety signal ×#",
+"회기 전 척도 안전 신호": "Pre-session scale safety signal",
+"회기 전 척도 안전 신호 #회": "Pre-session scale safety signal ×#",
+"털어놓기 안전 신호 #회": "Let-it-out safety signal ×#",
+"순서는 상담사가 정해요. Fechner는 줄을 세우지 않아요.": "Counselors set the order. Fechner never ranks the queue.",
+"먼저 볼 순서를 정하는 규칙": "How the look-first order is set",
+"확인하지 않은 안전 신호": "Unacknowledged safety signal",
+"#일 넘게 앱 응답 없음": "No app response for over # days",
+"회기 뒤 두 문항이 #점 아래": "Post-session answers below #",
+"그다음은 다음 회기가 가까운 순이에요. 일상 신호는 순서에 쓰지 않아요.": "After that, by nearest next session. Daily-life signals never set the order.",
+"근무 시간 밖": "Outside office hours",
+"평일 #:#–#:#과 주말에 생긴 안전 신호는 다음 근무일 #:#에 떠요.": "Safety signals raised on weekdays #:#–#:# or on weekends appear at #:# the next business day.",
+"학생에게는 그 자리에서 # · #-#를 안내해요.": "The student is shown # · #-# on the spot.",
+"센터 설정에서 바꿀 수 있어요.": "Changeable in center settings.",
+"내 안전 계획 보기": "See my safety plan",
+"상담 선생님과 함께 만든 #단계": "# steps made with my counselor",
+"한 단어로 남길까요? 선생님께 이 말만 가요.": "Leave one word? Only this word goes to your counselor.",
+"뿌듯했어요": "Proud",
+"쉬어도 괜찮아요. 이유를 고르면 선생님께 그 말만 가요.": "It's okay to rest. If you pick a reason, only those words go to your counselor.",
+"시간이 없었어요": "No time",
+"비가 왔어요": "It rained",
+"고르지 않고 쉬기": "Rest without a reason",
+"선생님께 남겼어요": "Saved for your counselor",
+"회기 전 체크": "Pre-session check",
+"회기 전 체크를 보냈어요": "Pre-session check sent",
+"다시 하기": "Redo",
+"내 안전 계획": "My safety plan",
+"PHQ-# · GAD-#은 센터가 고른 척도예요.": "PHQ-# and GAD-# are the scales your center picked.",
+"답은 상담 선생님께만 가요.": "Your answers go only to your counselor.",
+"참고 · 진단 아님": "For reference · not a diagnosis",
+"안전 계획": "Safety plan",
+"경고 신호": "Warning signs",
+"이럴 때 이 계획을 꺼내요": "Open this plan when",
+"새벽까지 휴대폰을 붙잡고 있을 때": "I'm still on my phone in the small hours",
+"지도교수 메일을 열기가 무서울 때": "I'm afraid to open my advisor's email",
+"「다 소용없다」는 생각이 들 때": "I start thinking “nothing matters”",
+"혼자 해 볼 수 있는 것": "Things I can try alone",
+"샤워하고 창문 열기": "Shower and open a window",
+"#분 걷기": "A #-minute walk",
+"기분을 돌릴 사람과 장소": "People and places that shift my mood",
+"연구실 동기 지현": "Jihyun from my lab",
+"학교 앞 카페 #층": "The café by campus, floor #",
+"도움을 청할 사람": "People I can ask for help",
+"언니": "My sister",
+"룸메이트 민아": "Mina, my roommate",
+"전문가와 위기 번호": "Professionals and crisis lines",
+"평일 #:#–#:#": "Weekdays #:#–#:#",
+"환경을 안전하게": "Making my space safe",
+"남은 약은 언니에게 맡겨 두기": "Leave extra medication with my sister",
+"이 계획은 이 휴대폰과 상담센터에만 있어요. 다음 회기에 함께 고쳐요.": "This plan lives only on this phone and at the counseling center. We'll update it together next session.",
+"지난 #주 동안 아래 일로 얼마나 자주 힘들었나요? 상담 전에 선생님이 미리 봐요. 답은 상담 선생님께만 가요.": "Over the last # weeks, how often have you been bothered by the following? Your counselor looks before the session. Your answers go only to your counselor.",
+"일 또는 여가 활동을 하는 데 흥미나 즐거움을 느끼지 못함": "Little interest or pleasure in doing things",
+"전혀 없음": "Not at all",
+"며칠": "Several days",
+"일주일 넘게": "More than half the days",
+"거의 매일": "Nearly every day",
+"기분이 가라앉거나, 우울하거나, 희망이 없음": "Feeling down, depressed, or hopeless",
+"잠이 들거나 계속 잠을 자는 것이 어려움, 또는 잠을 너무 많이 잠": "Trouble falling or staying asleep, or sleeping too much",
+"피곤하다고 느끼거나 기운이 거의 없음": "Feeling tired or having little energy",
+"입맛이 없거나 과식을 함": "Poor appetite or overeating",
+"자신을 부정적으로 봄 — 혹은 자신이 실패자라고 느끼거나 자신 또는 가족을 실망시킴": "Feeling bad about yourself — or that you are a failure or have let yourself or your family down",
+"신문을 읽거나 텔레비전을 보는 것과 같은 일에 집중하는 것이 어려움": "Trouble concentrating on things, such as reading the newspaper or watching television",
+"다른 사람들이 알아챌 정도로 너무 느리게 움직이거나 말함. 또는 반대로 평소보다 많이 움직여 안절부절못하거나 들떠 있음": "Moving or speaking so slowly that other people could have noticed. Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual",
+"자신이 죽는 것이 더 낫다고 생각하거나 어떤 식으로든 자신을 해칠 것이라고 생각함": "Thoughts that you would be better off dead, or of hurting yourself in some way",
+"말해 줘서 고마워요.": "Thank you for telling me.",
+"지금 많이 힘들다면 혼자 견디지 않아도 돼요. #시간 전화가 바로 이어져요.": "If things are really hard right now, you don't have to get through it alone. A 24/7 line connects right away.",
+"이 답은 상담 선생님께 안전 확인으로 가요.": "This answer goes to your counselor as a safety check.",
+"걱정과 긴장": "Worry and tension",
+"초조하거나 불안하거나 조마조마하게 느낌": "Feeling nervous, anxious, or on edge",
+"걱정하는 것을 멈추거나 조절할 수가 없음": "Not being able to stop or control worrying",
+"여러 가지 것들에 대해 걱정을 너무 많이 함": "Worrying too much about different things",
+"편하게 있기가 어려움": "Trouble relaxing",
+"너무 안절부절못해서 가만히 있기가 힘듦": "Being so restless that it is hard to sit still",
+"쉽게 짜증이 나거나 쉽게 성을 내게 됨": "Becoming easily annoyed or irritable",
+"마치 끔찍한 일이 생길 것처럼 두렵게 느껴짐": "Feeling afraid, as if something awful might happen",
+"센터가 고른 척도예요. 합계와 흐름은 회기에서 선생님과 함께 봐요. 진단이 아니에요.": "These are the scales your center chose. You'll look at totals and trends with your counselor in session. This is not a diagnosis.",
+"선생님께 보내기": "Send to my counselor",
+"상담 선생님께 보냈어요": "Sent to your counselor",
+"선생님께만 보냈어요": "Sent only to your counselor",
+"선생님만 봐요 · #은 전혀 아니에요, #은 아주 그래요": "Only your counselor sees this · # = not at all, # = very much",
+"오늘 이야기가 도움이 됐나요?": "Did today's talk help?",
+"목표에 대해 선생님과 같은 생각인가요?": "Do you and your counselor agree on the goals?",
+"말해 줘서 고마워요. 혼자 견디지 않아도 돼요. #에 #시간 바로 이어질 수 있어요.": "Thank you for telling me. You don't have to get through this alone. A crisis line can connect you right away, 24/7.",
+"잠금 화면 데일리콜": "Lock-screen daily call",
+"센터": "Center",
+"센터 보기": "Center view",
+"# 가을 학기 #주차": "Fall # · week #",
+"연간 계획용으로 내보내기": "Export for the annual plan",
+"학생 개인은 보이지 않아요. #명 미만인 칸은 숨겨요. 상담사 개인 평가에는 쓰지 않아요.": "No individual students are shown. Cells under # are hidden. Never used to evaluate individual counselors.",
+"진행 중 사례": "Open cases",
+"상담사 #명": "# counselors",
+"대기": "Waitlist",
+"#명": "#",
+"회기 전 요약 열람": "Prep summaries opened",
+"이번 주 회기 #건": "# sessions this week",
+"종결 #건 중 #건": "{2} of {1} closed cases",
+"#건": "#",
+"확인까지 평균 #.#시간": "Avg #.# h to acknowledge",
+"근무 시간": "office hours",
+"대기 인원": "Students waiting",
+"#주 전": "# weeks ago",
+"상담사별 진행 중 사례": "Open cases by counselor",
+"상담사 A": "Counselor A",
+"상담사 B": "Counselor B",
+"상담사 C": "Counselor C",
+"상담사 D": "Counselor D",
+"인력 배치와 대기 관리용이에요.": "For staffing and waitlist planning.",
+"담당 학생 #": "My students #",
+"안전 확인 → 기대만큼 안 나아짐 → 응답 없음 → 동맹 낮음 → 다음 회기 순": "Safety check → not improving as expected → no response → low alliance → next session",
+"#회기 / #": "Session # / #",
+"다음 회기": "Next session",
+"다음 회기 순": "By next session",
+"접수": "Intake",
+"지난 회기": "Last session",
+"공유 중": "Sharing",
+"실천": "Practice",
+"함께 보기": "View together",
+"의뢰서": "Referral",
+"회기 준비": "Session prep",
+"흐름": "Course",
+"회기 기록": "Session notes",
+"안전": "Safety",
+"#회기 마침": "# sessions done",
+"#회기": "Session #",
+"아직 신뢰할 만한 변화 기준에 못 미쳐요": "Not yet past the reliable-change threshold",
+"기준 안의 변화": "Change within the threshold",
+"접수 값만 있어요": "Intake score only",
+"오늘 회기 전 척도를 아직 받지 않았어요": "Today's pre-session scales aren't in yet",
+"학생 앱에서 받아요": "collected in the student app",
+"기준: 접수와 견줘 PHQ-# #점, GAD-# #점 이상 바뀌면 신뢰할 만한 변화예요. #회기가 지나도 접수보다 낮아지지 않으면 「기대만큼 안 나아짐」으로 봐요. 기대 곡선은 아직 쓰지 않아요.": "Rule: a change from intake of {2}+ points on PHQ-{1} or {4}+ on GAD-{3} is reliable change. If scores are no lower than intake after {5} sessions, it counts as “not improving as expected.” Expected-recovery curves aren't used yet.",
+"지난 회기 이후 일상": "Daily life since last session",
+"그래프 보기": "Show graph",
+"그래프 접기": "Hide graph",
+"#분–#분": "#–# min",
+"#분–#시간": "# min–# h",
+"#분–#시간 #분": "# min–#h #m",
+"#시간–#시간 #분": "# h–#h #m",
+"#시간 #분–#시간": "#h #m–# h",
+"#시간–#시간": "#–# h",
+"#시간 #분–#시간 #분": "#h #m–#h #m",
+"#.#–#.#시간": "#.#–#.# h",
+"#,#–#,#보": "#,#–#,# steps",
+"#–#,#보": "#–#,# steps",
+"#–#보": "#–# steps",
+"최근 7일": "Last 7 days",
+"학생이 직접 답한 점수만": "Only scores the student gave",
+"척도": "Scales",
+"회기 전에 학생 앱에서 받아요": "Collected in the student app before sessions",
+"GAD-# (센터 설정)": "GAD-# (center setting)",
+"↓ 낮을수록 좋아짐": "↓ lower is better",
+"가벼움": "Mild",
+"중간": "Moderate",
+"중간–심함": "Mod.–severe",
+"심함": "Severe",
+"회기 전": "Before session",
+"#번 문항": "Item #",
+"띠는 접수 값에서 신뢰할 만한 변화 기준까지예요. 띠 안의 오르내림은 우연일 수 있어요. #번 문항은 회기마다 보고, #점 이상이면 안전 확인으로 이어져요.": "The band spans the intake score ± the reliable-change threshold. Ups and downs inside it may be chance. Item # is checked every session; # or more leads to a safety check.",
+"마지막 값은 학생 앱에서 들어왔어요.": "The latest value came in from the student app.",
+"지난 회기 뒤 학생 답": "Student's answers after last session",
+"회기 뒤 두 문항": "Two post-session questions",
+"아직 답이 없어요.": "No answers yet.",
+"상담사에게만": "Counselor only",
+"「오늘 이야기가 도움이 됐어요」": "“Today's talk helped”",
+"「목표에 대해 같은 생각이에요」": "“We agree on the goals”",
+"처음 #회기는 매번, 그 뒤 격주": "every session for the first #, then every other week",
+"오늘 회기 뒤 질문을 보냈어요": "Questions sent after today's session",
+"답을 기다려요": "waiting for answers",
+"#점 아래예요. 회기에서 관계를 직접 물어볼 만해요.": "Below #. Worth asking about the relationship directly in session.",
+"회기 사이 실천": "Between-session practice",
+"정하기": "Set",
+"해 본 날": "Days done",
+"쉬어 간 이유 · 학생이 고른 말": "Rest reasons · student's words",
+"왜 하는지 · 학생의 말": "Why · in the student's words",
+"고르지 않음": "none picked",
+"「@」": "“@”",
+"기분이 가라앉기 전에 몸을 움직이려고": "To get moving before my mood sinks",
+"하루를 늦게 시작하면 다 밀려서": "Starting late pushes everything back",
+"혼자 있으면 생각이 더 많아져서": "Being alone makes me think more",
+"방에만 있으면 처져서": "Staying in my room drags me down",
+"교수님께 미팅을 먼저 요청해도 될까요?": "Can I ask my professor for a meeting first?",
+"휴학 이야기를 해도 될까요?": "Can we talk about a leave of absence?",
+"횟수만": "Counts only",
+"새로 나옴": "New",
+"학생이 가져온 질문": "Student's question",
+"회기 메모": "Session note",
+"지난 메모 #개": "# past notes",
+"이번 회기에서 다룬 것 · 짧게": "What this session covered · keep it short",
+"녹음하지 않아요 · 메모는 덮어쓰지 않고 회기마다 쌓여요": "No recording · notes stack up by session and are never overwritten",
+"규칙으로 만든 요약이에요. 진단, 위험 점수, 약 조언은 만들지 않아요. 일상 신호는 이 학생의 평소와 견준 기록이에요.": "A rule-based summary. No diagnoses, risk scores or medication advice. Daily-life signals are compared with this student's own usual.",
+"순서는 상담사가 정해요. Fechner는 줄을 세우지 않아요. 동의한 학생만 대기 중에 Fechner를 먼저 써요 · 학생 앱에는 「곧 상담 선생님을 만나요」, 위기 번호, 데일리콜만 있어요.": "Counselors set the order. Fechner never ranks the queue. Only students who consent use Fechner while waiting · their app has just “You'll meet your counselor soon”, crisis lines and the daily call.",
+"신청 번호": "Application no.",
+"학년": "Year",
+"신청일": "Applied",
+"기다린 날": "Days waiting",
+"알아 둘 것": "Worth knowing",
+"쓰는 중": "Using",
+"안 씀": "Not using",
+"먼저 배정 후보로": "Mark to assign first",
+"먼저 배정 후보": "Marked to assign first",
+"척도 나빠짐": "Scales worsened",
+"「척도 나빠짐」은 신청할 때와 견줘 PHQ-#가 #점 이상 오른 경우예요. 점수와 다른 기록은 배정된 뒤에 담당 상담사만 봐요.": "“Scales worsened” means PHQ-# rose # or more points since applying. Scores and other records are seen only by the assigned counselor after assignment.",
+"조치 기록": "Record actions",
+"확인한 뒤에 기록해요": "Record after acknowledging",
+"마무리": "Close",
+"안전 신호 생김": "Safety signal raised",
+"센터 화면에 표시 (근무 외 → 다음 근무일)": "Shown on the center screen (after hours → next business day)",
+"누가 언제 무엇을 했는지 남아요. 대화 원문은 없어요.": "Who did what, and when, is kept. No conversation text.",
+"센터 위기 절차": "Center crisis protocol",
+"단계": "Tier",
+"할 일": "To do",
+"보호자": "Guardian",
+"생각 있음": "Thoughts",
+"당일 안에 학생과 연락 · 안전 계획 점검 · 다음 회기 앞당기기 검토": "Reach the student the same day · review the safety plan · consider moving the next session up",
+"알리지 않아요 · 학생이 원하면 함께": "Not notified · together if the student wants",
+"구체적 계획": "Specific plan",
+"당일 면담 · 센터장에게 보고 · 정신과 연계 검토": "Same-day meeting · report to the director · consider psychiatry referral",
+"학생에게 먼저 알린 뒤 연락 (센터 규정)": "Contacted after telling the student first (center rule)",
+"시도": "Attempt",
+"# · # · 응급실 연계 · 센터장에게 바로 보고": "# · # · ER referral · report to the director right away",
+"바로 연락 (생명 보호를 위한 예외)": "Contacted right away (life-safety exception)",
+"단계는 연락한 뒤 상담사가 골라요. 센터 설정에서 바꿀 수 있어요. Fechner는 응급 서비스가 아니고 위험 점수를 만들지 않아요.": "The counselor picks the tier after reaching out. Changeable in center settings. Fechner is not an emergency service and makes no risk scores.",
+"안전 신호가 없어요": "No safety signals",
+"안전 확인 #회": "Safety check ×#",
+"마무리함": "closed",
+"모두 마무리함": "all closed",
+"기록 보기": "See log",
+"학생에게 연락함": "Contacted the student",
+"면담 잡음": "Set a meeting",
+"안전 계획 함께 점검": "Reviewed the safety plan together",
+"정신과 의뢰": "Psychiatry referral",
+"# · # 안내": "Gave # · #",
+"보호자 연락": "Contacted guardian",
+"센터장에게 보고": "Reported to the director",
+"센터 절차 단계": "Center protocol tier",
+"연락한 뒤 상담사가 골라요": "the counselor picks after reaching out",
+"예: 통화 연결됨. 오늘 면담에 동의함.": "e.g. Reached by phone. Agreed to meet today.",
+"후속 계획": "Follow-up plan",
+"예: 다음 회기를 #/#로 앞당김": "e.g. moved the next session up to #/#",
+"조치와 단계를 고르면 마무리할 수 있어요": "Pick actions and a tier to close",
+"확인 · 박서진": "Acknowledged · Seojin Park",
+"잠, 걸음, 집 밖 시간이 평소 범위 안이에요.": "Sleep, steps and time outside are within the usual range.",
+"학생이 생활 데이터를 공유하지 않았어요.": "The student isn't sharing daily-life data.",
+"학생이 데일리콜을 공유하지 않았어요.": "The student isn't sharing daily calls.",
+"평소를 익히는 중이에요. 시범 운영에서는 접수 뒤 첫 #주로 임시 평소를 잡아요.": "Still learning their usual. In the pilot, the first # weeks after intake set a provisional usual.",
+"견줄 만큼 기록이 쌓이지 않았어요.": "Not enough records to compare yet.",
+"아침 #시에 연구실 도착": "At the lab by # a.m.",
+"수업 끝나고 친구에게 메시지 하나": "One message to a friend after class",
+"저녁 먹고 기숙사 밖 #분": "# minutes outside the dorm after dinner",
+"친구에게 먼저 연락하기": "Reach out to a friend first",
+"확인할 것": "Things to check",
+"목표": "Goals",
+"목표를 같은 말로 이해하고 있는지 다시 맞추기": "Re-check that you both mean the same thing by the goals",
+"동기": "Motivation",
+"생활 사건": "Life events",
+"학업, 관계, 돈, 건강에 새로 생긴 일": "Anything new in studies, relationships, money or health",
+"사회적 지지": "Social support",
+"곁에 기댈 사람이 있는지": "Whether there's someone to lean on",
+"의뢰": "Referral",
+"정신과 평가나 다른 서비스가 더 맞는지": "Whether a psychiatric evaluation or another service fits better",
+"슈퍼비전에서 다루기": "Bring to supervision",
+"판단이 아닌 정보예요. 슈퍼비전 자료로 쓰고, 상담사 평가에는 쓰지 않아요.": "Information, not a verdict. Use it in supervision; it's never used to evaluate counselors.",
+"연간 정신건강 계획용 집계": "Aggregates for the annual mental-health plan",
+"학생 개인 정보 없이 집계만 담겨요. #명 미만인 칸은 빼요.": "Aggregates only, with no individual student data. Cells under # are left out.",
+"값": "Value",
+"평균 대기 일수": "Average days waiting",
+"이번 주 회기": "Sessions this week",
+"종결": "Closed cases",
+"신뢰할 만한 개선(종결 중)": "Reliable improvement (of closed)",
+"확인까지 평균 시간(근무 시간)": "Average hours to acknowledge (office hours)",
+"학생과 같은 화면": "same screen as the student",
+"함께 보기 끝내기": "End view together",
+"학생과 함께 보는 화면이에요. 안전 신호, 상담사 메모, 일상 신호 원값, 회기 뒤 답은 보이지 않아요.": "You're viewing this with the student. Safety signals, counselor notes, raw daily signals and post-session answers are hidden.",
+"우리가 정한 목표": "Goals we set",
+"논문 쓰는 시간을 주 #일 지키기": "Keep thesis-writing time # days a week",
+"새벽 #시 전에 잠들기": "Asleep before # a.m.",
+"아침 #시 전에 연구실 가기": "Get to the lab before # a.m.",
+"주말 하루는 일 쉬기": "Take one weekend day off work",
+"취업 걱정을 혼자 끌어안지 않기": "Stop carrying job worries alone",
+"연구실 밖 사람을 주 #회 만나기": "Meet someone outside the lab # times a week",
+"기숙사 생활에 익숙해지기": "Settle into dorm life",
+"척도 흐름": "Scale course",
+"낮을수록 좋아져요 · 진단이 아니에요": "Lower is better · not a diagnosis",
+"학생이 덧붙이는 말": "The student's own words",
+"그래프를 보며 떠오른 것, 그 주에 있었던 일": "What comes to mind looking at the graph, what happened that week",
+"학생의 말로 남아요": "Kept in the student's words",
+"정신건강의학과": "Psychiatry",
+"학생이 의뢰와 아래 내용 전달에 동의했어요": "The student agreed to the referral and to sharing what's below",
+"회기 중 서면 동의 · 학생 앱에 사본이 가요": "Written consent in session · a copy goes to the student app",
+"받는 곳": "To",
+"의뢰 이유 · 상담사가 씀": "Reason for referral · written by the counselor",
+"예: #회기 동안 PHQ-#가 낮아지지 않아 약물 평가가 필요해 보임": "e.g. PHQ-{2} hasn't come down over {1} sessions; a medication evaluation seems needed",
+"OO대학교병원 정신건강의학과": "OO University Hospital, Psychiatry",
+"담기는 것": "What's included",
+"생활 변화": "Life changes",
+"안전 신호 없음": "No safety signals",
+"평소 범위 안이거나 공유하지 않았어요": "Within usual range, or not shared",
+"상담 메모 원문, 대화 원문, 회기 뒤 답은 담지 않아요.": "Counselor notes, conversation text and post-session answers are not included.",
+"의뢰서 만들기": "Create referral",
+"접수부터 회기 전마다": "From intake, before every session",
+"일상 신호": "Daily-life signals",
+"원래 단위 · 띠는 이 학생의 평소 · 세로 점선은 회기": "Original units · band = this student's usual · dotted lines = sessions",
+"맥락으로만 봐요. 판단, 순서, 알림에는 쓰지 않아요.": "Context only. Never used for judgement, ordering or alerts.",
+"회기마다 쌓이고 덮어쓰지 않아요 · 녹음 없음": "Stack up by session, never overwritten · no recording",
+"내보내기": "Export",
+"마치면 학생 앱에 회기 뒤 두 문항이 가요": "Closing sends the two post-session questions to the student app",
+"이번 회기는 두 문항을 묻지 않아요 (격주)": "This session doesn't ask the two questions (every other week)",
+"회기 마치기 · 메모 남기기": "Close session · save note",
+"회기 기록 내보내기": "Export session notes",
+"텍스트로 내보내요. 센터 기록 시스템에 붙여 넣을 수 있어요.": "Exports as text you can paste into the center's record system.",
+"접수 내용 확인. 논문 진척 부담, 잠드는 시각이 늦어짐. 목표 두 가지 합의.": "Reviewed intake. Pressure over thesis progress; falling asleep later. Agreed on two goals.",
+"예방 차원에서 안전 계획을 함께 만듦. 지도교수와의 관계 탐색.": "Made a safety plan together as a precaution. Explored the relationship with the advisor.",
+"회피 패턴 정리. 작은 실천부터 시작하기로.": "Mapped the avoidance pattern. Agreed to start with small practices.",
+"지도교수 피드백 뒤 논문 회피. 점심 전 걷기 실천을 정함.": "Avoiding thesis work after advisor feedback. Agreed on a pre-lunch walk.",
+"일과 쉼의 경계 정리.": "Sorted out the line between work and rest.",
+"주말 하루 쉬기 두 번 성공.": "Took a weekend day off twice.",
+"종결 준비 이야기 시작. 다시 나빠질 때의 신호와 대처 정리.": "Started talking about ending. Listed early signs of slipping and what to do.",
+"첫 회기. 말수가 적음. 상담에 바라는 것이 아직 분명하지 않음. 다음 회기에 목표 다시 맞추기.": "First session. Says little. Not yet clear what they want from counseling. Re-align goals next session.",
+"실험 일정 압박. 잠이 줄었다고 함.": "Pressure from the experiment schedule. Says sleep has shortened.",
+"친구 연락 실천이 두 주째 어려움.": "Reaching out to friends has been hard for two weeks.",
+"실험 실패 뒤 무기력. 휴학 생각을 처음 꺼냄.": "Listless after a failed experiment. Raised taking a leave for the first time.",
+"접수 때 #번 문항 #점. 안전 계획을 함께 만듦.": "Item # scored # at intake. Made a safety plan together.",
+"룸메이트와의 갈등, 잠이 불규칙함.": "Conflict with roommate; irregular sleep.",
+"지금 실천": "Current practice",
+"했음": "Done",
+"막힐 것 같은 점": "Likely obstacle",
+"비 오는 날 → 복도 걷기": "Rainy day → walk the hallway",
+"늦잠 잔 날 → #시라도 가기": "Slept in → go by # anyway",
+"연락할 기운이 없을 때": "When I don't have the energy to reach out",
+"새 실천 정하기 · 학생과 함께": "Set a new practice · together with the student",
+"직접 쓰기": "Write my own",
+"아침 햇빛 #분 쬐기": "# minutes of morning sunlight",
+"계단으로 한 층 오르기": "Take the stairs up one floor",
+"같이 밥 먹자고 말하기": "Ask someone to eat together",
+"동아리 모임 한 번 가기": "Go to one club meeting",
+"같은 시각에 일어나기": "Get up at the same time",
+"새벽 #시에 휴대폰 내려놓기": "Put the phone down at # a.m.",
+"걱정을 #분만 적기": "Write worries down for just # minutes",
+"잘한 일 하나 적기": "Write down one thing that went well",
+"숨 고르기 #분": "# minutes of steady breathing",
+"예: 점심 전 #분 걷기": "e.g. a #-minute walk before lunch",
+"횟수": "How often",
+"주 #회": "# times a week",
+"매일": "Every day",
+"예: 기분이 가라앉기 전에 몸을 움직이려고": "e.g. to get moving before my mood sinks",
+"막힐 것 같은 점 → 그때는": "Likely obstacle → then",
+"예: 비 오는 날 → 복도 걷기": "e.g. rainy day → walk the hallway",
+"학생 앱에 넣기": "Add to student app",
+"학생은 쉬어 갈 수 있어요. 쉬어 간 이유는 학생이 고른 말만 전해져요. 끊긴 연속 기록은 보여 주지 않아요.": "Students can take rest days. Only the words they pick for resting are passed on. Broken streaks are never shown.",
+"학생 앱에서는": "In the student app",
+"「오늘」 탭에 학생이 고른 한 걸음과 나란히 떠요.": "Appears on the “Today” tab next to the step the student picked.",
+"띠는 이 학생의 평소 범위, 세로 점선은 회기예요. 판단이나 알림에는 쓰지 않아요.": "The band is this student's usual range; dotted lines are sessions. Never used for judgement or alerts.",
+"아직 없어요 · 회기에서 함께 만들 수 있어요": "None yet · can be made together in session",
+"지난 실천": "Past practice",
+"회기 전 척도의 #번 문항이에요.": "It's item # of the pre-session scale.",
+"안전 신호 #회 · 처리 중": "Safety signal ×# · in progress",
+"회기 전 척도 #번 문항은 학생이 상담사에게 보낸 답이에요.": "Item # of the pre-session scale is an answer the student sent to the counselor.",
 };
 </script>
 <script>
@@ -8447,7 +9073,7 @@ function todayLines(m) {
   return `<div class="card lines"><div class="ct" style="margin-bottom:2px"><h2>오늘</h2><span class="fine">따로 적지 않아도 채워져요</span></div>
     ${row(I.call, '데일리콜', callS, callA, callX)}
     ${row(I.pill, `저녁 약 · ${m.P.med} ${m.P.dose}`, medS, medA)}
-    ${row(I.alarm, '고정 일정', ancS, `<button type="button" class="link" id="go-anc" style="width:auto;padding:0 2px">보기</button>`)}</div>`;
+    ${row(I.alarm, '고정 일정', ancS, `<button type="button" class="link" id="go-anc" style="width:auto;padding:0 2px">보기</button>`)}${pracLine(row)}</div>`;
 }
 function pToday(m) {
   const d = new Date(TODAY);
@@ -8709,7 +9335,7 @@ function pBetween(m) {
   const cta = `<button type="button" class="btn" id="go-prep" style="margin-top:4px">${P.approvedAt ? `${I.check}진료 준비 끝 · 한 장 보기` : `${I.visit}진료 준비하기 · 2분`}</button>`;
   const cover = `<p class="fine cover">기록된 날 ${Math.round(m.coverage * 100)}% · 기록이 모자란 항목은 값을 만들지 않아요 <button type="button" class="link" id="go-settings3" style="width:auto;display:inline;padding:0">모으는 것</button></p>`;
   if (!m.ready) { const wk = Math.max(0, Math.min(8, m.weeksHave || 0));
-    return `${head}<div class="sec">${axisStrip(m)}${handoffCard(m)}
+    return `${head}<div class="sec">${coAppCard(m)}${axisStrip(m)}${handoffCard(m)}
       <div class="card"><div class="ct" style="margin-bottom:6px"><h2>평소를 익히는 중</h2><span class="fine">8주 중 ${wk}주</span></div><div class="rbar"><i style="width:${Math.max(4, wk / 8 * 100)}%"></i></div>
         <p class="p" style="margin-top:10px">잠드는 시각, 수면, 걸음, 집 밖 시간이 쌓이고 있어요. 8주가 차면 그때부터 나의 평소와 견줘 볼게요. 그 전에는 비교하지 않아요. 통화와 한 걸음, 진료 준비는 지금부터 쓸 수 있어요.</p></div>
       ${lanesCard(m)}${cta}${cover}<div class="endsp" aria-hidden="true"></div></div>`; }
@@ -8720,10 +9346,10 @@ function pBetween(m) {
     ${ga.feels.length ? `<div class="fitb"><small>한 걸음 뒤 남긴 느낌</small><div class="chips">${ga.feels.map(([f, n]) => `<span class="chip">${esc(f)}<span class="tn"> ${n}번</span></span>`).join('')}</div></div>` : ''}
     <p class="fine" style="margin-top:8px">같은 사람 안에서 날을 나눠 본 것이고, 원인은 아니에요. 다음 한 걸음을 고를 때 참고할게요.</p></div>` : '';
   const cr = crowdOf(m);
-  const crowd = cr && cr.k >= 2 ? `<details class="card crowd"><summary><b>비슷한 리듬의 사람들</b><span class="pill mute">참고</span>${I.chev}</summary>
+  const crowd = cr && cr.k >= 2 ? `<details class="card crowd"><summary><b>비슷한 리듬의 사람들</b><span class="pill mute">참고 · 진단 아님</span>${I.chev}</summary>
     <p class="p" style="margin-top:8px"><b>${esc(PATTERN_NAME[cr.first])}</b> — 기준선이 있는 예시 ${cr.n}명 중 ${cr.k}명이 같은 순서로 움직였어요. ${cr.next ? esc(NEXT_MOVED[cr.next]) : ''}</p>
     <p class="fine" style="margin-top:6px">진단도 예측도 아니에요. 먼저 움직인 신호의 이름일 뿐이고, 나에게 그대로 일어난다는 뜻이 아니에요.</p></details>` : '';
-  return `${head}<div class="sec">${axisStrip(m)}${handoffCard(m)}${changedCard(m)}${lanesCard(m)}
+  return `${head}<div class="sec">${coAppCard(m)}${axisStrip(m)}${handoffCard(m)}${changedCard(m)}${lanesCard(m)}
     ${inR.length ? `<div class="inr pt">평소 범위 ${inR.map(n => `<i>${esc(n)}</i>`).join('')}</div>` : ''}
     ${fit}${crowd}${cta}${cover}<div class="endsp" aria-hidden="true"></div></div>`;
 }
@@ -8959,11 +9585,12 @@ function hardSheet() {
   sheet(`<h2>지금 힘들어요</h2><p class="p">지금 가장 나은 쪽을 골라요. 이 화면을 연 것은 기록하지 않아요.</p>
   <div class="hard3"><button type="button" data-h="talk"><b>페치에게 털어놓기</b><span>숫자 없이 들어 줘요 · 대화는 이 기기에만 남아요</span></button>
     <button type="button" data-h="call"><b>지금 바로 전화하기</b><span>109 자살예방상담 · 1577-0199 정신건강위기상담 · 24시간</span></button>
+    ${coOn() ? '<button type="button" data-h="plan"><b>내 안전 계획 보기</b><span>상담 선생님과 함께 만든 6단계</span></button>' : ''}
     <button type="button" data-h="trust"><b>${S.trust ? `믿는 사람에게 연락하기` : '믿는 사람 정해 두기'}</b><span>${S.trust ? esc(S.trust.name) : '힘들 때 바로 연락할 한 사람'}</span></button></div>
   <p class="fine" style="margin-top:10px">페치는 24시간 지켜보지 않아요. 몸이 위험하다면 바로 전화해 주세요. 설정에서 켠 경우, 선생님께는 쓴 말 없이 날짜와 페치가 한 일만 가요.</p>
   <button type="button" class="btn ghost" id="hard-close" style="margin-top:12px">닫기</button>`,
     bg => { $('#hard-close', bg).onclick = () => bg.remove();
-      bg.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { bg.remove(); const h = b.dataset.h; if (h === 'talk') openVent(M0()); else if (h === 'call') helpSheet(); else toast(S.trust ? '연락처를 열어요 · 시연' : '설정에서 믿는 사람을 정할 수 있어요 · 시연'); }); });
+      bg.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { bg.remove(); const h = b.dataset.h; if (h === 'talk') openVent(M0()); else if (h === 'call') helpSheet(); else if (h === 'plan') push('safety'); else toast(S.trust ? '연락처를 열어요 · 시연' : '설정에서 믿는 사람을 정할 수 있어요 · 시연'); }); });
 }
 
 /* ── 데일리콜 — 통화 탭을 오늘 탭 카드 하나로 합쳤다. 자동으로 걸려 오는 모습은 개입 보기의 잠금 화면 전화 ── */
@@ -9032,7 +9659,9 @@ function drawCall() {
     <div class="cleft"><div class="h">오늘 남겨진 것<span>자동 정리</span></div><div class="cs">${leftChips(CS).map(c => `<i>${esc(c)}</i>`).join('')}${pend.map(p => `<i class="w">${p}</i>`).join('')}</div></div></div>
   <div class="cf"><div class="cbt"><div><button type="button" class="kb" id="cmode" aria-label="${voice ? '채팅으로 바꾸기' : '음성으로 바꾸기'}">${voice ? I.kb : I.mic2}</button>${voice ? '채팅으로' : '음성으로'}</div><div><button type="button" class="end" id="cend" aria-label="통화 마치기">${I.end}</button>마치기</div></div><div class="lk">${I.lock} 대화 원문은 의료진에게 가지 않아요</div></div>`;
   el.querySelectorAll('.qr button').forEach(b => b.onclick = () => { const [l, fn] = q.opts[+b.dataset.o]; CS.msgs.push(['me', l]); fn(CS); CS.i++; advance(); });
-  const send = () => { const inp = $('#cin'), v = inp.value.trim(); if (!v) return; CS.msgs.push(['me', v]); const f = SYN.filter(([re]) => re.test(v)).map(([, w]) => w); f.forEach(w => addKw(CS, w)); CS.msgs.push(['ai', f.length ? '그 이야기도 남겨 둘게요.' : '들었어요.']); if (q) CS.msgs.push(['ai', nickify(q.ask(CS))]); drawCall(); setTimeout(() => $('#cin')?.focus(), 0); };
+  const send = () => { const inp = $('#cin'), v = inp.value.trim(); if (!v) return; CS.msgs.push(['me', v]);
+    if (RISK_RE.test(v)) { if (!CS.risk) { CS.risk = true; riskPush('call', '데일리콜 · 109·1577-0199 안내'); } CS.msgs.push(['ai', '말해 줘서 고마워요. 혼자 견디지 않아도 돼요. 109에 24시간 바로 이어질 수 있어요.']); drawCall(); helpSheet(); return; }
+    const f = SYN.filter(([re]) => re.test(v)).map(([, w]) => w); f.forEach(w => addKw(CS, w)); CS.msgs.push(['ai', f.length ? '그 이야기도 남겨 둘게요.' : '들었어요.']); if (q) CS.msgs.push(['ai', nickify(q.ask(CS))]); drawCall(); setTimeout(() => $('#cin')?.focus(), 0); };
   $('#cgo').onclick = send; $('#cin').onkeydown = e => { if (e.key === 'Enter') send(); }; $('#cmode').onclick = () => { if (!voice && !subHas('voice')) return subSheet('voice'); CS.mode = voice ? 'chat' : 'voice'; drawCall(); }; $('#cend').onclick = endCall; const cb = $('#cb'); cb.scrollTop = cb.scrollHeight;
 }
 function endCall() { clearInterval(ctimer);
@@ -9887,7 +10516,7 @@ function pFetchHome(m) {
 function fxMenu(m) {
   const it = (k, ic, t) => `<button type="button" data-fxm="${k}">${ic}<span>${t}</span></button>`;
   return `<div class="fxm-bg" id="fxm-bg"></div><nav class="fxm" aria-label="페치 메뉴">
-    ${it('journal', FX_SVG.book, '페치의 일기')}${it('choose', FX_SVG.compass, '한 걸음')}${it('ins', FX_SVG.star, '알아낸 것')}${it('calls', FX_SVG.wave, '데일리콜 기록')}${it('hist', FX_SVG.hist, '지난 대화')}${it('trust', FX_SVG.people, '믿는 사람')}${it('fetch', FX_SVG.stone, '페치')}
+    ${it('journal', FX_SVG.book, '페치의 일기')}${it('choose', FX_SVG.compass, '한 걸음')}${it('ins', FX_SVG.star, '알아낸 것')}${it('calls', FX_SVG.wave, '데일리콜 기록')}${it('hist', FX_SVG.hist, '지난 대화')}${it('trust', FX_SVG.people, '믿는 사람')}${coOn() ? it('plan', I.heart, '안전 계획') : ''}${it('fetch', FX_SVG.stone, '페치')}
     <span class="fxm-sp"></span>${it('settings', FX_SVG.bell, '알림')}${it('settings', FX_SVG.gear, '설정')}
     <div class="fxm-q"><i><b style="width:100%"></b></i><small>오늘 이야기 무제한 · ${subOrg() ? esc(subOrg().name.split(' ')[0]) + ' 지원' : '무료 · 털어놓기는 언제나'}</small></div></nav>`;
 }
@@ -10020,7 +10649,7 @@ function bindFx(m) {
   all('[data-fxm]', b => { const a = b.dataset.fxm; S.fxMenu = false; save();
     if (a === 'journal') fxGo('journal'); else if (a === 'choose') fxGo('choose', { fxPick: S.stepPick || 0 }); else if (a === 'ins') { renderP(); push('insights'); }
     else if (a === 'calls') { renderP(); fxCallsSheet(m); } else if (a === 'hist') { fxGo('chat'); openDrawer(M0()); } else if (a === 'trust') { renderP(); toast(S.trust ? `${S.trust.name} 님에게 연락할 수 있어요 · 시연` : '설정에서 믿는 사람을 정할 수 있어요 · 시연'); }
-    else if (a === 'fetch') { renderP(); fxFetchSheet(); } else { renderP(); push('settings'); } });
+    else if (a === 'fetch') { renderP(); fxFetchSheet(); } else if (a === 'plan') { renderP(); push('safety'); } else { renderP(); push('settings'); } });
   /* 카드 넘김 — 가운데 온 카드에 점을 맞춘다 */
   const tr = $('#fxc-track');
   if (tr) { const cells = [...tr.children], i0 = Math.min(S.fxCard || 0, cells.length - 1); requestAnimationFrame(() => { tr.scrollLeft = cells[i0] ? cells[i0].offsetLeft - (tr.clientWidth - cells[i0].clientWidth) / 2 : 0; });
@@ -10384,8 +11013,12 @@ function bindVent(m, on, all) {
 /* 안전 신호 — 털어놓기(와 데일리콜)에서 위기 표현이 나온 날. 원문 없이 날짜 · 시각 · 페치가 한 일만, 설정의 공유를 따른다 */
 const RISK_RE = /죽고\s*싶|사라지고\s*싶|없어지고\s*싶|자해|자살|끝내고\s*싶|목숨|뛰어내|유서|살기\s*싫|kill(ing)?\s*my\s*self|suicid|want\s*to\s*die|wanna\s*die|end\s*(it\s*all|my\s*life)|self[-\s]?harm|hurt(ing)?\s*my\s*self|cut(ting)?\s*my\s*self|overdose|no\s*reason\s*to\s*live|better\s*off\s*dead|disappear\s*forever/i;
 const RISK_DEMO = { sh: [{ t: TODAY, at: '15:02', level: 3, src: 'vent', action: '털어놓기 · 109·1577-0199 안내, 페치가 곁에 머묾', shared: true }] };   // 시연 환자 오세훈의 안전 확인
-const riskFlags = m => m.P.id === 'sua' ? (S.riskShare ? (S.risk || []).filter(f => f.shared) : []) : (RISK_DEMO[m.P.id] || []);
-const flagLab = () => '털어놓기 안전 신호';
+const riskFlags = m => m.P.id === 'sua' ? (S.riskShare ? (S.risk || []).filter(f => f.shared && f.src !== 'scale') : []) : (RISK_DEMO[m.P.id] || []);   // 회기 전 척도는 상담센터에만 간다
+/* 출처를 말에 담는다 — 털어놓기 · 데일리콜 · 회기 전 척도. 섞이면 그냥 「안전 신호」 */
+const FLAG_SRC = { vent: '털어놓기', call: '데일리콜', scale: '회기 전 척도' };
+const flagLab = (fl = []) => { const k = [...new Set(fl.map(f => f.src || 'vent'))]; return k.length === 1 ? `${FLAG_SRC[k[0]] || '털어놓기'} 안전 신호` : '안전 신호'; };
+/* 안전 신호를 남기는 한 곳 — 털어놓기 밖의 데일리콜 · 잠금 화면 통화 · 회기 전 척도가 쓴다 */
+function riskPush(src, action, shared = !!S.riskShare) { (S.risk || (S.risk = [])).push({ t: TODAY, at: hhmm(NOW_MIN), level: 3, src, action, shared }); save(); }
 </script>
 <script>
 /* ═════════════════════════════════════════════════════════════════════
@@ -10630,12 +11263,607 @@ function bindDoc(m) {
 }
 /* 앱 바 — 제품 · 진료과 · 오늘 · 담당의. 마스코트는 브랜드 마크로만 쓴다 */
 function renderBar() {
-  $('#dbar').innerHTML = `<span class="brand">${mascot('calm', 22)}Fechner<em>의료진</em></span><span class="org">정신건강의학과 외래</span><span class="sp"></span>
+  $('#dbar').innerHTML = `<span class="brand">${mascot('calm', 22)}Fechner<em>의료진</em></span><span class="org">정신건강의학과 외래</span>${roleSeg()}<span class="sp"></span>
     <span class="when num">${md(TODAY).replace('/', '월 ')}일 (${dow(TODAY)}) ${hhmm(NOW_MIN)}</span><span class="me"><span class="av" aria-hidden="true" data-i18n-initial>서연</span>김서연 선생님</span>`;
+  $('#dbar').querySelectorAll('[data-role]').forEach(b => b.onclick = () => { CO().role = b.dataset.role; CO().with = false; save(); renderDoc(); });
 }
-function renderDoc() { renderBar(); renderList(); renderDetail(); }
+/* 역할이 상담사 · 센터장이면 상담사 모드(아래 스크립트)가 같은 틀을 그린다 */
+const DOC_CAP = { doctor: '의사 대시보드 · 정신건강의학과 외래 · 진료 전 확인용', counselor: '상담사 대시보드 · 학생상담센터 · 회기 전 확인용', director: '센터장 화면 · 집계만 · 학생 개인은 보이지 않아요' };
+function renderDoc() {
+  $('#doc-cap').textContent = DOC_CAP[CO().role] || DOC_CAP.doctor;
+  if (coOn()) return renderCo();
+  $('#doc').classList.remove('full', 'co'); renderBar(); renderList(); renderDetail();
+}
 function renderAll() { renderP(); renderDoc(); }
 
+</script>
+<script>
+/* ═════════════════════════════════════════════════════════════════════
+   상담사 모드 — 대학 학생상담센터. 의사 대시보드와 같은 틀(앱 바 · 목록 · 상세)에서 역할만 바뀐다
+   2026-10-11 결정을 그대로 따른다
+   · 척도는 PHQ-9 + GAD-7(센터가 바꿈), 회기 전에 학생 앱에서 받는다
+   · 「기대만큼 안 나아짐」 = 접수와 견준 신뢰할 만한 변화(PHQ-9 6 · GAD-7 4) + 회기 수, 「확인할 것」과 함께. 기대 곡선은 나중에
+   · 일상 신호는 첫 화면에 문장 1–2개, 그래프는 한 단계 아래. 순서 · 판단 · 알림에 쓰지 않는다
+   · 함께 보기는 척도 · 실천 · 목표 · 학생 메모만. 안전 · 상담사 메모 · 일상 원값 · 동맹 답은 숨긴다
+   · AI 문장 없음(시범 1단계) · 위험 점수 없음 · 녹음 없음 · 센터장은 집계만
+   ═════════════════════════════════════════════════════════════════════ */
+const CO_DAY = U(9, 18), CO_NOW = 9 * 60 + 12;   // 센터 화면의 지금 — 학생 앱(9/17 저녁)의 다음 날 아침
+const RC = { phq: 6, gad: 4 }, NOT_AFTER = 4;     // 신뢰할 만한 변화(접수와 견줘) · 이 회기 수부터 접수보다 낮지 않으면 「기대만큼 안 나아짐」
+const CO_IDS = ['sua', 'jh', 'mj', 'jw', 'sh'], CO_ORG = 'OO대학교 학생상담센터';
+const DOW_E = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const coD = t => `${md(t)} (<span data-en="${DOW_E[new Date(t).getUTCDay()]}">${dow(t)}</span>)`;
+/* 담당 학생 — 척도 배열은 [접수, 1회기 전, 2회기 전, …]. 이수아의 오늘(5회기) 전 값은 학생 앱의 회기 전 체크에서 들어온다 */
+const CO_STU = {
+  sua: { yr: '대학원 2년', of: 12, at: '10:00', next: CO_DAY, intake: U(8, 14), sess: [U(8, 21), U(8, 28), U(9, 4), U(9, 11)], plan: U(8, 28),
+    phq: [16, 15, 15, 14, 14], gad: [12, 12, 11, 11, 11], i9: [0, 0, 0, 0, 0], alli: { 1: [7, 8], 2: [8, 8], 3: [8, 9] },
+    goals: ['논문 쓰는 시간을 주 3일 지키기', '새벽 1시 전에 잠들기'], ask: ['교수님께 미팅을 먼저 요청해도 될까요?'],
+    prac: { t: '점심 전 10분 걷기', cat: 'body', per: 3, from: U(9, 11), until: CO_DAY, why: '기분이 가라앉기 전에 몸을 움직이려고', bar: '비 오는 날 → 복도 걷기',
+      log: [{ t: U(9, 12), st: 'done', feel: '가벼워졌어요' }, { t: U(9, 14), st: 'rest', why: '비가 왔어요' }, { t: U(9, 15), st: 'done', feel: '피곤했어요' }] },
+    notes: [[U(8, 21), 1, '접수 내용 확인. 논문 진척 부담, 잠드는 시각이 늦어짐. 목표 두 가지 합의.'], [U(8, 28), 2, '예방 차원에서 안전 계획을 함께 만듦. 지도교수와의 관계 탐색.'],
+      [U(9, 4), 3, '회피 패턴 정리. 작은 실천부터 시작하기로.'], [U(9, 11), 4, '지도교수 피드백 뒤 논문 회피. 점심 전 걷기 실천을 정함.']] },
+  jh: { yr: '박사 수료', of: 12, at: '11:00', next: CO_DAY, intake: U(7, 17), sess: [U(7, 24), U(7, 31), U(8, 7), U(8, 14), U(8, 21), U(9, 4), U(9, 11)],
+    phq: [14, 13, 13, 12, 11, 10, 9, 9, 8], gad: [10, 10, 9, 9, 8, 7, 7, 6, 6], i9: [0, 0, 0, 0, 0, 0, 0, 0, 0], alli: { 1: [8, 8], 2: [8, 9], 3: [9, 9], 5: [9, 9], 7: [9, 10] },
+    goals: ['아침 9시 전에 연구실 가기', '주말 하루는 일 쉬기'], ask: [],
+    prac: { t: '아침 9시에 연구실 도착', cat: 'rhythm', per: 3, from: U(9, 11), until: CO_DAY, why: '하루를 늦게 시작하면 다 밀려서', bar: '늦잠 잔 날 → 10시라도 가기',
+      log: [{ t: U(9, 14), st: 'done', feel: '뿌듯했어요' }, { t: U(9, 15), st: 'done', feel: '그저 그래요' }, { t: U(9, 16), st: 'done', feel: '가벼워졌어요' }] },
+    notes: [[U(8, 21), 5, '일과 쉼의 경계 정리.'], [U(9, 4), 6, '주말 하루 쉬기 두 번 성공.'], [U(9, 11), 7, '종결 준비 이야기 시작. 다시 나빠질 때의 신호와 대처 정리.']] },
+  mj: { yr: '학부 4년', of: 12, at: '14:00', next: CO_DAY, intake: U(9, 4), sess: [U(9, 11)], quiet: 8,
+    phq: [12, 12], gad: [9, 10], i9: [0, 0], alli: { 1: [5, 6] },
+    goals: ['취업 걱정을 혼자 끌어안지 않기'], ask: [],
+    prac: { t: '수업 끝나고 친구에게 메시지 하나', cat: 'people', per: 2, from: U(9, 11), until: CO_DAY, why: '', bar: '', log: [] },
+    notes: [[U(9, 11), 1, '첫 회기. 말수가 적음. 상담에 바라는 것이 아직 분명하지 않음. 다음 회기에 목표 다시 맞추기.']] },
+  jw: { yr: '박사 3년', of: 12, at: '16:00', next: CO_DAY, intake: U(7, 10), sess: [U(7, 17), U(7, 24), U(7, 31), U(8, 7), U(8, 14), U(8, 21), U(9, 4), U(9, 11)],
+    phq: [15, 15, 16, 16, 16, 17, 16, 17, 17, 17], gad: [11, 11, 12, 12, 12, 12, 13, 12, 12, 12], i9: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], alli: { 1: [8, 8], 2: [8, 7], 3: [7, 7], 5: [6, 6], 7: [6, 5] },
+    goals: ['연구실 밖 사람을 주 1회 만나기'], ask: ['휴학 이야기를 해도 될까요?'],
+    prac: { t: '친구에게 먼저 연락하기', cat: 'people', per: 2, from: U(9, 11), until: CO_DAY, why: '혼자 있으면 생각이 더 많아져서', bar: '연락할 기운이 없을 때',
+      log: [{ t: U(9, 13), st: 'rest', why: '기운이 없었어요' }, { t: U(9, 16), st: 'rest', why: '말하고 싶지 않아요' }] },
+    notes: [[U(8, 21), 6, '실험 일정 압박. 잠이 줄었다고 함.'], [U(9, 4), 7, '친구 연락 실천이 두 주째 어려움.'], [U(9, 11), 8, '실험 실패 뒤 무기력. 휴학 생각을 처음 꺼냄.']] },
+  sh: { yr: '학부 1년', of: 12, at: '13:00', next: U(9, 22), intake: U(9, 1), sess: [U(9, 8), U(9, 15)], plan: U(9, 8),
+    phq: [18, 17, 16], gad: [13, 13, 12], i9: [1, 0, 0], alli: { 1: [6, 7], 2: [7, 7] },
+    goals: ['기숙사 생활에 익숙해지기'], ask: [],
+    prac: { t: '저녁 먹고 기숙사 밖 10분', cat: 'body', per: 3, from: U(9, 15), until: U(9, 22), why: '방에만 있으면 처져서', bar: '', log: [{ t: U(9, 16), st: 'done', feel: '그저 그래요' }] },
+    notes: [[U(9, 8), 1, '접수 때 9번 문항 1점. 안전 계획을 함께 만듦.'], [U(9, 15), 2, '룸메이트와의 갈등, 잠이 불규칙함.']],
+    flags: [{ t: U(9, 17), at: '23:40', src: 'vent', action: '털어놓기 · 109·1577-0199 바로 안내, 페치가 대화에 머묾', shared: true }] }
+};
+/* 대기 명단 — 신청 번호, 학년, 신청일, Fechner 사용 동의, 척도 나빠짐(신뢰할 만한 변화), 안전 신호. 상담사는 이것만 본다 */
+const CO_WAIT = [['0823-1', '학부 2년', U(8, 23), true, false, 0], ['0824-2', '석사 1년', U(8, 24), true, true, 0], ['0826-1', '학부 3년', U(8, 26), false, false, 0],
+  ['0828-1', '학부 1년', U(8, 28), true, false, 0], ['0829-3', '박사 2년', U(8, 29), true, false, 0], ['0831-1', '학부 4년', U(8, 31), false, false, 0],
+  ['0901-2', '학부 2년', U(9, 1), true, false, 0], ['0902-1', '석사 2년', U(9, 2), true, false, 0], ['0904-1', '학부 1년', U(9, 4), true, false, 0],
+  ['0907-2', '학부 3년', U(9, 7), false, false, 0], ['0909-1', '학부 2년', U(9, 9), true, false, 0], ['0914-1', '석사 1년', U(9, 14), true, false, 0]];
+const PHQ_CUT = [[5, '가벼움'], [10, '중간'], [15, '중간–심함'], [20, '심함']], GAD_CUT = [[5, '가벼움'], [10, '중간'], [15, '심함']];
+const CO_CHK = [['alli', '동맹'], ['goal', '목표', '목표를 같은 말로 이해하고 있는지 다시 맞추기'], ['life', '동기 · 생활 사건', '학업, 관계, 돈, 건강에 새로 생긴 일'], ['sup', '사회적 지지', '곁에 기댈 사람이 있는지'], ['ref', '의뢰', '정신과 평가나 다른 서비스가 더 맞는지']];
+const CO_ACTS = ['학생에게 연락함', '면담 잡음', '안전 계획 함께 점검', '정신과 의뢰', '112 · 119 안내', '보호자 연락', '센터장에게 보고'];
+const CO_TIER = [['idea', '생각 있음', '당일 안에 학생과 연락 · 안전 계획 점검 · 다음 회기 앞당기기 검토', '알리지 않아요 · 학생이 원하면 함께'],
+  ['plan', '구체적 계획', '당일 면담 · 센터장에게 보고 · 정신과 연계 검토', '학생에게 먼저 알린 뒤 연락 (센터 규정)'],
+  ['act', '시도', '112 · 119 · 응급실 연계 · 센터장에게 바로 보고', '바로 연락 (생명 보호를 위한 예외)']];
+const PR_CAT = [['body', '몸 깨우기', ['점심 전 10분 걷기', '아침 햇빛 5분 쬐기', '계단으로 한 층 오르기']], ['people', '사람과 이어지기', ['친구에게 먼저 연락하기', '같이 밥 먹자고 말하기', '동아리 모임 한 번 가기']],
+  ['rhythm', '리듬 되찾기', ['같은 시각에 일어나기', '새벽 1시에 휴대폰 내려놓기', '아침 9시에 연구실 도착']], ['mind', '마음 돌보기', ['걱정을 10분만 적기', '잘한 일 하나 적기', '숨 고르기 3분']], ['own', '직접 쓰기', []]];
+const PR_FEEL = ['가벼워졌어요', '뿌듯했어요', '그저 그래요', '피곤했어요'], PR_REST = ['시간이 없었어요', '기운이 없었어요', '비가 왔어요', '잊었어요', '말하고 싶지 않아요'];
+
+/* ── 상태 ── */
+const CO = () => S.co || (S.co = { role: 'counselor', tab: 'today', stu: 'sua', dtab: 'prep', with: false, safe: {}, prac: {}, pf: {}, alli: {}, scale: {}, notes: {}, draft: {}, chk: {}, sv: {}, pin: [], snote: {}, done: {}, tick: 0, ref: {} });
+const coOn = () => CO().role !== 'doctor';
+const coName = id => (PATIENTS.find(p => p.id === id) || {}).name || id;
+const coClock = () => hhmm(CO_NOW + 3 + 3 * (CO().tick++));
+const coDone = id => !!CO().done[id];
+const coSessNo = id => CO_STU[id].sess.length + 1 + (coDone(id) ? 1 : 0);              // 오늘(또는 다음) 회기 번호
+const coNextT = id => coDone(id) ? CO_STU[id].next + 7 * DAY : CO_STU[id].next;
+const coNDone = id => CO_STU[id].sess.length + (coDone(id) ? 1 : 0);
+const coSessT = (id, k) => k <= CO_STU[id].sess.length ? CO_STU[id].sess[k - 1] : CO_STU[id].next;
+const askPoint = k => k <= 3 || (k - 3) % 2 === 0;                                        // 처음 3회기는 매번, 그 뒤 격주
+function coScales(id) {
+  const s = CO_STU[id], live = CO().scale[id], add = k => live ? [...s[k], live[k]] : s[k].slice();
+  return { phq: add('phq'), gad: add('gad'), i9: add('i9'), live: !!live };
+}
+const coDue = id => { const s = CO_STU[id]; return s.next === CO_DAY && !coDone(id) && coScales(id).phq.length < s.sess.length + 2; };
+function coState(id) {
+  const sc = coScales(id), p = sc.phq, g = sc.gad, n = coNDone(id);
+  const dp = p.length > 1 ? p[p.length - 1] - p[0] : null, dg = g.length > 1 ? g[g.length - 1] - g[0] : null;
+  const k = dp == null ? 'first' : dp <= -RC.phq ? 'better' : dp >= RC.phq ? 'worse' : n >= NOT_AFTER && dp >= 0 ? 'not' : 'mid';
+  return { k, dp, dg, n, p0: p[0], p1: p[p.length - 1], g0: g[0], g1: g[g.length - 1], gk: dg == null ? null : dg <= -RC.gad ? 'better' : dg >= RC.gad ? 'worse' : 'mid' };
+}
+const coAlli = id => ({ ...CO_STU[id].alli, ...(CO().alli[id] || {}) });
+function coAlliLast(id) { const a = coAlli(id), k = Object.keys(a).map(Number).sort((x, y) => x - y).pop(); return k ? { k, v: a[k] } : null; }
+function coPrac(id) { const c = CO(); return c.prac[id] || (c.prac[id] = { cur: JSON.parse(JSON.stringify(CO_STU[id].prac)), hist: [] }); }
+const pDone = p => p.log.filter(x => x.st === 'done').length;
+const coNotes = id => [...(CO().notes[id] || []), ...CO_STU[id].notes.slice().reverse()];
+/* 안전 신호 — 이수아는 학생 앱의 실제 기록(공유 켠 것), 나머지는 예시. 근무 시간 밖이면 다음 근무일 09:00에 센터 화면에 뜬다 */
+const coFlags = id => id === 'sua' ? (S.risk || []).filter(f => f.shared && (S.riskShare || f.src === 'scale')) : (CO_STU[id].flags || []);   // 회기 전 척도는 공유 설정과 관계없이 상담사에게 간다
+const coSafe = id => { const c = CO(); return c.safe[id] || (c.safe[id] = { n: 0, ack: null, acts: [], tier: null, note: '', plan: '', log: [], hist: [] }); };
+const coOpen = id => coFlags(id).slice(coSafe(id).n);
+function coShownAt(f) {
+  const m = mn(f.at), d = new Date(f.t).getUTCDay(), wd = d >= 1 && d <= 5;
+  if (wd && m >= 540 && m < 1080) return null;
+  let t = f.t + (wd && m < 540 ? 0 : DAY); while ([0, 6].includes(new Date(t).getUTCDay())) t += DAY; return t;
+}
+/* 순서 규칙 — 화면에 그대로 적는다. 일상 신호는 넣지 않는다 */
+function coWhy(id) {
+  const s = CO_STU[id], st = coState(id), fl = coOpen(id), a = coAlliLast(id), out = [];
+  if (fl.length) out.push({ c: 'risk', t: `안전 확인 · ${md(fl[fl.length - 1].t)}`, r: 0 });
+  if (st.k === 'not') out.push({ c: 'warm', t: '기대만큼 안 나아짐', r: 1 });
+  if (st.k === 'worse') out.push({ c: 'warm', t: '신뢰할 만한 악화', r: 1 });
+  if (s.quiet >= 7) out.push({ c: '', t: `앱 응답 없음 ${s.quiet}일`, r: 2 });
+  if (a && Math.min(...a.v) < 7) out.push({ c: '', t: `동맹 ${a.v[0]} · ${a.v[1]}`, r: 3 });
+  if (st.k === 'better') out.push({ c: 'ok', t: '신뢰할 만한 개선', r: 9 });
+  return out;
+}
+function coCtx(id) {
+  const p = coPrac(id).cur, s = CO_STU[id], out = [];
+  if (coDone(id)) return [{ c: 'brand', t: '회기 마침' }];
+  if (coDue(id)) out.push({ c: '', t: '회기 전 척도 아직' });
+  out.push({ c: '', t: `실천 ${pDone(p)}/${p.per === 7 ? 7 : p.per}` });
+  if (s.ask.length) out.push({ c: '', t: `가져온 질문 ${s.ask.length}` });
+  return out;
+}
+const coRank = id => Math.min(9, ...coWhy(id).map(x => x.r));
+const coWhen = id => coNextT(id) + mn(CO_STU[id].at) * 60000;
+const coSorted = () => CO_IDS.slice().sort((a, b) => coRank(a) - coRank(b) || coWhen(a) - coWhen(b));
+const tagH = x => `<span class="tag ${x.c}">${x.c ? '<i></i>' : ''}${x.t}</span>`;
+const spark = v => lineChart(v.map((x, i) => ({ t: i * DAY, v: x })), null, null, { w: 84, h: 30, pad: 3, sw: 1.4, r: 1.8, floor: 0, last: true, label: 'PHQ-9' });
+
+/* ── 그림: 척도 — 선 + 절단점 선(심각도 말) + 신뢰할 만한 변화 띠. 방향은 하나(↓ 좋아짐), 축은 뒤집지 않는다 ── */
+function scaleChart(vals, max, cuts, rc, o = {}) {
+  const W = o.w || 300, H = o.h || 156, L = 76, R = 14, T = 24, B = 22, n = vals.length, f = v => v.toFixed(1);
+  const X = i => L + (n <= 1 ? (W - L - R) / 2 : i / (n - 1) * (W - L - R)), Y = v => T + (1 - v / max) * (H - T - B);
+  let g = `<text x="0" y="14" font-size="12.5" font-weight="700" fill="var(--ink)">${o.title}</text>`;
+  const v0 = vals[0];
+  if (o.band !== false && v0 != null) { const a = Math.min(max, v0 + rc), b = Math.max(0, v0 - rc); g += `<rect x="${L}" y="${f(Y(a))}" width="${W - L - R}" height="${f(Y(b) - Y(a))}" fill="var(--doc-tint)" opacity=".8" rx="3"/>`; }
+  cuts.forEach(([c, l]) => { g += `<line x1="${L}" x2="${W - R}" y1="${f(Y(c))}" y2="${f(Y(c))}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${L - 6}" y="${f(Y(c) + 3.5)}" text-anchor="end" font-size="10" fill="var(--ink3)"><tspan>${l}</tspan> ${c}</text>`; });
+  let d = '', pen = false; vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${f(X(i))} ${f(Y(v))}`; pen = true; });
+  g += `<path d="${d}" fill="none" stroke="var(--doc)" stroke-width="2" stroke-linejoin="round"/>`;
+  vals.forEach((v, i) => { if (v == null) return; const last = i === n - 1;
+    g += `<circle cx="${f(X(i))}" cy="${f(Y(v))}" r="${last ? 4.2 : 3}" fill="${last ? 'var(--card)' : 'var(--doc)'}" stroke="var(--doc)" stroke-width="2"/>`;
+    if (i === 0 || last) g += `<text x="${f(X(i) + (i === 0 && n > 1 ? 6 : 0))}" y="${f(Y(v) - 8)}" text-anchor="${i === 0 && n > 1 ? 'start' : 'middle'}" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="IBM Plex Mono,monospace">${v}</text>`; });
+  g += vals.map((_, i) => n > 7 && i && i !== n - 1 && i % 2 ? '' : `<text x="${f(X(i))}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--ink3)">${i ? i : '접수'}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.title}" style="display:block;max-width:${W * 1.25}px">${g}</svg>`;
+}
+/* 일상 신호 문장 — 원래 단위와 이 학생의 평소. 방향은 말로만, 색은 쓰지 않는다 */
+const CO_DIRW = { onset: ['늦었어요', '일렀어요'], dur: ['길었어요', '짧았어요'], steps: ['많았어요', '적었어요'], out: ['길었어요', '짧았어요'], night: ['길었어요', '짧았어요'], hrv: ['높았어요', '낮았어요'] };
+const CO_DIRE = { onset: ['later', 'earlier'], dur: ['longer', 'shorter'], steps: ['higher', 'lower'], out: ['longer', 'shorter'], night: ['longer', 'shorter'], hrv: ['higher', 'lower'] };
+function sigText(s) {
+  const sg = Math.sign(s.z7), up = sg > 0, ser = s.series;
+  let run = 0; for (let i = ser.length - 1; i >= 0 && ser[i].out && Math.sign(ser[i].z) === sg; i--) run++;
+  const k7 = ser.slice(-7).filter(p => p.out && Math.sign(p.z) === sg).length, w = CO_DIRW[s.id][up ? 0 : 1], we = CO_DIRE[s.id][up ? 0 : 1], ne = I18N.tx(s.name);
+  const line = run >= 3 ? KE(`${josaKo(s.name, '이/가')} ${run}일 연속 평소보다 ${w}`, `${ne} was ${we} than usual ${run} days in a row`)
+    : KE(`최근 7일 중 ${k7}일, ${josaKo(s.name, '이/가')} 평소보다 ${w}`, `${ne} was ${we} than usual on ${k7} of the last 7 days`);
+  const ask = s.onset ? KE(`물어볼 만해요: ${md(s.onset)} 무렵 무슨 일이 있었는지`, `Worth asking: what happened around ${md(s.onset)}`) : '';
+  return { line, ask, rng: s.rng(s.lo, s.hi), val: s.fmt(s.recentVal) };
+}
+function sigLine(s) {
+  const x = sigText(s);
+  return `<div class="sigl"><span class="ico">${I[SIG_ICO[s.id][0]]}</span><div><b>${esc(x.line)}</b><span class="nums"><span>평소</span> <span class="num">${x.rng}</span> → <span>최근 7일</span> <span class="num">${x.val}</span></span>${x.ask ? `<small>${esc(x.ask)}</small>` : ''}</div></div>`;
+}
+function coCallLine(id, m) {
+  if (id === 'sua' && S.share.call === false) return `<p class="cl">학생이 데일리콜을 공유하지 않았어요.</p>`;
+  const wk = m.calls.filter(d => d.t > TODAY - 7 * DAY), mv = wk.filter(d => d.mood != null).map(d => d.mood), avg = mv.length ? mv.reduce((a, b) => a + b, 0) / mv.length : null;
+  const where = avg == null || m.mood.lo == null ? null : avg < m.mood.lo ? ['평소보다 낮아요', 'below their usual'] : avg > m.mood.hi ? ['평소보다 높아요', 'above their usual'] : ['평소 범위 안이에요', 'within their usual range'];
+  const t = KE(`데일리콜 7일 중 ${wk.length}일${avg != null ? ` · 직접 답한 기분 평균 ${avg.toFixed(1)} / 10` : ''}${where ? ` · ${where[0]}` : ''}`,
+    `Daily call on ${wk.length} of 7 days${avg != null ? ` · self-rated mood ${avg.toFixed(1)} / 10` : ''}${where ? `, ${where[1]}` : ''}`);
+  return `<div class="sigl"><span class="ico">${I.call}</span><div><b>${esc(t)}</b><small>학생이 직접 답한 점수만 · 대화 원문은 오지 않아요</small></div></div>`;
+}
+
+/* ── 앱 바 ── */
+const roleSeg = () => `<div class="rseg" role="group" aria-label="역할">${[['counselor', '상담사'], ['director', '센터장'], ['doctor', '의사']].map(([k, l]) => `<button type="button" data-role="${k}" aria-pressed="${CO().role === k}">${l}</button>`).join('')}</div>`;
+function coBar() {
+  const c = CO(), dir = c.role === 'director';
+  if (c.with) { $('#dbar').innerHTML = `<span class="brand">${mascot('calm', 22)}Fechner<em>함께 보기</em></span><span class="org">${coName(c.stu)} · 학생과 같은 화면</span><span class="sp"></span><button type="button" class="dbtn pri" data-co-with="0">${I.x}함께 보기 끝내기</button>`; return; }
+  const open = CO_IDS.some(id => coOpen(id).length);
+  const tabs = dir ? '' : `<nav class="ctabs" aria-label="상담사 메뉴">${[['today', '오늘', open ? '<i class="rdot"></i>' : ''], ['stu', '학생', `<b class="num">${CO_IDS.length}</b>`], ['wait', '대기 명단', `<b class="num">${CO_WAIT.length}</b>`]]
+    .map(([k, l, x]) => `<button type="button" data-co-tab="${k}" aria-pressed="${c.tab === k}"${k === 'stu' ? ' data-en="Students"' : ''}>${l}${x}</button>`).join('')}</nav>`;
+  $('#dbar').innerHTML = `<span class="brand">${mascot('calm', 22)}Fechner<em>${dir ? '센터' : '상담'}</em></span><span class="org">${CO_ORG}</span>${roleSeg()}${tabs}<span class="sp"></span>
+    <span class="when num">${md(CO_DAY).replace('/', '월 ')}일 (${dow(CO_DAY)}) ${hhmm(CO_NOW)}</span><span class="me"><span class="av" aria-hidden="true" data-i18n-initial>${dir ? '은주' : '서진'}</span>${dir ? '정은주 센터장' : '박서진 상담사'}</span>`;
+}
+
+/* ── 오늘 — 출근해서 처음 보는 화면. 오늘 회기와 먼저 볼 학생, 대기 명단 한 줄 ── */
+function coAlert(id, where) {
+  const fl = coOpen(id), sf = coSafe(id), last = fl[fl.length - 1], shown = coShownAt(last), scale = fl.every(f => f.src === 'scale');
+  return `<section class="alert risk" aria-label="안전 확인"><span class="ai">${I.alert}</span>
+    <div class="ab"><b>${where === 'today' ? `<span>${coName(id)}</span> · ` : ''}${flagLab(fl)} ${fl.length}회${sf.ack ? ' · 처리 중' : ''}</b>
+      <ul>${fl.map(f => `<li><span class="num">${coD(f.t)} ${f.at}</span><i title="페치가 한 일"></i>${esc(f.action)}</li>`).join('')}</ul>
+      <p>${shown ? `${KE(`근무 시간 밖이라 ${md(shown)} 09:00에 센터 화면에 떴어요 (센터 설정).`, `Outside office hours, so it appeared on the center screen at 09:00 on ${md(shown)} (center setting).`)} ` : ''}${scale ? '' : '대화 원문은 오지 않아요. 학생이 「안전 확인을 선생님께 알림」을 켜 두었어요.'}${fl.some(f => f.src === 'scale') ? `${scale ? '' : ' '}회기 전 척도 9번 문항은 학생이 상담사에게 보낸 답이에요.` : ''}</p></div>
+    ${where === 'safe' ? '' : `<div class="aa"><button type="button" class="dbtn pri" data-co-safe="${id}">${I.check}${sf.ack ? '이어서 처리하기' : '처리하기'}</button></div>`}</section>`;
+}
+function coToday() {
+  const ids = CO_IDS.filter(id => CO_STU[id].next === CO_DAY).sort((a, b) => mn(CO_STU[a].at) - mn(CO_STU[b].at));
+  const first = coSorted().filter(id => coOpen(id).length || (coRank(id) <= 3 && CO_STU[id].next !== CO_DAY));
+  const rows = ids.map(id => { const s = CO_STU[id];
+    return `<li class="ses"><span class="tm num">${s.at}</span><div class="nm"><b>${coName(id)}</b><span>${s.yr}</span></div><span class="sn">${KE(`<b class="num">${CO_STU[id].sess.length + 1}</b>회기 / ${s.of}`, `Session <b class="num">${CO_STU[id].sess.length + 1}</b> / ${s.of}`)}</span>
+      <div class="chips">${[...coWhy(id), ...coCtx(id)].map(tagH).join('')}</div><button type="button" class="dbtn" data-co-open="${id}">${coDone(id) ? '기록' : '준비'}</button></li>`; }).join('');
+  const firstH = first.map(id => coOpen(id).length ? coAlert(id, 'today') : `<li class="ses"><span class="tm num">${md(CO_STU[id].next)}</span><div class="nm"><b>${coName(id)}</b><span>${CO_STU[id].yr}</span></div><span class="sn">${KE(`<b class="num">${coSessNo(id)}</b>회기 / ${CO_STU[id].of}`, `Session <b class="num">${coSessNo(id)}</b> / ${CO_STU[id].of}`)}</span><div class="chips">${coWhy(id).map(tagH).join('')}</div><button type="button" class="dbtn" data-co-open="${id}">열기</button></li>`).join('');
+  const w = coWaitSum();
+  return `<div class="dbody"><div class="sumgrid"><div class="blk">
+    ${first.length ? `<div class="blk-h"><div><h2>먼저 볼 학생</h2><p>확인하지 않은 안전 신호는 모든 일보다 위예요</p></div></div>${firstH.includes('<li') ? `<ul class="sesl">${firstH}</ul>` : firstH}` : ''}
+    <div class="blk-h"><div><h2>오늘 회기 <span class="num">${ids.length}</span></h2><p>회기 전에 준비 카드를 열어요 · 1분</p></div></div>
+    <ul class="sesl">${rows}</ul></div>
+    <div class="aside">
+      <div class="box"><div class="bh"><b class="h">대기 명단</b><button type="button" class="lnk" data-co-tab="wait">보기</button></div>
+        <ul class="co-kv"><li><span>기다리는 학생</span><b class="num">${CO_WAIT.length}</b></li><li><span>가장 오래 기다림</span><b class="num">${w.max}일</b></li><li><span>척도가 나빠진 학생</span><b class="num">${w.worse}</b></li><li><span>안전 신호</span><b class="num">${w.flags}</b></li></ul>
+        <p class="fine">순서는 상담사가 정해요. Fechner는 줄을 세우지 않아요.</p></div>
+      <div class="box"><b class="h">먼저 볼 순서를 정하는 규칙</b><ol class="co-rules">${['확인하지 않은 안전 신호', '기대만큼 안 나아짐 · 신뢰할 만한 악화', '7일 넘게 앱 응답 없음', '회기 뒤 두 문항이 7점 아래'].map((t, i) => `<li><i>${i + 1}</i><span>${t}</span></li>`).join('')}</ol><p class="fine">그다음은 다음 회기가 가까운 순이에요. 일상 신호는 순서에 쓰지 않아요.</p></div>
+      <div class="box"><b class="h">근무 시간 밖</b><p class="fine" style="margin-top:6px">평일 18:00–09:00과 주말에 생긴 안전 신호는 다음 근무일 09:00에 떠요. 학생에게는 그 자리에서 109 · 1577-0199를 안내해요. 센터 설정에서 바꿀 수 있어요.</p></div>
+    </div></div></div>`;
+}
+function coWaitSum() { const d = CO_WAIT.map(x => Math.round((CO_DAY - x[2]) / DAY)); return { max: Math.max(...d), avg: Math.round(d.reduce((a, b) => a + b, 0) / d.length), worse: CO_WAIT.filter(x => x[4]).length, flags: CO_WAIT.reduce((a, x) => a + x[5], 0) }; }
+
+/* ── 학생 목록 ── */
+function coList() {
+  const c = CO(), ids = coSorted(), sec = id => coRank(id) <= 3 ? 'first' : 'next';
+  let prev = null;
+  const head = k => { if (k === prev) return ''; prev = k; return `<li class="lsec ${k === 'first' ? 'warm' : ''}"><i></i>${k === 'first' ? '먼저 볼 학생' : '다음 회기 순'}<b class="num">${ids.filter(id => sec(id) === k).length}</b></li>`; };
+  $('#plist').innerHTML = `<div class="lh"><b>담당 학생 ${CO_IDS.length}</b><p class="fine" style="margin-top:4px">안전 확인 → 기대만큼 안 나아짐 → 응답 없음 → 동맹 낮음 → 다음 회기 순</p></div>
+  <ul>${ids.map(id => { const s = CO_STU[id], why = coWhy(id);
+    return head(sec(id)) + `<li><button type="button" data-co-p="${id}" aria-current="${c.stu === id}"><div><div class="n">${coName(id)}<small>${s.yr}</small></div><div class="m"><span>${coSessNo(id)}회기 / ${s.of}</span> · <span>다음 회기</span> <span class="num">${md(coNextT(id))} ${s.at}</span></div></div>
+      <div class="sp">${spark(coScales(id).phq)}</div>${why.length ? `<div class="st">${why.map(tagH).join('')}</div>` : ''}</button></li>`; }).join('')}</ul>`;
+}
+
+/* ── 학생 상세 ── */
+const CO_DT = [['prep', '회기 준비'], ['flow', '흐름'], ['rec', '회기 기록'], ['prac', '실천'], ['safe', '안전']];
+function coShared(id) { if (id !== 'sua') return '생활 · 데일리콜 · 실천'; const k = []; if (S.share.life !== false) k.push('생활'); if (S.share.call !== false) k.push('데일리콜'); k.push('실천'); return k.join(' · '); }
+function coDetail(id) {
+  const s = CO_STU[id], c = CO(), last = coDone(id) ? CO_DAY : s.sess[s.sess.length - 1];
+  if (!CO_DT.some(t => t[0] === c.dtab)) c.dtab = 'prep';
+  return `<div class="dh"><button type="button" class="back icon" id="co-back" aria-label="목록" style="width:34px;height:34px;border-radius:10px;border:1px solid var(--line);place-items:center">${I.back}</button>
+    <span class="av" aria-hidden="true" data-i18n-initial>${coName(id).slice(1)}</span>
+    <div><div class="nm">${coName(id)}<small>${s.yr}</small></div><div class="rx"><span>${coSessNo(id)}회기 / ${s.of}</span> · <span>접수</span> <span class="num">${md(s.intake)}</span></div></div>
+    <dl class="meta"><div><dt>지난 회기</dt><dd>${last ? coD(last) : '—'}</dd></div><div><dt>다음 회기</dt><dd>${coD(coNextT(id))} ${s.at}</dd></div><div><dt>공유 중</dt><dd>${coShared(id)}</dd></div></dl>
+    <div class="acts"><button type="button" class="dbtn" data-co-with="1">${I.image}함께 보기</button><button type="button" class="dbtn" data-co-ref="${id}">${I.envelope}의뢰서</button></div></div>
+  <div class="subnav">${CO_DT.map(([k, l]) => `<button type="button" data-co-dt="${k}" aria-pressed="${c.dtab === k}">${l}${k === 'safe' && coOpen(id).length ? '<i class="rdot"></i>' : ''}</button>`).join('')}</div>
+  <div class="dbody">${{ prep: coPrep, flow: coFlow, rec: coRec, prac: coPracTab, safe: coSafeTab }[c.dtab](id)}</div>`;
+}
+/* 회기 준비 — 지난 회기 이후를 1분 안에. 맨 위 안전, 다음 상태 한 줄, 그다음 일상 · 척도. 오른쪽은 동맹 · 실천 · 이야기 · 질문 · 메모 */
+function coPrep(id) {
+  const m = model(id), all = coFlags(id);
+  const safety = coOpen(id).length ? coAlert(id) : all.length ? `<div class="ackline">${I.check}<span>안전 확인 ${all.length}회 · 마무리함</span><button type="button" class="lnk" data-co-dt="safe">기록 보기</button></div>` : '';
+  return `${safety}<div class="sumgrid"><div class="blk">${coStatus(id)}${coLife(id, m)}${coScaleBlk(id)}</div>
+    <div class="aside">${coAlliBox(id)}${coPracBox(id)}${coTopics(id, m)}${coAsk(id)}${coNoteBox(id)}</div></div>
+    <p class="fine">규칙으로 만든 요약이에요. 진단, 위험 점수, 약 조언은 만들지 않아요. 일상 신호는 이 학생의 평소와 견준 기록이에요.</p>`;
+}
+const sgnN = v => v == null ? '' : `${v > 0 ? '+' : v < 0 ? '−' : '±'}${Math.abs(v)}`;
+function coStatus(id) {
+  const st = coState(id), W = { better: ['신뢰할 만한 개선이에요', 'ok'], worse: ['신뢰할 만한 악화예요', 'warm'], not: ['기대만큼 나아지지 않고 있어요', 'warm'], mid: ['아직 신뢰할 만한 변화 기준에 못 미쳐요', ''], first: ['접수 값만 있어요', ''] }[st.k];
+  const gw = st.gk === 'better' ? '신뢰할 만한 개선' : st.gk === 'worse' ? '신뢰할 만한 악화' : '기준 안의 변화';
+  return `<div class="cstat ${W[1]}"><div class="k"><span>상태</span> · <span>${st.n}회기 마침</span></div>
+    <div class="ln"><span class="num">PHQ-9 ${st.p0} → ${st.p1} (${sgnN(st.dp)})</span><span>${W[0]}</span></div>
+    ${st.g0 != null ? `<div class="sub"><span class="num">GAD-7 ${st.g0} → ${st.g1} (${sgnN(st.dg)})</span><span>${gw}</span></div>` : ''}
+    ${coDue(id) ? `<p class="due">${I.alarm}<span>오늘 회기 전 척도를 아직 받지 않았어요 · 학생 앱에서 받아요</span></p>` : ''}
+    ${st.k === 'not' || st.k === 'worse' ? coCheck(id) : ''}
+    <p class="fine">기준: 접수와 견줘 PHQ-9 6점, GAD-7 4점 이상 바뀌면 신뢰할 만한 변화예요. 4회기가 지나도 접수보다 낮아지지 않으면 「기대만큼 안 나아짐」으로 봐요. 기대 곡선은 아직 쓰지 않아요.</p></div>`;
+}
+function coCheck(id) {
+  const c = CO(), ch = c.chk[id] || {}, a = coAlliLast(id);
+  return `<div class="chk"><b>확인할 것</b>${CO_CHK.map(([k, l, d]) => `<label><input type="checkbox" data-co-chk="${id}:${k}" ${ch[k] ? 'checked' : ''}><span><b>${l}</b><small>${k === 'alli' ? (a ? KE(`최근 답 ${a.v[0]} · ${a.v[1]} (${a.k}회기 뒤) · 관계를 직접 물어보기`, `Latest answers ${a.v[0]} · ${a.v[1]} (after session ${a.k}) · ask about the relationship directly`) : '아직 답이 없어요') : d}</small></span></label>`).join('')}
+    <button type="button" class="dbtn" data-co-sup="${id}" aria-pressed="${!!ch.sup2}">${ch.sup2 ? I.check : ''}슈퍼비전에서 다루기</button>
+    <p class="fine">판단이 아닌 정보예요. 슈퍼비전 자료로 쓰고, 상담사 평가에는 쓰지 않아요.</p></div>`;
+}
+function coLife(id, m) {
+  const c = CO(), s = CO_STU[id], last = s.sess[s.sess.length - 1] || s.intake, days = Math.round((CO_DAY - last) / DAY);
+  const shared = id !== 'sua' || S.share.life !== false, core = m.sig.filter(x => !x.ext && x.id !== 'hrv');
+  const out = shared && m.ready ? core.filter(x => !x.gated && x.out).sort((a, b) => Math.abs(b.z7) - Math.abs(a.z7)).slice(0, 2) : [], gated = core.filter(x => x.gated === 'cover');
+  const body = !shared ? '<p class="cl">학생이 생활 데이터를 공유하지 않았어요.</p>'
+    : !m.ready ? '<p class="cl">평소를 익히는 중이에요. 시범 운영에서는 접수 뒤 첫 2주로 임시 평소를 잡아요.</p>'
+    : out.length ? out.map(sigLine).join('')
+    : gated.length >= 2 ? `<p class="cl">${KE(`기록이 모자라 평소와 견주지 않았어요 · ${gated.map(g => `${g.short} ${Math.round(g.cover * 100)}%`).join(', ')}`, `Too few records to compare with usual · ${gated.map(g => `${I18N.tx(g.short).toLowerCase()} ${Math.round(g.cover * 100)}%`).join(', ')}`)}</p>`
+    : '<p class="cl">잠, 걸음, 집 밖 시간이 평소 범위 안이에요.</p>';
+  const can = shared && m.ready && core.some(x => !x.gated), open = can && !!c.sv[id];
+  const pick = out.length ? out : core.filter(x => !x.gated).slice(0, 2);
+  const graphs = open ? `<div class="cgs">${pick.map(x => `<div class="cg"><div class="cgh"><b>${x.name}</b><span><span>평소</span> <span class="num">${x.rng(x.lo, x.hi)}</span></span></div>${lineChart(x.series, x.lo, x.hi, { h: 64, onset: x.onset, marks: s.sess.filter(t => t >= x.series[0].t), last: true, label: x.name })}${ticks(x.series)}</div>`).join('')}
+    <p class="fine">띠는 이 학생의 평소 범위, 세로 점선은 회기예요. 판단이나 알림에는 쓰지 않아요.</p></div>` : '';
+  return `<div class="box"><div class="bh"><div><b class="h">지난 회기 이후 일상</b><span class="fine">${KE(`${days}일 · 물어볼 거리로만 봐요`, `${days} days · only as things to ask about`)}</span></div>${can ? `<button type="button" class="dbtn" data-co-sv="${id}" aria-expanded="${open}">${I.bars}${open ? '그래프 접기' : '그래프 보기'}</button>` : ''}</div>
+    <div class="sigs">${body}${coCallLine(id, m)}</div>${graphs}</div>`;
+}
+function coScaleBlk(id) {
+  const sc = coScales(id), row = (name, arr, cls = '') => `<tr class="${cls}"><th>${name}</th>${arr.map(v => `<td class="num${cls === 'i9' && v > 0 ? ' hit' : ''}">${v == null ? '—' : v}</td>`).join('')}</tr>`;
+  return `<div class="box"><div class="bh"><div><b class="h">척도</b><span class="fine">회기 전에 학생 앱에서 받아요 · PHQ-9 · GAD-7 (센터 설정)</span></div><span class="tag">↓ 낮을수록 좋아짐</span></div>
+    <div class="scg">${scaleChart(sc.phq, 27, PHQ_CUT, RC.phq, { title: 'PHQ-9' })}${scaleChart(sc.gad, 21, GAD_CUT, RC.gad, { title: 'GAD-7' })}</div>
+    <div class="scroll-x"><table class="stbl"><thead><tr><th>회기 전</th>${sc.phq.map((_, i) => `<th>${i ? i : '접수'}</th>`).join('')}</tr></thead><tbody>${row('PHQ-9', sc.phq)}${row('GAD-7', sc.gad)}${row('9번 문항', sc.i9, 'i9')}</tbody></table></div>
+    <p class="fine">띠는 접수 값에서 신뢰할 만한 변화 기준까지예요. 띠 안의 오르내림은 우연일 수 있어요. 9번 문항은 회기마다 보고, 1점 이상이면 안전 확인으로 이어져요.${sc.live ? ' 마지막 값은 학생 앱에서 들어왔어요.' : ''}</p></div>`;
+}
+function coAlliBox(id) {
+  const a = coAlli(id), ks = Object.keys(a).map(Number).sort((x, y) => x - y), last = ks[ks.length - 1], n = coNDone(id);
+  let nx = n + 1; while (!askPoint(nx)) nx++;
+  const pending = coDone(id) && askPoint(n) && !a[n];
+  const foot = `<p class="fine">${pending ? '오늘 회기 뒤 질문을 보냈어요 · 답을 기다려요' : KE(`다음 질문은 ${nx}회기 뒤`, `Next ask: after session ${nx}`)} · 처음 3회기는 매번, 그 뒤 격주</p>`;
+  if (!last) return `<div class="box"><b class="h">회기 뒤 두 문항</b><p class="fine" style="margin-top:6px">아직 답이 없어요.</p>${foot}</div>`;
+  const [h, g] = a[last], low = Math.min(h, g) < 7;
+  return `<div class="box"><div class="bh"><b class="h">지난 회기 뒤 학생 답</b><span class="tag">${I.lock}상담사에게만</span></div>
+    <ul class="al"><li><span>「오늘 이야기가 도움이 됐어요」</span><b class="num">${h} / 10</b></li><li><span>「목표에 대해 같은 생각이에요」</span><b class="num">${g} / 10</b></li></ul>
+    <p class="fine">${KE(`${last}회기 뒤 (${md(coSessT(id, last))})`, `After session ${last} (${md(coSessT(id, last))})`)}${ks.length > 1 ? ` · <span class="num">${ks.map(k => a[k][0]).join(' → ')}</span>` : ''}</p>
+    ${low ? '<p class="fine lowa">7점 아래예요. 회기에서 관계를 직접 물어볼 만해요.</p>' : ''}${foot}</div>`;
+}
+function coPracBox(id) {
+  const p = coPrac(id).cur, feels = p.log.filter(x => x.feel).map(x => x.feel), rests = p.log.filter(x => x.st === 'rest');
+  return `<div class="box"><div class="bh"><b class="h">회기 사이 실천</b><button type="button" class="lnk" data-co-dt="prac">정하기</button></div>
+    <p class="co-pt">${esc(p.t)}</p><div class="co-pk"><span>해 본 날</span><b class="num">${pDone(p)} / ${p.per}</b></div>
+    ${feels.length ? `<div class="chips2">${feels.map(f => `<span class="tag">${esc(f)}</span>`).join('')}</div>` : ''}
+    ${rests.length ? `<p class="fine"><span>쉬어 간 이유 · 학생이 고른 말</span>: ${rests.map(r => esc(r.why || '고르지 않음')).join(', ')}</p>` : ''}
+    ${p.why ? `<p class="fine"><span>왜 하는지 · 학생의 말</span>: 「${esc(p.why)}」</p>` : ''}</div>`;
+}
+function coTopics(id, m) {
+  if (id === 'sua' && S.share.call === false) return '';
+  const kw = (m.kw.issue || []).slice(0, 3); if (!kw.length) return '';
+  return `<div class="box"><div class="bh"><b class="h">통화에서 자주 나온 이야기</b><span class="tag">횟수만</span></div><ul class="kwl">${kw.map(x => `<li><b>${esc(x.w)}</b><span class="num">${x.n}</span>${x.isNew ? '<span class="tag brand">새로 나옴</span>' : ''}</li>`).join('')}</ul></div>`;
+}
+const coAsk = id => CO_STU[id].ask.length ? `<div class="box"><b class="h">학생이 가져온 질문</b><ul class="qs">${CO_STU[id].ask.map((q, i) => `<li><i>${i + 1}</i><span>「${esc(q)}」</span></li>`).join('')}</ul></div>` : '';
+function coNoteBox(id) {
+  return `<div class="box"><div class="bh"><b class="h">회기 메모</b><button type="button" class="lnk" data-co-dt="rec">지난 메모 ${coNotes(id).length}개</button></div>
+    <textarea id="co-note" data-id="${id}" maxlength="400" placeholder="이번 회기에서 다룬 것 · 짧게">${esc(CO().draft[id] || '')}</textarea><p class="foot">녹음하지 않아요 · 메모는 덮어쓰지 않고 회기마다 쌓여요</p></div>`;
+}
+/* 흐름 — 접수부터 지금까지. 척도는 크게, 일상 신호는 회기를 세로 점선으로 겹쳐 */
+function coFlow(id) {
+  const s = CO_STU[id], m = model(id), sc = coScales(id), shared = id !== 'sua' || S.share.life !== false;
+  const sess = [s.intake, ...s.sess, ...(coDone(id) ? [CO_DAY] : [])];
+  const big = `<div class="box"><div class="bh"><div><b class="h">척도 흐름</b><span class="fine">접수부터 회기 전마다 · ↓ 낮을수록 좋아짐</span></div></div><div class="scg">${scaleChart(sc.phq, 27, PHQ_CUT, RC.phq, { title: 'PHQ-9', w: 380, h: 190 })}${scaleChart(sc.gad, 21, GAD_CUT, RC.gad, { title: 'GAD-7', w: 380, h: 190 })}</div>
+    <div class="tl2">${sess.map((t, i) => `<span><b>${i ? `${i}회기` : '접수'}</b><span class="num">${md(t)}</span></span>`).join('')}</div></div>`;
+  const core = m.sig.filter(x => !x.ext && x.id !== 'hrv' && !x.gated);
+  const life = !shared ? '<p class="cl">학생이 생활 데이터를 공유하지 않았어요.</p>' : !m.ready || !core.length ? '<p class="cl">견줄 만큼 기록이 쌓이지 않았어요.</p>'
+    : core.map(x => { const ser = x.all.filter(p => p.t >= s.intake - 7 * DAY); return ser.length ? `<div class="cg"><div class="cgh"><b>${x.name}</b><span><span>평소</span> <span class="num">${x.rng(x.lo, x.hi)}</span></span></div>${lineChart(ser, x.lo, x.hi, { h: 58, marks: sess.slice(1), label: x.name })}${ticks(ser)}</div>` : ''; }).join('');
+  return `${big}<div class="box"><div class="bh"><div><b class="h">일상 신호</b><span class="fine">원래 단위 · 띠는 이 학생의 평소 · 세로 점선은 회기</span></div></div><div class="cgs">${life}</div>
+    <p class="fine">맥락으로만 봐요. 판단, 순서, 알림에는 쓰지 않아요.</p></div>`;
+}
+/* 회기 기록 — 회기마다 쌓인다. 덮어쓰지 않고, 녹음하지 않고, 텍스트로 내보낸다 */
+function coRec(id) {
+  const s = CO_STU[id], n = coSessNo(id), today = s.next === CO_DAY && !coDone(id);
+  const form = today ? `<div class="box"><b class="h">${KE(`오늘 ${n}회기 메모`, `Today's note · session ${n}`)}</b><textarea id="co-note" data-id="${id}" maxlength="400" placeholder="이번 회기에서 다룬 것 · 짧게">${esc(CO().draft[id] || '')}</textarea>
+    <div class="row-a"><span class="fine">${askPoint(n) ? '마치면 학생 앱에 회기 뒤 두 문항이 가요' : '이번 회기는 두 문항을 묻지 않아요 (격주)'}</span><button type="button" class="dbtn pri" data-co-end="${id}">${I.check}회기 마치기 · 메모 남기기</button></div></div>` : '';
+  return `<div class="blk"><div class="blk-h"><div><h2>회기 기록</h2><p>회기마다 쌓이고 덮어쓰지 않아요 · 녹음 없음</p></div><button type="button" class="dbtn" data-co-exp="${id}">${I.copy}내보내기</button></div>${form}
+    <div>${coNotes(id).map(([t, k, tx]) => `<div class="visit"><div class="d">${md(t)}<b>${k}회기</b></div><div><p>${esc(tx)}</p></div></div>`).join('')}</div></div>`;
+}
+/* 실천 — 회기에서 함께 정해 학생 앱 「오늘」에 넣는다. 이유는 학생의 말, 막힐 점과 그때의 대처를 같이 */
+function coPracTab(id) {
+  const c = CO(), P = coPrac(id), p = P.cur, f = c.pf[id] || (c.pf[id] = { cat: p.cat || 'body', t: '', per: 3, why: '', bar: '' }), cat = PR_CAT.find(x => x[0] === f.cat) || PR_CAT[0];
+  const days = []; for (let t = p.from + DAY; t <= p.until; t += DAY) days.push(t);
+  const cell = t => { const e = p.log.find(x => x.t === t); return `<span class="pd ${e ? e.st : ''}" title="${md(t)}"><b>${new Date(t).getUTCDate()}</b><i>${e ? (e.st === 'done' ? '했음' : '쉼') : ''}</i></span>`; };
+  const cur = `<div class="box"><div class="bh"><div><b class="h">지금 실천</b><span class="fine num">${md(p.from)}–${md(p.until)}</span></div><span class="tag">${pDone(p)} / ${p.per}</span></div><p class="co-pt">${esc(p.t)}</p>
+    <div class="pdays">${days.map(cell).join('')}</div>
+    ${p.why ? `<p class="fine"><span>왜 하는지 · 학생의 말</span>: 「${esc(p.why)}」</p>` : ''}${p.bar ? `<p class="fine"><span>막힐 것 같은 점</span>: ${esc(p.bar)}</p>` : ''}</div>`;
+  const nextT = coNextT(id) === CO_DAY ? CO_DAY + 7 * DAY : coNextT(id);
+  const form = `<div class="box pform"><b class="h">새 실천 정하기 · 학생과 함께</b>
+    <div class="fl"><span>묶음</span><div class="segs">${PR_CAT.map(([k, l]) => `<button type="button" data-pf-cat="${k}" aria-pressed="${f.cat === k}">${l}</button>`).join('')}</div></div>
+    ${cat[2].length ? `<div class="fl"><span>고르기</span><div class="segs">${cat[2].map(t => `<button type="button" data-pf-t="${esc(t)}" aria-pressed="${f.t === t}">${t}</button>`).join('')}</div></div>` : ''}
+    <div class="fl"><span>실천</span><input type="text" id="pf-t" value="${esc(f.t)}" placeholder="예: 점심 전 10분 걷기" maxlength="40"></div>
+    <div class="fl"><span>횟수</span><div class="segs">${[2, 3, 7].map(n => `<button type="button" data-pf-per="${n}" aria-pressed="${f.per === n}">${n === 7 ? '매일' : `주 ${n}회`}</button>`).join('')}</div></div>
+    <div class="fl"><span>왜 하는지 · 학생의 말</span><input type="text" id="pf-why" value="${esc(f.why)}" placeholder="예: 기분이 가라앉기 전에 몸을 움직이려고" maxlength="60"></div>
+    <div class="fl"><span>막힐 것 같은 점 → 그때는</span><input type="text" id="pf-bar" value="${esc(f.bar)}" placeholder="예: 비 오는 날 → 복도 걷기" maxlength="60"></div>
+    <div class="row-a"><span class="fine">${KE(`다음 회기(${md(nextT)})까지 · 한 날마다 느낌 한 단어를 물어요`, `Until the next session (${md(nextT)}) · asks for a one-word feeling each time`)}</span><button type="button" class="dbtn pri" data-pf-go="${id}" ${f.t.trim() ? '' : 'disabled'}>${I.send}학생 앱에 넣기</button></div>
+    <p class="fine">학생은 쉬어 갈 수 있어요. 쉬어 간 이유는 학생이 고른 말만 전해져요. 끊긴 연속 기록은 보여 주지 않아요.</p></div>`;
+  const prev = `<div class="box"><b class="h">학생 앱에서는</b><div class="co-mini"><span class="ic">${I.walk}</span><div><b>상담 선생님과 정한 실천</b><span>${esc(f.t.trim() || p.t)}</span><span class="fine">${f.t.trim() ? KE(`이번 주 0 / ${f.per} · ${md(nextT)}까지`, `This week 0 / ${f.per} · until ${md(nextT)}`) : KE(`이번 주 ${pDone(p)} / ${p.per} · ${md(p.until)}까지`, `This week ${pDone(p)} / ${p.per} · until ${md(p.until)}`)}</span></div></div><div class="co-mini-a"><span>했어요</span><span>오늘은 쉬어요</span></div><p class="fine">「오늘」 탭에 학생이 고른 한 걸음과 나란히 떠요.</p></div>`;
+  const hist = P.hist.length ? `<div class="box"><b class="h">지난 실천</b><ul class="co-kv">${P.hist.map(h => `<li><span>${esc(h.t)}</span><b class="num">${pDone(h)} / ${h.per}</b></li>`).join('')}</ul></div>` : '';
+  return `<div class="sumgrid"><div class="blk">${cur}${form}</div><div class="aside">${prev}${hist}</div></div>`;
+}
+/* 안전 — 확인 → 조치 기록 → 마무리. 단계는 센터 절차(생각 · 계획 · 시도)를 상담사가 고른다. 점수 없음 */
+function coSafeTab(id) {
+  const fl = coFlags(id), open = coOpen(id), sf = coSafe(id), s = CO_STU[id];
+  const proc = `<div class="box"><b class="h">센터 위기 절차</b><div class="scroll-x"><table class="tier"><thead><tr><th>단계</th><th>할 일</th><th>보호자</th></tr></thead><tbody>${CO_TIER.map(([k, l, d, g]) => `<tr class="${sf.tier === k && open.length ? 'on' : ''}"><th>${l}</th><td>${d}</td><td>${g}</td></tr>`).join('')}</tbody></table></div>
+    <p class="fine">단계는 연락한 뒤 상담사가 골라요. 센터 설정에서 바꿀 수 있어요. Fechner는 응급 서비스가 아니고 위험 점수를 만들지 않아요.</p></div>`;
+  const plan = `<div class="box"><b class="h">안전 계획</b><p class="fine" style="margin-top:6px">${s.plan ? KE(`${md(s.plan)}에 학생과 함께 만들었어요 · 학생 앱 「지금 힘들어요」에서 바로 열려요`, `Made together with the student on ${md(s.plan)} · opens straight from “I'm struggling” in the student app`) : '아직 없어요 · 회기에서 함께 만들 수 있어요'}</p></div>`;
+  const auto = fl.flatMap(f => { const sh = coShownAt(f); return [[f.at, `${md(f.t)} · 안전 신호 생김 · ${f.action}`], ...(sh ? [['09:00', `${md(sh)} · 센터 화면에 표시 (근무 외 → 다음 근무일)`]] : [])]; });
+  const log = [...auto, ...sf.log];
+  const logH = log.length ? `<div class="box"><b class="h">기록</b><ul class="slog">${log.map(([t, x]) => `<li><span class="num">${t}</span><span>${esc(x)}</span></li>`).join('')}</ul><p class="fine">누가 언제 무엇을 했는지 남아요. 대화 원문은 없어요.</p></div>` : '';
+  if (!open.length) return `<div class="sumgrid"><div class="blk"><div class="ackline">${I.check}<span>${fl.length ? `안전 확인 ${fl.length}회 · 모두 마무리함` : '안전 신호가 없어요'}</span></div>${logH}${proc}</div><div class="aside">${plan}</div></div>`;
+  const st = (k, n, l, body) => `<div class="stp ${k}"><div class="sh"><span class="n">${n}</span><b>${l}</b></div>${body}</div>`;
+  const s1 = sf.ack ? `<p class="fine num">${sf.ack} · 박서진</p>` : `<button type="button" class="dbtn pri" data-co-ack="${id}">${I.check}확인함</button>`;
+  const s2 = sf.ack ? `<div class="segs">${CO_ACTS.map((a, i) => `<button type="button" data-co-act="${id}:${i}" aria-pressed="${sf.acts.includes(i)}">${a}</button>`).join('')}</div>
+    <div class="fl"><span>센터 절차 단계 · 연락한 뒤 상담사가 골라요</span><div class="segs">${CO_TIER.map(([k, l]) => `<button type="button" data-co-tier="${id}:${k}" aria-pressed="${sf.tier === k}">${l}</button>`).join('')}</div></div>
+    ${sf.tier ? `<p class="fine tierg"><span>보호자</span>: ${CO_TIER.find(x => x[0] === sf.tier)[3]}</p>` : ''}
+    <textarea id="sf-note" data-id="${id}" maxlength="300" placeholder="예: 통화 연결됨. 오늘 면담에 동의함.">${esc(sf.note)}</textarea>` : '<p class="fine">확인한 뒤에 기록해요</p>';
+  const ready = sf.ack && sf.acts.length && sf.tier;
+  const s3 = sf.ack ? `<textarea id="sf-plan" data-id="${id}" maxlength="200" placeholder="후속 계획 · 예: 다음 회기를 9/19로 앞당김">${esc(sf.plan)}</textarea><button type="button" class="dbtn pri" data-co-close="${id}" ${ready ? '' : 'disabled'}>${I.check}마무리</button>${ready ? '' : '<p class="fine">조치와 단계를 고르면 마무리할 수 있어요</p>'}` : '';
+  return `${coAlert(id, 'safe')}<div class="steps3">${st(sf.ack ? 'done' : 'now', 1, '확인', s1)}${st(!sf.ack ? '' : ready ? 'done' : 'now', 2, '조치 기록', s2)}${st(ready ? 'now' : '', 3, '마무리', s3)}</div>
+    <div class="sumgrid"><div class="blk">${logH}${proc}</div><div class="aside">${plan}</div></div>`;
+}
+/* 함께 보기 — 회기 중 학생과 같은 화면. 학생 목록, 안전, 상담사 메모, 일상 원값, 동맹 답은 없다 */
+function coWith(id) {
+  const s = CO_STU[id], sc = coScales(id), p = coPrac(id).cur, feels = p.log.filter(x => x.feel).map(x => x.feel);
+  return `<div class="dbody cowith"><p class="wban">${I.lock}<span>학생과 함께 보는 화면이에요. 안전 신호, 상담사 메모, 일상 신호 원값, 회기 뒤 답은 보이지 않아요.</span></p>
+    <div class="wgrid"><div class="box"><b class="h">우리가 정한 목표</b><ol class="goals">${s.goals.map((g, i) => `<li><i>${i + 1}</i><span>${esc(g)}</span></li>`).join('')}</ol></div>
+      <div class="box"><b class="h">회기 사이 실천</b><p class="co-pt">${esc(p.t)}</p><div class="co-pk"><span>해 본 날</span><b class="num">${pDone(p)} / ${p.per}</b></div>${feels.length ? `<div class="chips2">${feels.map(f => `<span class="tag">${esc(f)}</span>`).join('')}</div>` : ''}${p.why ? `<p class="fine">「${esc(p.why)}」</p>` : ''}</div></div>
+    <div class="box"><div class="bh"><div><b class="h">척도 흐름</b><span class="fine">낮을수록 좋아져요 · 진단이 아니에요</span></div></div><div class="scg">${scaleChart(sc.phq, 27, PHQ_CUT, RC.phq, { title: 'PHQ-9', band: false, w: 380, h: 190 })}${scaleChart(sc.gad, 21, GAD_CUT, RC.gad, { title: 'GAD-7', band: false, w: 380, h: 190 })}</div></div>
+    <div class="box"><b class="h">학생이 덧붙이는 말</b><textarea id="co-snote" data-id="${id}" maxlength="300" placeholder="그래프를 보며 떠오른 것, 그 주에 있었던 일">${esc(CO().snote[id] || '')}</textarea><p class="foot">학생의 말로 남아요</p></div></div>`;
+}
+/* 대기 명단 — 상담사는 안전 신호와 척도 악화만 본다. 순서는 상담사가 정한다 */
+function coWait() {
+  const c = CO(), w = coWaitSum(), rows = [...c.pin.map(k => CO_WAIT.find(x => x[0] === k)).filter(Boolean), ...CO_WAIT.filter(x => !c.pin.includes(x[0]))];
+  return `<div class="dbody"><div class="blk-h"><div><h2>대기 명단 <span class="num">${CO_WAIT.length}</span></h2><p>${KE(`접수했지만 아직 배정되지 않은 학생 · 평균 ${w.avg}일 기다림`, `Took intake but not yet assigned · ${w.avg} days' wait on average`)}</p></div></div>
+    <p class="wnote">${I.list}<span>순서는 상담사가 정해요. Fechner는 줄을 세우지 않아요. 동의한 학생만 대기 중에 Fechner를 먼저 써요 · 학생 앱에는 「곧 상담 선생님을 만나요」, 위기 번호, 데일리콜만 있어요.</span></p>
+    <div class="scroll-x"><table class="wtbl"><thead><tr><th>신청 번호</th><th>학년</th><th>신청일</th><th>기다린 날</th><th>Fechner</th><th>알아 둘 것</th><th></th></tr></thead><tbody>
+    ${rows.map(([k, yr, t, on, worse, fl]) => { const pin = c.pin.includes(k); return `<tr class="${pin ? 'pin' : ''}"><td class="num">${k}</td><td>${yr}</td><td class="num">${md(t)}</td><td class="num">${Math.round((CO_DAY - t) / DAY)}일</td><td>${on ? '쓰는 중' : '안 씀'}</td>
+      <td>${worse ? '<span class="tag warm"><i></i>척도 나빠짐</span>' : ''}${fl ? `<span class="tag risk"><i></i>안전 신호 ${fl}</span>` : ''}${!worse && !fl ? '<span class="fine">—</span>' : ''}</td>
+      <td><button type="button" class="dbtn" data-co-pin="${k}" aria-pressed="${pin}">${pin ? `${I.check}먼저 배정 후보` : '먼저 배정 후보로'}</button></td></tr>`; }).join('')}</tbody></table></div>
+    <p class="fine">「척도 나빠짐」은 신청할 때와 견줘 PHQ-9가 6점 이상 오른 경우예요. 점수와 다른 기록은 배정된 뒤에 담당 상담사만 봐요.</p></div>`;
+}
+/* 센터 보기 — 센터장. 집계만, 5명 미만 칸은 숨긴다. 상담사 평가에 쓰지 않는다 */
+function coCenter() {
+  const w = coWaitSum(), wk = [5, 6, 8, 9, 10, 11, 13, CO_WAIT.length], cl = [['상담사 A', 19], ['상담사 B', 17], ['상담사 C', 15], ['상담사 D', 13]];
+  const K = [['진행 중 사례', '64', '상담사 4명'], ['대기', `${CO_WAIT.length}명`, KE(`평균 ${w.avg}일`, `${w.avg} days on average`)], ['회기 전 요약 열람', '78%', '이번 주 회기 51건'], ['신뢰할 만한 개선', '31%', '종결 13건 중 4건'], ['안전 신호', '3건', '확인까지 평균 2.1시간 · 근무 시간']];
+  const bw = 520, bh = 120, tp = 14, mx = Math.max(...wk) + 2, bx = i => 30 + i * (bw - 40) / wk.length;
+  const chart = `<svg viewBox="0 ${-tp} ${bw} ${bh + 24 + tp}" width="100%" role="img" aria-label="대기 인원 · 최근 8주" style="display:block;max-width:640px">${[0, 5, 10, 15].map(v => `<line x1="30" x2="${bw}" y1="${bh - v / mx * bh}" y2="${bh - v / mx * bh}" stroke="var(--line)" stroke-dasharray="${v ? '3 3' : ''}"/><text x="22" y="${bh - v / mx * bh + 4}" text-anchor="end" font-size="10" fill="var(--ink3)" font-family="IBM Plex Mono,monospace">${v}</text>`).join('')}
+    ${wk.map((v, i) => `<rect x="${bx(i) + 6}" y="${bh - v / mx * bh}" width="${(bw - 40) / wk.length - 12}" height="${v / mx * bh}" rx="3" fill="${i === wk.length - 1 ? 'var(--doc)' : 'var(--doc-tint2)'}"/><text x="${bx(i) + (bw - 40) / wk.length / 2}" y="${bh - v / mx * bh - 5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink2)" font-family="IBM Plex Mono,monospace">${v}</text>`).join('')}
+    <text x="36" y="${bh + 18}" font-size="10.5" fill="var(--ink3)">8주 전</text><text x="${bw - 6}" y="${bh + 18}" text-anchor="end" font-size="10.5" fill="var(--ink3)">이번 주</text></svg>`;
+  return `<div class="dbody"><div class="blk-h"><div><h2>센터 보기</h2><p>${CO_ORG} · 2026 가을 학기 4주차</p></div><button type="button" class="dbtn" data-co-cexp="1">${I.copy}연간 계획용으로 내보내기</button></div>
+    <p class="wnote">${I.lock}<span>학생 개인은 보이지 않아요. 5명 미만인 칸은 숨겨요. 상담사 개인 평가에는 쓰지 않아요.</span></p>
+    <div class="kgrid">${K.map(([l, v, d]) => `<div class="kcell"><small>${l}</small><b class="num">${v}</b><span>${d}</span></div>`).join('')}</div>
+    <div class="sumgrid"><div class="box"><b class="h">대기 인원 · 최근 8주</b>${chart}</div>
+      <div class="box"><b class="h">상담사별 진행 중 사례</b><ul class="cbar">${cl.map(([l, n]) => `<li><span>${l}</span><i style="width:${n / 20 * 100}%"></i><b class="num">${n}</b></li>`).join('')}</ul><p class="fine">인력 배치와 대기 관리용이에요.</p></div></div></div>`;
+}
+
+/* ── 창 · 알림 — 대시보드 안에서만 ── */
+function coModal(html, bind) {
+  document.querySelector('.co-mbg')?.remove();
+  const bg = document.createElement('div'); bg.className = 'co-mbg'; bg.innerHTML = `<div class="co-modal" role="dialog" aria-modal="true">${html}</div>`;
+  bg.onclick = e => { if (e.target === bg) bg.remove(); }; $('.doc-col').appendChild(bg); if (bind) bind(bg); return bg;
+}
+function dtoast(msg) { document.querySelector('.dtoast')?.remove(); const t = document.createElement('div'); t.className = 'dtoast'; t.textContent = msg; $('.doc-col').appendChild(t); setTimeout(() => t.remove(), 2400); }
+function coExport(id) {
+  const s = CO_STU[id], T = I18N.tx, txt = [[coName(id), s.yr, CO_ORG].map(x => T(x)).join(' · '), ...coNotes(id).slice().reverse().map(([t, k, tx]) => `${md(t)} ${KE(`${k}회기`, `session ${k}`)} — ${T(tx)}`)].join('\n');
+  coModal(`<h2>회기 기록 내보내기</h2><p class="fine">텍스트로 내보내요. 센터 기록 시스템에 붙여 넣을 수 있어요.</p><pre class="exp" data-i18n-skip>${esc(txt)}</pre><div class="row-a"><button type="button" class="dbtn" data-x>닫기</button><button type="button" class="dbtn pri" data-cp>${I.copy}복사</button></div>`,
+    bg => { $('[data-x]', bg).onclick = () => bg.remove(); $('[data-cp]', bg).onclick = () => { try { navigator.clipboard.writeText(txt); } catch (e) {} bg.remove(); dtoast(KE('복사했어요', 'Copied')); }; });
+}
+function coCenterExport() {
+  const w = coWaitSum(), txt = [['항목', '값'], ['진행 중 사례', 64], ['대기 인원', CO_WAIT.length], ['평균 대기 일수', w.avg], ['이번 주 회기', 51], ['종결', 13], ['신뢰할 만한 개선(종결 중)', 4], ['안전 신호', 3], ['확인까지 평균 시간(근무 시간)', 2.1]].map(([k, v]) => `${I18N.tx(k)},${I18N.tx(String(v))}`).join('\n');
+  coModal(`<h2>연간 정신건강 계획용 집계</h2><p class="fine">학생 개인 정보 없이 집계만 담겨요. 5명 미만인 칸은 빼요.</p><pre class="exp" data-i18n-skip>${esc(txt)}</pre><div class="row-a"><button type="button" class="dbtn" data-x>닫기</button><button type="button" class="dbtn pri" data-cp>${I.copy}복사</button></div>`,
+    bg => { $('[data-x]', bg).onclick = () => bg.remove(); $('[data-cp]', bg).onclick = () => { try { navigator.clipboard.writeText(txt); } catch (e) {} bg.remove(); dtoast(KE('복사했어요', 'Copied')); }; });
+}
+/* 의뢰서 — 학생 동의가 있어야 만든다. 상담 메모 원문 · 대화 원문 · 동맹 답은 담지 않는다 */
+function coRefOpen(id) {
+  const c = CO(), r = c.ref[id] || (c.ref[id] = { ok: false, to: 'OO대학교병원 정신건강의학과', why: '' }), s = CO_STU[id], st = coState(id), m = model(id), p = coPrac(id).cur, fl = coFlags(id);
+  const life = (id !== 'sua' || S.share.life !== false) && m.ready ? m.sig.filter(x => !x.ext && x.id !== 'hrv' && !x.gated && x.out).sort((a, b) => Math.abs(b.z7) - Math.abs(a.z7)).slice(0, 2) : [];
+  const draw = () => `<h2>의뢰서 · 정신건강의학과</h2>
+    <label class="cons"><input type="checkbox" id="rf-ok" ${r.ok ? 'checked' : ''}><span><b>학생이 의뢰와 아래 내용 전달에 동의했어요</b><small>회기 중 서면 동의 · 학생 앱에 사본이 가요</small></span></label>
+    <div class="fl"><span>받는 곳</span><input type="text" id="rf-to" value="${esc(r.to)}" maxlength="60"></div>
+    <div class="fl"><span>의뢰 이유 · 상담사가 씀</span><textarea id="rf-why" maxlength="300" placeholder="예: 8회기 동안 PHQ-9가 낮아지지 않아 약물 평가가 필요해 보임">${esc(r.why)}</textarea></div>
+    <div class="rf ${r.ok ? '' : 'locked'}"><b class="h">담기는 것</b><dl>
+      <div><dt>학생</dt><dd>${coName(id)} · ${s.yr}</dd></div>
+      <div><dt>상담</dt><dd>${KE(`${CO_ORG} · 박서진 상담사 · 접수 ${md(s.intake)} · ${coNDone(id)}회기 마침`, `${I18N.tx(CO_ORG)} · Seojin Park, counselor · intake ${md(s.intake)} · ${coNDone(id)} sessions done`)}</dd></div>
+      <div><dt>척도</dt><dd class="num">PHQ-9 ${st.p0} → ${st.p1} · GAD-7 ${st.g0} → ${st.g1}</dd></div>
+      <div><dt>생활 변화</dt><dd>${life.length ? life.map(x => { const t = sigText(x); return `<span class="rfl"><span>${esc(t.line)}</span> (<span class="num">${t.rng}</span> → <span class="num">${t.val}</span>)</span>`; }).join('') : '평소 범위 안이거나 공유하지 않았어요'}</dd></div>
+      <div><dt>회기 사이 실천</dt><dd><span>${esc(p.t)}</span> <span class="num">(${pDone(p)} / ${p.per})</span></dd></div>
+      <div><dt>안전</dt><dd>${fl.length ? KE(`안전 확인 ${fl.length}회 (${fl.map(f => md(f.t)).join(', ')}) · 처리 기록 있음`, `Safety check ${fl.length} time(s) (${fl.map(f => md(f.t)).join(', ')}) · handling recorded`) : '안전 신호 없음'}</dd></div></dl>
+      <p class="fine">상담 메모 원문, 대화 원문, 회기 뒤 답은 담지 않아요.</p></div>
+    <div class="row-a"><button type="button" class="dbtn" data-x>닫기</button><button type="button" class="dbtn pri" id="rf-go" ${r.ok ? '' : 'disabled'}>${I.print}의뢰서 만들기</button></div>`;
+  const bind = bg => { const box = $('.co-modal', bg);
+    $('#rf-ok', bg).onchange = e => { r.ok = e.target.checked; save(); box.innerHTML = draw(); bind(bg); };
+    $('#rf-to', bg).oninput = e => { r.to = e.target.value; save(); }; $('#rf-why', bg).oninput = e => { r.why = e.target.value; save(); };
+    $('[data-x]', bg).onclick = () => bg.remove();
+    $('#rf-go', bg).onclick = () => { r.sent = CO_DAY; save(); bg.remove(); dtoast(KE('의뢰서를 만들었어요 · 학생 앱에 사본이 가요 (시연)', 'Referral created · a copy goes to the student app (demo)')); }; };
+  coModal(draw(), bind);
+}
+
+/* ── 그리기 · 묶기 ── */
+let CO_LAST = '';
+function renderCo() {
+  const c = CO(), doc = $('#doc'), full = c.role === 'director' || c.with || c.tab !== 'stu', key = [c.role, c.tab, c.stu, c.dtab, c.with].join('|');
+  const keep = key === CO_LAST ? ($('#pdetail .dbody') || {}).scrollTop || 0 : 0; CO_LAST = key;
+  doc.classList.toggle('full', full); doc.classList.add('co'); if (full) doc.classList.remove('showlist');
+  coBar();
+  if (full) $('#plist').innerHTML = ''; else coList();
+  $('#pdetail').innerHTML = c.role === 'director' ? coCenter() : c.with ? coWith(c.stu) : c.tab === 'today' ? coToday() : c.tab === 'wait' ? coWait() : coDetail(c.stu);
+  const b = $('#pdetail .dbody'); if (b && keep) b.scrollTop = keep;
+  coBind();
+}
+function coBind() {
+  const c = CO(), A = (sel, fn) => document.querySelectorAll('#doc ' + sel).forEach(b => b.onclick = ev => fn(b, ev)), go = () => { save(); renderDoc(); };
+  const IN = (sel, fn) => { const e = $('#doc ' + sel); if (e) e.oninput = () => { fn(e.value, e.dataset.id); save(); }; };
+  A('[data-role]', b => { c.role = b.dataset.role; c.with = false; go(); });
+  A('[data-co-tab]', b => { c.tab = b.dataset.coTab; c.with = false; go(); });
+  A('[data-co-open]', b => { c.stu = b.dataset.coOpen; c.tab = 'stu'; c.dtab = coDone(c.stu) ? 'rec' : 'prep'; go(); });
+  A('[data-co-safe]', b => { c.stu = b.dataset.coSafe; c.tab = 'stu'; c.dtab = 'safe'; go(); });
+  A('[data-co-p]', b => { c.stu = b.dataset.coP; go(); $('#doc').classList.remove('showlist'); });
+  A('[data-co-dt]', b => { c.dtab = b.dataset.coDt; go(); });
+  A('[data-co-with]', b => { c.with = b.dataset.coWith === '1'; go(); });
+  A('[data-co-sv]', b => { c.sv[b.dataset.coSv] = !c.sv[b.dataset.coSv]; go(); });
+  A('[data-co-ref]', b => coRefOpen(b.dataset.coRef));
+  A('[data-co-exp]', b => coExport(b.dataset.coExp));
+  A('[data-co-cexp]', () => coCenterExport());
+  A('[data-co-pin]', b => { const k = b.dataset.coPin; c.pin = c.pin.includes(k) ? c.pin.filter(x => x !== k) : [...c.pin, k]; go(); });
+  A('[data-co-sup]', b => { const id = b.dataset.coSup, ch = c.chk[id] || (c.chk[id] = {}); ch.sup2 = !ch.sup2; go(); });
+  document.querySelectorAll('#doc [data-co-chk]').forEach(x => x.onchange = () => { const [id, k] = x.dataset.coChk.split(':'); (c.chk[id] || (c.chk[id] = {}))[k] = x.checked; save(); });
+  A('[data-co-end]', b => { const id = b.dataset.coEnd, n = coSessNo(id); (c.notes[id] || (c.notes[id] = [])).unshift([CO_DAY, n, (c.draft[id] || '').trim() || KE('(메모 없음)', '(no note)')]); c.done[id] = true; c.draft[id] = '';
+    go(); if (id === 'sua') renderP(); dtoast(askPoint(n) ? KE('회기를 마쳤어요 · 학생 앱에 두 문항이 갔어요', 'Session closed · two questions went to the student app') : KE('회기를 마쳤어요', 'Session closed')); });
+  A('[data-co-ack]', b => { const sf = coSafe(b.dataset.coAck); sf.ack = coClock(); sf.log.push([sf.ack, '확인 · 박서진']); go(); });
+  A('[data-co-act]', b => { const [id, i] = b.dataset.coAct.split(':'), sf = coSafe(id), k = +i; if (sf.acts.includes(k)) sf.acts = sf.acts.filter(x => x !== k); else { sf.acts.push(k); sf.log.push([coClock(), CO_ACTS[k]]); } go(); });
+  A('[data-co-tier]', b => { const [id, k] = b.dataset.coTier.split(':'), sf = coSafe(id); sf.tier = k; sf.log.push([coClock(), `센터 절차 단계: ${CO_TIER.find(x => x[0] === k)[1]}`]); go(); });
+  A('[data-co-close]', b => { const id = b.dataset.coClose, sf = coSafe(id), at = coClock();
+    sf.log.push([at, `마무리${sf.plan.trim() ? ` · ${sf.plan.trim()}` : ''}`]); sf.hist.push({ at, tier: sf.tier, acts: sf.acts.slice(), note: sf.note });
+    Object.assign(sf, { n: coFlags(id).length, ack: null, acts: [], tier: null, note: '', plan: '' }); go(); dtoast(KE('안전 확인을 마무리했어요', 'Safety check closed')); });
+  IN('#co-note', (v, id) => { c.draft[id] = v; });
+  IN('#co-snote', (v, id) => { c.snote[id] = v; });
+  IN('#sf-note', (v, id) => { coSafe(id).note = v; });
+  IN('#sf-plan', (v, id) => { coSafe(id).plan = v; });
+  const pf = () => c.pf[c.stu];
+  A('[data-pf-cat]', b => { pf().cat = b.dataset.pfCat; go(); });
+  A('[data-pf-t]', b => { pf().t = b.dataset.pfT; go(); });
+  A('[data-pf-per]', b => { pf().per = +b.dataset.pfPer; go(); });
+  IN('#pf-t', v => { pf().t = v; const g = $('#doc [data-pf-go]'); if (g) g.disabled = !v.trim(); });
+  IN('#pf-why', v => { pf().why = v; }); IN('#pf-bar', v => { pf().bar = v; });
+  A('[data-pf-go]', b => { const id = b.dataset.pfGo, P = coPrac(id), f = pf(), nextT = coNextT(id) === CO_DAY ? CO_DAY + 7 * DAY : coNextT(id);
+    P.hist.unshift(P.cur); P.cur = { t: f.t.trim(), cat: f.cat, per: f.per, from: CO_DAY, until: nextT, why: f.why.trim(), bar: f.bar.trim(), log: [] }; c.pf[id] = null;
+    go(); if (id === 'sua') renderP(); dtoast(KE('학생 앱 「오늘」에 넣었어요', 'Added to “Today” in the student app')); });
+  const bk = $('#co-back'); if (bk) bk.onclick = () => $('#doc').classList.add('showlist');
+}
+const coPnKey = () => { const c = CO(); return c.role === 'director' ? 'co-center' : c.with ? 'co-with' : c.tab === 'stu' ? 'co-' + c.dtab : 'co-' + c.tab; };
+
+/* ═════ 학생 앱 쪽 — 상담 카드 · 회기 사이 실천 · 회기 전 체크 · 회기 뒤 두 문항 · 안전 계획 ═════ */
+/* 「오늘」 카드의 한 줄 — 「안 했어요」 대신 「오늘은 쉬어요」, 끊긴 연속 기록은 보여 주지 않는다 */
+function pracLine(row) {
+  if (!coOn()) return '';
+  const p = coPrac('sua').cur, e = p.log.find(x => x.t === TODAY);
+  const sub = e ? (e.st === 'done' ? `오늘 했어요${e.feel ? ' · ' + e.feel : ''}` : `오늘은 쉬어요${e.why ? ' · ' + e.why : ''}`) : KE(`이번 주 ${pDone(p)} / ${p.per} · ${md(p.until)}까지`, `This week ${pDone(p)} / ${p.per} · until ${md(p.until)}`);
+  const act = e ? '<button type="button" class="link" data-cop="undo" style="width:auto;padding:0 2px">고치기</button>' : '<button type="button" class="soft sm" data-cop="done">했어요</button><button type="button" class="soft gray sm" data-cop="rest">쉬기</button>';
+  return row(I.walk, `상담 선생님과 정한 실천 · ${esc(p.t)}`, sub, act);
+}
+let CO_AL = [null, null];   // 회기 뒤 두 문항 — 보내기 전까지는 화면에만
+function coAppCard(m) {
+  if (!coOn()) return '';
+  const c = CO(), s = CO_STU.sua, n = coSessNo('sua'), done = coDone('sua'), sc = c.scale.sua, k = done ? n - 1 : 0, ask = done && askPoint(k) && !(c.alli.sua || {})[k];
+  const q = (i, t) => `<p class="aq">${t}</p><div class="sc11">${Array.from({ length: 11 }, (_, v) => `<button type="button" data-coal="${i}:${v}" aria-pressed="${CO_AL[i] === v}">${v}</button>`).join('')}</div>`;
+  const al = ask ? `<div class="alli"><b>${KE(`오늘 ${k}회기 상담은 어땠어요?`, `How was today's session ${k}?`)}</b><span class="fine">선생님만 봐요 · 0은 전혀 아니에요, 10은 아주 그래요</span>
+    ${q(0, '오늘 이야기가 도움이 됐나요?')}${q(1, '목표에 대해 선생님과 같은 생각인가요?')}<button type="button" class="btn" data-cop="alli" ${CO_AL[0] == null || CO_AL[1] == null ? 'disabled' : ''}>선생님께 보내기</button></div>` : '';
+  return `<div class="card coapp"><div class="ct" style="margin-bottom:4px"><h2>상담</h2><span class="fine">${CO_ORG}</span></div>
+    <div class="cor"><span class="ic">${I.visit}</span><div><b>${KE(`다음 회기 · ${n}회기`, `Next session · session ${n}`)}</b><span>${coD(coNextT('sua'))} ${s.at} · 박서진 선생님</span></div></div>
+    ${al}${done ? '' : `<button type="button" class="btn${sc ? ' ghost' : ''}" data-cop="scales">${sc ? `${I.check}회기 전 체크를 보냈어요 · 다시 하기` : `${I.list}회기 전 체크 · 2분`}</button>`}
+    <button type="button" class="link" data-cop="plan">${I.heart}내 안전 계획</button>
+    <p class="fine">PHQ-9 · GAD-7은 센터가 고른 척도예요. 답은 상담 선생님께만 가요.</p></div>`;
+}
+/* 회기 전 체크 — 9번 문항이 1점 이상이면 그 자리에서 위기 번호를 열고 안전 신호를 만든다 */
+const PHQ9 = ['일 또는 여가 활동을 하는 데 흥미나 즐거움을 느끼지 못함', '기분이 가라앉거나, 우울하거나, 희망이 없음', '잠이 들거나 계속 잠을 자는 것이 어려움, 또는 잠을 너무 많이 잠', '피곤하다고 느끼거나 기운이 거의 없음', '입맛이 없거나 과식을 함',
+  '자신을 부정적으로 봄 — 혹은 자신이 실패자라고 느끼거나 자신 또는 가족을 실망시킴', '신문을 읽거나 텔레비전을 보는 것과 같은 일에 집중하는 것이 어려움', '다른 사람들이 알아챌 정도로 너무 느리게 움직이거나 말함. 또는 반대로 평소보다 많이 움직여 안절부절못하거나 들떠 있음', '자신이 죽는 것이 더 낫다고 생각하거나 어떤 식으로든 자신을 해칠 것이라고 생각함'];
+const GAD7 = ['초조하거나 불안하거나 조마조마하게 느낌', '걱정하는 것을 멈추거나 조절할 수가 없음', '여러 가지 것들에 대해 걱정을 너무 많이 함', '편하게 있기가 어려움', '너무 안절부절못해서 가만히 있기가 힘듦', '쉽게 짜증이 나거나 쉽게 성을 내게 됨', '마치 끔찍한 일이 생길 것처럼 두렵게 느껴짐'];
+const SC_OPT = ['전혀 없음', '며칠', '일주일 넘게', '거의 매일'];
+let SCK = null;
+function pScales() {
+  if (!SCK) SCK = { phq: Array(9).fill(null), gad: Array(7).fill(null), flagged: false };
+  const q = (k, i, t) => `<div class="scq" data-scq="${k}:${i}"><p><span class="num">${i + 1}</span><span>${t}</span></p><div class="opts">${SC_OPT.map((o, v) => `<button type="button" data-sc="${k}:${i}:${v}" aria-pressed="${SCK[k][i] === v}">${o}</button>`).join('')}</div>${k === 'phq' && i === 8 ? `<div class="i9box"${SCK.phq[8] > 0 ? '' : ' hidden'}>${scCrisis()}</div>` : ''}</div>`;
+  const left = SCK.phq.filter(v => v == null).length + SCK.gad.filter(v => v == null).length;
+  return `${subhdr('회기 전 체크')}<div class="sec" style="padding-top:8px">
+    <p class="p" style="padding:0 4px 10px">지난 2주 동안 아래 일로 얼마나 자주 힘들었나요? 상담 전에 선생님이 미리 봐요. 답은 상담 선생님께만 가요.</p>
+    <div class="card scc"><div class="ct" style="margin-bottom:2px"><h2>PHQ-9</h2><span class="fine">기분</span></div>${PHQ9.map((t, i) => q('phq', i, t)).join('')}</div>
+    <div class="card scc" style="margin-top:12px"><div class="ct" style="margin-bottom:2px"><h2>GAD-7</h2><span class="fine">걱정과 긴장</span></div>${GAD7.map((t, i) => q('gad', i, t)).join('')}</div>
+    <button type="button" class="btn" data-cop="sc-send" style="margin-top:14px" ${left ? 'disabled' : ''}>${left ? KE(`${left}문항 남았어요`, `${left} left to answer`) : '선생님께 보내기'}</button>
+    <p class="fine" style="padding:8px 6px 0">센터가 고른 척도예요. 합계와 흐름은 회기에서 선생님과 함께 봐요. 진단이 아니에요.</p><div class="endsp" aria-hidden="true"></div></div>`;
+}
+const scCrisis = () => `<p><b>말해 줘서 고마워요.</b> 지금 많이 힘들다면 혼자 견디지 않아도 돼요. 24시간 전화가 바로 이어져요.</p><button type="button" class="soft sm" data-cop="help">${I.tCall}지금 바로 전화하기</button><span class="fine">이 답은 상담 선생님께 안전 확인으로 가요.</span>`;
+/* 안전 계획 — Stanley-Brown 6단계. 회기에서 함께 만들고, 「지금 힘들어요」와 페치 메뉴에서 바로 연다 */
+const SPLAN = [['경고 신호', '이럴 때 이 계획을 꺼내요', ['새벽까지 휴대폰을 붙잡고 있을 때', '지도교수 메일을 열기가 무서울 때', '「다 소용없다」는 생각이 들 때']],
+  ['혼자 해 볼 수 있는 것', '', ['샤워하고 창문 열기', '페치에게 털어놓기', '10분 걷기']],
+  ['기분을 돌릴 사람과 장소', '', ['연구실 동기 지현', '학교 앞 카페 2층']],
+  ['도움을 청할 사람', '', ['언니', '룸메이트 민아']],
+  ['전문가와 위기 번호', '', []],
+  ['환경을 안전하게', '', ['남은 약은 언니에게 맡겨 두기']]];
+function pSafety() {
+  const en = I18N.lang === 'en', pro = en ? [['988 Suicide & Crisis Lifeline · 24/7', 'tel:988'], ['If you are in danger right now · 911', 'tel:911']] : [['자살예방상담 109 · 24시간', 'tel:109'], ['정신건강위기상담 1577-0199 · 24시간', 'tel:15770199']];
+  return `${subhdr('안전 계획')}<div class="sec" style="padding-top:8px">
+    <p class="p" style="padding:0 4px 10px">${KE(`${md(CO_STU.sua.plan)} 상담에서 박서진 선생님과 함께 만들었어요. 위에서부터 차례로 해 봐요.`, `Made with Seojin Park at the ${md(CO_STU.sua.plan)} session. Work down from the top.`)}</p>
+    ${SPLAN.map(([t, d, xs], i) => `<div class="card splan"><div class="sh"><span class="n">${i + 1}</span><div><b>${t}</b>${d ? `<span class="fine">${d}</span>` : ''}</div></div>
+      ${i === 4 ? `<div class="pros"><button type="button" class="pro" data-cop="co-call"><b>박서진 선생님 · 학생상담센터</b><span>평일 09:00–18:00</span></button>${pro.map(([l, h]) => `<a class="pro" href="${h}" data-i18n-skip><b>${l}</b></a>`).join('')}</div>`
+        : `<ul>${xs.map(x => `<li>${esc(x)}${i === 3 ? '<button type="button" class="link" data-cop="ring" style="width:auto;padding:0 4px">연락하기</button>' : ''}</li>`).join('')}</ul>`}</div>`).join('')}
+    <button type="button" class="btn" data-cop="help" style="margin-top:14px">${I.tCall}지금 바로 전화하기</button>
+    <p class="fine" style="padding:8px 6px 0">이 계획은 이 휴대폰과 상담센터에만 있어요. 다음 회기에 함께 고쳐요.</p><div class="endsp" aria-hidden="true"></div></div>`;
+}
+SCREENS.scales = () => pScales;
+SCREENS.safety = () => pSafety;
+/* 학생 앱 누름 — #view 하나에 위임한다(카드가 여러 화면에 흩어져 있어서) */
+$('#view').addEventListener('click', e => {
+  const b = e.target.closest('[data-cop],[data-coal],[data-sc]'); if (!b) return;
+  if (b.dataset.sc) { const [k, i, v] = b.dataset.sc.split(':'), ii = +i, vv = +v; SCK[k][ii] = vv;
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (k === 'phq' && ii === 8) { const bx = $('#view .i9box'); bx.hidden = vv === 0; if (vv > 0 && !SCK.flagged) { SCK.flagged = true; riskPush('scale', KE('회기 전 척도 9번 문항 · 109·1577-0199 바로 안내', 'Pre-session scale item 9 · 109 and 1577-0199 shown right away'), true); helpSheet(); } }
+    const left = SCK.phq.filter(x => x == null).length + SCK.gad.filter(x => x == null).length, go = $('#view [data-cop="sc-send"]');
+    go.disabled = !!left; go.textContent = left ? KE(`${left}문항 남았어요`, `${left} left to answer`) : I18N.tx('선생님께 보내기'); return; }
+  if (b.dataset.coal) { const [i, v] = b.dataset.coal.split(':').map(Number); CO_AL[i] = v; renderP(); return; }
+  const a = b.dataset.cop, c = CO(), p = coPrac('sua').cur;
+  if (a === 'done') { p.log.push({ t: TODAY, st: 'done' }); save(); renderP();
+    sheet(`<h2>했어요</h2><p class="p">한 단어로 남길까요? 선생님께 이 말만 가요.</p><div class="chips" style="margin-top:12px">${PR_FEEL.map(f => `<button type="button" class="chip" data-feel="${f}">${f}</button>`).join('')}</div><button type="button" class="btn ghost" id="pf-skip" style="margin-top:14px">건너뛰기</button>`,
+      bg => { bg.querySelectorAll('[data-feel]').forEach(x => x.onclick = () => { const e2 = p.log.find(y => y.t === TODAY); if (e2) e2.feel = x.dataset.feel; save(); bg.remove(); renderAll(); toast('선생님께 남겼어요'); }); $('#pf-skip', bg).onclick = () => { bg.remove(); renderAll(); }; }); }
+  else if (a === 'rest') sheet(`<h2>오늘은 쉬어요</h2><p class="p">쉬어도 괜찮아요. 이유를 고르면 선생님께 그 말만 가요.</p><div class="chips" style="margin-top:12px">${PR_REST.map(f => `<button type="button" class="chip" data-why="${f}">${f}</button>`).join('')}</div><button type="button" class="btn ghost" id="pr-skip" style="margin-top:14px">고르지 않고 쉬기</button>`,
+    bg => { const fin = why => { p.log.push({ t: TODAY, st: 'rest', why }); save(); bg.remove(); renderAll(); }; bg.querySelectorAll('[data-why]').forEach(x => x.onclick = () => fin(x.dataset.why)); $('#pr-skip', bg).onclick = () => fin(null); });
+  else if (a === 'undo') { p.log = p.log.filter(x => x.t !== TODAY); save(); renderAll(); }
+  else if (a === 'scales') { SCK = null; push('scales'); }
+  else if (a === 'plan') push('safety');
+  else if (a === 'help') helpSheet();
+  else if (a === 'ring' || a === 'co-call') toast(KE('연락처를 열어요 · 시연', 'Opening contacts · demo'));
+  else if (a === 'sc-send') { const sum = x => x.reduce((s, v) => s + v, 0); c.scale.sua = { phq: sum(SCK.phq), gad: sum(SCK.gad), i9: SCK.phq[8], at: TODAY }; SCK = null; save(); pop(); renderDoc(); toast('상담 선생님께 보냈어요'); }
+  else if (a === 'alli') { const k = coSessNo('sua') - 1; (c.alli.sua || (c.alli.sua = {}))[k] = CO_AL.slice(); CO_AL = [null, null]; save(); renderAll(); toast('선생님께만 보냈어요'); }
+});
 </script>
 <script>
 /* ═════════════════════════════════════════════════════════════════════
@@ -11293,6 +12521,7 @@ function ncProg() { const el = $('#nc-pg'); if (!el || !NC) return; const all = 
 /* crisis wording — pause the call and offer help now. Opening this is not logged (same as the app's 「지금 힘들어요」) */
 async function ncCrisis(run, s) {
   EAR.stop(); ncHear(false); NC.auto = false; ncMe(s);
+  if (!NC.risk) { NC.risk = true; riskPush('call', '잠금 화면 데일리콜 · 109·1577-0199 안내'); }
   const el = $('#nc-qr');
   el.innerHTML = `<div class="nc-care"><a class="duo-btn" href="tel:109">${I.tCall}109 · 자살예방상담전화 · 24시간</a><a class="duo-btn" href="tel:15770199">${I.tCall}1577-0199 · 정신건강위기상담</a><button type="button" class="stay" id="nc-stay">페치와 조금 더 있을래요</button></div>`;
   $('#nc-stay').onclick = () => { ncQR(NC.sc.qs(NC)[NC.i]); ncSay(run, '좋아요, 여기 같이 있을게요. 천천히 숨 쉬어요. 들이쉬고, 내쉬고.', 'breathe'); };
@@ -11938,8 +13167,75 @@ const PN = {
     d: [['지난 진료 기록과, 이 환자의 휴대폰에서 받는 측정 항목 사전을 함께 봐요.', 'Past visit notes alongside the metric dictionary for this patient\'s phone.']],
     w: [['어떤 근거로 나온 숫자인지 의사가 직접 확인할 수 있어야 해요.', 'Doctors need to be able to check what every number is based on.']] }
 };
+/* 상담사 모드 설명 — 화면마다 하는 일 · 필요한 까닭 · 눌러 볼 것 */
+Object.assign(PN, {
+  'co-today': { t: ['상담사 · 오늘', 'Counselor · Today'],
+    d: [['출근해서 처음 보는 화면이에요. 위에 먼저 볼 학생, 아래에 오늘 회기가 시간순으로 있어요.', 'The first screen of the day: students to look at first on top, today\'s sessions in time order below.'],
+      ['줄마다 이유가 꼬리표로 붙어요. 색은 안전 확인과 「기대만큼 안 나아짐」에만 써요.', 'Each row carries its reasons as tags. Color is used only for safety checks and "not improving as expected".'],
+      ['오른쪽에 순서를 정하는 규칙과 대기 명단 한 줄이 그대로 적혀 있어요.', 'The rule that sets the order and a one-line waitlist summary sit on the right, in plain words.']],
+    w: [['상담사 한 명이 수십 명을 맡아요. 회기 사이에 무슨 일이 있었는지 1분 안에 알아야 해요.', 'One counselor carries dozens of students and needs to know what happened between sessions in under a minute.'],
+      ['순서 규칙이 보여야 믿고 쓸 수 있어요. 일상 신호는 순서에 넣지 않아요.', 'A visible ordering rule is what makes it trustworthy. Daily-life signals never set the order.']],
+    x: ['오세훈의 「처리하기」를 눌러 보세요.', 'Tap "Handle" on Sehun Oh.'] },
+  'co-prep': { t: ['회기 준비', 'Session prep'],
+    d: [['맨 위 상태 한 줄은 접수와 견준 척도 변화예요. 기준(PHQ-9 6점 · GAD-7 4점)을 화면에 적어 둬요.', 'The status line on top is the scale change since intake, with the threshold (PHQ-9 6 · GAD-7 4) written on screen.'],
+      ['일상 신호는 문장 한두 개와 「물어볼 만해요」로만 보여 주고, 그래프는 한 번 더 눌러야 열려요.', 'Daily-life signals appear as one or two sentences with "worth asking"; the graph opens only on another tap.'],
+      ['오른쪽은 회기 뒤 두 문항, 실천 결과, 통화 주제 횟수, 학생이 가져온 질문, 짧은 메모예요.', 'On the right: the two post-session questions, practice results, call-topic counts, the student\'s own question, a short note.']],
+    w: [['측정 기반 상담은 「나아지지 않는」 학생을 일찍 알아챌 때 효과가 커요.', 'Measurement-based care helps most when it catches students who are not improving early.'],
+      ['AI 문장 없이 규칙으로만 만들어요. 상담사가 숫자의 출처를 바로 볼 수 있어요.', 'Built from rules only, no AI prose, so the counselor can see where every number comes from.']],
+    x: ['「그래프 보기」를 눌러 보세요. 학생 앱에서 「회기 전 체크」를 하면 이 화면의 척도가 바뀌어요.', 'Tap "Show graph". Finish the "pre-session check" in the student app and the scales here change.'] },
+  'co-flow': { t: ['흐름', 'Course'],
+    d: [['접수부터 지금까지 척도를 크게 그려요. 띠는 접수 값에서 신뢰할 만한 변화 기준까지예요.', 'Scales from intake to now, drawn large. The band runs from the intake score to the reliable-change threshold.'],
+      ['일상 신호는 원래 단위로, 이 학생의 평소 범위 띠 위에 그리고 회기를 세로 점선으로 겹쳐요.', 'Daily-life signals in their own units over this student\'s usual band, with sessions as vertical dotted lines.']],
+    w: [['띠 안의 오르내림은 우연일 수 있어요. 한 칸 오르내림을 변화로 읽지 않게 해요.', 'Ups and downs inside the band may be chance; this keeps one-step wiggles from being read as change.']],
+    x: ['한지원을 열어 「흐름」을 보세요.', 'Open Jiwon Han and look at "Course".'] },
+  'co-rec': { t: ['회기 기록', 'Session notes'],
+    d: [['메모는 회기마다 쌓이고 덮어쓰지 않아요. 녹음은 하지 않아요.', 'Notes stack up by session and are never overwritten. Nothing is recorded as audio.'],
+      ['「회기 마치기」를 누르면 학생 앱에 회기 뒤 두 문항이 가요(처음 3회기는 매번, 그 뒤 격주).', '"Close session" sends the two post-session questions to the student app (every session for the first 3, then every other week).'],
+      ['「내보내기」는 센터 기록 시스템에 붙여 넣을 텍스트를 만들어요.', '"Export" makes plain text to paste into the center\'s record system.']],
+    w: [['센터마다 공식 기록 시스템이 따로 있어요. Fechner는 짧은 메모와 내보내기만 맡아요.', 'Every center already has an official record system; Fechner keeps short notes and an export.']],
+    x: ['이수아의 「회기 마치기」를 누르고 학생 앱 「진료 사이」를 보세요.', 'Tap "Close session" for Sua Lee, then check "Between visits" in the student app.'] },
+  'co-prac': { t: ['회기 사이 실천', 'Between-session practice'],
+    d: [['회기에서 학생과 함께 실천을 골라요. 왜 하는지는 학생의 말로, 막힐 점과 그때의 대처를 같이 적어요.', 'Pick a practice together in session: why, in the student\'s words, plus the likely obstacle and what to do then.'],
+      ['「학생 앱에 넣기」를 누르면 학생 앱 「오늘」에 바로 떠요.', '"Add to student app" puts it straight onto "Today" in the student app.']],
+    w: [['회기 사이 작업은 상담 효과를 키워요. 「숙제」 대신 「실천」이라 부르고, 학생은 쉬어 갈 수 있어요.', 'Work between sessions boosts outcomes. It is called "practice", not "homework", and the student can take a rest day.'],
+      ['끊긴 연속 기록은 보여 주지 않아요. 쉬어 간 이유는 학생이 고른 말만 전해져요.', 'Broken streaks are never shown; rest reasons arrive only in words the student picked.']],
+    x: ['실천 하나를 고르고 「학생 앱에 넣기」를 눌러 보세요.', 'Pick a practice and tap "Add to student app".'] },
+  'co-safe': { t: ['안전 확인', 'Safety check'],
+    d: [['확인 → 조치 기록 → 마무리 세 단계예요. 누가 언제 무엇을 했는지 기록에 남아요.', 'Three steps: acknowledge → record actions → close. Who did what, and when, stays in the log.'],
+      ['단계(생각 · 구체적 계획 · 시도)는 연락한 뒤 상담사가 골라요. 단계마다 센터 절차와 보호자 규칙이 보여요.', 'The counselor picks the tier (thoughts · specific plan · attempt) after reaching out; each tier shows the center protocol and guardian rule.'],
+      ['근무 시간 밖 신호는 다음 근무일 09:00에 떠요. 학생에게는 그 자리에서 위기 번호를 안내해요.', 'After-hours flags appear at 09:00 the next business day; the student gets crisis numbers on the spot.']],
+    w: [['위험을 점수로 예측하는 도구는 근거가 약해요. 사실과 절차, 안전 계획이 더 쓸모 있어요.', 'Risk-prediction scores have weak evidence; facts, protocol and a safety plan are more useful.']],
+    x: ['「확인함」을 누르고 조치와 단계를 골라 마무리해 보세요.', 'Tap "Acknowledge", pick actions and a tier, then close.'] },
+  'co-with': { t: ['함께 보기', 'View together'],
+    d: [['회기 중 학생과 같은 화면을 봐요. 목표, 실천, 척도 흐름, 학생이 덧붙이는 말만 보여요.', 'Look at the same screen with the student in session: goals, practice, scale course and the student\'s own note only.'],
+      ['안전 신호, 상담사 메모, 일상 신호 원값, 회기 뒤 답, 다른 학생 목록은 숨겨요.', 'Safety flags, counselor notes, raw daily signals, post-session answers and the student list are hidden.']],
+    w: [['함께 보면 학생이 자기 변화를 스스로 읽어요. 숫자에 맥락을 덧붙이는 것도 학생이에요.', 'Seeing it together lets students read their own change, and they add the context to the numbers.']],
+    x: ['「함께 보기 끝내기」로 돌아가요.', 'Return with "End view together".'] },
+  'co-wait': { t: ['대기 명단', 'Waitlist'],
+    d: [['접수했지만 아직 배정되지 않은 학생이에요. 상담사는 안전 신호와 척도 악화만 봐요.', 'Students who took intake but aren\'t assigned yet. Counselors see only safety flags and scale worsening.'],
+      ['순서는 상담사가 정해요. 「먼저 배정 후보로」를 누르면 위로 올라가요.', 'The counselor sets the order; "Mark to assign first" moves a student up.']],
+    w: [['대기가 길수록 상담을 그만두는 학생이 많아요. 기다리는 동안에도 위기 번호와 데일리콜은 열려 있어요.', 'Longer waits mean more dropouts; crisis numbers and daily calls stay open while students wait.'],
+      ['Fechner는 줄을 세우지 않아요. 기계가 순서를 정하면 책임이 흐려져요.', 'Fechner never ranks the queue; letting software decide the order blurs responsibility.']],
+    x: ['한 학생을 「먼저 배정 후보로」 올려 보세요.', 'Mark one student to assign first.'] },
+  'co-center': { t: ['센터 보기', 'Center view'],
+    d: [['센터장용 집계예요. 진행 중 사례, 대기, 요약 열람률, 신뢰할 만한 개선, 안전 신호 처리 시간을 봐요.', 'Aggregates for the director: open cases, waitlist, prep-summary use, reliable improvement and safety-flag handling time.'],
+      ['학생 개인은 보이지 않고, 5명 미만인 칸은 숨겨요.', 'No individual students appear, and cells under 5 are hidden.']],
+    w: [['대학은 연간 정신건강 계획을 내야 해요. 그 숫자를 손으로 세지 않게 해요.', 'Universities file an annual mental-health plan; this saves counting those numbers by hand.'],
+      ['상담사 개인 평가에는 쓰지 않아요. 인력 배치와 대기 관리용이에요.', 'Never used to evaluate individual counselors; it is for staffing and waitlist planning.']],
+    x: ['「연간 계획용으로 내보내기」를 눌러 보세요.', 'Tap "Export for the annual plan".'] },
+  's-scales': { t: ['회기 전 체크', 'Pre-session check'],
+    d: [['상담 전에 PHQ-9와 GAD-7을 받아요. 센터가 척도를 바꿀 수 있어요.', 'Takes PHQ-9 and GAD-7 before the session; the center can change the scales.'],
+      ['9번 문항에 1점 이상을 고르면 그 자리에서 위기 번호가 열리고 상담사에게 안전 확인이 가요.', 'Choosing 1 or more on item 9 opens crisis numbers right away and sends a safety check to the counselor.']],
+    w: [['한국 대학 상담센터는 회기마다 재지 않는 곳이 많아요. 학생 앱에서 받으면 회기 시간을 쓰지 않아요.', 'Many Korean university centers don\'t measure every session; collecting it in the app saves session time.']],
+    x: ['모두 답하고 「선생님께 보내기」를 누른 뒤 상담사 화면을 보세요.', 'Answer everything, tap "Send to my counselor", then look at the counselor screen.'] },
+  's-safety': { t: ['안전 계획', 'Safety plan'],
+    d: [['회기에서 함께 만든 6단계예요. 경고 신호, 혼자 해 볼 것, 사람과 장소, 도움 청할 사람, 전문가와 위기 번호, 환경 안전하게.', 'The six steps made together in session: warning signs, things to try alone, people and places, people to ask for help, professionals and crisis lines, making the environment safe.'],
+      ['「지금 힘들어요」와 페치 메뉴에서 바로 열려요.', 'Opens straight from "I\'m struggling" and the Fetch menu.']],
+    w: [['회기 사이의 자살 위험 도구 가운데 안전 계획이 근거가 가장 있어요.', 'Of the between-session suicide-risk tools, the safety plan has the strongest evidence.']],
+    x: ['「지금 바로 전화하기」를 눌러 보세요.', 'Tap "Call now".'] }
+});
 function pnKey() {
-  if (S.view === 'doctor') return 'doc-' + (S.dtab || 'sum');
+  if (S.view === 'doctor') return coOn() ? coPnKey() : 'doc-' + (S.dtab || 'sum');
   if (S.view === 'nudge') return ND.sel && PN['nd-' + ND.sel] ? 'nd-' + ND.sel : 'nudge';
   if ($('#onb') && S.onb) { const id = (OB_STEPS[S.onb.i] || {}).id || '', k = 'onb-' + (id.startsWith('perm') ? 'perm' : id); return PN[k] ? k : 'onb'; }
   if ($('#call')) return 'call';
