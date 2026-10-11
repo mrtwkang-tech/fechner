@@ -468,30 +468,76 @@ svg{display:block}
 .nc-mic[aria-disabled="true"]{opacity:.55}
 .nc-lk{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:11.5px;font-weight:700;opacity:.85;display:flex;justify-content:center;align-items:center;gap:4px}
 .nc-lk svg{width:12px;height:12px}
+/* the daily call inside the app — the same screen as the lock-screen call */
+.ncall.app-call{z-index:30}
+.app-call .sbar{position:absolute;top:0;left:0;right:0;color:#fff;z-index:2}
+.app-call .nc-stage{height:186px}
+.app-call .nc-stage::before{width:236px;height:236px;margin:-118px 0 0 -118px}
+.app-call .nc-rings i{width:172px;height:172px}
+.ac-body{width:100%;display:flex;flex-direction:column;align-items:center}
+.ac-in{width:calc(100% - 36px);display:flex;gap:8px;margin-top:10px}
+.ac-in input{flex:1;min-width:0;height:44px;border-radius:14px;padding:0 13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font:600 14px var(--round)}
+.ac-in input::placeholder{color:rgba(255,255,255,.5)}
+.ac-in button{height:44px;padding:0 15px;border-radius:14px;background:#fff;color:#14122B;font:800 14px var(--round)}
+.nc-qr .fin{background:#fff;color:#14122B;border-color:#fff}
+.app-call.chat .nc-bar{gap:80px}
+.nc-mic[hidden]{display:none}
+/* mood by slider — drag the bar, Fetch's face follows */
+.csl{width:calc(100% - 36px);margin-top:12px;padding:14px 16px 12px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.11);color:#fff;text-align:center}
+.csl-v{display:flex;align-items:baseline;justify-content:center;gap:6px}
+.csl-v b{font:900 40px/1 var(--round-num)}.csl-v span{font-size:14px;opacity:.55}
+.csl-v em{font-style:normal;font-size:14px;font-weight:800;margin-left:6px;opacity:.9}
+.csl input{-webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;margin-top:4px;cursor:pointer;touch-action:pan-x}
+.csl input::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,#BBA8FF var(--p),rgba(255,255,255,.18) var(--p))}
+.csl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;margin-top:-10px;box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 7px rgba(187,168,255,.22)}
+.csl input::-moz-range-track{height:10px;border-radius:999px;background:rgba(255,255,255,.18)}
+.csl input::-moz-range-progress{height:10px;border-radius:999px;background:#BBA8FF}
+.csl input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.csl-ends{display:flex;justify-content:space-between;font-size:11.5px;opacity:.6}
+.csl .csl-ok{margin-top:10px;width:100%;height:44px;border-radius:14px;border:0;background:#fff;color:#14122B;font:800 15px var(--round)}
+.nc-qr .csl{width:100%;margin-top:0}
+.ncall.done>:not(.cdone):not(.sky-cv){visibility:hidden}
+.csl-ok:active{transform:scale(.98)}
+/* after the call — calm summary over the night sky (app and lock-screen call) */
+.cdone{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;padding:84px 22px 34px;color:#fff;background:linear-gradient(180deg,rgba(7,10,28,.3),rgba(7,10,28,.66));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .35s}
+.cd-fx{position:relative;display:grid;place-items:center;height:150px}
+.cd-fx::before{content:"";position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:radial-gradient(closest-side,rgba(190,160,255,.42),rgba(150,120,255,.1) 62%,transparent);animation:halo 10s ease-in-out infinite}
+.cd-fx .f3d{position:relative}
+.cdone h3{font:800 23px/1.3 var(--round);letter-spacing:-.01em;margin-top:4px}
+.cd-line{font-size:15px;line-height:1.5;opacity:.86;margin-top:6px;text-align:center}
+.cd-card{width:100%;margin-top:14px;padding:12px 14px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.11)}
+.cd-r{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-size:14px}
+.cd-r span{opacity:.62}.cd-r b{font-weight:700}
+.cd-card small{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;opacity:.7}.cd-card small svg{width:12px;height:12px}
+.cd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cd-chips span{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
+.cd-fine{font-size:11.5px;opacity:.55;margin-top:8px;line-height:1.45}
+.cd-ok{margin-top:auto;width:100%;height:52px;border-radius:16px;background:#fff;color:#14122B;font:800 16px var(--round)}
+.cd-ok:active{transform:scale(.98)}
+/* past calls — the same night tone */
+.sheet.night{background:linear-gradient(180deg,#161A3C,#0B1030);color:#fff}
+.sheet.night .grab{background:rgba(255,255,255,.25)}
+.ch-hd{display:flex;gap:12px;align-items:center}.ch-hd h2{color:#fff}.ch-hd p{font-size:12.5px;opacity:.65;margin-top:2px}
+.ch-bars{display:flex;align-items:flex-end;gap:5px;height:84px;margin-top:16px}
+.ch-bars i{flex:1;height:var(--h);border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#CDBDFF,#7C68E8)}.ch-bars i.n{background:rgba(255,255,255,.14)}
+.ch-ax{display:flex;justify-content:space-between;font-size:11px;opacity:.5;margin-top:6px}
+.ch-list{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.ch-r{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ch-r .d{grid-row:span 2}.ch-r .d b{display:block;font-size:13.5px}.ch-r .d span{font-size:11.5px;opacity:.6}
+.ch-r .x{display:flex;align-items:center;gap:8px;font-size:12.5px}.ch-r .x.rest{opacity:.55}
+.ch-r .md{opacity:.7;min-width:30px}
+.ch-r .mv{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}.ch-r .mv i{display:block;height:100%;background:#BBA8FF;border-radius:999px}
+.ch-r .x b{font-family:var(--round-num);font-weight:900;min-width:16px;text-align:right}
+.ch-r .kw{grid-column:2;display:flex;gap:5px;flex-wrap:wrap}.ch-r .kw:empty{display:none}
+.ch-r .kw em{font-style:normal;font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.1)}
+.ch-lk{display:flex;align-items:center;gap:5px;font-size:11.5px;opacity:.55;margin-top:12px}.ch-lk svg{width:12px;height:12px}
 .nc-care{display:flex;flex-direction:column;gap:8px;width:100%}
 .nc-care .duo-btn{height:48px;font-size:15px;background:var(--snow);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .nc-care .duo-btn svg{width:18px;height:18px;color:var(--danger)}
 .nc-qr .nc-care .stay{background:none;border:0;font:800 13.5px var(--round);color:var(--on);padding:8px;opacity:.92}
 /* call done — three tiles like Duolingo's lesson complete. The celebration is one hop from Fetch (no sound, no confetti) */
-.nc-done{position:absolute;inset:0;z-index:3;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:92px 22px 0;animation:fadeUp .35s cubic-bezier(.23,1,.32,1)}
-.nc-done h3{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-top:6px}
-.nc-done>p{font-size:13.5px;color:var(--ink2);text-align:center;line-height:1.5;margin-top:6px}
-.nc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:18px}
-.tile{border-radius:16px;border:2px solid var(--c);background:var(--c);overflow:hidden;animation:tilein .45s var(--spring) both}
-.tile:nth-child(2){animation-delay:.1s}.tile:nth-child(3){animation-delay:.2s}
-@keyframes tilein{from{opacity:0;transform:translateY(10px) scale(.9)}}
-.tile b{display:block;text-align:center;font-size:11.5px;font-weight:800;color:var(--on);padding:4px 0 3px;letter-spacing:.04em}
-.tile span{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--card);border-radius:13px;height:52px;color:var(--c)}
-.tile span svg{width:19px;height:19px}
-.tile em{font-style:normal;font-family:var(--round-num);font-size:19px;font-weight:900;color:var(--ink)}
-.nc-sent{width:100%;margin-top:16px;background:var(--paper);border-radius:16px;padding:12px}
-.nc-sent small{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--ink3)}
-.nc-sent small svg{width:12px;height:12px}
-.nc-sent div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.nc-sent span{font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:10px;background:var(--card);border:2px solid var(--line)}
 .duo-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:16px;background:var(--primary);color:var(--on);font:800 16px var(--round);letter-spacing:.03em;box-shadow:0 4px 0 var(--primary-lip);transition:transform .08s,box-shadow .08s;text-decoration:none}
 .duo-btn:active{transform:translateY(4px);box-shadow:none}
-.nc-done>.duo-btn{position:absolute;left:22px;right:22px;width:auto;bottom:60px}
 .wv{display:flex;align-items:center;gap:3px;height:22px;margin-top:8px}
 .wv i{width:4px;height:6px;border-radius:2px;background:var(--fetch);animation:wv .9s ease-in-out infinite}
 /* island content — Fechner's Live Activities get the rounded face and lipped buttons; calls stay stock iOS */
@@ -527,6 +573,38 @@ svg{display:block}
 #nscreen .di .who{flex:1;min-width:0}
 #nscreen .di .ini{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--wolf);color:var(--on);font:600 18px -apple-system,system-ui,var(--sans);flex:0 0 auto}
 #nscreen .coin-pop{top:58px}
+/* island alerts — iOS Live Activity regions: [Fetch | text | number] on one centre line, buttons across the full width below.
+   Fetch is drawn larger than its box (bold, Duolingo-like) but stays inside the grid, so left and right edges line up */
+#nscreen .di .ex.dix{display:flex;flex-direction:column;gap:12px;padding:15px 18px 14px;font-family:-apple-system,"SF Pro Text",system-ui,var(--sans)}
+.dx-top{display:grid;grid-template-columns:68px minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:68px}
+.dx-art{position:relative;width:68px;height:68px}
+.dx-art::before{content:"";position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:radial-gradient(closest-side,var(--g),transparent);opacity:.7}
+.dx-art .f3d,.dx-art>svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%)}
+.dx-badge{position:absolute;right:-4px;bottom:-2px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 3px var(--bezel);z-index:1}
+.dx-badge svg{width:13px;height:13px}
+.dx-tx{min-width:0}
+#nscreen .di .dx-k{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.01em}
+#nscreen .di .dx-tx b{display:block;font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.25;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.36;color:rgba(255,255,255,.66);margin-top:2px}
+.dx-trail{text-align:right;align-self:center}
+#nscreen .di .dx-trail b{display:block;font:600 24px/1 -apple-system,"SF Pro Display",system-ui,var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dx-trail span{display:block;font-size:12px;color:rgba(255,255,255,.55);margin-top:3px}
+.dx-prog{height:4px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:-2px}.dx-prog i{display:block;height:100%;border-radius:2px;background:#7FD0FF;transition:width 1s linear}
+.dx-btns{display:flex;gap:8px;margin-top:auto}
+#nscreen .di .dx-btns button{flex:1;min-width:0;height:42px;padding:0 6px;border-radius:21px;border:0;box-shadow:none;background:rgba(255,255,255,.14);color:#fff;font:600 15px -apple-system,system-ui,var(--sans);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:transform .1s,background .15s}
+#nscreen .di .dx-btns button.go{background:#fff;color:#000}
+#nscreen .di .dx-btns button svg{width:15px;height:15px}
+#nscreen .di .dx-btns button:active{transform:scale(.96)}
+#nscreen .di .ex.dix.cheer{justify-content:center;text-align:left;padding:14px 20px}
+#nscreen .di .ex.dix.cheer small{display:block;text-align:left}
+#nscreen .di .ex.dix.cheer .dx-top{grid-template-columns:76px minmax(0,1fr);min-height:76px}
+#nscreen .di .ex.dix.cheer .dx-art{width:76px;height:76px}
+#nscreen .di .ex.dix.cheer .dx-tx b{font-size:20px;white-space:normal}
+#nscreen .di .ex.dxcall{display:flex;flex-direction:row;align-items:center;gap:12px;padding:0 14px 0 18px}
+.dxcall .dx-art{width:60px;height:60px;flex:0 0 auto}
+.dxcall .dx-art::before{width:84px;height:84px;margin:-42px 0 0 -42px}
+#nscreen .di .dxcall .who{flex:1;min-width:0}
+#nscreen .di .dxcall .who b{font-size:19px;font-weight:600;margin-top:1px}
 /* ── end of interventions view ── */
 
 /* ── 팔레트 시트 (셸) ─────────────────────────────────────────── */
@@ -966,46 +1044,8 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .habit .go{font-size:13px;font-weight:700;color:var(--link);background:var(--card);box-shadow:inset 0 0 0 2px var(--line);padding:7px 10px;border-radius:999px;white-space:nowrap}
 
 /* 통화 — 앱 팔레트로 */
-.call{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;color:var(--ink);background:var(--bg);animation:fadeUp .3s cubic-bezier(.23,1,.32,1)}
-.call .cb{flex:1 1 auto;overflow-y:auto;scrollbar-width:none;padding:6px 18px 12px}
-.call .cb::-webkit-scrollbar{display:none}
-.call .ttl{text-align:left;margin-top:6px}
-.call .ttl small{display:block;font-size:13px;color:var(--ink3)}
-.call .ttl b{display:block;font-size:17px;font-weight:600;margin-top:2px}
-.call .tm{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink3)}
-.call .tm .tr{width:110px;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
-.call .tm .tr i{display:block;height:100%;background:var(--primary);width:0}
-.call .f3d{margin-top:4px}
-.wave{display:flex;align-items:center;gap:3px;height:20px;margin-top:10px}
-.wave i{width:3px;height:6px;border-radius:2px;background:var(--primary)}
-.call.live .wave i{animation:wv .9s ease-in-out infinite}
 @keyframes wv{50%{height:18px}}
-.call .cap{font-size:13px;color:var(--ink3);margin-top:6px}
-.msgs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.msg{max-width:84%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.5;animation:msgin .2s var(--spring)}
 @keyframes msgin{from{opacity:0;transform:translateY(6px)}}
-.msg.ai{background:var(--card);border-top-left-radius:5px;align-self:flex-start;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.msg.me{background:var(--primary-tint);color:var(--ink);border-top-right-radius:5px;align-self:flex-end;margin:0;max-width:84%}
-.qr{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:10px}
-.qr button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;transition:transform .08s}
-.qr button:active{transform:scale(.94)}
-.cin{display:flex;gap:6px;margin-top:10px}
-.cin input{flex:1;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink)}
-.cin input::placeholder{color:var(--ink3)}
-.cin button{background:var(--primary);color:var(--on);font-weight:600;border-radius:12px;padding:0 14px}
-.cleft{margin-top:12px;background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.cleft .h{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
-.cleft .h span{color:var(--ink3);font-weight:500}
-.cleft .cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.cleft .cs i{font-style:normal;font-size:13px;font-weight:600;padding:4px 8px;border-radius:8px;background:var(--track);color:var(--ink)}
-.cleft .cs i.w{background:transparent;border:1.5px dashed var(--line);color:var(--ink3);font-weight:500}
-.cf{flex:0 0 auto;padding:8px 18px 16px}
-.cbt{display:flex;justify-content:center;gap:44px}
-.cbt div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--ink2);font-weight:600}
-.cbt button{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;transition:transform .1s;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08);color:var(--ink)}
-.cbt button:active{transform:scale(.9)}
-.cbt .end{color:var(--on);background:var(--danger)}
-.call .lk{text-align:center;font-size:13px;color:var(--ink3);margin-top:10px;display:flex;justify-content:center;align-items:center;gap:5px}
 .strip{display:flex;gap:3px}
 .strip i{flex:1;height:22px;border-radius:5px;background:var(--track)}
 .strip i.v{background:var(--ink2)}.strip i.c{background:var(--card);border:2px solid var(--ink2)}.strip i.n{background:var(--line)}
@@ -3363,7 +3403,6 @@ const I18N_EN = {
 "지금 요금제에서는 데일리콜을 채팅으로 이야기해요. 하는 이야기와 남는 기록은 같아요.": "On your plan, the daily call happens by chat. What you talk about and what's saved are the same.",
 "채팅으로 계속하기": "Continue by chat",
 "무료 요금제에서는 받으면 채팅으로 이야기해요": "On Free, you talk by chat when you answer",
-"무료 요금제 · 채팅으로 이야기하는 중": "Free plan · talking by chat",
 "무료 요금제 · 받으면 채팅으로 이야기해요": "Free plan · answered calls continue by chat",
 "무료 요금제 · 글과 버튼으로 이야기해요": "Free plan · answer with text and buttons",
 "실시간 음성 · # 요금제": "Live voice · # plan",
@@ -3629,7 +3668,6 @@ const I18N_EN = {
 "DeviceActivity (반출 제한) ×": "DeviceActivity (export restricted) ×",
 "Fechner · 알림 #분 전": "Fechner · alert # min before",
 "Fechner · 하루 곡선": "Fechner · daily curve",
-"Fechner 데일리콜": "Fechner daily call",
 "Fechner 오디오 · 데일리콜": "Fechner audio · daily call",
 "Fechner 캘린더에 들어가요. 페치가 만든 일정은 초록 띠예요.": "It goes into the Fechner calendar. Events Fetch made have a green bar.",
 "Fechner: +# 이음 · 민트초코 님이 응원을 보냈어요.": "Fechner: +# Connect · MintChoco cheered you on.",
@@ -4150,7 +4188,6 @@ const I18N_EN = {
 "대화 검색": "Search conversations",
 "대화 원문 비공개": "Conversation text not shared",
 "대화 원문은 남지 않아요. 위 항목만 정리돼요.": "The conversation isn't kept. Only the items above are saved.",
-"대화 원문은 의료진에게 가지 않아요": "The conversation text never goes to your care team",
 "더 보기 · 새벽 휴대폰": "More · late-night phone",
 "더 적고 싶은 게 있으면 한 줄만": "One more line, if you want",
 "데이터 · 리서치 직군": "Data · research roles",
@@ -4222,7 +4259,6 @@ const I18N_EN = {
 "말하고 싶지 않아요": "I'd rather not say",
 "말하기": "Talking",
 "말하기 어려우면 채팅으로": "Chat instead if talking is hard",
-"말하는 대신 적어도 돼요": "You can type instead of talking",
 "말해 줘서 고마워요. 발표가 마음에 오래 남아 있는 것 같아요. 그때 머릿속에 가장 먼저 떠오른 생각은 뭐였어요?": "Thank you for telling me. It sounds like the presentation is still on your mind. What was the first thought that came up then?",
 "말해서 답하기": "Answer by voice",
 "맑음": "Clear",
@@ -4528,7 +4564,6 @@ const I18N_EN = {
 "수면 중 심박 변동이 평소보다 낮아요. 잠드는 시각·수면 시간과 같은 방향인지 함께 봐요.": "Heart rate variability in sleep is lower than usual. Check whether it moves with sleep onset and sleep duration.",
 "수면 총량보다 \"언제 잤는가\"가 상태 전이를 더 빨리 드러내요.": "“When you slept” reveals a change of state sooner than total sleep does.",
 "수아": "Sua",
-"수아 님 이야기를 듣고 있어요": "Listening to Sua",
 "수영": "Swimming",
 "수요일": "Wednesday",
 "수줍음": "Shy",
@@ -4696,7 +4731,6 @@ const I18N_EN = {
 "오늘": "Today",
 "오늘 #마디 ·": "# messages today ·",
 "오늘 글을 올린 사람에게 한 줄이면 충분해요": "One line to someone who posted today is enough",
-"오늘 남겨진 것": "What today left",
 "오늘 남은 하루": "The rest of today",
 "오늘 내가 고른 한 가지": "One thing I chose today",
 "오늘 내가 고른 한 가지 선언": "One pledge I chose today",
@@ -4830,7 +4864,6 @@ const I18N_EN = {
 "음성 인식을 시작하지 못했어요. 버튼으로 답해 주세요.": "Couldn't start voice recognition. Please answer with the buttons.",
 "음성 인식이 잠시 안 돼요. 버튼으로 답해 주세요.": "Voice recognition isn't working right now. Please answer with the buttons.",
 "음성으로": "By voice",
-"음성으로 바꾸기": "Switch to voice",
 "음악": "Music",
 "음주": "Alcohol",
 "응원 #": "Cheers #",
@@ -4918,7 +4951,6 @@ const I18N_EN = {
 "자기보고가 갈랐어요 — 기운 #/#.": "Self-report settled it — energy #/#.",
 "자기보고가 없거나, 평소를 크게 벗어난 신호가 둘 이상이거나, 신뢰도가 #% 아래일 때만 물어요. 매일 묻지 않아요.": "It asks only when there's no self-report, when two or more signals are far from usual, or when confidence is under #%. It doesn't ask every day.",
 "자동 저장 · 환자에게 보이지 않음": "Saved automatically · not visible to the patient",
-"자동 정리": "Auto summary",
 "자살예방상담전화": "Suicide prevention line",
 "자살예방상담전화 · #시간": "Suicide prevention line · # hours",
 "자살예방상담전화 · #시간 #": "Suicide prevention line · 24 h 109",
@@ -5158,7 +5190,6 @@ const I18N_EN = {
 "찾는 대화가 없어요": "No matching conversations",
 "채팅 #": "Chat #",
 "채팅으로": "By chat",
-"채팅으로 바꾸기": "Switch to chat",
 "채팅으로 이야기하는 중": "Talking by chat",
 "처방 변경": "Prescription change",
 "처방 변경과 자가보고 척도": "Prescription changes and self-report scales",
@@ -5647,15 +5678,12 @@ const I18N_EN = {
 "그만할래요": "Stop here",
 "끝냈어요": "Done",
 "남았어요": "left",
-"해가 있을 때 잠깐": "a short one while the sun's out",
 "내 기기 알림을 껐어요.": "Turned off notifications on this device.",
 "이제 iPhone 화면의 알림이 이 기기에도 떠요. 이 탭이 열려 있는 동안만이에요.": "Notifications from the iPhone screen now show on this device too, only while this tab is open.",
 "민트초코 님이 응원을 보냈어요.": "MintChoco sent you a cheer.",
 "민서에게 보낼 한 줄을 써 뒀어요. 이름만 확인해요.": "I wrote a line to send to Minseo. Just check the name.",
 "오늘 이야기 고마워요. 정리된 항목만 선생님께 가요.": "Thanks for talking today. Only the summarized items go to your doctor.",
 "오늘 이야기, 잘 들었어요": "Thanks for telling me about today",
-"정리된 것만 선생님께 가요. 대화 원문은 남지 않아요.": "Only the summary goes to your doctor. The conversation itself isn't kept.",
-"정리됨": "Summarized",
 "선생님께 가는 것": "What goes to your doctor",
 "오늘 이음 +#은 이미 받았어요 · 응원은 그대로 전해요": "Today's +# Connect is already earned · your cheer still goes through",
 "오늘은 이미 이야기했어요 → 다시 걸지 않아요": "Already talked today → won't call again",
@@ -6113,7 +6141,6 @@ const I18N_EN = {
 "「@」를 골랐어요 → 내일 같은 시각에": "Picked “@” → same time tomorrow",
 "인스타그램은 습관 개입을 껐어요": "Habit nudges are off for Instagram",
 "민트초코 님에게 고마움을 전했어요": "Sent your thanks to MintChoco",
-"오늘의 한 걸음 · 이미 적어 뒀어요": "Today's step · already logged",
 "보냈어요": "Sent",
 "적어 뒀어요": "Logged",
 "부재중 전화": "Missed call",
@@ -6557,7 +6584,6 @@ const I18N_EN = {
 "끝내기": "End",
 "페치 메뉴": "Fetch menu",
 "페치의 일기": "Fetch's journal",
-"데일리콜 기록": "Daily call history",
 "오늘 이야기 무제한 · 마음숲 지원": "Unlimited chats today · covered by Maeumsup",
 "오늘은 무엇을 위한": "What is today",
 "하루일까요?": "going to be for?",
@@ -6590,7 +6616,6 @@ const I18N_EN = {
 "마음 돌보기": "Caring for the mind",
 "사람과 이어지기": "Reconnecting with people",
 "고르기": "Pick",
-"이번 달 #일 이야기했어요. 원문은 남지 않고 정리된 항목만 있어요.": "We talked on # days this month. No transcripts are kept, only the organized items.",
 "수아 님 & 페치": "Sua & Fetch",
 "함께한 지 #일": "Together for # days",
 "밝게": "Bright",
@@ -7104,7 +7129,6 @@ const I18N_EN = {
 "선생님이 보게 될 것을 먼저 확인하고, 가장 말하고 싶은 것 하나만 골라요.": "Check what your doctor will see, then pick the one thing you most want to say.",
 "#:# 통화만 남았어요. 아래에서 바로 받을 수도 있어요.": "Only the #:# call is left. You can also take it right below.",
 "푹 쉬어요. 내일 다시 하나만 골라 둘게요.": "Rest well. I'll pick one thing again tomorrow.",
-"오늘 어땠어요?": "How was today?",
 "회기 전 척도 #번 문항": "Pre-session scale item #",
 "#·#-# 바로 안내": "#·#-# shown right away",
 "회기 전 척도 #번 문항 · #·#-# 바로 안내": "Pre-session scale item # · #·#-# shown right away",
@@ -7201,6 +7225,18 @@ const I18N_EN = {
 "오늘은 쉬어 가요. 그것도 괜찮아요": "Resting today. That's okay too",
 "자동 확인 #일": "# confirmed automatically",
 "한 걸음 · 최근 #일 · 했는지만 · 자동 확인 #일": "Step · last # days · whether it happened · # confirmed automatically",
+"지난 통화": "Past calls",
+"털어놓기 · 묻기 · 맡긴 일 · 털어놓은 말은 이 기기에만 남아요": "Let it out · questions · handed-off tasks · what you let out stays on this device",
+"걷는 중": "Walking",
+"걸음 수로 확인했어요. 나가는 게 제일 어려웠죠.": "Confirmed by step count. Getting out was the hardest part.",
+"인스타그램 열기 전": "Before opening Instagram",
+"오늘 걸음은 이미 적어 뒀어요.": "Today's step is already noted.",
+"해냈어요. 걸음 수로 확인했어요.": "You did it. Confirmed by step count.",
+"오늘 일정을 지켰어요. 제일 어려운 걸 했어요.": "You kept today's plan. You did the hardest part.",
+"Fechner 오디오 · 안부 전화": "Fechner Audio · check-in call",
+"저녁 약 · #:#": "Evening dose · #:#",
+"5분 산책": "5-minute walk",
+"지난 답 「@」 #/#": "Last answer “@” #/#",
 };
 </script>
 <script>
@@ -9252,7 +9288,7 @@ function todayLines(m) {
   const callS = call ? `끝났어요 · ${call.mode === 'voice' ? '음성' : '채팅'} ${durKo(Math.max(1, Math.round(call.dur / 60)))}${leftChips(call).length ? ` · ${leftChips(call).slice(0, 2).join(' · ')}` : ''}`
     : skipped ? '오늘은 쉬어요 · 내일 또 걸게요' : `${S.callTime} · ${rest ? '오늘은 1분만 안부 물을게요' : '오늘 어땠는지 들으러 갈게요'}`;
   const callA = call ? '' : skipped ? `<button type="button" class="soft gray sm" id="c-unrest">다시 받기</button>` : `<button type="button" class="soft sm" id="c-voice">지금 받기</button>`;
-  const callX = call || skipped ? '' : `<div class="stl-x"><button type="button" class="link" id="c-chat">채팅으로 받기</button><button type="button" class="link" id="c-preview">잠금 화면에서 이렇게 와요</button><button type="button" class="link" id="c-rest">오늘은 쉬어요</button></div>`;
+  const callX = call || skipped ? `<div class="stl-x"><button type="button" class="link" id="c-hist">지난 통화</button></div>` : `<div class="stl-x"><button type="button" class="link" id="c-chat">채팅으로 받기</button><button type="button" class="link" id="c-preview">잠금 화면에서 이렇게 와요</button><button type="button" class="link" id="c-rest">오늘은 쉬어요</button><button type="button" class="link" id="c-hist">지난 통화</button></div>`;
   const med = S.med, why = call && call.why;
   const medS = med === true ? '먹었어요' : med === false ? `건너뛰었어요${why ? ` · ${why}` : ''}` : skipped || S.medEarly ? '아직 적지 않았어요' : `${S.callTime} 통화에서 물어볼게요`;
   const medA = med != null ? `<button type="button" class="link" id="md-clear" style="width:auto;padding:0 2px">고치기</button>` : skipped || S.medEarly ? `<button type="button" class="soft sm" id="md-yes">먹었어요</button><button type="button" class="soft gray sm" id="md-no">건너뜀</button>` : `<button type="button" class="link" id="md-early" style="width:auto;padding:0 2px">먼저 적기</button>`;
@@ -9830,7 +9866,7 @@ function nickify(ko) {
 const callMode = () => subHas('voice') ? 'voice' : 'chat';   // 무료 요금제의 데일리콜은 채팅으로
 const QA = () => [
   /* 첫마디는 오늘 어땠는지 — 들으러 온 전화라는 걸 먼저. 약은 그다음에 가볍게 */
-  { k: 'mood', ask: () => '수아 님, 저예요. 오늘 하루 어땠어요? 10점 만점이면 몇 점쯤이에요?', opts: [3, 4, 5, 6, 7].map(n => [`${n}점`, c => c.mood = n]) },
+  { k: 'mood', slider: true, ask: () => '수아 님, 저예요. 오늘 하루 어땠어요? 10점 만점이면 몇 점쯤이에요?', opts: [3, 4, 5, 6, 7].map(n => [`${n}점`, c => c.mood = n]) },
   { k: 'med', ask: () => '참, 저녁 약은 챙겼어요?', opts: [['네, 먹었어요', c => c.med = true], ['아직이요, 자기 전에', c => c.med = 'later'], ['오늘은 건너뛰었어요', c => c.med = false]] },
   { k: 'why', when: c => c.med === false, ask: () => '그런 날 있죠. 뭐 때문이었어요?', opts: [['실험이 늦게 끝나서', c => { c.why = '실험이 늦음'; addKw(c, '실험'); }], ['그냥 잊었어요', c => c.why = '잊음'], ['속이 불편해서', c => { c.why = '속 불편'; c.fx.push('오심'); }], ['말하고 싶지 않아요', c => c.why = null]] },
   /* 부작용은 통화에서 직접 묻는다 — 약을 거른 이유로 이미 나왔으면 넘어간다 */
@@ -9849,32 +9885,97 @@ const QA = () => [
   { k: 'plan', ask: () => '마지막으로 하나만요. 내일 한 걸음은 언제로 할까요?', opts: [['점심 전에', c => c.plan = 'lunch'], ['수업 끝나고', c => c.plan = 'class'], ['저녁 먹기 전에', c => c.plan = 'eve'], ['내일 정할래요', c => c.plan = null]] }];
 const SYN = [[/논문/, '논문'], [/교수/, '지도교수'], [/실험/, '실험'], [/룸메/, '룸메이트'], [/지쳤|지친|피곤/, '지친다'], [/막막/, '막막하다'], [/불안|걱정/, '불안하다'], [/후련|시원/, '후련하다'], [/수영/, '수영'], [/식물|화분/, '식물'], [/드라마/, '드라마']];
 const addKw = (c, w) => { if (!c.kw.includes(w)) c.kw.push(w); };
-function openCall(mode) { CS = { mode, i: 0, msgs: [], kw: [], fx: [], sec: 0, over: false }; const el = document.createElement('div'); el.className = 'call live'; el.id = 'call'; el.setAttribute('role', 'dialog'); $('#screen').appendChild(el); advance();
-  clearInterval(ctimer); ctimer = setInterval(() => { if (!CS) return clearInterval(ctimer); CS.sec++; const t = $('#ctime'), b = $('#cbar'); if (t) t.textContent = `${String(Math.floor(CS.sec / 60)).padStart(2, '0')}:${String(CS.sec % 60).padStart(2, '0')}`; if (b) b.style.width = Math.min(100, CS.sec / 3) + '%'; }, 1000); }
-function advance() { const Q = QA(), k = Q.findIndex((q, i) => i >= CS.i && (!q.when || q.when(CS))); if (k < 0) { CS.over = true; CS.msgs.push(['ai', '얘기해 줘서 고마워요. 오늘도 꽤 버텼네요. 푹 자요, 수아 님.']); } else { CS.i = k; CS.msgs.push(['ai', nickify(Q[k].ask(CS))]); } drawCall(); }
+/* 기분 점수 — 숫자 버튼 대신 바를 밀어서. 페치 표정이 점수를 따라간다. 앱 통화와 잠금 화면 전화가 같이 쓴다 */
+const MOOD_W = v => v <= 2 ? ['많이 힘들었어요', 'Really hard'] : v <= 4 ? ['좀 힘들었어요', 'A bit hard'] : v === 5 ? ['그럭저럭이요', 'So-so'] : v <= 7 ? ['괜찮았어요', 'Okay'] : ['좋았어요', 'Good'];
+const moodFace = v => v <= 3 ? 'worry' : v >= 7 ? 'cheer' : 'calm';
+const moodDef = () => { const L = M0().recent.filter(d => d.mood != null); return L.length ? L[L.length - 1].mood : 5; };
+const callSlider = v => `<div class="csl" style="--p:${v * 10}%"><div class="csl-v"><b class="num" id="csl-n">${v}</b><span>/ 10</span><em id="csl-w">${esc(KE(...MOOD_W(v)))}</em></div>
+  <input type="range" min="0" max="10" step="1" value="${v}" id="csl-in" aria-label="${KE('오늘 기분 점수', "Today's mood score")}">
+  <div class="csl-ends"><span>${KE('힘들었어요', 'Hard')}</span><span>${KE('좋았어요', 'Good')}</span></div>
+  <button type="button" class="csl-ok" id="csl-ok">${KE('이 정도예요', "That's about it")}</button></div>`;
+function bindCallSlider(root, face, pick) {
+  const inp = root.querySelector('#csl-in'); if (!inp) return;
+  const set = () => { const v = +inp.value; root.querySelector('.csl').style.setProperty('--p', v * 10 + '%'); root.querySelector('#csl-n').textContent = v; root.querySelector('#csl-w').textContent = KE(...MOOD_W(v)); face(moodFace(v)); };
+  inp.oninput = set; root.querySelector('#csl-ok').onclick = () => pick(+inp.value);
+}
+/* 통화가 끝난 뒤 — 들은 것 한 줄, 정리된 것, 내일 걸음. 앱 통화와 잠금 화면 전화가 같은 화면을 쓴다 */
+function callDoneHTML(c, sec) {
+  const m = M0(), chips = leftChips(c), last7 = m.mood.last7, mood = c.mood;
+  const line = mood == null ? KE('오늘도 목소리 들려줘서 고마워요.', 'Thanks for letting me hear from you today.')
+    : last7 != null && mood >= last7 + 1 ? KE(`기분 ${mood}점. 지난 일주일보다 조금 올라왔어요.`, `Mood ${mood}. A little higher than the past week.`)
+    : last7 != null && mood <= last7 - 1 ? KE(`기분 ${mood}점. 힘든 하루였네요. 말해 줘서 고마워요.`, `Mood ${mood}. A hard day. Thank you for telling me.`)
+    : KE(`기분 ${mood}점. 요즘과 비슷한 하루였어요.`, `Mood ${mood}. A day like the others lately.`);
+  const plan = c.plan && typeof ND_PLAN === 'object' && ND_PLAN[c.plan] ? KE(`${ND_PLAN[c.plan][0]} 한 걸음`, `A step ${ND_PLAN[c.plan][1]}`) : '';
+  return `<div class="cdone" role="status"><div class="cd-fx">${fetch3d('cdone', 'cheer', 132, 'data-then="calm" data-hold="1800"')}</div>
+    <h3>${KE('오늘 이야기, 잘 들었어요', 'I heard you today')}</h3><p class="cd-line">${esc(line)}</p>
+    <div class="cd-card"><div class="cd-r"><span>${KE('통화', 'Call')}</span><b class="num">${mmss(Math.max(1, sec))}</b></div>${plan ? `<div class="cd-r"><span>${KE('내일', 'Tomorrow')}</span><b>${esc(plan)}</b></div>` : ''}</div>
+    <div class="cd-card"><small>${I.lock}${KE('선생님께 가는 것', 'What goes to your care team')}</small><div class="cd-chips">${chips.map(x => `<span>${esc(x)}</span>`).join('') || `<span>${KE('없음', 'Nothing')}</span>`}</div><p class="cd-fine">${KE('대화 원문은 남지 않아요. 위 항목만 정리돼요.', 'The conversation itself is not kept. Only these items are.')}</p></div>
+    <button type="button" class="cd-ok" id="cd-ok">${KE('고마워요, 페치', 'Thanks, Fetch')}</button></div>`;
+}
+/* 지난 통화 — 통화 화면과 같은 밤하늘 톤. 원문 없이 정리된 것만 */
+function callHistSheet(m) {
+  const L = m.recent.filter(d => d.t < TODAY).slice(-14), wk = L.slice(-7).reverse();
+  const bars = L.map(d => `<i class="${d.mood == null ? 'n' : ''}" style="--h:${d.mood == null ? 6 : 10 + d.mood * 7}%" title="${md(d.t)}"></i>`).join('');
+  const bg = sheet(`<div class="ch-hd">${mascot('calm', 40)}<div><h2>${KE('지난 통화', 'Past calls')}</h2><p>${KE(`이번 달 ${m.calls.length}일 이야기했어요`, `${m.calls.length} calls this month`)}</p></div></div>
+    <div class="ch-bars" aria-label="${KE('최근 2주 기분', 'Mood, last two weeks')}">${bars}</div><div class="ch-ax"><span>${md(L[0].t)}</span><span>${KE('어제', 'Yesterday')}</span></div>
+    <div class="ch-list">${wk.map(d => `<div class="ch-r"><div class="d"><b>${md(d.t)}</b><span>${KE(DOWS(d.t), ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d.t).getUTCDay()])}</span></div>${d.mode === 'none' || !d.mode ? `<div class="x rest">${KE('쉬어 간 날', 'Rested')}</div>` : `<div class="x"><span class="md">${d.mode === 'voice' ? KE('음성', 'Voice') : KE('채팅', 'Chat')}</span><span class="mv"><i style="width:${(d.mood || 0) * 10}%"></i></span><b class="num">${d.mood ?? '–'}</b></div><div class="kw">${(d.kw || []).slice(0, 3).map(w => `<em>${esc(w)}</em>`).join('')}</div>`}</div>`).join('')}</div>
+    <p class="ch-lk">${I.lock}${KE('대화 원문은 남지 않아요. 정리된 항목만 있어요.', 'The conversation itself is not kept, only the summarised items.')}</p>`);
+  bg.querySelector('.sheet').classList.add('night');
+  return bg;
+}
+function openCall(mode) { CS = { mode, i: 0, msgs: [], kw: [], fx: [], sec: 0, over: false }; const el = document.createElement('div'); el.id = 'call'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', KE('페치와 데일리콜', 'Daily call with Fetch')); $('#screen').appendChild(el); advance();
+  clearInterval(ctimer); ctimer = setInterval(() => { if (!CS) return clearInterval(ctimer); CS.sec++; const t = $('#ctime'); if (t) t.textContent = mmss(CS.sec); }, 1000); }
+function advance() { const Q = QA(), k = Q.findIndex((q, i) => i >= CS.i && (!q.when || q.when(CS))); if (k < 0) { CS.over = true; CS.msgs.push(['ai', '얘기해 줘서 고마워요. 오늘도 꽤 버텼네요. 푹 자요, 수아 님.']); } else { CS.i = k; CS.msgs.push(['ai', nickify(Q[k].ask(CS))]); } CS.talk = true; drawCall(); }
+/* 앱 안 데일리콜 — 잠금 화면 전화와 같은 화면(밤하늘 · 가운데 페치 · 자막 · 고르기). 무료 요금제는 글로, 음성은 마이크로 */
 function drawCall() {
   const el = $('#call'); if (!el) return; const Q = QA(), q = CS.over ? null : Q[CS.i], voice = CS.mode === 'voice';
+  if (!el.dataset.built) {
+    el.dataset.built = '1'; el.className = 'ncall app-call';
+    el.innerHTML = `<div class="sbar">${sbarHTML()}</div><div class="nc-top"><div class="nc-prog" aria-hidden="true"><i id="ac-pg"></i></div><div class="nc-meta"><b>${KE('데일리콜', 'Daily call')}</b><span class="num" id="ctime">0:00</span><span>· ${KE('안부 전화', 'check-in call')}</span></div><div class="nc-chat" id="ac-mode"></div></div>
+      <div class="nc-stage"><div class="nc-rings" aria-hidden="true"><i></i><i></i><i></i></div>${fetch3d('appcall', 'talk', 168)}</div>
+      <div class="ac-body" id="ac-body"></div>
+      <div class="nc-bar"><button type="button" class="nc-b" id="cmode"></button><button type="button" class="nc-mic" id="ac-mic" aria-pressed="false" aria-label="${KE('말해서 답하기', 'Answer by voice')}">${I.mic2}</button><button type="button" class="nc-b end" id="cend">${I.end}<span>${KE('마치기', 'End')}</span></button></div>
+      <p class="nc-lk">${I.lock}${KE('대화 원문은 선생님께 가지 않아요', 'The conversation itself never goes to your care team')}</p>`;
+    if (typeof NDSKY === 'object') NDSKY.mount(el);
+    $('#cend').onclick = endCall;
+  }
+  const face = st => { const f = el.querySelector('.nc-stage .f3d'); if (f && f.dataset.state !== st) f.dataset.state = st; };
+  const live = Q.filter(x => !x.when || x.when(CS)).length, pg = $('#ac-pg'); if (pg) pg.style.width = (CS.over ? 100 : Math.max(6, CS.i / Math.max(1, live) * 100)).toFixed(0) + '%';
+  $('#ac-mode').textContent = voice ? '' : subHas('voice') ? KE('채팅으로 이야기하는 중', 'Talking by chat') : KE('무료 요금제 · 글과 버튼으로 이야기해요', 'Free plan · talk with text and buttons');
+  $('#cmode').innerHTML = `${voice ? I.kb : I.mic2}<span>${voice ? KE('채팅으로', 'Chat') : KE('음성으로', 'Voice')}</span>`; el.classList.toggle('chat', !voice);
   const pend = ['med', 'mood', 'energy', 'stress', 'sleep'].filter(k => CS[k] == null).map(k => ({ med: '복약', mood: '기분', energy: '에너지', stress: '마음에 걸린 일', sleep: '잠' }[k])).slice(0, 2);
-  el.className = 'call' + (voice ? ' live' : '');
-  el.innerHTML = `<div class="sbar">${sbarHTML(S.callTime)}</div>
-  <div class="cb" id="cb"><div class="ttl"><small>Fechner 데일리콜</small><b>오늘 어땠어요?</b></div><div class="tm num"><span id="ctime">00:00</span><span class="tr"><i id="cbar"></i></span><span>5:00</span></div>
-    ${voice ? `${fetch3d('call', 'talk', 112, 'data-then="listen" data-hold="1600"')}<div class="wave" aria-hidden="true">${[6, 12, 18, 10, 20, 14, 8, 18, 12, 6].map((h, i) => `<i style="animation-delay:${i * 80}ms"></i>`).join('')}</div><div class="cap">${nickify('수아 님 이야기를 듣고 있어요')}</div>` : `<div class="cap" style="margin-top:12px">${subHas('voice') ? '채팅으로 이야기하는 중' : '무료 요금제 · 채팅으로 이야기하는 중'}</div>`}
-    <div class="msgs">${CS.msgs.map(([w, t]) => `<div class="msg ${w}">${esc(t)}</div>`).join('')}</div>
-    ${q ? `<div class="qr">${q.opts.map(([l], i) => `<button type="button" data-o="${i}">${esc(l)}</button>`).join('')}</div>` : ''}
-    <div class="cin"><input id="cin" type="text" autocomplete="off" placeholder="${voice ? '말하는 대신 적어도 돼요' : '하고 싶은 말을 적어요'}" aria-label="직접 입력"><button type="button" id="cgo">보내기</button></div>
-    <div class="cleft"><div class="h">오늘 남겨진 것<span>자동 정리</span></div><div class="cs">${leftChips(CS).map(c => `<i>${esc(c)}</i>`).join('')}${pend.map(p => `<i class="w">${p}</i>`).join('')}</div></div></div>
-  <div class="cf"><div class="cbt"><div><button type="button" class="kb" id="cmode" aria-label="${voice ? '채팅으로 바꾸기' : '음성으로 바꾸기'}">${voice ? I.kb : I.mic2}</button>${voice ? '채팅으로' : '음성으로'}</div><div><button type="button" class="end" id="cend" aria-label="통화 마치기">${I.end}</button>마치기</div></div><div class="lk">${I.lock} 대화 원문은 의료진에게 가지 않아요</div></div>`;
-  el.querySelectorAll('.qr button').forEach(b => b.onclick = () => { const [l, fn] = q.opts[+b.dataset.o]; CS.msgs.push(['me', l]); fn(CS); CS.i++; advance(); });
-  const send = () => { const inp = $('#cin'), v = inp.value.trim(); if (!v) return; CS.msgs.push(['me', v]);
-    if (RISK_RE.test(v)) { if (!CS.risk) { CS.risk = true; riskPush('call', '데일리콜 · 109·1577-0199 안내'); } CS.msgs.push(['ai', '말해 줘서 정말 고마워요. 109에 걸면 지금 바로 사람이 받아요, 밤에도요.']); drawCall(); helpSheet(); return; }
-    const f = SYN.filter(([re]) => re.test(v)).map(([, w]) => w); f.forEach(w => addKw(CS, w)); CS.msgs.push(['ai', f.length ? '그 이야기도 남겨 둘게요.' : '들었어요.']); if (q) CS.msgs.push(['ai', nickify(q.ask(CS))]); drawCall(); setTimeout(() => $('#cin')?.focus(), 0); };
-  $('#cgo').onclick = send; $('#cin').onkeydown = e => { if (e.key === 'Enter') send(); }; $('#cmode').onclick = () => { if (!voice && !subHas('voice')) return subSheet('voice'); CS.mode = voice ? 'chat' : 'voice'; drawCall(); }; $('#cend').onclick = endCall; const cb = $('#cb'); cb.scrollTop = cb.scrollHeight;
+  const ai = [...CS.msgs].reverse().find(x => x[0] === 'ai'), last = CS.msgs[CS.msgs.length - 1], me = last && last[0] === 'me' ? last[1] : (CS.msgs[CS.msgs.length - 2] || [])[0] === 'me' ? CS.msgs[CS.msgs.length - 2][1] : '';
+  $('#ac-body').innerHTML = `<div class="nc-cap" aria-live="polite"><p>${esc(ai ? ai[1] : '')}</p><span class="nt" id="ac-nt" role="status"></span></div>
+    <div class="nc-me">${me ? `<p>${esc(me)}</p>` : ''}</div>
+    ${q ? (q.slider ? callSlider(CS.mood ?? moodDef()) : `<div class="nc-qr">${q.opts.map(([l], i) => `<button type="button" data-o="${i}">${esc(l)}</button>`).join('')}</div>`) : `<div class="nc-qr"><button type="button" class="fin" id="ac-fin">${KE('통화 마치기', 'End the call')}</button></div>`}
+    ${voice ? '' : `<div class="ac-in"><input id="cin" type="text" autocomplete="off" placeholder="${KE('하고 싶은 말을 적어요', 'Write what you want to say')}" aria-label="${KE('직접 입력', 'Type your answer')}"><button type="button" id="cgo">${KE('보내기', 'Send')}</button></div>`}
+    <div class="nc-left">${leftChips(CS).map(c => `<i>${esc(c)}</i>`).join('')}${pend.map(p => `<i class="w">${p}</i>`).join('')}</div>`;
+  if (CS.talk) { CS.talk = false; face('talk'); el.classList.add('speaking'); clearTimeout(CS.tt); CS.tt = setTimeout(() => { el.classList.remove('speaking'); face(voice ? 'listen' : 'calm'); }, 1600); }
+  el.querySelectorAll('.nc-qr [data-o]').forEach(b => b.onclick = () => { const [l, fn] = q.opts[+b.dataset.o]; CS.msgs.push(['me', l]); fn(CS); CS.i++; advance(); });
+  bindCallSlider(el, face, v => { CS.msgs.push(['me', KE(`${v}점`, `${v} out of 10`)]); CS.mood = v; CS.i++; advance(); });
+  $('#ac-fin')?.addEventListener('click', endCall);
+  const sendText = v => { v = (v || '').trim(); if (!v) return; CS.msgs.push(['me', v]);
+    if (RISK_RE.test(v)) { if (!CS.risk) { CS.risk = true; riskPush('call', '데일리콜 · 109·1577-0199 안내'); } CS.msgs.push(['ai', '말해 줘서 정말 고마워요. 109에 걸면 지금 바로 사람이 받아요, 밤에도요.']); CS.talk = true; drawCall(); helpSheet(); return; }
+    if (q && typeof ncMatch === 'function') { const hit = ncMatch(q, v); if (hit) { (hit.fn || q.opts[hit.i][1])(CS); CS.i++; return advance(); } }   // 말이나 글로 답해도 고르기와 같게
+    const f = SYN.filter(([re]) => re.test(v)).map(([, w]) => w); f.forEach(w => addKw(CS, w)); CS.msgs.push(['ai', f.length ? '그 이야기도 남겨 둘게요.' : '들었어요.']); if (q) CS.msgs.push(['ai', nickify(q.ask(CS))]); CS.talk = true; drawCall(); setTimeout(() => $('#cin')?.focus(), 0); };
+  if ($('#cgo')) { $('#cgo').onclick = () => sendText($('#cin').value); $('#cin').onkeydown = e => { if (e.key === 'Enter') sendText($('#cin').value); }; }
+  $('#cmode').onclick = () => { if (!voice && !subHas('voice')) return subSheet('voice'); CS.mode = voice ? 'chat' : 'voice'; drawCall(); };
+  const mic = $('#ac-mic'); mic.hidden = !voice;
+  mic.onclick = () => { const note = t => { const n = $('#ac-nt'); if (n) n.textContent = t; };
+    if (typeof EAR !== 'object' || !EAR.ok) return note(KE('이 브라우저는 음성 인식이 없어요. 아래 버튼으로 답해 주세요.', "This browser can't recognise speech. Answer with the buttons below."));
+    if (mic.getAttribute('aria-pressed') === 'true') { EAR.stop(); mic.setAttribute('aria-pressed', 'false'); el.classList.remove('hearing'); return; }
+    mic.setAttribute('aria-pressed', 'true'); el.classList.add('hearing'); face('listen');
+    const ok = EAR.start({ text: s => { const m2 = el.querySelector('.nc-me'); if (m2) m2.innerHTML = s ? `<p class="it">${esc(s)}</p>` : ''; }, err: () => { mic.setAttribute('aria-pressed', 'false'); el.classList.remove('hearing'); note(KE('잘 안 들렸어요. 다시 누르거나 버튼으로 답해요.', "I didn't catch that. Tap again or use the buttons.")); },
+      end: s => { mic.setAttribute('aria-pressed', 'false'); el.classList.remove('hearing'); if (s) sendText(s); } });
+    if (!ok) { mic.setAttribute('aria-pressed', 'false'); el.classList.remove('hearing'); } };
 }
-function endCall() { clearInterval(ctimer);
+function endCall() { clearInterval(ctimer); if (typeof EAR === 'object') EAR.stop(); if (!CS) return;
   if (['med', 'mood', 'energy', 'stress', 'sleep'].some(k => CS[k] != null)) { S.call = { mode: CS.mode, med: CS.med === true ? true : CS.med === false ? false : null, why: CS.why, mood: CS.mood, energy: CS.energy, stress: CS.stress, sleep: CS.sleep, kw: CS.kw, fx: CS.fx, watch: CS.watch || null, dur: Math.max(CS.sec, 60) }; if (S.call.med != null) S.med = S.call.med; S.callAsk = [];
     if (CS.watch) { const r = (S.reminders.sua || []).find(x => x.t === CS.watch[0]); if (r) r.ans = { a: CS.watch[1], t: TODAY }; }
-    if (CS.feel && S.step === 'done') S.feel = CS.feel; if (CS.plan) ndPlanSet(CS.plan); save(); rebuild();
-    $('#call')?.remove(); CS = null; renderAll(); rcptBar('이야기해 줘서 고마워요', '정리된 항목만 선생님께 가요'); earn('call'); return; }
+    if (CS.feel && S.step === 'done') S.feel = CS.feel; if (CS.plan) ndPlanSet(CS.plan); save(); rebuild(); earn('call');
+    const el = $('#call'), done = { ...S.call, plan: CS.plan }, sec = CS.sec; CS = null;
+    if (el) { el.classList.remove('speaking', 'hearing'); el.classList.add('done'); el.insertAdjacentHTML('beforeend', callDoneHTML(done, sec)); $('#cd-ok').onclick = () => { $('#call')?.remove(); renderAll(); }; }
+    return; }
   $('#call')?.remove(); CS = null; renderAll(); }
 
 /* ── 한 걸음 ──────────────────────────────────────────────────────── */
@@ -10120,6 +10221,7 @@ function pSettings(m) {
     <div class="row"><div><div class="t">숫자 숨기기</div><div class="s">평소 대비 수치 대신 말로만 보여 줘요</div></div><button type="button" class="switch" role="switch" id="st-hidenums" aria-checked="${!!S.hideNums}" aria-label="숫자 숨기기"></button></div>
     <div class="row"><div><div class="t">안전 확인을 선생님께 알림 · 통화와 털어놓기</div><div class="s">자해·자살 표현이 있던 날, 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요</div></div><button type="button" class="switch" role="switch" id="st-risk" aria-checked="${!!S.riskShare}" aria-label="안전 확인 알림"></button></div></div>
   <div class="card"><div class="row"><div><div class="t">통화 시각</div><div class="s">매일 밤 이 시각에 안부 전화가 와요</div></div><select id="st-call" class="sel" aria-label="통화 시각">${[...new Set(['20:00', '20:30', '21:00', '21:30', S.callTime])].map(t => `<option ${t === S.callTime ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
+  <div class="card" style="padding:4px 16px"><button type="button" class="row tap" id="go-hist" style="width:100%;text-align:left"><div><div class="t">지난 대화</div><div class="s">털어놓기 · 묻기 · 맡긴 일 · 털어놓은 말은 이 기기에만 남아요</div></div><span class="chev">${I.chev}</span></button></div>
   <div class="card" style="padding:4px 16px"><button type="button" class="row tap" id="go-anc" style="width:100%;text-align:left"><div><div class="t">고정 일정</div><div class="s">${KE(`${ancA().items.length}개 · ${ancA().term || ''} ${md(ancA().from)}부터 · 깨워도 되는 일정 ${ancA().items.filter(a => a.wake).length}개`, `${ancA().items.length} items · since ${md(ancA().from)} · ${ancA().items.filter(a => a.wake).length} may wake you`)}</div></div><span class="chev">${I.chev}</span></button></div>
   <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>모으는 것</h2><span class="fine">끄면 신뢰도가 내려가요</span></div>${axRows}
     <div class="row"><div><div class="t">심박·HRV <span class="fine">연구용</span>${subHas('heart') ? '' : ' <span class="pill mute">플러스부터</span>'}</div><div class="s">모으지만 판단에는 쓰지 않아요</div></div><button type="button" class="switch" role="switch" id="pm-heart" aria-checked="${subHas('heart') && S.perms.heart}" aria-label="심박"></button></div>
@@ -10921,7 +11023,7 @@ function pFetchHome(m) {
 function fxMenu(m) {
   const it = (k, ic, t) => `<button type="button" data-fxm="${k}">${ic}<span>${t}</span></button>`;
   return `<div class="fxm-bg" id="fxm-bg"></div><nav class="fxm" aria-label="페치 메뉴">
-    ${it('journal', FX_SVG.book, '페치의 일기')}${it('choose', FX_SVG.compass, '한 걸음')}${it('ins', FX_SVG.star, '알아낸 것')}${it('calls', FX_SVG.wave, '데일리콜 기록')}${it('hist', FX_SVG.hist, '지난 대화')}${coOn() ? it('plan', I.heart, '안전 계획') : ''}${it('fetch', FX_SVG.stone, '페치')}
+    ${it('journal', FX_SVG.book, '페치의 일기')}${it('choose', FX_SVG.compass, '한 걸음')}${it('ins', FX_SVG.star, '알아낸 것')}${coOn() ? it('plan', I.heart, '안전 계획') : ''}${it('fetch', FX_SVG.stone, '페치')}
     <span class="fxm-sp"></span>${it('settings', FX_SVG.bell, '알림')}${it('settings', FX_SVG.gear, '설정')}
     <div class="fxm-q"><i><b style="width:100%"></b></i><small>오늘 이야기 무제한 · ${subOrg() ? esc(subOrg().name.split(' ')[0]) + ' 지원' : '무료 · 털어놓기는 언제나'}</small></div></nav>`;
 }
@@ -11020,11 +11122,6 @@ function fxTodoSheet(m) {
     ${row(med === true, `저녁 약 · ${esc(m.P.med)}`, med === true ? '먹었어요' : med === false ? '건너뛰었어요' : '통화에서 물어볼게요', '')}</div>`,
     bg => bg.querySelectorAll('[data-todo]').forEach(b => b.onclick = () => { bg.remove(); const a = b.dataset.todo; if (a === 'choose') fxGo('choose'); else if (a === 'done') doNow(M0(), 'step'); else if (a === 'call') openCall(callMode()); }));
 }
-function fxCallsSheet(m) {
-  const L = m.recent.filter(d => d.t <= TODAY).slice(-7).reverse();
-  sheet(`<h2>데일리콜 기록</h2><p class="p">이번 달 ${m.calls.length}일 이야기했어요. 원문은 남지 않고 정리된 항목만 있어요.</p>
-    <div class="todo">${L.map(d => `<div class="todo-r"><span class="tk-box ${d.mode && d.mode !== 'none' ? 'on' : ''}">${d.mode && d.mode !== 'none' ? I.check : ''}</span><span><b>${md(d.t)} ${DOWS(d.t)}</b><small>${d.mode === 'none' || !d.mode ? '쉬어간 날' : `${d.mode === 'voice' ? '음성' : '채팅'} · 기분 ${d.mood != null ? d.mood + '점' : '–'}`}</small></span></div>`).join('')}</div>`);
-}
 function fxFetchSheet() {
   const vs = [['calm', '차분하게'], ['warm', '다정하게'], ['bright', '밝게']];
   sheet(`<div class="fxs-hd">${mascot('cheer', 64)}<div><h2>${esc(nick())} 님 &amp; 페치</h2><p class="p">함께한 지 ${Math.round((TODAY - (S.metAt || M0().P.start)) / DAY) + 1}일</p></div></div>
@@ -11055,7 +11152,7 @@ function bindFx(m) {
     if (a === 'work') fxGo('chat', { fetchMode: 'work', fetchView: 'thread', task: null }); else if (a === 'prep') goTab('visit'); else if (a === 'add') { renderP(); addSelfSheet(); } else { renderP(); toast('사진은 이 기기 안에서만 보여 줘요 · 시연'); } });
   all('[data-fxm]', b => { const a = b.dataset.fxm; S.fxMenu = false; save();
     if (a === 'journal') fxGo('journal'); else if (a === 'choose') fxGo('choose', { fxPick: Math.max(0, STEPS(M0()).findIndex(x => x.id === S.stepId)) }); else if (a === 'ins') { renderP(); push('insights'); }
-    else if (a === 'calls') { renderP(); fxCallsSheet(m); } else if (a === 'hist') { fxGo('chat'); openDrawer(M0()); }
+    
     else if (a === 'fetch') { renderP(); fxFetchSheet(); } else if (a === 'plan') { renderP(); push('safety'); } else { renderP(); push('settings'); } });
   const ct = $('#fxch-track');
   if (ct) { const cells = [...ct.children], i0 = Math.min(S.fxPick || 0, cells.length - 1); requestAnimationFrame(() => { ct.scrollLeft = cells[i0] ? cells[i0].offsetLeft - (ct.clientWidth - cells[i0].clientWidth) / 2 : 0; });
@@ -11156,7 +11253,7 @@ function bindP(m) {
   on('st-wipe', () => sheet(`<h2>모든 기록을 지울까요?</h2><p class="p">기기와 서버의 기록이 모두 지워지고 되돌릴 수 없어요. 선생님 화면에서도 사라져요.</p><button type="button" class="btn" id="wipe-go" style="margin-top:14px;background:var(--danger)">지우기</button><button type="button" class="link" id="wipe-no">취소</button>`, bg => { $('#wipe-no', bg).onclick = () => bg.remove(); $('#wipe-go', bg).onclick = () => { bg.remove(); $('#reset').click(); toast('기록을 지웠어요'); }; }));
   on('c-voice', () => openCall(callMode())); on('c-chat', () => openCall('chat')); on('c-again', () => { S.call = null; S.med = null; save(); rebuild(); renderAll(); openCall(callMode()); }); on('c-snooze', () => toast('30분 뒤에 다시 걸게요')); on('c-rest', () => { S.skipToday = [...new Set([...(S.skipToday || []), 'call'])]; save(); rebuild(); renderAll(); toast('오늘은 쉬어 가요. 내일 다시 전화할게요'); earn('rest'); });
   on('c-unrest', () => { S.skipToday = (S.skipToday || []).filter(k => k !== 'call'); save(); rebuild(); renderAll(); });
-  on('c-hist', () => { S.callHistOpen = !S.callHistOpen; save(); renderP(); });
+  on('c-hist', () => callHistSheet(m)); on('go-hist', () => openDrawer(m));
   on('c-preview', () => { setView('nudge'); playNudge('lockcall'); });
   on('go-wallet', walletSheet); on('gw-tk', walletSheet);
   on('go-plans', openPlans); on('pl-code', codeSheet); on('pl-unlink', () => { S.sub = { ...(S.sub || {}), org: null }; save(); renderAll(); toast('연결을 끊었어요 · 시연'); });
@@ -12389,6 +12486,9 @@ const fxIcon = (s = 62) => `<span class="ic fx-ic" style="width:${s}px;height:${
 const ND_GRID = ['naver', 'gmail', 'insta', 'youtube', 'baemin', 'grocery', 'run', 'music', 'linkedin', 'albamon', 'alarmy', 'routine', 'lms', 'ride', 'hue', 'clinic'];
 const glyph = (ic, c, cls = '') => `<span class="glyph ${cls}" style="background:var(${c})">${ic}</span>`;
 /* island buttons bind to the content that just arrived (last .di-c) right away, so a quick tap works before the shape settles */
+/* island alert — Fetch rises large from the left edge (cropped by the island, like Duolingo's Duo), calm system type, flat capsule buttons (white = main) */
+const diX = o => `<div class="ex dix${o.cls ? ' ' + o.cls : ''}"><div class="dx-top"><div class="dx-art" style="--g:${o.glow || 'rgba(190,160,255,.55)'}">${o.art}${o.badge ? `<span class="dx-badge" style="background:var(${o.badgeC || '--haenam'})">${o.badge}</span>` : ''}</div>
+  <div class="dx-tx">${o.kick ? `<small class="dx-k">${o.kick}</small>` : ''}<b>${o.title}</b>${o.sub ? `<span class="dx-s">${o.sub}</span>` : ''}</div>${o.trail ? `<div class="dx-trail">${o.trail}</div>` : ''}</div>${o.mid || ''}${o.btns ? `<div class="dx-btns">${o.btns}</div>` : ''}</div>`;
 const diBtn = (id, fn) => { const c = [...ND.island.el.querySelectorAll('.di-c')].pop(), b = c?.querySelector('#' + id); if (b) b.onclick = e => { e.stopPropagation(); fn(); }; };
 const ringSVG = (frac, color) => { const c = 2 * Math.PI * 23; return `<svg viewBox="0 0 54 54" width="54" height="54"><circle cx="27" cy="27" r="23" stroke="rgba(255,255,255,.18)" stroke-width="6" fill="none"/><circle cx="27" cy="27" r="23" stroke="var(${color})" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${(c * frac).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 27 27)"/></svg>`; };
 /* white Fetch for lock screen widgets — the same 2D shape without colour */
@@ -12898,7 +12998,7 @@ c*=1.-.32*dot(uv,uv);c+=(h21(gl_FragCoord.xy+fract(uT))-.5)/255.;gl_FragColor=ve
   function loop(now) {
     raf = 0; if (!host || !host.isConnected) return;
     raf = requestAnimationFrame(loop);
-    if (document.hidden || S.view !== 'nudge' || now - last < 33) return;
+    if (document.hidden || host.offsetParent === null || now - last < 33) return;   // hidden device or tab: skip the frame
     last = now; const a = performance.now(); draw((now - t0) / 1000); const dt = performance.now() - a;
     if (slow.length < 10) { slow.push(dt); if (slow.length === 10 && slow.reduce((x, y) => x + y) / 10 > 20) { scale = .5; cancelAnimationFrame(raf); raf = 0; draw((now - t0) / 1000); } }
   }
@@ -12979,7 +13079,7 @@ function walkTick(run) {
   const a = ND.act; if (!a || a.k !== 'walk') return;
   a.left = Math.max(0, a.left - 7);
   const l = ND.island.el.querySelector('#di-left'); if (l) l.textContent = mmss(a.left);
-  const r = ND.island.el.querySelector('.ring'); if (r) r.innerHTML = walkRing();
+  const r = ND.island.el.querySelector('.ring'); if (r) r.innerHTML = walkRing(); const db = ND.island.el.querySelector('#di-bar'); if (db) db.style.width = ((1 - a.left / a.total) * 100).toFixed(1) + '%';
   const ll = $('#la-left'); if (ll) ll.textContent = mmss(a.left);
   const lb = $('#la-bar'); if (lb) lb.style.width = ((1 - a.left / a.total) * 100).toFixed(1) + '%';
   if (a.left === 0) walkDone(run);
@@ -12987,8 +13087,9 @@ function walkTick(run) {
 async function walkExpand(run) {
   if (ND.act?.k !== 'walk') return;
   ND.onIsland = () => walkCollapse(run);
-  ND.island.show('expanded', `<div class="ex la"><div class="row"><span class="ring">${walkRing()}</span><div style="flex:1;min-width:0"><b>점심 전 10분 걷기</b><small><span class="tnum" id="di-left">${mmss(ND.act.left)}</span> 남았어요 · 해가 있을 때 잠깐</small></div>${f3('nd-di-walk', 'calm', 44)}</div>
-    <div class="btns"><button type="button" class="go" id="di-walked">${I.check}끝냈어요</button><button type="button" id="di-stop">그만할래요</button></div></div>`, { h: 160 });
+  ND.island.show('expanded', diX({ art: f3('nd-di-walk', 'cheer', 96, 'data-then="calm" data-hold="1200"'), badge: I.walk, badgeC: '--seuseuro', glow: 'rgba(120,200,255,.5)', kick: '걷는 중', title: '점심 전 10분 걷기',
+    trail: `<b class="tnum" id="di-left">${mmss(ND.act.left)}</b><span>남았어요</span>`, mid: `<div class="dx-prog"><i id="di-bar" style="width:${((1 - ND.act.left / ND.act.total) * 100).toFixed(1)}%"></i></div>`,
+    btns: `<button type="button" class="go" id="di-walked">${I.check}끝냈어요</button><button type="button" id="di-stop">그만할래요</button>` }), { h: 176 });
   diBtn('di-walked', () => walkDone(run)); diBtn('di-stop', () => walkStop(run));
 }
 function walkCollapse(run) { if (ND.act?.k !== 'walk') return; ND.island.show('compact', walkCompact()); ND.onIsland = () => walkExpand(run); }
@@ -12997,8 +13098,8 @@ async function walkDone(run) {
   ND.act = null; ND.ticks.forEach(clearInterval); ND.ticks = []; ND.onIsland = null; ndLA();
   const first = S.step !== 'done';
   if (first) { S.step = 'done'; S.feel = null; S.stepId = 'walk'; S.stepChosen = TODAY; S.stepLog = { ...(S.stepLog || {}), [TODAY]: { id: 'walk', size: 'base', mins: 10, auto: true, feel: null, mastery: null } }; earn('step'); ndSync(); }
-  if (ND.surf !== 'home') { ndNotify('페치', first ? '해냈어요. 오늘의 한 걸음 · +1 해냄' : '오늘의 한 걸음 · 이미 적어 뒀어요'); return; }
-  await ND.island.show('expanded', `<div class="ex la cheer">${f3('nd-cheer', 'cheer', 64)}<b>해냈어요</b><small>${coin('haenam', 18)}${first ? '+1 해냄 · 오늘의 한 걸음' : '오늘의 한 걸음 · 이미 적어 뒀어요'}</small></div>`, { h: 150 });
+  if (ND.surf !== 'home') { ndNotify('페치', first ? '해냈어요. 걸음 수로 확인했어요.' : '오늘 걸음은 이미 적어 뒀어요.', { face: 'cheer' }); return; }
+  await ND.island.show('expanded', diX({ cls: 'cheer', art: f3('nd-cheer', 'cheer', 104), glow: 'rgba(140,230,120,.5)', kick: '오늘의 한 걸음', title: '해냈어요', sub: first ? '걸음 수로 확인했어요. 나가는 게 제일 어려웠죠.' : '오늘 걸음은 이미 적어 뒀어요.' }), { h: 116 });
   await nw(2400); if (run === ND.run) ND.island.rest();
 }
 function walkStop(run) {
@@ -13038,8 +13139,8 @@ async function ndTwo(run) {
 async function ndHabit(run) {
   ndSet(SC('habit').at()); ndHome(); await nw(600); if (run !== ND.run) return;
   const ic = $('#nd-layer [data-app="insta"]'); ic?.classList.add('press'); await nw(240); ic?.classList.remove('press'); if (run !== ND.run) return;
-  ND.island.show('expanded', `<div class="ex la"><div class="row">${f3('nd-di-habit', 'listen', 48)}<div><b>스크롤 전에, 잠깐</b><small>보는 건 자유예요. 먼저 할 수 있는 게 하나 있어요.</small></div></div>
-    <div class="btns"><button type="button" class="go" id="di-h1">안부 한 줄</button><button type="button" class="blue" id="di-h2">5분 산책</button><button type="button" id="di-h3">계속 볼게요</button></div></div>`, { h: 160 });
+  ND.island.show('expanded', diX({ art: f3('nd-di-habit', 'listen', 96), kick: '인스타그램 열기 전', title: '스크롤 전에, 잠깐', sub: '보는 건 자유예요. 먼저 할 수 있는 게 하나 있어요.',
+    btns: '<button type="button" class="go" id="di-h1">안부 한 줄</button><button type="button" id="di-h2">5분 산책</button><button type="button" id="di-h3">계속 볼게요</button>' }), { h: 160 });
   diBtn('di-h1', () => { ND.island.rest(); ndNotify('페치', '민서에게 보낼 한 줄을 써 뒀어요. 이름만 확인해요.'); });
   diBtn('di-h2', () => { ND.island.rest(); playNudge('walk', true); });
   diBtn('di-h3', () => { ND.island.rest(); ndNotify('페치', '좋아요. 10분 동안은 다시 묻지 않을게요.'); });
@@ -13055,12 +13156,12 @@ async function ndMed(run) {
 }
 async function medExpand(run) {
   ND.onIsland = () => { ND.island.show('compact', medCompact()); ND.onIsland = () => medExpand(run); };
-  ND.island.show('expanded', `<div class="ex la"><div class="row">${glyph(I.pill, '--haenam', 'big')}<div><b>저녁 약 · ${esc(PATIENTS[0].med)} ${esc(PATIENTS[0].dose)}</b><small>먹었으면 눌러만 줘요. 깜빡한 날도 괜찮아요.</small></div></div>
-    <div class="btns"><button type="button" class="go" id="di-med">${I.check}먹었어요</button><button type="button" id="di-later">30분 뒤에</button></div></div>`, { h: 160 });
+  ND.island.show('expanded', diX({ art: f3('nd-di-med', 'calm', 96), badge: I.pill, glow: 'rgba(255,200,90,.45)', kick: '저녁 약', trail: `<b class="tnum">${hhmm(SC('med').at())}</b>`, title: `${esc(PATIENTS[0].med)} ${esc(PATIENTS[0].dose)}`, sub: '먹었으면 눌러만 줘요. 깜빡한 날도 괜찮아요.',
+    btns: `<button type="button" class="go" id="di-med">${I.check}먹었어요</button><button type="button" id="di-later">30분 뒤에</button>` }), { h: 160 });
   diBtn('di-med', async () => {
     ND.onIsland = null; const first = S.med !== true;
     if (first) { S.med = true; earn('med'); ndSync(); }
-    await ND.island.show('compact', `<span class="lead">${glyph(I.check, '--primary')}</span><span class="trail la" style="gap:5px">${coin('haenam', 20)}<span class="tnum">${first ? '+1 해냄' : '적어 뒀어요'}</span></span>`);
+    await ND.island.show('compact', `<span class="lead">${glyph(I.check, '--primary')}</span><span class="trail la" style="gap:5px">${PARK.coins ? '' : coin('haenam', 20)}<span class="tnum">${first && !PARK.coins ? '+1 해냄' : '적어 뒀어요'}</span></span>`);
     await nw(2000); if (run === ND.run) ND.island.rest();
   });
   diBtn('di-later', async () => { ND.onIsland = null; await ND.island.show('compact', medCompact(SC('med').at() + 30)); await nw(1800); if (run === ND.run) ND.island.rest(); });
@@ -13112,7 +13213,7 @@ function ndAnswer(run, sc) { if (run !== ND.run) return; ndCallGone(); SND.play(
 async function ndCallIsland(run) {
   ndSet(SC('callisland').at()); ndHome(); await nw(700); if (run !== ND.run) return;
   ndRing(true);
-  ND.island.show('expanded', `<div class="ex" style="padding:0 14px;justify-content:center"><div class="row">${f3('nd-di-call', 'call', 50)}<div class="who"><b>페치</b><small>Fechner 오디오 · 데일리콜</small></div><button type="button" class="cbtn no" id="di-no" aria-label="거절">${I.end}</button><button type="button" class="cbtn yes" id="di-yes" aria-label="수락">${I.tCall}</button></div></div>`, { h: 84 });
+  ND.island.show('expanded', `<div class="ex dxcall"><div class="dx-art" style="--g:rgba(190,160,255,.55)">${f3('nd-di-call', 'call', 84)}</div><div class="who"><small class="dx-k">Fechner 오디오 · 안부 전화</small><b>페치</b></div><button type="button" class="cbtn no" id="di-no" aria-label="거절">${I.end}</button><button type="button" class="cbtn yes" id="di-yes" aria-label="수락">${I.tCall}</button></div>`, { h: 92 });
   const no = () => { ndRing(false); ND.onSide = null; ND.island.rest(); ndNotify('페치', KE(`그래요, ${sayT(mn(S.callTime) + 30)}쯤 다시 걸게요.`, `Okay, I'll call again around ${hhmm(mn(S.callTime) + 30)}.`)); };
   ND.onSide = () => { if (ND.ringT) ndRing(false); else no(); };
   diBtn('di-no', no);
@@ -13188,8 +13289,9 @@ async function ncTurn(run, first) {
 }
 function ncQR(q) {
   const el = $('#nc-qr'); if (!el) return;
-  el.innerHTML = q ? q.opts.map(([l], i) => `<button type="button" data-o="${i}">${esc(l)}</button>`).join('') : '';
+  el.innerHTML = q ? (q.slider ? callSlider(NC.mood ?? moodDef()) : q.opts.map(([l], i) => `<button type="button" data-o="${i}">${esc(l)}</button>`).join('')) : '';
   el.querySelectorAll('[data-o]').forEach(b => b.onclick = () => ncPick(ND.run, q, +b.dataset.o));
+  if (q && q.slider) bindCallSlider(el, ncFace, v => ncAnswer(ND.run, q, KE(`${v}점`, `${v} out of 10`), c => { c.mood = v; }));
 }
 const ncAck = (k, c) => k === 'med' ? (c.med === true ? '고마워요.' : c.med === 'later' ? '좋아요.' : null)
   : k === 'mood' ? (c.mood != null && c.mood <= 4 ? '알려 줘서 고마워요.' : '알겠어요.')
@@ -13283,13 +13385,10 @@ function ncDone(run) {
   if (NC.sc.done) { const sc = NC.sc, c = NC; ncSave(); VOX.stop(); EAR.stop(); SND.play('hang'); ND.ticks.forEach(clearInterval); ND.ticks = []; ND.island.rest(); $('#nd-ncall')?.remove(); NC = null; ND.surf = 'lock'; ndSb(); return sc.done(run, c); }
   ncSave(); VOX.stop(); EAR.stop(); SND.play('hang');
   ND.ticks.forEach(clearInterval); ND.ticks = []; ND.island.rest(); ND.surf = 'done'; ndSb();
-  const chips = leftChips(S.call || NC), dur = mmss(NC.sec), sec = NC.sec;
-  $('#nd-ncall').insertAdjacentHTML('beforeend', `<div class="nc-done" role="status">${f3('nd-done', 'cheer', 132)}<h3>오늘 이야기, 잘 들었어요</h3><p>정리된 것만 선생님께 가요. 대화 원문은 남지 않아요.</p>
-    <div class="nc-tiles"><div class="tile" style="--c:var(--macaw)"><b>통화</b><span>${I.call}<em class="num">${dur}</em></span></div><div class="tile" style="--c:var(--feather)"><b>정리됨</b><span>${I.check}<em class="num">${chips.length}개</em></span></div><div class="tile" style="--c:var(--ieum)"><b>이음</b><span>${coin('ieum', 22)}<em class="num">${NC.got ? '+1' : '받음'}</em></span></div></div>
-    <div class="nc-sent"><small>${I.lock}선생님께 가는 것</small><div>${chips.map(c => `<span>${esc(c)}</span>`).join('') || '<span>없음</span>'}</div></div>
-    <button type="button" class="duo-btn" id="nc-ok">계속</button></div>`);
+  const sec = NC.sec, done = { ...(S.call || NC), plan: NC.plan };
+  $('#nd-ncall').classList.remove('speaking', 'hearing'); $('#nd-ncall').classList.add('done'); $('#nd-ncall').insertAdjacentHTML('beforeend', callDoneHTML(done, sec));
   NC = null;
-  $('#nc-ok').onclick = () => { ndSet(ND.min + Math.max(1, Math.round(sec / 60))); ndLock(); ndNotify('페치', '오늘 이야기 고마워요. 정리된 항목만 선생님께 가요.'); };
+  $('#cd-ok').onclick = () => { ndSet(ND.min + Math.max(1, Math.round(sec / 60))); ndLock(); ndNotify('페치', '오늘 이야기 고마워요. 정리된 항목만 선생님께 가요.'); };
 }
 
 /* ⑨ quiet hours — at night nothing lights the screen; it all arrives in the 08:00 summary */
@@ -13372,7 +13471,7 @@ async function ancGo(run, a, c = {}) {
   await new Promise(res => { const f = now => { if (run !== ND.run) return res(); const u = Math.min(1, (now - t0) / 1600), e = 1 - (1 - u) ** 3; ndSet(dep + (arr - dep) * e); if (u < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
   if (run !== ND.run) return;
   ancSet(a, { st: 'kept', dep: hhmm(dep), arr: hhmm(arr), ride: !!c.ride, why: c.why || null }); const got = earn('routine'); ndSync();
-  await ND.island.show('expanded', `<div class="ex la cheer">${f3('nd-anc', 'cheer', 64)}<b>${esc(KE(`${pl} 도착 · ${hhmm(arr)}`, `Arrived at ${I18N.tx(pl)} · ${hhmm(arr)}`))}</b><small>${coin('haenam', 18)}${got ? '+1 해냄 · 일정 지키기' : '오늘 일정 · 이미 적어 뒀어요'}</small></div>`, { h: 150 });
+  await ND.island.show('expanded', diX({ cls: 'cheer', art: f3('nd-anc', 'cheer', 104), glow: 'rgba(140,230,120,.5)', kick: KE(`${a.n} · ${a.h}`, `${I18N.tx(a.n)} · ${a.h}`), title: esc(KE(`${pl} 도착 · ${hhmm(arr)}`, `Arrived at ${I18N.tx(pl)} · ${hhmm(arr)}`)), sub: got && !PARK.coins ? '+1 해냄 · 일정 지키기' : '오늘 일정을 지켰어요. 제일 어려운 걸 했어요.' }), { h: 116 });
   await nw(2600); if (run !== ND.run) return; ND.island.rest();
   if (c.go === 'try') { await nw(900); if (run !== ND.run) return; ndSet(start + 20); ndNotify('페치', '벌써 20분이에요. 더 있어도 되고 나와도 돼요. 와 준 것만으로 저는 기뻐요.'); }
 }
@@ -13770,7 +13869,7 @@ const PN = {
     w: [['숫자보다 이야기가 지난 몇 주를 떠올리게 해요.', 'A story brings back the past weeks better than numbers do.'],
       ['진료실에서 꺼낼 말의 첫 문장이 되어 줘요.', 'It gives the person a first sentence to say in the consulting room.']] },
   'fx-menu': { t: ['페치 메뉴', 'Fetch menu'],
-    d: [['페치의 일기 · 한 걸음 · 알아낸 것 · 데일리콜 기록 · 지난 대화 · 페치 설정이 모여 있어요.', 'Fetch\'s journal, steps, what Fetch learned, daily call history, past chats and Fetch settings live here.']],
+    d: [['페치의 일기 · 한 걸음 · 알아낸 것 · 페치 설정이 모여 있어요. 지난 통화는 오늘 탭 데일리콜 줄에서, 지난 대화는 설정 안에서 봐요.', 'Fetch\'s journal, steps, what Fetch learned and Fetch settings live here. Past calls open from the daily call row on Today, past chats from inside Settings.']],
     w: [['자주 쓰지 않는 것은 메뉴 안에 두어 홈을 조용하게 지켜요.', 'Less frequent things stay in the menu so the home stays quiet.']] },
   'fx-plus': { t: ['더하기', 'Plus menu'],
     d: [['진료 준비 · 기록 더하기 · 사진 보내기를 여기서 시작해요. 일 맡기기는 시트의 줄로 옮겨 바로 보여요.', 'Start visit prep, add a record or send a photo from here. Handing off a task moved into the sheet so it is always visible.']],
