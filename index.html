@@ -2220,9 +2220,6 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
 .fx-plus{position:absolute!important;left:0;bottom:calc(100% + 8px);width:220px;padding:6px;border-radius:20px;background:var(--card);border:2px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.14);color:var(--ink)}
 .fx-plus button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:14px;font-size:15px;font-weight:600;text-align:left}
 .fx-plus button:active{background:var(--paper)}.fx-plus svg{width:22px;height:22px;flex:0 0 auto}
-/* 할 일 상자 — 할 일 시트(fxTodoSheet)에서 쓴다 */
-.tk-box{flex:0 0 auto;width:40px;height:40px;border-radius:11px;border:3px solid var(--ink);display:grid;place-items:center;background:var(--card);color:var(--on)}
-.tk-box.on{background:var(--primary);border-color:var(--primary)}.tk-box svg{width:22px;height:22px}
 /* 페치의 일기 머리 그림 — 일기 화면에서 쓴다 */
 .jr-win{position:absolute;left:18px;top:16px;width:70px;height:84px;border-radius:12px;background:linear-gradient(180deg,#FFF3D9,#F9D9A7);box-shadow:inset 0 0 0 5px rgba(255,255,255,.35);opacity:.75}
 .jr-lamp{position:absolute;right:30px;top:-6px;width:58px;height:58px;border-radius:0 0 30px 30px;background:#5E7A6A;box-shadow:0 30px 60px 30px rgba(255,226,160,.55)}
@@ -2306,10 +2303,6 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
 .jrn-body p{font-size:17px;line-height:1.75;margin-top:14px;color:var(--ink)}
 .jrn-body blockquote{font-size:21px;line-height:1.5;margin:22px 0 6px;padding-left:16px;border-left:3px solid var(--fetch);color:var(--ink)}
 .jrn-body .fine{font-size:12.5px;color:var(--ink3)}
-.todo{display:grid;gap:4px;margin-top:12px}
-.todo-r{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 4px;border-bottom:1px solid var(--line2)}
-.todo-r .tk-box{width:30px;height:30px;border-radius:9px;border-width:2.5px}.todo-r .tk-box svg{width:16px;height:16px}
-.todo-r b{display:block;font-size:14.5px}.todo-r small{display:block;font-size:12.5px;color:var(--ink2);margin-top:1px}
 .fxs-hd{display:flex;gap:14px;align-items:center}
 
 /* 발표 메모 — 화면 양옆(환자 앱 · 개입) 또는 위 띠(의사 대시보드) */
@@ -6425,8 +6418,6 @@ const I18N_EN = {
 "iPhone은 앱 사용 시간을 기기 밖으로 내주지 않아, 기기 안에서 정한 기준을 넘었는지만 알 수 있어요": "iPhone doesn't let app usage time leave the device, so only whether an on-device threshold was crossed is known",
 "진료 사이": "Between visits",
 "메뉴": "Menu",
-"카드 접기": "Hide cards",
-"오늘 할 것": "Today's list",
 "더하기": "Add",
 "음성으로 이야기": "Talk by voice",
 "안전 확인": "Safety check",
@@ -6580,9 +6571,7 @@ const I18N_EN = {
 "짧은 질문": "Quick question",
 "고집 덕분에 버틴 적이 있었어요?": "Has stubbornness ever helped you hold on?",
 "이야기하기": "Talk",
-"따로 적지 않아도 채워져요. 하나만 해도 괜찮아요.": "It fills in without typing. Doing just one is fine.",
 "한 걸음 고르기": "Pick a step",
-"아직 고르지 않았어요": "Not picked yet",
 "페치가 전화해요": "Fetch will call",
 "기록 더하기": "Add a record",
 "수아 님, 무슨 이야기든 괜찮아요. 털어놓아도, 내 기록을 물어봐도, 할 일을 맡겨도 돼요.": "Sua, anything is fine. Let it out, ask about your records, or hand me a task.",
@@ -10984,7 +10973,7 @@ function pFetch(m) {
 }
 /* ═════════════════════════════════════════════════════════════════════
    페치 탭 — Tolan식 홈. 해 질 녘 숲속 빈터의 징검다리 위에 페치가 서 있고(3D 장면은 아래 모듈의 FetchWorld),
-   위에는 ≡ 메뉴 · 카드 접기 · 오늘 할 것, 가운데에 카드 넘김, 아래에 + · 채팅 · 음성.
+   위에는 ≡ 메뉴 · 지금 힘들어요, 가운데에 페치의 말, 아래 시트에 + · 채팅 · 음성.
    채팅은 고르지 않는다 — 보낸 말을 fxKind로 나눠 털어놓기 · 묻기 · 일 맡기기 엔진이 답한다.
    S.fxMode: home · chat · voice · choose · journal
    ═════════════════════════════════════════════════════════════════════ */
@@ -10992,7 +10981,6 @@ const FX_SVG = {
   menu: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4.5 8h19M4.5 14h12M4.5 20h16"/></svg>',
   up: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 17l6.5-6.5 6.5 6.5"/></svg>',
   down: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 11l6.5 6.5 6.5-6.5"/></svg>',
-  todo: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="20" height="20" rx="6.5"/><path d="M9.5 14.3l3.1 3.1 6-6.8"/></svg>',
   plus: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M14 5v18M5 14h18"/></svg>',
   chat: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M6.5 5.5h15a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5H13l-5.5 4.2v-4.2h-1A2.5 2.5 0 0 1 4 17V8a2.5 2.5 0 0 1 2.5-2.5Z"/></svg>',
   mic: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="10" y="3.5" width="8" height="14" rx="4"/><path d="M6.3 13.5a7.7 7.7 0 0 0 15.4 0M14 21.5v3.5"/></svg>',
@@ -11050,7 +11038,7 @@ function pFetchHome(m) {
   const rows = fxRows(m), open = S.fxTray === true;
   return `<div class="fxh">${fxWorld('home', 'calm')}
     <div class="fxh-top"><button type="button" class="fxh-ic" id="fx-menu" aria-label="메뉴">${FX_SVG.menu}</button><span class="sp"></span>
-      <button type="button" class="help-chip tap" id="go-hard">지금 힘들어요</button><button type="button" class="fxh-ic" id="fx-todo" aria-label="오늘 할 것">${FX_SVG.todo}</button></div>
+      <button type="button" class="help-chip tap" id="go-hard">지금 힘들어요</button></div>
     ${fxNow(m)}
     <section class="fxsh${open ? ' open' : ''}" aria-label="오늘 페치와">
       <button type="button" class="fxsh-grab" id="fx-tray" aria-label="${open ? '접기' : '펴기'}" aria-expanded="${open}"><i></i></button>
@@ -11154,15 +11142,6 @@ function fxVoiceStart(m) {
   VOICE_CV.msgs = []; VOICE_CV.safe = false; S.fxVoice = { n: 0 }; fxGo('voice');
   setTimeout(() => { if (S.fxMode === 'voice') fxSay(`${nick()} 님, 듣고 있어요. 오늘은 어떤 하루였어요?`); }, 350);
 }
-function fxTodoSheet(m) {
-  const pick = fxChosen(m), call = S.call, med = S.med;
-  const row = (on, t, s, act) => `<button type="button" class="todo-r" ${act ? `data-todo="${act}"` : 'disabled'}><span class="tk-box ${on ? 'on' : ''}">${on ? I.check : ''}</span><span><b>${t}</b><small>${s}</small></span></button>`;
-  sheet(`<h2>오늘 할 것</h2><p class="p">따로 적지 않아도 채워져요. 하나만 해도 괜찮아요.</p><div class="todo">
-    ${row(S.step === 'done', pick ? esc(pick.t) : '한 걸음 고르기', pick ? (S.step === 'done' ? '했어요' : S.step === 'rest' ? '오늘은 쉬어요' : fxCat(pick.t)) : '아직 고르지 않았어요', pick ? (S.step ? '' : 'done') : 'choose')}
-    ${row(!!call, `데일리콜 · ${S.callTime}`, call ? '이야기했어요' : (S.skipToday || []).includes('call') ? '오늘은 쉬어요' : '페치가 전화해요', call ? '' : 'call')}
-    ${row(med === true, `저녁 약 · ${esc(m.P.med)}`, med === true ? '먹었어요' : med === false ? '건너뛰었어요' : '통화에서 물어볼게요', '')}</div>`,
-    bg => bg.querySelectorAll('[data-todo]').forEach(b => b.onclick = () => { bg.remove(); const a = b.dataset.todo; if (a === 'choose') fxGo('choose'); else if (a === 'done') doNow(M0(), 'step'); else if (a === 'call') openCall(callMode()); }));
-}
 function fxFetchSheet() {
   const vs = [['calm', '차분하게'], ['warm', '다정하게'], ['bright', '밝게']];
   sheet(`<div class="fxs-hd">${mascot('cheer', 64)}<div><h2>${esc(nick())} 님 &amp; 페치</h2><p class="p">함께한 지 ${Math.round((TODAY - (S.metAt || M0().P.start)) / DAY) + 1}일</p></div></div>
@@ -11179,7 +11158,6 @@ function bindFx(m) {
   /* 시트 머리줄을 위아래로 밀어도 펴고 접는다 */
   const hd = $('#view .fxsh-hd'); if (hd) { let y0 = null; hd.onpointerdown = e => { if (!e.target.closest('button')) y0 = e.clientY; };
     hd.onpointerup = e => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; if (Math.abs(dy) > 24 && (dy < 0) !== (S.fxTray === true)) { S.fxTray = dy < 0; save(); renderP(); } }; }
-  on('fx-todo', () => fxTodoSheet(m));
   on('fx-plus', () => { S.fxPlus = !S.fxPlus; save(); renderP(); });
   on('fx-chat', () => fxGo('chat')); on('fx-mic', () => fxVoiceStart(m));
   on('fx-close', () => fxGo('home')); on('fx-mic2', () => fxVoiceStart(m));
@@ -13914,9 +13892,6 @@ const PN = {
   'fx-plus': { t: ['더하기', 'Plus menu'],
     d: [['진료 준비 · 기록 더하기 · 사진 보내기를 여기서 시작해요. 일 맡기기는 시트의 줄로 옮겨 바로 보여요.', 'Start visit prep, add a record or send a photo from here. Handing off a task moved into the sheet so it is always visible.']],
     w: [['자주 쓰는 것은 밖으로, 가끔 쓰는 것만 메뉴 안에 둬요.', 'Frequent actions stay out in the open; only occasional ones live in the menu.']] },
-  'fx-todo': { t: ['오늘 할 것', 'Today\'s list'],
-    d: [['고른 한 걸음 · 데일리콜 · 저녁 약을 한 곳에서 봐요.', 'The chosen step, the daily call and the evening dose in one place.']],
-    w: [['할 것이 몇 개인지 보이면 하루가 덜 막막해요.', 'Seeing how few things there are makes the day feel more manageable.']] },
   's-settings': { t: ['설정', 'Settings'],
     d: [['「선생님께 보이는 것」: 생활 데이터 · 복약 · 데일리콜 · 한 걸음 · 고정 일정을 따로 켜고 꺼요.', '"What my doctor sees": life data, medication, daily calls, steps and fixed schedule each switch on or off.'],
       ['휴대폰을 떠나는 것과 받지 않는 것을 그대로 보여 줘요.', 'Shows exactly what leaves the phone and what is never collected.'],
@@ -14152,7 +14127,7 @@ function pnKey() {
   if ($('#call')) return 'call';
   if ($('#hm-bg')) return 'menu';
   const sh = [...document.querySelectorAll('#screen .sheet-bg')].pop();
-  if (sh) { if ($('#help-close', sh)) return 'help'; if ($('#hard-close', sh)) return 'hard'; if ($('#batt-go', sh)) return 'batt'; if ($('.todo', sh) && !$('.fxs-hd', sh)) return 'fx-todo'; }
+  if (sh) { if ($('#help-close', sh)) return 'help'; if ($('#hard-close', sh)) return 'hard'; if ($('#batt-go', sh)) return 'batt'; }
   const top = S.stack[S.stack.length - 1];
   if (top) return PN['s-' + top.name] ? 's-' + top.name : S.tab;
   if (S.tab === 'fetch') { if (S.fxMenu) return 'fx-menu'; if (S.fxPlus) return 'fx-plus'; const k = 'fx-' + (S.fxMode || 'home'); return PN[k] ? k : 'fx-home'; }
