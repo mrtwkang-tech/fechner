@@ -663,6 +663,60 @@ dialog.fsheet{width:min(940px,calc(100vw - 32px))}
 .ph .icon{width:34px;height:34px;border-radius:50%;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05);display:grid;place-items:center;color:var(--ink2);flex:0 0 auto;margin-top:2px}
 .ph .icon svg{width:17px;height:17px}
 .ph-r{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+/* 오른쪽 위 메뉴 — 버튼 바로 아래에서 펼쳐지는 작은 카드 */
+.hm-bg{position:absolute;inset:0;z-index:15;background:rgba(0,0,0,.08);animation:fade .15s ease-out}
+.hm{position:absolute;width:268px;max-width:calc(100% - 28px);background:var(--card);border-radius:22px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.16),0 0 0 1px var(--line);transform-origin:top right;animation:hm-in .26s var(--spring)}
+.hm button{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:16px;text-align:left;color:var(--ink)}
+.hm button:active{background:var(--paper)}
+.hm-ic{width:38px;height:38px;border-radius:13px;background:var(--paper);display:grid;place-items:center;color:var(--ink2);flex:0 0 auto}
+.hm-ic svg{width:20px;height:20px}
+.hm .tx{flex:1;min-width:0}
+.hm b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.hm small{display:block;font-size:12px;line-height:1.35;color:var(--ink3);margin-top:2px;text-wrap:pretty}
+.hm-sep{display:block;height:1px;background:var(--line);margin:4px 12px}
+@keyframes hm-in{from{opacity:0;transform:scale(.92) translateY(-6px)}to{opacity:1;transform:none}}
+/* 리듬 — 평소 거리(종합 값 하나) · 네 축(기여 요인) · 재고 있는 지표 */
+.rh-sub{padding:4px 20px 0}
+.rh-hero .rh-k{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:600;color:var(--ink2)}
+.rh-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:2px}
+.rh-big b{font-size:58px;font-weight:700;letter-spacing:-.035em;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.rh-lv{font-size:16px;font-weight:600;color:var(--ink2)}.rh-lv.l2{color:var(--ink)}
+.rh-scale{position:relative;display:grid;grid-template-columns:1fr 1fr 2fr;gap:3px;height:8px;margin:14px 0 6px}
+.rh-scale i{border-radius:4px;background:var(--track)}.rh-scale i:nth-child(2){background:color-mix(in srgb,var(--ink) 22%,var(--track))}.rh-scale i:nth-child(3){background:color-mix(in srgb,var(--ink) 45%,var(--track))}
+.rh-scale em{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--card);border:4px solid var(--ink);transform:translate(-50%,-50%)}
+.rh-sl{display:grid;grid-template-columns:1fr 1fr 2fr;gap:3px;font-size:12px;color:var(--ink3)}
+.rh-say{display:flex;gap:10px;align-items:center;margin:16px 0 4px;padding:10px 14px 10px 8px;border-radius:20px;background:var(--paper)}
+.rh-say p{font-size:14px;line-height:1.55;font-weight:500;color:var(--ink)}
+.rh-bars{display:block;margin-top:10px;overflow:visible}
+.rh-bars text{font:500 12px var(--sans);fill:var(--ink3)}
+.rh-bars .rh-th{stroke:var(--ink3);stroke-width:1;stroke-dasharray:3 4}
+.rh-bars .rh-vl{stroke:var(--ink2);stroke-width:1.2}.rh-bars .rh-vt{fill:var(--ink2);font-weight:600}
+.rh-bars .hit{fill:transparent}.rh-bars [data-rhd]{cursor:pointer}.rh-bars .on .hit{fill:color-mix(in srgb,var(--ink) 8%,transparent)}
+.rh-bars .base rect:not(.hit){opacity:.4}.rh-bars .rh-na{fill:var(--line)}
+.rh-day{min-height:20px;margin-top:6px;font-size:13px;color:var(--ink2)}.rh-day b{color:var(--ink);font-weight:600}
+.rh-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px;color:var(--ink2)}.rh-leg span{display:inline-flex;align-items:center;gap:5px}.rh-leg i{width:10px;height:10px;border-radius:3px}
+.rh-learn{display:block;font-size:22px;font-weight:700;color:var(--ink);margin:6px 0 10px}
+.rh-ax{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-top:2px solid var(--line2);text-align:left;color:var(--ink)}
+.rh-axes .ct+.rh-ax{border-top:0}
+.rh-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+.rh-axt{flex:1;min-width:0}.rh-axt b{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:15px;font-weight:600}.rh-axt small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.rh-first{font-style:normal;font-size:12px;font-weight:600;color:var(--ink2);background:var(--paper);border-radius:999px;padding:2px 8px}
+.rh-axv{display:flex;flex-direction:column;align-items:flex-end;gap:5px;width:62px;flex:0 0 auto}.rh-axv b{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.rh-mini{display:block;width:100%;height:5px;border-radius:3px;background:var(--track);overflow:hidden}.rh-mini i{display:block;height:100%;border-radius:3px}
+.rh-ax>svg,.rh-mh>svg{width:16px;height:16px;color:var(--ink3);flex:0 0 auto}
+.rh-fun{font-size:13px;font-weight:600;color:var(--ink2);margin:2px 0 12px}.rh-fun i{font-style:normal;color:var(--ink3);margin:0 2px}
+.rh-gs{display:grid;gap:7px}
+.rh-scope .ct .link{width:auto;padding:0;margin-left:auto}
+.rh-g{display:grid;grid-template-columns:68px 1fr 36px;align-items:center;gap:8px}
+.rh-gn{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-cells{display:flex;flex-wrap:wrap;gap:2px}.rh-cells i{width:8px;height:9px;border-radius:2px;background:var(--track)}
+.rh-cells i.on{background:var(--humpback)}.rh-cells i.rs{background:none;box-shadow:inset 0 0 0 1.5px var(--hare)}
+.rh-g b{font-size:12px;font-weight:600;color:var(--ink2);text-align:right}
+.rh-m{padding:12px 0;border-top:2px solid var(--line2)}.card .ct+.rh-m{border-top:0}
+.rh-mh{display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:var(--ink)}
+.rh-mt{flex:1;min-width:0}.rh-mt b{display:block;font-size:14.5px;font-weight:600}.rh-mt small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.rh-ms{font-size:13px;font-weight:600;color:var(--ink3);white-space:nowrap}.rh-ms.off{color:var(--ink)}
+.rh-mr{margin-top:6px}.rh-m .ra{margin-top:8px}
 .help-chip{font-size:13px;font-weight:500;color:var(--ink2);background:var(--card);border-radius:999px;padding:8px 12px;border:2px solid var(--line);white-space:nowrap}
 .help-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:12px;background:var(--card);border-radius:24px;padding:14px 16px;text-align:left;border:2px solid var(--line)}
 .help-row+.card{margin-top:12px}
@@ -1175,32 +1229,8 @@ select.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;b
 .sheet .p{margin-top:6px}
 /* rarity sentence inside a card: sans value tier, never serif */
 .rare-v{font-size:17px;font-weight:620;color:var(--ink);letter-spacing:-.01em;line-height:1.35;margin-top:2px}
-/* 리듬 — 지난 진료 이후, 나의 평소 */
-.rcap{background:var(--paper);border-radius:18px;padding:10px 14px;margin-bottom:12px}
-.rcap-h{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--ink3);flex-wrap:wrap}
-.rcap-h b{color:var(--ink);font-weight:600}
-.rcap-h .link{width:auto;padding:0;margin-left:auto;font-size:13px}
-.rcap-v{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px;margin-top:8px}
 html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 이름 — 영어 보기에선 겹친다 */
-.rcap-v span{display:flex;flex-direction:column;min-width:0}
-.rcap-v small{font-size:13px;color:var(--ink3)}
-.rcap-v b{font-size:15px;font-weight:600;white-space:nowrap}
-.rtabs{display:flex;gap:6px;flex-wrap:wrap}
-.rtabs button{font-size:13px;font-weight:500;padding:6px 11px;border-radius:999px;background:var(--track);color:var(--ink2)}
-.rtabs button[aria-pressed="true"]{background:var(--ink);color:var(--on)}
-.rtabs button[disabled]{opacity:.45}
-.rrow{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
-.rrow.on .rt b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
-.rrow .rs,.rrow .rl{display:block}.rrow .rl{display:flex}
-.rrow .rm{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:13px;color:var(--primary-ink)}.rrow .rm svg{width:13px;height:13px}
-.rrow .rt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;text-align:left}
-.rrow .rt b{font-size:14px;font-weight:600;color:var(--ink)}
-.rrow .rt small{font-size:13px;color:var(--ink3);white-space:nowrap}
-.rrow .rt small.worse{color:var(--worse)}.rrow .rt small.better{color:var(--better)}
-.rrow .rs{margin-top:6px}
-.rrow .rl{display:flex;justify-content:space-between;font-size:13px;color:var(--ink3);margin-top:2px}
 .ra{display:flex;gap:6px;flex-wrap:wrap}
-.rmore{width:auto;text-align:left;padding:12px 0 0}
 .fitb small{display:block;font-size:13px;color:var(--ink3);margin:10px 0 6px}
 .fr{display:flex;flex-direction:column;padding:7px 0;border-bottom:1px solid var(--line)}
 .fr:last-child{border-bottom:0}
@@ -1434,8 +1464,8 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .callc .who p b{color:var(--ink)}
 .callc .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .callc .acts .soft{justify-content:center}
-.callc .pv,.screen .amc .pv{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;padding:9px 0 2px;font-size:13px;font-weight:700;color:var(--link)}
-.callc .pv svg,.screen .amc .pv svg{width:15px;height:15px}
+.callc .pv{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;padding:9px 0 2px;font-size:13px;font-weight:700;color:var(--link)}
+.callc .pv svg{width:15px;height:15px}
 /* 하루 곡선 — 잠금 화면 타일 미리 보기 */
 .screen .amt{border:2px solid var(--line);border-radius:20px;padding:12px 14px;margin-top:12px;background:var(--paper)}
 .screen .amt .h{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink3)}
@@ -1515,16 +1545,6 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .pb.worse .bob{animation:sway 3.2s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes hop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-3px)}86%{transform:translateY(0)}92%{transform:translateY(-1px)}}
 @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-.wx{display:flex;gap:12px;align-items:center}
-.wx .t{font-size:13px;color:var(--ink2);font-weight:700}
-.wx b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;margin-top:2px}
-.wx p{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.5}
-.wx-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
-.wx-row button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);font-size:12px;font-weight:700;color:var(--ink2)}
-.wx-row button em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink2)}
-.sticker{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:800;color:var(--ink);background:var(--primary-tint);border:2px solid var(--hi);border-radius:999px;padding:3px 9px 3px 5px;transform:rotate(-3deg);animation:stick .5s var(--spring) both}
-@keyframes stick{0%{transform:rotate(-12deg) scale(.6);opacity:0}}
-.rrow .face{display:inline-flex;vertical-align:-5px;margin-right:4px}
 
 /* ── 모임 — 카카오톡 오픈채팅처럼, 색은 듀오링고 ────────────────────── */
 /* 모임 프로필 — 꾸민 얼굴 · 한 줄 소개 · 관심사 · 같은 방에 있었던 시간 */
@@ -2139,22 +2159,6 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .crow-h small{display:block;font-size:12.5px;color:var(--ink2);margin-top:3px}
 .crow-h .chev{position:absolute;right:0;top:4px;color:var(--ink3)}.crow-h .chev svg{width:16px;height:16px}
 .crow .ra{margin-top:10px}
-.lanes .lane{margin-top:10px}
-.ln-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.ln-h b{font-size:13.5px;font-weight:650}.ln-h small{font-size:12px;color:var(--ink3);text-align:right}
-.dls{margin-top:14px;padding-top:10px;border-top:1px solid var(--line2)}
-.dl{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:end;margin-top:8px}
-.dl small{font-size:12px;color:var(--ink2);line-height:1.2}
-.dl .leg{grid-column:2;font-size:11px;color:var(--ink3);margin-top:-2px}
-.dg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;height:22px;align-items:end}
-.dg i{display:block;height:12px;border-radius:3px;background:var(--line2)}
-.dg i.y{background:var(--ink2)}
-.dg i.n{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink3)}
-.dg i.r{background:var(--line)}
-.dg i.h{background:linear-gradient(var(--line2) 50%,var(--ink2) 50%)}
-.dg i.q{background:var(--line2);opacity:.5;height:4px}
-.dg i.v{height:calc(4px + var(--v) * 18px);background:var(--ink3)}
-.dx{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin:6px 0 0 72px}
 .inr.pt{margin:0 2px 12px}
 details.crowd summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer}
 details.crowd summary::-webkit-details-marker{display:none}
@@ -2659,7 +2663,8 @@ const ST = (() => {
 
 /* 척도 하한 s_min — 정수·0 과다 특징에서 Qn이 0으로 무너지는 것을 막는다(설계 4-1). 단위: onset 분, dur 시간, steps 보, out 분, night 분, hrv ms, mood 점
    mood 1.5: 통화 점수는 0–10 정수라 쌍별 차의 1/4 이상이 0이어서 Qn 자체가 0으로 떨어진다. 한 눈금(1점)·1.4826 = 이전 MAD 규칙이 내던 ±3점 띠를 그대로 유지하는 하한 */
-const S_MIN = { onset: 12, dur: .35, steps: 500, out: 20, night: 6, hrv: 3, mood: 1.5, anchor: 20, snsv: 12, places: .8 };
+const S_MIN = { onset: 12, dur: .35, steps: 500, out: 20, night: 6, hrv: 3, mood: 1.5, anchor: 20, snsv: 12, places: .8,
+  mid_sleep: 12, onset_sd: 6, walk_min: 6, first_step: 15, still_max: 15, home_pct: 2, dist_km: .5, unlocks: 6, last_use: 15 };
 /* 척도 한 벌 — Qn·c_n 에 하한, n<2 로 Qn이 없으면 K·MAD 로 폴백 */
 function scaleOf(x, id) {
   const q = ST.qn(x), sMin = S_MIN[id] ?? 0, fallback = K * (mad(x) || 0);
@@ -2705,6 +2710,26 @@ const SIG = [
     fmt: v => durKo(v), rng: (a, b) => `${durKo(Math.max(0, a))}–${durKo(b)}`, dif: (x, m) => `${sgn(x - m)}${durKo(Math.abs(x - m))}`, dir: (x, m) => x > m ? '늘어남' : '줄어듦' },
   { id: 'places', perm: 'place', name: '들른 장소 수', short: '장소', unit: 'n', avg: 'past', axis: 'move', role: 'aux', worse: -1, ext: true,
     fmt: v => `${(Math.round(v * 10) / 10)}곳`, rng: (a, b) => `${Math.max(0, Math.round(a * 10) / 10)}–${Math.round(b * 10) / 10}곳`, dif: (x, m) => `${sgn(x - m)}${Math.round(Math.abs(x - m) * 10) / 10}곳`, dir: (x, m) => x < m ? '줄어듦' : '늘어남' }
+];
+/* 축 기여 지표 — 측정 목록(CATALOG)에서 축마다 두 개씩 시연 데이터로 살린 것. m.sig와 따로(m.sub) 두어
+   판단 · 의사 화면 · 페치 판단에는 끼지 않고, 리듬 화면의 평소 거리와 축 화면에만 쓴다 */
+const tmDif = (x, m) => `${sgn(x - m)}${durKo(Math.abs(x - m))}`, mnFmt = { fmt: v => durKo(v), rng: (a, b) => `${durKo(Math.max(0, a))}–${durKo(b)}`, dif: tmDif };
+const SUB_SIG = [
+  { id: 'mid_sleep', perm: 'sleep', name: '수면 중간 시각', short: '수면 중간', unit: 'time', avg: 'all', axis: 'sleep', worse: +1,
+    fmt: v => hhmm(v), rng: (a, b) => `${hhmm(a)}–${hhmm(b)}`, dif: tmDif, dir: (x, m) => x > m ? '늦어짐' : '일러짐' },
+  { id: 'onset_sd', perm: 'sleep', name: '잠든 시각 들쭉날쭉함', short: '들쭉날쭉함', unit: 'min', avg: 'all', axis: 'sleep', worse: +1, ...mnFmt, dir: (x, m) => x > m ? '커짐' : '작아짐' },
+  { id: 'walk_min', perm: 'activity', name: '걷거나 뛴 시간', short: '걸은 시간', unit: 'min', avg: 'past', axis: 'act', worse: -1, ...mnFmt, dir: (x, m) => x < m ? '줄어듦' : '늘어남' },
+  { id: 'first_step', perm: 'activity', name: '첫 걸음 시각', short: '첫 걸음', unit: 'time', avg: 'all', axis: 'act', worse: +1,
+    fmt: v => hhmm(v), rng: (a, b) => `${hhmm(a)}–${hhmm(b)}`, dif: tmDif, dir: (x, m) => x > m ? '늦어짐' : '일러짐' },
+  { id: 'still_max', perm: 'activity', name: '낮에 가장 길게 가만히 있던 시간', short: '낮 최장 정지', unit: 'min', avg: 'past', axis: 'act', worse: +1, ...mnFmt, dir: (x, m) => x > m ? '늘어남' : '줄어듦' },
+  { id: 'home_pct', perm: 'place', name: '집에 있던 비율', short: '집 비율', unit: 'pct', avg: 'past', axis: 'move', worse: +1,
+    fmt: v => `${Math.round(v)}%`, rng: (a, b) => `${Math.max(0, Math.round(a))}–${Math.min(100, Math.round(b))}%`, dif: (x, m) => `${sgn(x - m)}${Math.round(Math.abs(x - m))}%p`, dir: (x, m) => x > m ? '늘어남' : '줄어듦' },
+  { id: 'dist_km', perm: 'place', name: '이동 거리', short: '이동 거리', unit: 'km', avg: 'past', axis: 'move', worse: -1,
+    fmt: v => `${v.toFixed(1)}km`, rng: (a, b) => `${Math.max(0, a).toFixed(1)}–${b.toFixed(1)}km`, dif: (x, m) => `${sgn(x - m)}${Math.abs(x - m).toFixed(1)}km`, dir: (x, m) => x < m ? '줄어듦' : '늘어남' },
+  { id: 'unlocks', perm: 'phone', name: '잠금 해제 횟수', short: '잠금 해제', unit: 'n', avg: 'past', axis: 'phone', worse: +1,
+    fmt: v => `${Math.round(v)}회`, rng: (a, b) => `${Math.max(0, Math.round(a))}–${Math.round(b)}회`, dif: (x, m) => `${sgn(x - m)}${Math.round(Math.abs(x - m))}회`, dir: (x, m) => x > m ? '늘어남' : '줄어듦' },
+  { id: 'last_use', perm: 'phone', name: '밤 마지막 사용 시각', short: '마지막 사용', unit: 'time', avg: 'all', axis: 'phone', worse: +1,
+    fmt: v => hhmm(v), rng: (a, b) => `${hhmm(a)}–${hhmm(b)}`, dif: tmDif, dir: (x, m) => x > m ? '늦어짐' : '일러짐' }
 ];
 const SIG_CODE = { onset: 'sleep_onset_clock', dur: 'sleep_duration_h', steps: 'daily_steps', out: 'out_of_home_minutes', night: 'night_screen_minutes', hrv: 'hrv_rmssd', anchor: 'anchor_on_time_rate', snsv: 'social_video_minutes', places: 'places_visited' };
 const SIG_TIER = { onset: 'core', dur: 'core', steps: 'core', out: 'core', night: 'secondary', hrv: 'research', anchor: 'core', snsv: 'secondary', places: 'secondary' };
@@ -2798,7 +2823,7 @@ const pickReason = (u, table) => { let acc = 0; for (const [code, p] of table) {
 const WATCH_GAP = [['no_wearable', .7], ['hc_sync_off', .15], ['locked_at_wake', .15]];
 const PHONE_GAP = [['standby_restricted', .5], ['force_quit', .3], ['permission_downgraded', .2]];
 function generate(P) {
-  const R = rng(P.seed), G = rng(P.seed ^ 0x5bd1e995), A = rng(P.seed ^ 0x2c1b3c6d), X = rng(P.seed ^ 0x3d4a5b6c), days = [];   // X: 측정 확장 신호 전용
+  const R = rng(P.seed), G = rng(P.seed ^ 0x5bd1e995), A = rng(P.seed ^ 0x2c1b3c6d), X = rng(P.seed ^ 0x3d4a5b6c), Y = rng(P.seed ^ 0x6e7f8091), days = [];   // X: 측정 확장 신호 전용 · Y: 축 기여 지표 전용
   const sev = t => { if (!P.drift || t < P.drift.at) return 0;
     let s = clamp((t - P.drift.at) / (4 * DAY), 0, 1) * P.drift.mag;
     if (P.drift.kind === 'recover' && t >= P.drift.rec) s *= clamp(1 - (t - P.drift.rec) / (10 * DAY), .15, 1);
@@ -2816,10 +2841,22 @@ function generate(P) {
       d.anchor = ph ? Math.round(k / n * 100) : null; if (ph) { d.ancN = n; d.ancK = k; }
       d.snsv = ph ? Math.max(0, Math.round((we ? 150 : 115) + 85 * s + 22 * sv)) : null;
       d.places = ph ? Math.max(0, Math.round((we ? 2.6 : 3.6) - 2 * s + .8 * pv)) : null; }
+    /* 축 기여 지표(리듬 화면) — 기존 신호에서 일관되게 만든 시연 값. 날마다 같은 수를 뽑아 날짜가 밀리지 않게 */
+    { const y = Array.from({ length: 7 }, () => Y.g(0, 1)), wake = d.onset != null && d.dur != null ? d.onset + d.dur * 60 : (we ? 560 : 470) + 120 * s;
+      d.mid_sleep = d.onset != null && d.dur != null ? Math.round(d.onset + d.dur * 30) : null;
+      d.walk_min = ph ? Math.max(0, Math.round(d.steps / 110 + 6 * y[0])) : null;
+      d.first_step = ph ? Math.round(wake + 18 + 12 * y[1]) : null;
+      d.still_max = ph ? Math.round(clamp((we ? 110 : 85) + 150 * s + 22 * y[2], 20, 720)) : null;
+      d.home_pct = d.out != null ? Math.round(clamp(100 * (1 - d.out / 1440) + 1.5 * y[3], 40, 100)) : null;
+      d.dist_km = d.out != null ? +clamp(.4 + d.out / 60 * 1.3 + (d.places || 0) * .7 + .9 * y[4], .1, 60).toFixed(1) : null;
+      d.unlocks = ph ? Math.round(clamp((we ? 62 : 70) + 38 * s + 9 * y[5], 5, 400)) : null;
+      d.last_use = ph ? Math.round(d.onset != null ? d.onset - 22 + 12 * y[6] : (we ? 40 : 15) + 125 * s + 25 * y[6]) : null; }
     // 결측 사유 — 워치가 꺼진 날은 수면·심박 셋이 같은 사유, 휴대폰이 꺼진 날은 걸음·새벽·외출 셋이 같은 사유
     const wr = G.r(), pr = G.r();
     if (!wa) { const c = pickReason(wr, WATCH_GAP); d.gap.onset = c; d.gap.dur = c; d.gap.hrv = c; }
-    if (!ph) { const c = pickReason(pr, PHONE_GAP); d.gap.steps = c; d.gap.night = c; d.gap.out = c; d.gap.anchor = c; d.gap.snsv = c; d.gap.places = c; }
+    if (!ph) { const c = pickReason(pr, PHONE_GAP); d.gap.steps = c; d.gap.night = c; d.gap.out = c; d.gap.anchor = c; d.gap.snsv = c; d.gap.places = c;
+      ['walk_min', 'first_step', 'still_max', 'home_pct', 'dist_km', 'unlocks', 'last_use'].forEach(k => { d.gap[k] = c; }); }
+    if (d.mid_sleep == null && d.gap.onset) d.gap.mid_sleep = d.gap.onset;
     else if (d.out == null) d.gap.out = 'location_denied';
     const after = t > P.last;
     d.med = t < TODAY ? R.p(after ? P.medP[1] + (P.medP[0] - P.medP[1]) * (1 - s) * .5 : P.medP[0]) : null;
@@ -2842,6 +2879,10 @@ function generate(P) {
     const ob = amObsAt(P.id, t); if (ob) d.am = amDay(A, ob.len, ob.top);
     days.push(d);
   }
+  // 잠든 시각 들쭉날쭉함 — 지난 14일 잠든 시각의 표준편차(7일 이상 있을 때만)
+  days.forEach((d, i) => { const on = days.slice(Math.max(0, i - 13), i + 1).map(x => x.onset).filter(v => v != null);
+    d.onset_sd = on.length >= 7 ? Math.round(Math.sqrt(on.reduce((a, v) => a + (v - mean(on)) ** 2, 0) / (on.length - 1))) : null;
+    if (d.onset_sd == null && d.gap.onset) d.gap.onset_sd = d.gap.onset; });
   // 오늘 — 아직 저녁이다. 걸음·외출은 지금까지, 잠은 어젯밤
   const td = days[days.length - 1];
   if (td.steps != null) td.steps = Math.round(td.steps * .88);
@@ -2917,7 +2958,7 @@ const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 
   works: {}, chat: [], fetchMode: 'work', fetchView: 'home', askId: null, threads: null, emo: null, ema: null, recDay: null, planDay: 'today', aligned: null, task: null, habits: ['baemin', 'insta', 'youtube'], links: {}, routines: [], saved: [], alarm: null, phoneRem: false, workPick: null,
   skipToday: [], restDay: null, nextPick: 0, dayOpen: false, hideNums: false,
   prep: { step: 1, ok: [], hide: [], topics: [], note: '', fx: [], skipWhy: null, approvedAt: null }, visitHide: [], visitFx: [], visitSkipWhy: null,
-  rhythmSig: null, rhythmMore: false, callAsk: [],
+  callAsk: [],
   wallet: { coins: { haenam: 3, ieum: 2, seuseuro: 1 }, bonus: 0, freeUsed: 0, paid: 0, used: 0, earned: {}, log: [] },
   sub: { tier: 'free', org: 'maum' },   // 요금제 — 직접 고른 것과 기관 지원 중 높은 쪽을 쓴다
   nick: null, voice: 'warm', trust: null, metAt: null, onb: null,   // 첫 만남에서 고른 것 · 진행 중이면 onb
@@ -2954,7 +2995,7 @@ function build(P) {
   const weeksHave = Math.floor((P.last - Math.max(P.start, baseFrom)) / (7 * DAY));
   const ready = P.start <= baseFrom;                       // 8주 채웠는가
   const recent = days.filter(d => d.t > P.last);
-  const sig = SIG.map(s => {
+  const row = s => {
     const osBlocked = s.perm === 'phone' && !P.android, on = perms[s.perm] && !osBlocked;
     const offReason = osBlocked ? (s.id === 'snsv' ? 'os_threshold' : 'os_no_export') : 'module_off';   // iPhone: 앱 카테고리 시간은 기기 안 기준만
     const bw = baseDays.filter(d => !d.we && d[s.id] != null).map(d => d[s.id]);
@@ -2994,7 +3035,8 @@ function build(P) {
     const runLen = ref ? ST.runLen(series.map(p => p.z), Math.sign(z7)) : 0;
     return { ...s, on, ref, lo, hi, series, all, cover, recentVal, onset, z7, gated, out: !gated && Math.abs(z7) > BAND && series.some(p => p.out),
       validDays, cover14: validDays / 14, gaps, baseCover, n7, conf, runLen, code: SIG_CODE[s.id], tier: SIG_TIER[s.id], offReason };
-  });
+  };
+  const sig = SIG.map(row), sub = SUB_SIG.map(row);
   const medRec = recent.filter(d => d.med != null), taken = medRec.filter(d => d.med).length;
   const misses = recent.filter(d => d.med === false).map(d => d.t);
   const med = { taken, total: medRec.length, misses, streak: (() => { let n = 0; for (let i = days.length - 2; i >= 0 && days[i].med; i--) n++; return n; })(),
@@ -3017,7 +3059,7 @@ function build(P) {
   if (!ready) status = 'baseline';
   else if (core.filter(s => s.gated === 'cover').length >= 2) status = 'gated';
   const recovering = !!changed.length && P.drift && P.drift.kind === 'recover' && changed.every(s => Math.abs(s.z7) < 3);
-  return { P, days, today, recent, sig, med, mood, calls, kw, steps, coverage, changed, lead, status, ready, weeksHave, P1, P2, share, perms, recovering,
+  return { P, days, today, recent, sig, sub, med, mood, calls, kw, steps, coverage, changed, lead, status, ready, weeksHave, P1, P2, share, perms, recovering,
     modes: recent.map(d => ({ t: d.t, mode: d.mode })), phq: P.phq, dLast: Math.round((TODAY - P.last) / DAY), dNext: Math.round((P.next - TODAY) / DAY) };
 }
 const MODELS = {}; const model = id => MODELS[id] || (MODELS[id] = enrich(build(PATIENTS.find(p => p.id === id))));
@@ -3187,7 +3229,6 @@ const I18N_EN = {
 "그다음엔 새벽 휴대폰이 움직였어요.": "Then late-night phone use moved.",
 "진단이 아니에요 · 먼저 움직인 신호의 이름이에요": "Not a diagnosis · it names the signal that moved first",
 "같은 사람 안에서 날을 나눠 보거나, 비슷한 리듬의 예시 기록과 순서를 견줘 본 거예요. 원인이라는 뜻은 아니고, 진단하지 않아요.": "These split your own days, or compare the order with example records of a similar rhythm. They don't show causes, and nothing here is a diagnosis.",
-"지난 진료 이후, 나의 평소와 견주고 비슷한 리듬의 사람들 패턴도 참고해요.": "Since the last visit, compared with your usual, with patterns from people with a similar rhythm for reference.",
 "페치와 알아낸 것": "Learned with Fetch",
 "징검다리 읽기 · 비슷한 리듬의 사람들": "Stepping-stone reading · people with a similar rhythm",
 "놓인 돌을 이어 읽고, 먼저 움직인 신호가 같은 사람들의 순서를 보여 줘요. 플러스부터예요.": "Reads your stones in order and shows the order for people whose first signal matched yours. From Plus.",
@@ -3667,7 +3708,6 @@ const I18N_EN = {
 "Core Location (CLVisit · 집 영역 #m) ◎": "Core Location (CLVisit · home zone # m) ◎",
 "DeviceActivity (반출 제한) ×": "DeviceActivity (export restricted) ×",
 "Fechner · 알림 #분 전": "Fechner · alert # min before",
-"Fechner · 하루 곡선": "Fechner · daily curve",
 "Fechner 오디오 · 데일리콜": "Fechner audio · daily call",
 "Fechner 캘린더에 들어가요. 페치가 만든 일정은 초록 띠예요.": "It goes into the Fechner calendar. Events Fetch made have a green bar.",
 "Fechner: +# 이음 · 민트초코 님이 응원을 보냈어요.": "Fechner: +# Connect · MintChoco cheered you on.",
@@ -3985,7 +4025,6 @@ const I18N_EN = {
 "고마워요 ㅎㅎ 덕분에 좀 가벼워졌어요": "Thank you haha, I feel a bit lighter now",
 "고마워요 보내기": "Send thanks",
 "고마워요, 덕분에 힘나요!": "Thank you, that gives me a boost!",
-"고마워요. 오늘 하루 곡선에 남겨 둘게요.": "Thank you. I'll add it to today's curve.",
 "고맙다": "Grateful",
 "고양이": "Cats",
 "고치기": "Edit",
@@ -4010,8 +4049,6 @@ const I18N_EN = {
 "교란요인": "Confounders",
 "교수님께 미팅 메일": "Meeting email to my professor",
 "교수님께 미팅 요청 메일 보내기": "Send my professor a meeting request",
-"구름 많음": "Mostly cloudy",
-"구름 조금": "A few clouds",
 "구름이 엄청 길게 늘어져 있어요": "The clouds are stretched out so long",
 "권한이 낮아짐": "Permission lowered",
 "귀찮다": "Can't be bothered",
@@ -4038,7 +4075,6 @@ const I18N_EN = {
 "기록 부족": "Not enough data",
 "기록 없음": "No record",
 "기록 지우기": "Clear record",
-"기록 추가": "Add a record",
 "기록을 지웠어요": "Record cleared",
 "기록이 부족해요": "Not enough records",
 "기분": "Mood",
@@ -4064,7 +4100,6 @@ const I18N_EN = {
 "김지훈 교수님": "Prof. Jihoon Kim",
 "깬 뒤 기분이 낮은 시간": "Low-mood time after waking",
 "깬 뒤 기분이 낮은 시간이 길어졌어요": "Low-mood time after waking got longer",
-"깬 뒤 처음 휴대폰을 열 때 이 타일이 떠요. 소리와 진동은 없어요.": "This tile appears the first time you open your phone after waking. No sound, no vibration.",
 "깬 직후": "right after waking",
 "깬 직후 · #시간 뒤 · #시간 뒤에 한 번씩 누르면 저녁 통화 점수까지 이어 하루 모양을 그려요. #일 모이면 곡선이 나와요 · 지금 #일": "Tap once right after waking, # hour later and # hours later, and with your evening call score we draw the shape of your day. The curve appears after # days · now #",
 "깬 직후 ‘많이 낮아요’": "‘Very low’ right after waking",
@@ -4075,7 +4110,6 @@ const I18N_EN = {
 "꽃": "Flower",
 "꾸미기": "Customize",
 "꿈에서 묻어 온 감정일 수 있어요. 현실의 일인지는 #:# 뒤에 봐도 늦지 않아요.": "It may be a feeling carried over from a dream. Checking whether it's real can wait until after #:#.",
-"꿈이 남았어요": "A dream stayed with me",
 "끄면 그 앱과 관련된 일은 제안에서 빠져요. 보내기 전엔 항상 보여 줘요.": "If you turn it off, tasks linked to that app drop out of suggestions. You always see it before anything is sent.",
 "끄면 신뢰도가 내려가요": "Turning it off lowers confidence",
 "끊고 싶은 습관": "Habits to break",
@@ -4103,7 +4137,6 @@ const I18N_EN = {
 "내 기기에도 알림": "Notify my device too",
 "내 기록과 견줘요 · 사용권 #": "Compared with your records · # pass",
 "내 기록에 대해": "About your records",
-"내가 남긴 것": "What I logged",
 "내가 붙인 해석": "The meaning I gave it",
 "내일": "Tomorrow",
 "내일 #:#": "Tomorrow #:#",
@@ -4115,7 +4148,6 @@ const I18N_EN = {
 "내일 아침 #:# · 잠금 화면 타일 미리 보기": "Tomorrow morning #:# · lock-screen tile preview",
 "내일 아침 #시 알람": "Alarm for # am tomorrow",
 "내일 아침 창문 열기": "Open the window tomorrow morning",
-"내일 아침은 쉬어 가요. 그것도 괜찮아요": "Tomorrow morning is a rest. That's okay too",
 "내일 아침은 여기서 시작해요.": "Tomorrow morning starts here.",
 "내일은 오늘과 같은 시각에 일어나 봐요. 알람 하나만 맞춰 둘게요.": "Try waking up at the same time as today tomorrow. I'll set just one alarm.",
 "너무 힘들고 우울해": "It's so hard and I feel so down",
@@ -4188,7 +4220,6 @@ const I18N_EN = {
 "대화 검색": "Search conversations",
 "대화 원문 비공개": "Conversation text not shared",
 "대화 원문은 남지 않아요. 위 항목만 정리돼요.": "The conversation isn't kept. Only the items above are saved.",
-"더 보기 · 새벽 휴대폰": "More · late-night phone",
 "더 적고 싶은 게 있으면 한 줄만": "One more line, if you want",
 "데이터 · 리서치 직군": "Data · research roles",
 "데이터 없음": "No data",
@@ -4220,13 +4251,9 @@ const I18N_EN = {
 "드라마": "TV dramas",
 "듣기": "Listening",
 "등산": "Hiking",
-"따로 적지 않아도 남았어요": "Kept without you writing anything",
 "따로 확인": "Check separately",
-"떠오르는 생각": "A thought on your mind",
-"떠오르는 생각이 있으면": "If a thought comes up",
 "떨림": "Tremor",
 "띠 안이 평소 범위. 「범위 밖」은 같은 방향으로 사흘 이상, 「이 시기부터」는 누적 편차가 이틀 연속 넘을 때예요.": "Inside the band is the usual range. “Outside the range” means 3+ days in the same direction; “since then” means the cumulative deviation crossed two days in a row.",
-"띠가 나의 평소예요. 진료실에서 이 기간을 떠올릴 때 보여 주세요.": "The band is your usual. Show it when you look back on this period in the clinic.",
 "랩 미팅": "Lab meeting",
 "루틴 만들기": "Make a routine",
 "루틴 지키기": "Kept a routine",
@@ -4261,7 +4288,6 @@ const I18N_EN = {
 "말하기 어려우면 채팅으로": "Chat instead if talking is hard",
 "말해 줘서 고마워요. 발표가 마음에 오래 남아 있는 것 같아요. 그때 머릿속에 가장 먼저 떠오른 생각은 뭐였어요?": "Thank you for telling me. It sounds like the presentation is still on your mind. What was the first thought that came up then?",
 "말해서 답하기": "Answer by voice",
-"맑음": "Clear",
 "맞아요": "Keep",
 "매일 #:# · 통화 #:#": "Every day #:# · call #:#",
 "매일 같은 시각, 진짜 전화처럼 울려요. 밀어서 받으면 페치가 목소리로 물어요. 말로 답해도, 눌러서 답해도 돼요.": "It rings like a real call at the same time every day. Swipe to answer and Fetch asks by voice. Answer by talking or tapping.",
@@ -4317,8 +4343,6 @@ const I18N_EN = {
 "몸": "Body",
 "몸은 어땠어요?": "How was your body?",
 "몸이 곧 얼굴이에요. 위가 조금 좁고 바닥이 평평한 납작 조약돌(가로 # : 세로 #.# : 깊이 #.#)에 짧은 둥근 팔 둘. 귀 · 다리 · 꼬리는 없어요. 움직일 땐 구르거나 통통 튀어요.": "Its body is its face. A flat pebble, a little narrower at the top with a flat bottom (width # : height #.# : depth #.#), with two short round arms. No ears, legs or tail. It rolls or bounces when it moves.",
-"몸이 먼저 깨야 하는 아침이에요.": "A morning when your body needs to wake up first.",
-"몸이 무거워요": "My body feels heavy",
 "못 미룬 날도 기록이에요.": "A day you couldn't hold off still counts.",
 "못 챙기는 날도 있어요. 적어 두기만 해도 돼요.": "Some days you can't. Just noting it is enough.",
 "무거운 말이 이어졌어요. 다 같이 #초만 — 지금 손에 닿는 물건 하나를 적어 볼까요? 누구 탓도 아니에요.": "Heavy words kept coming. Let's all take # seconds — want to write one thing within reach? It's no one's fault.",
@@ -4338,7 +4362,6 @@ const I18N_EN = {
 "뭐가 도움이 됐어": "What helped",
 "뭐가 도움이 됐어요?": "What helped?",
 "미뤄 본 것만으로도 충분해요": "Just trying to hold off is enough",
-"미리 보기라 누른 값은 저장하지 않아요. 위급할 때 연결은 시간과 상관없이 언제나 바로예요.": "This is a preview, so taps aren't saved. Help in a crisis is always available right away, any time.",
 "미참여 #": "Missed #",
 "민감도": "Sensitivity",
 "민서": "Minseo",
@@ -4480,7 +4503,6 @@ const I18N_EN = {
 "새벽 휴대폰 사용 늘어남": "Late-night phone use up",
 "새벽 휴대폰 사용이 #일째 평소보다 많아요": "Late-night phone use has been above usual for # days",
 "새벽 휴대폰(t) → 수면 시간(t)": "Late-night phone(t) → sleep(t)",
-"새벽 휴대폰은 보조로만 봐요. 판단은 잠드는 시각을 먼저 봐요.": "Late-night phone use is only a secondary measure. Sleep onset comes first.",
 "새벽 휴대폰은 이번 주": "Late-night phone use this week",
 "새벽 휴대폰이 길었던 날은 수면 시간이 평균적으로 짧았어요. 같은 사람 안의 비교이고, 원인은 아니에요.": "On days with long late-night phone use, sleep was shorter on average. A comparison within the same person, not a cause.",
 "새벽 휴대폰이 평소보다 늘었어요": "Late-night phone use went up from usual",
@@ -4509,8 +4531,6 @@ const I18N_EN = {
 "선생님께 물어볼 것 정리": "Sort out what to ask my clinician",
 "선생님께 물어볼 것 정리하기": "Sort out what to ask my clinician",
 "선생님께 뭘 말하죠?": "What should I tell my clinician?",
-"선생님께 보여 주지 않아요": "Not shown to my clinician",
-"선생님께 보여 줘요": "Shown to my clinician",
 "선생님께 전해져요": "goes to your clinician",
 "선언하기": "Declare",
 "설거지 해 뒀어요": "I did the dishes",
@@ -4576,7 +4596,6 @@ const I18N_EN = {
 "숫자로 묻기": "Ask with numbers",
 "숫자보다 이야기가 필요해 보여요. 「힘들어요」를 누르면 페치가 들을게요.": "It sounds like you need to talk more than you need numbers. Tap “I'm struggling” and Fetch will listen.",
 "쉬기": "Rest",
-"쉬어 가는 중": "Taking a break",
 "쉬어간 날": "A rest day",
 "쉬어요": "Resting",
 "쉼": "Calm",
@@ -4722,7 +4741,6 @@ const I18N_EN = {
 "옆으로 끌면 돌아가요 · 배의 엄지 홈을 문질러 보세요": "Drag sideways to turn it · try rubbing the thumb dent on its belly",
 "예: 결국 멀어질 것 같다": "e.g. we'll end up drifting apart",
 "예: 나한테 관심이 줄었다": "e.g. they care less about me",
-"예: 다 망한 것 같아": "e.g. everything is ruined",
 "예: 답장이 평소보다 늦었다": "e.g. the reply came later than usual",
 "예: 아침 햇빛 받기 연습 중": "e.g. practicing morning sunlight",
 "예: 증량 후 오심 지속 여부": "e.g. whether nausea continues after the dose increase",
@@ -4731,7 +4749,6 @@ const I18N_EN = {
 "오늘": "Today",
 "오늘 #마디 ·": "# messages today ·",
 "오늘 글을 올린 사람에게 한 줄이면 충분해요": "One line to someone who posted today is enough",
-"오늘 남은 하루": "The rest of today",
 "오늘 내가 고른 한 가지": "One thing I chose today",
 "오늘 내가 고른 한 가지 선언": "One pledge I chose today",
 "오늘 너무 지쳤어": "I'm so worn out today",
@@ -4748,7 +4765,6 @@ const I18N_EN = {
 "오늘 사용권을 다 썼어요": "You've used all of today's passes",
 "오늘 쌓인 것": "Earned today",
 "오늘 아침 기분: 낮아요 → – → 보통 (깬 직후 → #시간 뒤 → #시간 뒤).": "This morning's mood: low → – → okay (right after waking → # hour later → # hours later).",
-"오늘 아침은 쉬어 가요": "Taking this morning off",
 "오늘 응원은 이미 보냈어요": "You've already sent today's cheer",
 "오늘 이미 해냈어요": "Already done today",
 "오늘 일정을 읽고 사이에 정렬": "Read today's schedule and fit things in between",
@@ -4801,11 +4817,9 @@ const I18N_EN = {
 "와 사진 좋아요. 저도 내일 하나 찍어 올게요": "Love this photo. I'll take one tomorrow too",
 "완료 · 가벼워요": "Done · lighter",
 "왜": "Why",
-"왜 그런 것 같아요?": "Why do you think so?",
 "왜 그렇게 봤어요?": "Why did you read it that way?",
 "왜 이렇게 말해요?": "Why do you say it like this?",
 "왜 이렇게 봤어요?": "Why did you read it that way?",
-"외로움은 사람이 필요하다는 신호예요. 생각보다 닿는 쪽이 빨라요.": "Loneliness is a signal that you need people. Reaching out is often faster than thinking it through.",
 "외출": "Out of home",
 "요리": "Cooking",
 "요약": "Summary",
@@ -4820,7 +4834,6 @@ const I18N_EN = {
 "요즘 왜 이렇게 늦게 자지?": "Why am I going to bed so late lately?",
 "요즘 잠드는 시각·수면 시간 쪽이 평소와 달라서 한 번만 물어요.": "Your sleep onset and sleep duration have been off lately, so I'm asking just once.",
 "요즘 좋아하는 것 · 셋까지": "Things you like lately · up to three",
-"요즘의 나": "Me, lately",
 "우선순위": "Priority",
 "우울이 다시 심해질 확률 #%예요.": "There's a #% chance your depression gets worse again.",
 "우진": "Woojin",
@@ -4912,7 +4925,6 @@ const I18N_EN = {
 "이번 주 #일 해 봤어요": "Tried # days this week",
 "이번 주 기록에서 뽑아요": "Pulled from this week's records",
 "이번 주 기록에서 질문 두 개를 뽑았어요.": "I pulled two questions from this week's records.",
-"이번 주 리듬 날씨": "This week's rhythm weather",
 "이번 주 매일 활동": "Daily activities this week",
 "이번 주 우리 방이 함께 모은 것": "What our room collected together this week",
 "이번 주 집 밖에 있던 시간이 평소의 #% 정도라, 해가 있는 낮에 짧게 나가는 걸 먼저 골랐어요.": "This week your time out of home is about #% of usual, so I picked a short outing in daylight first.",
@@ -4954,7 +4966,6 @@ const I18N_EN = {
 "자살예방상담전화": "Suicide prevention line",
 "자살예방상담전화 · #시간": "Suicide prevention line · # hours",
 "자살예방상담전화 · #시간 #": "Suicide prevention line · 24 h 109",
-"자세히 보기 · 어떻게 계산했는지": "See details · how it was calculated",
 "자해·자살 표현이 있던 날, 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요": "On days with self-harm or suicide expressions, only the date and what Fetch did are sent. What you wrote is not",
 "작아도 돼요. 방에 해냄 인증으로 올라가요.": "Small is fine. It goes up in the room as a Did it post.",
 "작은창문": "LittleWindow",
@@ -5067,11 +5078,9 @@ const I18N_EN = {
 "지금 바꿀 건 없어 보여요. 이 패턴이 일주일 넘게 이어지면 그때 다시 봐요.": "Nothing needs changing right now. If this pattern lasts more than a week, let's look again then.",
 "지금 방에 있을게요": "I'll stay in the room now",
 "지금 불안은 몇 점이에요?": "How strong is the worry right now?",
-"지금 연결할 수 있는 곳": "Where you can get help now",
 "지금 위험하다면": "If you're in danger now",
 "지금 통화": "Call now",
 "지금 통화하기": "Call now",
-"지금 필요한 것": "What I need right now",
 "지금 할 것": "Now",
 "지금 할 것 · #분 뒤": "Now · in # min",
 "지금 힘들어요": "I'm struggling",
@@ -5278,7 +5287,6 @@ const I18N_EN = {
 "통화 참여": "Call participation",
 "통화 한 시간 전에": "An hour before the call",
 "통화에서 ‘논문’ 이야기가 자주 나왔어요": "‘Thesis’ came up often in calls",
-"통화에서 답한 기분 · 요즘": "Mood answered in calls · lately",
 "통화에서 답한 기분은 최근 #일 평균": "Mood answered in calls, last #-day average",
 "통화에서 물어봐 주세요": "Please ask during the call",
 "통화에서 자주 나온 이야기 · 논문, 지도교수, 룸메이트": "Often mentioned in calls · thesis, advisor, roommate",
@@ -5365,7 +5373,6 @@ const I18N_EN = {
 "평소 대비 수치 대신 말로만 보여 줘요": "Shows words instead of numbers compared with usual",
 "평소 대비 편차 +#.#": "Deviation from usual +#.#",
 "평소 대비 편차 −#.#": "Deviation from usual −#.#",
-"평소 리듬 안이에요. 이대로도 충분해요.": "You're within your usual rhythm. This is enough as it is.",
 "평소 밖": "outside usual",
 "평소 범위": "Usual range",
 "평소 범위 안": "Within usual range",
@@ -5374,7 +5381,6 @@ const I18N_EN = {
 "평소 잠드는 시각": "Usual sleep onset",
 "평소보다 훨씬 늦어요": "Much later than usual",
 "평소보다 훨씬 적어요": "Much lower than usual",
-"평소와 견줘서": "Compared with usual",
 "평소와 달라요": "Different from usual",
 "평소와 달라진 생활 패턴 #개 항목": "Daily patterns changed from usual: #",
 "평일 #,#보인 사람의 일요일 #,#보는 이탈이 아니에요. 요일군을 나누지 않으면 매주 일요일마다 거짓 경보가 울려요.": "For someone who walks #,# steps on weekdays, #,# steps on a Sunday isn't a departure. Without splitting weekdays from weekends, a false alarm would go off every Sunday.",
@@ -5408,7 +5414,6 @@ const I18N_EN = {
 "하루 곡선": "Daily curve",
 "하루 곡선 · 깬 뒤 두 시간과 저녁": "Daily curve · two hours after waking and the evening",
 "하루 곡선 · 깬 뒤 두 시간과 저녁 통화": "Daily curve · two hours after waking and the evening call",
-"하루 곡선은 선생님께 가지 않아요": "The daily curve doesn't go to your clinician",
 "하루 한 줄": "One line a day",
 "하루 활동은 안 해도 괜찮아요. 누구도 재촉하지 않아요.": "It's okay not to do the daily activity. No one will rush you.",
 "하루에 한 번만": "Only once a day",
@@ -5452,14 +5457,12 @@ const I18N_EN = {
 "해보고 어땠는지만 남겨요.": "Just note how it went.",
 "했는지와 느낌": "Whether you did it, and how it felt",
 "했어요": "Done",
-"허용한 항목": "Allowed items",
 "헤드폰": "Headphones",
 "헬스케어 데이터 분석 인턴": "Healthcare data analysis intern",
 "현우": "Hyunwoo",
 "현재 처방": "Current prescription",
 "형태": "Shape",
 "혼자 견디지 않아도 돼요. 번호를 누르거나 휴대폰으로 직접 걸면 바로 연결돼요. 모두 #시간이에요.": "You don't have to get through this alone. Tap a number, or dial it on your phone, to connect right away. All are open # hours.",
-"혼자라는 느낌": "Feeling alone",
 "화": "Tue",
 "화면 시연": "Screen demo",
 "화면 이벤트·수면 에폭·심박 샘플도 같은 방식이에요. 서버에는 사람당 하루 한 줄(#KB 이하)만 가요.": "Screen events, sleep epochs and heart-rate samples work the same way. Only one line per person per day (#KB or less) goes to the server.",
@@ -5520,7 +5523,6 @@ const I18N_EN = {
 "해냈어요": "You did it",
 "지금 걸을게요": "I'll walk now",
 "좋아요. #분 동안은 다시 묻지 않을게요.": "Okay. I won't ask again for # minutes.",
-"평소보다 좋아진 게 있어요. 무엇이 도왔는지 적어 둘까요?": "Something got better than usual. Want to note what helped?",
 "+# 해냄": "+# Did it",
 "+# 스스로": "+# My choice",
 "+# 이음": "+# Connect",
@@ -5638,8 +5640,6 @@ const I18N_EN = {
 "오늘 할 일은 다 했어요.": "You've done everything for today.",
 "통화 시각을 #:#로 바꿨어요": "Call time changed to #:#",
 "통화에서 물어볼게요": "I'll ask in the call",
-"통화에서 물어봄": "Asked in the call",
-"진료에 담음": "Added to the visit",
 "통화에서 자주 나온 이야기": "Came up often in calls",
 "오늘은 「@」 이야기도 물을게요.": "Today I'll also ask about “@”.",
 "오늘은 「@」, 「@」 이야기도 물을게요.": "Today I'll also ask about “@” and “@”.",
@@ -5900,10 +5900,8 @@ const I18N_EN = {
 "채팅 · 기분 #점 · 남긴 말 #개": "Chat · mood # pts · # notes kept",
 "음성 · 기분 – · 남긴 말 #개": "Voice · mood – · # notes kept",
 "채팅 · 기분 – · 남긴 말 #개": "Chat · mood – · # notes kept",
-"지난 진료 이후 기록이 아직 없어요": "No records since the last visit yet",
 "평소를 익히는 중이에요": "Still learning your usual",
 "기록이 부족해 이번엔 비교하지 않아요": "Not enough records to compare this time",
-"지난 진료 이후 기록이 아직 쌓이는 중이에요": "Records since the last visit are still building up",
 "#/# 무렵부터 걸음 수가 평소보다 늘었어요": "Since about #/#, your steps are higher than usual",
 "#/# 무렵부터 수면 시간이 평소보다 길어졌어요": "Since about #/#, your sleep is longer than usual",
 "#/# 무렵부터 잠드는 시각이 평소보다 빨라졌어요": "Since about #/#, you fall asleep earlier than usual",
@@ -5926,19 +5924,14 @@ const I18N_EN = {
 "#주 중 #주": "{2} of {1} weeks",
 "잠드는 시각, 수면, 걸음, 집 밖 시간이 쌓이고 있어요. #주가 차면 그때부터 나의 평소와 견줘 볼게요. 그 전에는 비교하지 않아요.": "Sleep onset, sleep, steps and time out of home are building up. Once # weeks are in, I'll start comparing with your usual. Until then, no comparisons.",
 "아직 비교할 만큼 쌓이지 않았어요": "Not enough yet to compare",
-"평소로 돌아왔어요!": "Back to usual!",
-"한 걸음 뒤에 느낌을 남기면 나에게 맞는 걸 여기서 찾아 드려요": "Leave a feeling after a step, and what suits you will show up here",
 "반짝": "Bright",
 "두 시간 넘게 낮음": "Low for over 2 hours",
 "낮은 시간 #시간": "Low for # h",
-"관찰 끝": "Observation ended",
 "#일째": "day #",
 "깬 직후가 가장 낮고, 보통 깬 뒤 #분쯤 지나 올라와요": "Lowest right after waking, then it usually lifts about # min after waking",
 "깬 직후가 가장 낮고, 보통 깬 뒤 #시간쯤 지나 올라와요": "Lowest right after waking, then it usually lifts about # h after waking",
 "깬 직후가 가장 낮고, 시간이 지나며 올라와요": "Lowest right after waking, then it lifts as the day goes on",
 "깬 직후가 가장 낮고, 두 시간이 지나도 낮은 편이에요": "Lowest right after waking, and it tends to stay low even after two hours",
-"아침보다 저녁 통화 때가 더 낮은 편이에요": "Tends to be lower at the evening call than in the morning",
-"하루 중 크게 다르지 않아요": "Not much different across the day",
 "#일 중 #일 기록": "Recorded {2} of {1} days",
 "지난 관찰(#/#–#/#)에는 #시간 #분": "{5}h {6}m in the previous observation ({1}/{2}–{3}/{4})",
 "지난 관찰(#/#–#/#)에는 #시간": "{5} h in the previous observation ({1}/{2}–{3}/{4})",
@@ -5950,8 +5943,6 @@ const I18N_EN = {
 "‘아침마다 우울하다’보다 ‘깬 뒤 두 시간 넘게 낮다’에 가까워요. #일 중 #일이 이런 모양이었어요.": "It's closer to “low for over two hours after waking” than “depressed every morning.” {2} of {1} days looked like this.",
 "‘아침마다 우울하다’보다 ‘깬 뒤 깨자마자쯤 낮다’에 가까워요. #일 중 #일이 이런 모양이었어요.": "It's closer to “low just after waking” than “depressed every morning.” {2} of {1} days looked like this.",
 "깬 직후 ‘많이 낮아요’인 아침이 #일 중 #일이었어요.": "{2} of {1} mornings were ‘very low’ right after waking.",
-"다음 진료 때 꼭 이야기해요.": "Be sure to bring it up at your next visit.",
-"괜찮아요. 모르겠는 날도 있어요.": "That's okay. Some days you just don't know.",
 "관계가 멀어질까 불안한 순간이 자주 있어요. 어떻게 다루면 좋을까요?": "I often get anxious that a relationship is drifting apart. How should I handle that?",
 "최근 #주 메모 #개. 한 번의 일은 정보가 거의 없어요. 몇 주의 흐름으로 봐요.": "{2} notes in the last {1} weeks. A single event tells you very little. Look at the flow over weeks.",
 "최근 #주 메모 #개 · 확인을 미룬 뒤 불안이 평균 #.#점 내려갔어요. 한 번의 일은 정보가 거의 없어요. 몇 주의 흐름으로 봐요.": "{2} notes in the last {1} weeks · after holding off on checking, anxiety dropped {3}.{4} points on average. A single event tells you very little. Look at the flow over weeks.",
@@ -6066,7 +6057,6 @@ const I18N_EN = {
 "배달의민족으로 갈게요": "Opening DoorDash",
 "인스타그램으로 갈게요": "Opening Instagram",
 "유튜브로 갈게요": "Opening YouTube",
-"하루 곡선을 선생님께 보여 줘요": "Your daily curve goes to your doctor",
 "모든 기록을 지울까요?": "Delete all records?",
 "기기와 서버의 기록이 모두 지워지고 되돌릴 수 없어요. 선생님 화면에서도 사라져요.": "Everything on your device and the server will be deleted, and this can't be undone. It will disappear from your doctor's screen too.",
 "한 장을 만들었어요": "Your one page is ready",
@@ -6216,7 +6206,6 @@ const I18N_EN = {
 "통계방법론": "Statistical methods",
 "학술 글쓰기": "Academic writing",
 "더 보기": "More",
-"SNS·영상 시간과 들른 장소 수는 새로 재기 시작한 참고 지표예요. 판단에는 아직 쓰지 않아요.": "Social and video time and places visited are new reference measures. They aren't used for decisions yet.",
 "깨워도 된다고 한 일정만 알림과 전화를 해요": "Only schedule items you said may wake you send a notification or call",
 "고정 일정": "Fixed schedule",
 "참고": "Reference",
@@ -6516,13 +6505,8 @@ const I18N_EN = {
 "데일리콜에서 한 번씩 물어봐요": "Fetch asks about it in the daily call now and then",
 "평소와 달라진 것": "Changed from usual",
 "지난 진료 이후 평소 범위를 벗어난 신호가 없어요.": "No signal has left its usual range since the last visit.",
-"한 축으로 보기": "See on one axis",
 "통화 기분": "Call mood",
 "#/# #점": "#/# · score #",
-"막대가 높을수록 좋은 날": "Taller bars mean better days",
-"채움 먹음 · 테두리 건너뜀": "Filled: taken · outline: skipped",
-"채움 한 날 · 옅음 쉰 날": "Filled: done · faint: rested",
-"채움 지킴": "Filled: kept",
 "진료 준비하기 · #분": "Prepare for the visit · # min",
 "기록된 날 #% · 기록이 모자란 항목은 값을 만들지 않아요": "#% of days recorded · no values for items with too little data",
 "설정에서 믿는 사람을 정할 수 있어요 · 시연": "You can choose a trusted person in Settings · demo",
@@ -7237,6 +7221,64 @@ const I18N_EN = {
 "저녁 약 · #:#": "Evening dose · #:#",
 "5분 산책": "5-minute walk",
 "지난 답 「@」 #/#": "Last answer “@” #/#",
+"지난 진료 이후 신호와 기록을 한 줄로": "Signals and records since the last visit, on one line",
+"평소 거리 · 네 축 · 재고 있는 지표": "Distance from usual · four axes · what's measured",
+"평소 거리": "Distance from usual",
+"많이 떨어졌어요": "Far from usual",
+"조금 떨어졌어요": "A little off usual",
+"평소 안이에요": "Within usual",
+"평소 안": "Within",
+"조금": "A little",
+"많이": "Far",
+"지표마다 평소 폭의 몇 배만큼 벗어났는지 평균 낸 값이에요. #를 넘으면 달라졌다고 봐요. 진단이 아니에요.": "The average of how many usual widths each measure has moved. Above # counts as changed. It is not a diagnosis.",
+"네 축": "Four axes",
+"축마다 지표 #개": "# measures per axis",
+"데일리콜에서 답한 것": "From the daily call",
+"통화 기분 · 요즘": "Call mood · lately",
+"무엇을 재고 있나요": "What we're measuring",
+"전체 목록": "Full list",
+"핵심 #": "# core",
+"문장 #": "# sentence",
+"칸 하나가 하루 지표 하나예요. 채운 칸은 오늘 들어온 것, 점선 칸은 연구에 동의한 분만 받는 것이에요. 좌표와 내용은 받지 않아요.": "Each cell is one daily measure. Filled cells came in today; outlined cells come only from people in a research study. No coordinates or content are collected.",
+"이 축을 이루는 지표": "Measures in this axis",
+"평소 = 지난 진료 전 #주": "Usual = the # weeks before the last visit",
+"늦어짐": "Later",
+"일러짐": "Earlier",
+"줄어듦": "Down",
+"늘어남": "Up",
+"커짐": "Wider",
+"작아짐": "Narrower",
+"수면 중간 시각": "Mid-sleep time",
+"잠든 시각 들쭉날쭉함": "Sleep onset variability",
+"함께 재는 것": "Also measured",
+"모델과 연구에 써요. 화면에는 위 네 개만 보여 드려요.": "Used by the model and research. The screen shows only the four above.",
+"걷거나 뛴 시간": "Walking time",
+"첫 걸음 시각": "First step",
+"낮에 가장 길게 가만히 있던 시간": "Longest still stretch in the day",
+"집에 있던 비율": "Time at home",
+"이동 거리": "Distance traveled",
+"요즘 #.#km · 평소 #.#–#.#km": "Lately #.# km · Usual #.#–#.# km",
+"#.#km": "#.# km",
+"잠금 해제 횟수": "Unlocks",
+"요즘 #회 · 평소 #–#회": "Lately # · Usual #–#",
+"밤 마지막 사용 시각": "Last phone use at night",
+"iPhone은 받지 않아요": "Not available on iPhone",
+"기록이 모자라요": "Not enough records",
+"iPhone은 휴대폰 사용 숫자를 앱 밖으로 내주지 않아요. 이 축은 Android에서만 재요.": "iPhone doesn't let phone-use numbers leave Screen Time, so this axis is measured on Android only.",
+"설정의 「모으는 것」에서 켤 수 있어요.": "You can turn it on under \"What we collect\" in Settings.",
+"8주가 차면 지표마다 나의 평소와 견줘 거리를 재요. 그 전에는 재지 않아요.": "Once 8 weeks are in, each measure is compared with your usual. Nothing is measured before that.",
+"평소보다 조금 뒤로 밀렸어요": "A little later than usual",
+"평소보다 조금 앞으로 당겨졌어요": "A little earlier than usual",
+"평소보다 조금 줄었어요": "A little lower than usual",
+"평소보다 조금 늘었어요": "A little higher than usual",
+"평소보다 뒤로 밀렸어요": "Later than usual",
+"평소보다 앞으로 당겨졌어요": "Earlier than usual",
+"평소보다 줄었어요": "Lower than usual",
+"평소보다 늘었어요": "Higher than usual",
+"평소보다 훨씬 뒤로 밀렸어요": "Much later than usual",
+"평소보다 훨씬 앞으로 당겨졌어요": "Much earlier than usual",
+"평소보다 훨씬 줄었어요": "Much lower than usual",
+"평소보다 훨씬 늘었어요": "Much higher than usual",
 };
 </script>
 <script>
@@ -8090,6 +8132,7 @@ const I = {
   coffee: sv('<path d="M4.4 9h11.4v4.8c0 3-2.4 5.4-5.4 5.4h-.6c-3 0-5.4-2.4-5.4-5.4Z"/><path d="M15.8 10.4h1.4c1.5 0 2.6 1.2 2.6 2.6s-1.2 2.6-2.6 2.6h-1.6M8 3.4c-.6.9-.6 1.8 0 2.7M11.6 3.4c-.6.9-.6 1.8 0 2.7"/>', '', 'M16.83 14.81C16.76 15.76 15.98 16.91 15.18 17.58C14.38 18.25 13.12 18.68 12.04 18.82C10.96 18.97 9.65 18.85 8.68 18.45C7.72 18.05 6.80 17.24 6.25 16.44C5.70 15.64 5.37 14.59 5.40 13.66C5.43 12.72 5.73 11.53 6.42 10.82C7.10 10.11 8.44 9.55 9.52 9.42C10.59 9.29 11.85 9.65 12.87 10.05C13.89 10.45 14.97 11.03 15.63 11.83C16.29 12.62 16.91 13.85 16.83 14.81Z'),
   leaf: sv('<path d="M5 19c-.4-8.6 4.6-14 14.4-14.4.4 9.8-5 14.8-13.6 14.4Z"/><path d="M5 19c2.8-4 5.6-6.8 9.2-8.8"/>', '', 'M18.16 8.73C18.82 9.64 19.03 11.22 18.88 12.37C18.73 13.53 18.02 14.80 17.25 15.68C16.47 16.57 15.32 17.38 14.24 17.69C13.16 18.01 11.80 17.92 10.76 17.58C9.72 17.25 8.68 16.54 8.00 15.68C7.33 14.82 6.68 13.54 6.72 12.43C6.75 11.31 7.42 9.87 8.20 9.00C8.98 8.14 10.27 7.58 11.40 7.23C12.52 6.88 13.84 6.65 14.96 6.90C16.09 7.15 17.51 7.82 18.16 8.73Z'),
   menu: sv('<path d="M4.4 7h15.2M4.4 12h11.4M4.4 17h7.4"/>', 'stroke-width="2.3"'),
+  ham: sv('<path d="M4.8 7h14.4M4.8 12h14.4M4.8 17h14.4"/>', 'stroke-width="2.3"'),
   compose: sv('<path d="M4.6 19.4l.6-3.8L15.6 5.2c.8-.8 2-.8 2.8 0l.4.4c.8.8.8 2 0 2.8L8.4 18.8Z"/><path d="M13.8 7l3.2 3.2"/>', '', 'M16.17 8.52C16.90 9.20 17.40 10.51 17.51 11.51C17.61 12.52 17.27 13.70 16.80 14.56C16.33 15.43 15.52 16.28 14.67 16.70C13.83 17.12 12.67 17.24 11.73 17.10C10.78 16.96 9.76 16.51 9.03 15.87C8.29 15.24 7.49 14.24 7.29 13.29C7.09 12.33 7.37 11.01 7.85 10.16C8.33 9.32 9.30 8.66 10.18 8.20C11.06 7.74 12.12 7.36 13.12 7.41C14.11 7.47 15.44 7.83 16.17 8.52Z'),
   bars: sv('<path d="M6 19.6V13M12 19.6V5M18 19.6v-9.4"/>', 'stroke-width="2.6"'),
   plus: sv('<path d="M12 5.4v13.2M5.4 12h13.2"/>', 'stroke-width="2.4"'),
@@ -8188,11 +8231,12 @@ const btnPop = b => { b.classList.remove('pop'); void b.offsetWidth; b.classList
    + 행동 4축(설계 2-1) · AR(1) 백색화 CUSUM 이탈 구간(4-3) · 복약 보정표(4-5, 계수 0) · 시차 상관 · 관측 요약
    ═════════════════════════════════════════════════════════════════════ */
 /* 축 정의 — 축당 주특징(lead) 하나만 CUSUM에 들어가고 나머지는 표시용. 점수는 −worse·z 라 음수가 나쁜 쪽 */
+/* show: 리듬 화면이 축마다 보여 주는 지표(판단용 feats + 측정 목록의 기여 지표) */
 const AXES = [
-  { id: 'sleep', name: '수면 리듬', en: 'Sleep rhythm', feats: ['onset', 'dur'], lead: 'onset', words: { low: '뒤로 밀렸어요', high: '앞으로 당겨졌어요' } },
-  { id: 'act', name: '활동', en: 'Activation', feats: ['steps'], lead: 'steps', words: { low: '줄었어요', high: '늘었어요' } },
-  { id: 'move', name: '이동', en: 'Mobility', feats: ['out'], lead: 'out', words: { low: '줄었어요', high: '늘었어요' } },
-  { id: 'phone', name: '폰 리듬', en: 'Phone rhythm · 보조', feats: ['night'], lead: 'night', words: { low: '늘었어요', high: '줄었어요' } }
+  { id: 'sleep', name: '수면 리듬', en: 'Sleep rhythm', feats: ['onset', 'dur'], lead: 'onset', words: { low: '뒤로 밀렸어요', high: '앞으로 당겨졌어요' }, show: ['onset', 'dur', 'mid_sleep', 'onset_sd'] },
+  { id: 'act', name: '활동', en: 'Activation', feats: ['steps'], lead: 'steps', words: { low: '줄었어요', high: '늘었어요' }, show: ['steps', 'walk_min', 'first_step', 'still_max'] },
+  { id: 'move', name: '이동', en: 'Mobility', feats: ['out'], lead: 'out', words: { low: '줄었어요', high: '늘었어요' }, show: ['out', 'places', 'home_pct', 'dist_km'] },
+  { id: 'phone', name: '폰 리듬', en: 'Phone rhythm · 보조', feats: ['night'], lead: 'night', words: { low: '늘었어요', high: '줄었어요' }, show: ['night', 'snsv', 'unlocks', 'last_use'] }
 ];
 /* 약물별 기대 이동(데모 상수, 문헌풍) — 표시만 하고 판정에는 쓰지 않는다. ADJUST 계수 0 (설계 4-5) */
 const EXPECT = {
@@ -9036,7 +9080,7 @@ const goTab = k => { if (k === 'rhythm') k = 'between'; if (k === 'visit') { S.t
   S.tab = k; S.stack = []; if (k !== 'fetch') { S.task = null; S.dayOpen = false; S.fxMenu = false; S.fxPlus = false; } save(); navDir = 'tab'; renderP(); };
 /* 페치 대화 — 페치 탭의 채팅으로 */
 const fetchOpen = () => fxGo('chat');
-const SCREENS = { step: () => pStep, stepgo: () => pStepGo, med: () => pMed, settings: () => pSettings, signal: () => pSignal, vent: () => pVent, plans: () => pPlans, insights: () => pInsights, anchors: () => pAnchors, catalog: () => pCatalog, prep: () => pVisit };
+const SCREENS = { step: () => pStep, stepgo: () => pStepGo, med: () => pMed, settings: () => pSettings, signal: () => pSignal, vent: () => pVent, plans: () => pPlans, insights: () => pInsights, rhythm: () => pRhythm, axis: () => pAxis, anchors: () => pAnchors, catalog: () => pCatalog, prep: () => pVisit };
 function renderP() {
   if (!TABS.some(t => t[0] === S.tab)) S.tab = S.tab === 'rhythm' || S.tab === 'visit' ? 'between' : 'today';
   S.stack = S.stack.filter(x => SCREENS[x.name]);
@@ -9242,7 +9286,22 @@ function heroAction(m) {
 const medChange = m => { const ma = m.medAdjust; if (!ma || ma.startedAt == null) return null; const v = (m.P.visits || []).find(x => x[0] === ma.startedAt); const g = v && v[1].match(/(\d+mg)\s*→\s*(\d+mg)/); return { t: ma.startedAt, label: g ? `${g[1]} → ${g[2]}` : '처방 변경' }; };
 const afterMed = (m, s) => { const c = medChange(m); if (!c || !s || !s.onset || s.onset < c.t || s.onset - c.t > 42 * DAY) return null; return { ...c, days: Math.round((s.onset - c.t) / DAY) }; };
 const dLabel = m => m.dNext <= 0 ? '오늘 진료' : `진료 D-${m.dNext}`;
-const topBtns = () => `<button type="button" class="help-chip tap" id="go-hard">지금 힘들어요</button><button type="button" class="icon tap" id="go-settings" aria-label="설정">${I.gear}</button>`;
+const topBtns = () => `<button type="button" class="help-chip tap" id="go-hard">지금 힘들어요</button><button type="button" class="icon tap" id="go-menu" aria-label="메뉴" aria-haspopup="menu">${I.ham}</button>`;
+/* 오른쪽 위 메뉴 — 매일 볼 것은 탭에, 가끔 깊이 볼 것(리듬: 평소 거리 · 네 축 · 지표)과 설정은 여기에 */
+function hamMenu(ev) {
+  const host = $('#screen'); host.querySelector('.hm-bg')?.remove();
+  const btn = ev.currentTarget, sr = host.getBoundingClientRect(), br = btn.getBoundingClientRect(), k = sr.width / host.offsetWidth || 1;
+  const it = (go, ic, t, sub) => `<button type="button" role="menuitem" data-hm="${go}"><span class="hm-ic">${ic}</span><span class="tx"><b>${t}</b><small>${sub}</small></span></button>`;
+  const bg = document.createElement('div'); bg.className = 'hm-bg'; bg.id = 'hm-bg';
+  bg.innerHTML = `<nav class="hm" role="menu" aria-label="메뉴" style="top:${(br.bottom - sr.top) / k + 8}px;right:${(sr.right - br.right) / k}px">
+    ${it('rhythm', I.rhythm, '리듬', '평소 거리 · 네 축 · 재고 있는 지표')}<i class="hm-sep"></i>${it('settings', I.gear, '설정', '알림 · 지난 대화 · 모으는 것')}</nav>`;
+  host.appendChild(bg); pnRender();
+  const close = () => { bg.remove(); document.removeEventListener('keydown', onKey); pnRender(); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  bg.onclick = e => { if (e.target === bg) close(); };
+  bg.querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { close(); push(b.dataset.hm); $('#view').scrollTop = 0; });
+}
 /* 이 걸음을 고른 근거 — 평소와 달라진 신호 하나를 말로. 약 변경 뒤에 시작했으면 그것도 같이 */
 const SIG_OF_ACT = { 'work:alarm': ['onset', 'dur'], 'work:light': ['onset'], 'work:out': ['out', 'steps'], 'work:phone': ['night'], step: ['out', 'steps'] };
 function whyOf(m, act) {
@@ -9322,16 +9381,6 @@ function axisCard(m, ax) {
 const RHYTHM_SIGS = ['onset', 'dur', 'steps', 'out'];
 const outRunsOf = pts => { const runs = []; let st = null, prev = null; pts.forEach(p => { if (p.out) { if (!st) st = p.t; prev = p.t; } else if (st) { runs.push([st, prev]); st = null; } }); if (st) runs.push([st, prev]); return runs; };
 /* one plain sentence about the interval: when it started, or that it came back. No streak counts. */
-function rhythmStory(m, s) {
-  if (!s) return '지난 진료 이후 기록이 아직 없어요';
-  if (s.gated) return s.gated === 'off' ? '이 항목은 꺼져 있어요' : s.gated === 'baseline' ? '평소를 익히는 중이에요' : '기록이 부족해 이번엔 비교하지 않아요';
-  if (isNaN(s.recentVal)) return '지난 진료 이후 기록이 아직 쌓이는 중이에요';
-  const nm = agHeadName(s), w = VISIT_WORDS[s.id] || ['늘었어요', '줄었어요'];
-  if (s.out) { const up = s.recentVal > s.ref.wd.m; return `${s.onset ? `${md(s.onset)} 무렵부터 ` : '요즘 '}${josaKo(nm, '이/가')} 평소보다 ${w[up ? 0 : 1]}`; }
-  const runs = outRunsOf(s.series.filter(p => p.t > m.P.last));
-  if (runs.length) { const r = runs[runs.length - 1]; return `${md(r[0])}~${md(r[1])}에 잠시 달랐다가 평소로 돌아왔어요`; }
-  return `지난 진료 이후 ${josaKo(nm, '은/는')} 평소 범위에 있었어요`;
-}
 /* 사업계획서 1-2·1-3: what mattered was the frequency of activities that felt good, not total activity */
 function goodDayActs(m) {
   const six = m.days.slice(-42), c = m.mood.m, du = sigOf(m, 'dur');
@@ -9475,64 +9524,141 @@ function insReveal(force) {
     $('#insx-all', el).onclick = () => { close(); S.tab = 'rhythm'; S.stack = [{ name: 'insights' }]; save(); navDir = 'push'; renderP(); };
   };
 }
-function pRhythm(m) {
-  const since = m.P.last, sigs = RHYTHM_SIGS.map(id => sigOf(m, id)).filter(Boolean), night = sigOf(m, 'night'), td = m.today || {};
-  const head = `<div class="ph"><div><h1>리듬</h1><p class="sub">지난 진료 이후, 나의 평소와 견주고 비슷한 리듬의 사람들 패턴도 참고해요.</p></div></div>`;
-  /* 19쪽 「오늘의 리듬」: nothing to log, the day is kept anyway */
-  const cap = [['onset', '잠든 시각'], ['dur', '수면'], ['steps', '걸음'], ['out', '집 밖']].map(([id, lab]) => { const g = sigOf(m, id), v = td[id]; return `<span><small>${lab}</small><b class="num">${!g || g.gated === 'off' ? '꺼짐' : v != null ? esc(g.fmt(v)) : '–'}</b></span>`; }).join('');
-  const capture = `<div class="rcap"><div class="rcap-h"><b>오늘 남은 하루</b><span>따로 적지 않아도 남았어요</span><button type="button" class="link" id="go-settings3">허용한 항목</button></div><div class="rcap-v">${cap}</div></div>`;
+/* ── 리듬 — 측정 체계를 한 화면에(2026-10-12). WHOOP Recovery · Oura Readiness처럼 종합 값 하나(평소 거리, 측정 체계 5장 E안) 아래
+   기여 요인(4축)을 두고, 축을 누르면 그 축의 지표들이 나온다. 사람은 축과 한 문장을 보고, 원지표 숫자는 축 화면에서 처음 나온다.
+   z · 희귀도 · 신뢰도 %는 두지 않는다 ── */
+const RH_C = { sleep: '--humpback', act: '--fox', move: '--feather', phone: '--beetle' };
+const sigAny = (m, id) => sigOf(m, id) || (m.sub || []).find(s => s.id === id);
+const rhSigs = (m, ax) => AXES.filter(a => !ax || a.id === ax).flatMap(a => a.show.map(id => sigAny(m, id)).filter(s => s && !s.gated && s.ref).map(s => ({ s, ax: a.id })));
+/* 하루의 평소 거리 — 지표마다 |값 − 평소| ÷ 평소 폭을 4에서 잘라 평균. 축별 몫을 더하면 전체가 된다. 오늘은 저녁이라 하루 합계 지표는 뺀다 */
+function farDay(d, L, min = 3) {
+  const parts = {}; let sum = 0, n = 0;
+  L.forEach(({ s, ax }) => { const v = s.on ? d[s.id] : null; if (v == null || (d.t === TODAY && s.avg === 'past')) return;
+    const r = d.we ? s.ref.we : s.ref.wd, z = Math.min(4, Math.abs((v - r.m) / (r.s || 1))); parts[ax] = (parts[ax] || 0) + z; sum += z; n++; });
+  if (n < min) return null;
+  for (const k in parts) parts[k] /= n;
+  return { v: sum / n, parts, n };
+}
+/* 지금의 평소 거리 — 최근 7일 평균(recentVal)으로 잰 거리. ax를 주면 그 축만 */
+function farNow(m, ax) { const L = rhSigs(m, ax).map(({ s }) => Math.min(4, Math.abs(s.z7))).filter(Number.isFinite); return L.length ? { v: mean(L), n: L.length } : null; }
+const farLv = v => v < 1 ? 0 : v < 2 ? 1 : 2;
+const FAR_WORD = ['평소 안이에요', '조금 떨어졌어요', '많이 떨어졌어요'];
+/* 먼저 움직인 축 — 축의 판단용 지표가 평소를 벗어나기 시작한 날 */
+const rhFirst = m => AXES.map(ax => { const t = ax.feats.map(id => sigOf(m, id)).filter(s => s && !s.gated && s.out && s.onset).map(s => s.onset);
+  return t.length ? { ax, t: Math.min(...t) } : null; }).filter(Boolean).sort((a, b) => a.t - b.t);
+/* 페치 한 문장 — 무엇이 먼저 움직였고 무엇이 뒤따랐는지. 원인이라고 말하지 않는다 */
+function rhLine(m) {
+  const F = rhFirst(m);
+  if (!F.length) return KE('지표 대부분이 평소 폭 안에 있어요. 지금 리듬 그대로 괜찮아요.', 'Most measures sit inside your usual range. Your rhythm is holding.');
+  const word = x => { const A = m.axes.find(a => a.id === x.ax.id); return A && A.score > 0 ? x.ax.words.high : x.ax.words.low; };
+  const [a, ...rest] = F, names = rest.map(x => x.ax.name), last = names.length - 1;
+  const ko = !rest.length ? `${josaKo(a.ax.name, '이/가')} ${md(a.t)}부터 평소보다 ${word(a)}`
+    : `${josaKo(a.ax.name, '이/가')} ${md(a.t)}부터 먼저 ${word(a).replace(/어요$/, '고')}, ${names.map((n, i) => i < last ? (last > 1 ? n + ',' : josaKo(n, '과/와')) : josaKo(n, '이/가')).join(' ')} 뒤따랐어요.`;
+  const en = !rest.length ? `${I18N.tx(a.ax.name)} has been off from usual since ${md(a.t)}.`
+    : `${I18N.tx(a.ax.name)} moved first, from ${md(a.t)}, and ${names.map(n => I18N.tx(n).toLowerCase()).map((n, i) => i === last && last ? `and ${n}` : n).join(last > 1 ? ', ' : ' ')} followed.`;
+  return KE(ko, en);
+}
+/* 진료 이후 막대 — 지난 진료 2주 전부터 오늘까지 하루 한 막대. 높이는 그날 평소 거리, 색은 축별 몫. ax를 주면 그 축만 한 색으로 */
+function rhBars(m, ax) {
+  const L = rhSigs(m, ax), t0 = m.P.last - 13 * DAY, days = m.days.filter(d => d.t >= t0), n = days.length;
+  const W = 330, H = 118, top = 18, bot = 20, ph = H - top - bot, bw = W / n, y = v => top + ph * (1 - Math.min(v, 4) / 4);
+  let g = `<line x1="0" x2="${W}" y1="${y(2).toFixed(1)}" y2="${y(2).toFixed(1)}" class="rh-th"/><text x="2" y="${(y(2) - 4).toFixed(1)}" class="rh-tt">${KE('달라짐 2', 'changed 2')}</text>`;
+  days.forEach((d, i) => { const f = farDay(d, L, ax ? 1 : 3), x = (i * bw + bw * .16).toFixed(1), w = (bw * .68).toFixed(1);
+    let acc = 0;
+    const segs = !f ? `<rect x="${x}" y="${(top + ph - 2).toFixed(1)}" width="${w}" height="2" rx="1" class="rh-na"/>`
+      : ['sleep', 'act', 'move', 'phone'].filter(k => f.parts[k]).map(k => { const y0 = y(acc); acc += f.parts[k]; const y1 = y(acc);
+        return `<rect x="${x}" y="${y1.toFixed(1)}" width="${w}" height="${Math.max(1, y0 - y1).toFixed(1)}" rx="1.5" style="fill:var(${RH_C[k]})"/>`; }).join('');
+    g += `<g class="rh-b${d.t <= m.P.last ? ' base' : ''}${d.t === TODAY ? ' on' : ''}"${ax ? '' : ` data-rhd="${d.t}"`}><rect class="hit" x="${(i * bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${H}"/>${segs}</g>`; });
+  const vi = days.findIndex(d => d.t > m.P.last), vx = (vi * bw).toFixed(1), mc = medChange(m);
+  g += `<line x1="${vx}" x2="${vx}" y1="${top - 14}" y2="${H - bot}" class="rh-vl"/><text x="${(vi * bw + 4).toFixed(1)}" y="${top - 5}" class="rh-vt">${md(m.P.last)} ${KE('진료', 'visit')}${mc && mc.t === m.P.last ? KE(' · 약 바뀜', ' · med change') : ''}</text>`;
+  g += `<text x="0" y="${H - 4}" class="rh-xt">${md(t0)}</text><text x="${W}" y="${H - 4}" text-anchor="end" class="rh-xt">${KE('오늘', 'today')}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" class="rh-bars" role="img" aria-label="${KE('지난 진료 2주 전부터 오늘까지 하루마다 평소 거리', 'Distance from usual for each day, from two weeks before the last visit to today')}">${g}</svg>`;
+}
+function rhDayLine(m, t) {
+  const d = m.days.find(x => x.t === t), f = d && farDay(d, rhSigs(m)), when = t === TODAY ? KE('오늘', 'Today') : md(t);
+  if (!f) return `<b>${when}</b> · ${KE('기록이 모자라 재지 않았어요', 'Not enough records to measure')}`;
+  const ax = AXES.find(a => a.id === Object.entries(f.parts).sort((a, b) => b[1] - a[1])[0][0]);
+  return `<b>${when}</b> <span class="tn">${f.v.toFixed(1)}</span> · ${farLv(f.v) ? KE(`${josaKo(ax.name, '이/가')} 가장 많이 벗어났어요`, `${I18N.tx(ax.name)} moved the most`) : KE('평소 안이에요', 'Within usual')}`;
+}
+function rhLearn(m) {
+  const wk = Math.max(0, Math.min(8, m.weeksHave || 0));
+  return `<div class="card rh-hero"><div class="rh-k"><span>평소 거리</span><span class="fine tn">8주 중 ${wk}주</span></div><b class="rh-learn">평소를 익히는 중</b>
+    <div class="rbar"><i style="width:${Math.max(4, wk / 8 * 100)}%"></i></div><p class="p" style="margin-top:10px">8주가 차면 지표마다 나의 평소와 견줘 거리를 재요. 그 전에는 재지 않아요.</p></div>`;
+}
+function rhHero(m) {
+  if (!m.ready) return rhLearn(m);
+  const F = farNow(m); if (!F) return '';
+  const lv = farLv(F.v);
+  return `<div class="card rh-hero"><div class="rh-k"><span>평소 거리</span><span class="fine tn">${KE(`최근 7일 · 지표 ${F.n}개`, `Last 7 days · ${F.n} measures`)}</span></div>
+    <div class="rh-big"><b class="tn">${F.v.toFixed(1)}</b><span class="rh-lv l${lv}">${FAR_WORD[lv]}</span></div>
+    <div class="rh-scale" aria-hidden="true"><i></i><i></i><i></i><em style="left:${(Math.min(F.v, 4) / 4 * 100).toFixed(1)}%"></em></div>
+    <div class="rh-sl"><span>평소 안</span><span>조금</span><span>많이</span></div>
+    <div class="rh-say">${fetch3d('rh', ['calm', 'listen', 'listen'][lv], 46)}<p>${esc(rhLine(m))}</p></div>
+    ${rhBars(m)}<p class="rh-day" id="rh-day">${rhDayLine(m, TODAY)}</p>
+    <div class="rh-leg">${AXES.map(a => `<span><i style="background:var(${RH_C[a.id]})"></i>${a.name}</span>`).join('')}</div>
+    <p class="fine" style="margin-top:8px">지표마다 평소 폭의 몇 배만큼 벗어났는지 평균 낸 값이에요. 2를 넘으면 달라졌다고 봐요. 진단이 아니에요.</p></div>`;
+}
+const rhLocked = (m, a) => a.show.every(id => { const s = sigAny(m, id); return !s || s.gated === 'off'; });
+const rhOffWord = (m, a) => a.id === 'phone' && !m.P.android ? 'iPhone은 받지 않아요' : '꺼져 있어요';
+function rhAxes(m) {
+  const first = rhFirst(m)[0];
+  const rows = AXES.map(a => { const A = m.axes.find(x => x.id === a.id), F = m.ready ? farNow(m, a.id) : null, locked = rhLocked(m, a);
+    const word = locked ? rhOffWord(m, a) : !m.ready ? '평소를 익히는 중이에요' : !F ? '기록이 모자라요' : versusUsual(A && A.score, a.words);
+    return `<button type="button" class="rh-ax tap" data-rhax="${a.id}"><i class="rh-dot" style="background:var(${RH_C[a.id]})"></i>
+      <span class="rh-axt"><b>${a.name}${first && first.ax.id === a.id ? `<em class="rh-first">${KE(`먼저 · ${md(first.t)}`, `First · ${md(first.t)}`)}</em>` : ''}</b><small>${word}</small></span>
+      ${F && !locked ? `<span class="rh-axv"><b class="tn">${F.v.toFixed(1)}</b><span class="rh-mini"><i style="width:${(Math.min(F.v, 4) / 4 * 100).toFixed(1)}%;background:var(${RH_C[a.id]})"></i></span></span>` : ''}${I.chev}</button>`; }).join('');
+  return `<div class="card rh-axes"><div class="ct" style="margin-bottom:2px"><h2>네 축</h2><span class="fine">축마다 지표 4개</span></div>${rows}</div>`;
+}
+function rhMindCard(m) {
   const lo = m.mood.lo != null ? Math.max(0, Math.round(m.mood.lo)) : null, hi = m.mood.hi != null ? Math.min(10, Math.round(m.mood.hi)) : null, kws = (m.kw.issue || []).slice(0, 3).map(x => x.w);
-  const mine = `<div class="card"><div class="ct" style="margin-bottom:6px"><h2>내가 남긴 것</h2><button type="button" class="plus" id="add-self" aria-label="기록 추가">${I.plus}</button></div>
-    <div class="kv tn" style="grid-template-columns:1fr 1fr;margin-top:4px"><div><small>통화에서 답한 기분 · 요즘</small><b class="num">${isNaN(m.mood.last7) ? '–' : m.mood.last7.toFixed(1)}<em>점</em></b></div><div><small>나의 평소</small><b class="num">${lo != null ? `${lo}–${hi}` : '–'}<em>${lo != null ? '점' : ''}</em></b></div></div>
-    ${kws.length ? `<div class="fine" style="margin-top:10px">통화에서 자주 나온 이야기 · ${kws.map(esc).join(', ')}</div>` : ''}<div class="div"></div>
-    <div class="two">${met(I.foot, 'var(--ink2)', '한 걸음', m.steps.week ? `${m.steps.week}` : '쉬어 가는 중', m.steps.week ? '일 해 봤어요' : '', '', { tag: 'button', attr: 'type="button" data-go="step"', cls: 'tap', md: true })}${met(I.smile, 'var(--ink2)', '감정 기록', S.emo ? esc(S.emo) : '—', '', '', { tag: 'button', attr: 'type="button" data-go="today"', cls: 'tap', md: true })}</div></div>`;
-  const medc = `<div class="card"><div class="ct" style="margin-bottom:4px"><h2>저녁 약<span class="en">${m.P.med} ${m.P.dose}</span></h2><button type="button" class="chev" data-go="med" aria-label="복약">${I.chev}</button></div>
-    <div class="dots" style="grid-template-columns:repeat(14,1fr);margin-top:6px">${m.days.slice(-14).map(d => `<i class="${d.med === true ? 'y' : d.med === false ? 'n' : 'q'}${d.t === TODAY ? ' t' : ''}" title="${md(d.t)}"></i>`).join('')}</div>
-    <div class="fine" style="margin-top:8px">최근 2주 · 먹은 날만 채워져요. 못 챙긴 날이 있어도 괜찮아요.</div></div>`;
-  /* before 8 weeks there is no usual to compare with (제출본 29쪽): say what is being learned, not a verdict */
-  if (!m.ready) {
-    const wk = Math.max(0, Math.min(8, m.weeksHave || 0));
-    return `${head}<div class="sec">${capture}
-      <div class="card"><div class="ct" style="margin-bottom:6px"><h2>평소를 익히는 중</h2><span class="fine">8주 중 ${wk}주</span></div><div class="rbar"><i style="width:${Math.max(4, wk / 8 * 100)}%"></i></div>
-        <p class="p" style="margin-top:10px">잠드는 시각, 수면, 걸음, 집 밖 시간이 쌓이고 있어요. 8주가 차면 그때부터 나의 평소와 견줘 볼게요. 그 전에는 비교하지 않아요.</p></div>
-      ${mine}${medc}</div>`;
-  }
-  const changedLead = (m.changed || []).filter(c => RHYTHM_SIGS.includes(c.id)).sort((a, b) => priOf(a.id) - priOf(b.id))[0];
-  const usable = g => !g.gated && !isNaN(g.recentVal);
-  const pickId = S.rhythmSig && sigs.some(g => g.id === S.rhythmSig && usable(g)) ? S.rhythmSig : ((changedLead || sigs.find(usable) || sigs[0] || {}).id);
-  const s = sigOf(m, pickId);
-  const pts = s ? s.series.filter(p => p.t > since).map(p => ({ t: p.t, v: p.v })) : [];
-  const trace = s && usable(s) ? valueTrace(pts, { t0: since + DAY, t1: TODAY, lo: s.lo, hi: s.hi, fmt: v => s.fmt(v), worse: s.worse, endLabel: '오늘', face: true, label: `${s.name} · 지난 진료 이후`, mark: s.out && s.onset && s.onset > since ? { t: s.onset, label: `${md(s.onset)}부터` } : null }) : '';
-  const P = prepOf(), ask = S.callAsk || [];
-  /* the two ways out of this screen (제출본 20쪽): take it to the visit, or let the call ask about it — only for the measure in view */
-  /* s.out means the measure is in m.changed, so it always has a visit summary line */
-  const acts = s && usable(s) && s.out ? (() => { const key = `life:${s.id}`, inVisit = P.ok.includes(key), asked = ask.includes(s.id);
-    return `<div class="ra" style="margin-top:12px"><button type="button" class="soft ${inVisit ? '' : 'gray'}" data-rvisit="${key}" aria-pressed="${inVisit}">${inVisit ? I.check + '진료에 담았어요' : '진료 때 이야기할래요'}</button><button type="button" class="soft ${asked ? '' : 'gray'}" data-rask="${s.id}" aria-pressed="${asked}">${asked ? I.check + '통화에서 물어볼게요' : '통화에서 물어봐 주세요'}</button></div>`; })() : '';
-  const story = `<div class="card"><div class="ct" style="margin-bottom:8px"><h2>지난 진료 이후</h2><span class="fine">${md(since)} → 오늘</span></div>
-    <div class="rtabs">${sigs.map(g => `<button type="button" data-rsig="${g.id}" aria-pressed="${g.id === pickId}" ${g.gated ? 'disabled' : ''}>${esc(g.short)}</button>`).join('')}</div>
-    <div class="verdict" style="margin-top:12px">${esc(rhythmStory(m, s))}</div>${s && usable(s) ? `<div class="precise tn">평소 ${esc(s.rng(s.lo, s.hi))} · 요즘 ${esc(s.fmt(s.recentVal))}</div>` : ''}
-    <div style="margin-top:10px">${trace}</div>${acts}<p class="fine" style="margin-top:8px">띠가 나의 평소예요. 진료실에서 이 기간을 떠올릴 때 보여 주세요.</p>${s && usable(s) ? `<button type="button" class="link rmore" id="r-detail" data-sig="${s.id}">자세히 보기 · 어떻게 계산했는지</button>` : ''}</div>`;
-  const row = g => {
-    if (!g.gated && isNaN(g.recentVal)) return `<div class="rrow"><div class="rt"><b>${esc(g.name)}</b><small>아직 비교할 만큼 쌓이지 않았어요</small></div></div>`;
-    if (g.gated) return `<div class="rrow"><div class="rt"><b>${esc(g.name)}</b><small>${g.gated === 'off' ? '꺼져 있어요' : g.gated === 'baseline' ? '평소를 익히는 중이에요' : '기록이 부족해 이번엔 비교하지 않아요'}</small></div></div>`;
-    const up = g.recentVal > g.ref.wd.m, w = VISIT_WORDS[g.id] || ['늘었어요', '줄었어요'], tone = g.out ? toneOf(goodSide(g)) : '', mood = sigMood(g);
-    const marks = [P.ok.includes(`life:${g.id}`) ? '진료에 담음' : '', ask.includes(g.id) ? '통화에서 물어봄' : ''].filter(Boolean);
-    const back = !g.out && outRunsOf(g.series.filter(p => p.t > since)).length ? `<span class="sticker">${pebble('better', 16)}평소로 돌아왔어요!</span>` : '';
-    return `<button type="button" class="rrow tap ${g.id === pickId ? 'on' : ''}" data-rsig="${g.id}" data-rtop="1"><span class="rt"><b><span class="face">${pebble(mood, 20)}</span>${esc(g.name)}</b><small class="${tone}">${g.out ? `${up ? '▲' : '▼'} 평소보다 ${w[up ? 0 : 1]}` : '평소 범위예요'}</small></span>
-      <span class="rs">${rangeStrip({ lo: g.lo, hi: g.hi, v: g.recentVal, worse: g.worse, label: g.name, face: true })}<span class="rl tn"><span>평소 ${esc(g.rng(g.lo, g.hi))}</span><span>요즘 ${esc(g.fmt(g.recentVal))}</span></span></span>${back}${marks.length ? `<span class="rm">${I.check}${marks.join(' · ')}</span>` : ''}</button>`;
-  };
-  const rows = `<div class="card"><div class="ct" style="margin-bottom:2px"><h2>요즘의 나</h2><span class="fine">평소와 견줘서</span></div>${sigs.map(row).join('')}
-    ${night && night.offReason !== 'os_no_export' ? `<button type="button" class="link rmore" id="r-more">${S.rhythmMore ? '접기' : '더 보기 · 새벽 휴대폰 · SNS·영상 · 들른 장소'}</button>${S.rhythmMore ? `${row(night)}<p class="fine">새벽 휴대폰은 보조로만 봐요. 판단은 잠드는 시각을 먼저 봐요.</p>${['snsv', 'places'].map(id => sigOf(m, id)).filter(g => g && !g.gated).map(row).join('')}<p class="fine">SNS·영상 시간과 들른 장소 수는 새로 재기 시작한 참고 지표예요. 판단에는 아직 쓰지 않아요.</p>` : ''}` : ''}</div>`;
-  const ga = goodDayActs(m);
-  const fit = `<div class="card"><div class="ct" style="margin-bottom:2px"><h2>나에게 맞았던 것</h2><span class="fine">최근 6주 · 나 안에서</span></div>
-    ${ga.feels.length ? `<div class="fitb"><small>한 걸음 뒤 남긴 느낌</small><div class="chips">${ga.feels.map(([f, n]) => `<span class="chip">${esc(f)}<span class="tn"> ${n}번</span></span>`).join('')}</div></div>` : ''}
-    ${ga.rows.length ? `<div class="fitb"><small>기분이 괜찮았던 날에 더 많았던 것</small>${ga.rows.map(x => `<div class="fr"><b>${x.label}</b><span class="tn">괜찮았던 날 ${x.na}일 중 ${x.a}일 · 다른 날 ${x.nb}일 중 ${x.b}일</span></div>`).join('')}</div>` : ''}
-    ${ga.feels.length || ga.rows.length ? '<p class="fine" style="margin-top:8px">같은 사람 안에서 날을 나눠 본 것이고, 원인은 아니에요. 다음 한 걸음을 고를 때 참고할게요.</p>' : '<div class="empty">한 걸음 뒤에 느낌을 남기면 나에게 맞는 걸 여기서 찾아 드려요</div>'}</div>`;
-  return `${head}<div class="sec">${insStrip(m)}${rhythmWeather(m, sigs, pickId)}${capture}${story}${rows}${ancCard(m)}${amCard(m)}${fit}${mine}${medc}</div>`;
+  return `<div class="card"><div class="ct" style="margin-bottom:0"><h2>마음</h2><span class="fine">데일리콜에서 답한 것</span></div>
+    <div class="kv tn" style="grid-template-columns:1fr 1fr;margin-top:6px"><div><small>통화 기분 · 요즘</small><b class="num">${isNaN(m.mood.last7) ? '–' : m.mood.last7.toFixed(1)}<em>점</em></b></div><div><small>나의 평소</small><b class="num">${lo != null ? `${lo}–${hi}` : '–'}<em>${lo != null ? '점' : ''}</em></b></div></div>
+    ${kws.length ? `<p class="fine" style="margin-top:10px">통화에서 자주 나온 이야기 · ${kws.map(esc).join(', ')}</p>` : ''}</div>`;
+}
+/* 무엇을 재고 있나요 — 107개 중 오늘 들어온 것(시연 규칙: 기본은 휴대폰 기록이 있으면, 워치는 수면 기록이 있으면, OS별은 Android에서만, 연구 동의는 참여자만) */
+function catToday(m) {
+  const d = m.today || {}, ph = d.steps != null, wa = d.onset != null, an = !!m.P.android;
+  const on = r => r[5] === 'B' ? ph : r[5] === 'W' ? wa : r[5] === 'O' ? an && ph : false;
+  return { on, n: CATALOG.filter(on).length };
+}
+function rhScope(m) {
+  const C = catToday(m), nB = CATALOG.filter(r => r[5] === 'B').length, nC = CATALOG.filter(r => r[8] === 'C').length;
+  const EN = { move: 'Mobility', anchor: 'Schedule', act: 'Activity', sleep: 'Sleep', body: 'Body', phone: 'Phone', self: 'Mind', voice: 'Voice', social: 'People', ctx: 'Context', sk: 'Research' };   // 좁은 칸이라 짧게
+  const rows = Object.entries(CAT_AX).map(([k, [ko]]) => { const rs = CATALOG.filter(r => r[3] === k); if (!rs.length) return '';
+    return `<div class="rh-g"><span class="rh-gn" data-en="${EN[k]}">${ko}</span><span class="rh-cells">${rs.map(r => `<i class="${C.on(r) ? 'on' : r[5] === 'R' ? 'rs' : ''}"></i>`).join('')}</span><b class="tn">${rs.filter(C.on).length}/${rs.length}</b></div>`; }).join('');
+  return `<div class="card rh-scope"><div class="ct" style="margin-bottom:4px"><h2>무엇을 재고 있나요</h2><button type="button" class="link" id="go-cat">전체 목록</button></div>
+    <p class="rh-fun tn">${CATALOG.length} <i>→</i> 기본 ${nB} <i>→</i> 핵심 ${nC} <i>→</i> 축 4 <i>→</i> 문장 1</p><div class="rh-gs">${rows}</div>
+    <p class="fine" style="margin-top:10px">칸 하나가 하루 지표 하나예요. 채운 칸은 오늘 들어온 것, 점선 칸은 연구에 동의한 분만 받는 것이에요. 좌표와 내용은 받지 않아요.</p></div>`;
+}
+function pRhythm(m) {
+  const C = catToday(m);
+  return `${subhdr('리듬')}<p class="fine rh-sub">${KE(`지표 ${CATALOG.length}개 중 오늘 ${C.n}개가 들어왔어요`, `${C.n} of ${CATALOG.length} daily measures came in today`)}</p>
+    <div class="sec">${rhHero(m)}${rhAxes(m)}${ancCard(m)}${rhMindCard(m)}${rhScope(m)}${insStrip(m)}<div class="endsp" aria-hidden="true"></div></div>`;
+}
+/* 축 화면 — 그 축의 평소 거리와 기여 지표. 판단에 쓰는 지표는 자세히 보기 · 진료에 담기 · 통화에서 묻기로 이어진다 */
+function pAxis(m, id) {
+  const a = AXES.find(x => x.id === id) || AXES[0], A = m.axes.find(x => x.id === a.id), F = m.ready ? farNow(m, a.id) : null, locked = rhLocked(m, a);
+  const P = prepOf(), ask = S.callAsk || [], sigs = a.show.map(i => sigAny(m, i)).filter(Boolean);
+  const gate = s => s.gated === 'off' ? rhOffWord(m, a) : s.gated === 'baseline' ? '평소를 익히는 중이에요' : '기록이 부족해 이번엔 비교하지 않아요';
+  const row = s => { const core = a.feats.includes(s.id) || SIG.some(x => x.id === s.id && !x.ext);
+    if (s.gated || isNaN(s.recentVal)) return `<div class="rh-m"><div class="rh-mh"><span class="rh-mt"><b>${esc(s.name)}</b><small>${s.gated ? gate(s) : '아직 비교할 만큼 쌓이지 않았어요'}</small></span></div></div>`;
+    const off = Math.abs(s.z7) > BAND, key = `life:${s.id}`, inV = P.ok.includes(key), asked = ask.includes(s.id), tag = core ? 'button' : 'div';
+    return `<div class="rh-m"><${tag}${core ? ` type="button" class="rh-mh tap" data-sig="${s.id}"` : ' class="rh-mh"'}><span class="rh-mt"><b>${esc(s.name)}</b><small class="tn">요즘 ${esc(s.fmt(s.recentVal))} · 평소 ${esc(s.rng(s.lo, s.hi))}</small></span>
+      <span class="rh-ms${off ? ' off' : ''}">${off ? s.dir(s.recentVal, s.ref.wd.m) : '평소 범위'}</span>${core ? I.chev : ''}</${tag}>
+      <div class="rh-mr">${rangeStrip({ lo: s.lo, hi: s.hi, v: s.recentVal, worse: s.worse, label: s.name })}</div>
+      ${core && s.out ? `<div class="ra"><button type="button" class="soft ${inV ? '' : 'gray'}" data-rvisit="${key}" aria-pressed="${inV}">${inV ? I.check + '진료에 담았어요' : '진료 때 이야기할래요'}</button><button type="button" class="soft ${asked ? '' : 'gray'}" data-rask="${s.id}" aria-pressed="${asked}">${asked ? I.check + '통화에서 물어볼게요' : '통화에서 물어봐 주세요'}</button></div>` : ''}</div>`; };
+  const other = CATALOG.filter(r => r[3] === a.id && !a.show.includes(r[10]) && !a.show.includes(r[0]));
+  const head = locked ? `<div class="card rh-hero"><div class="rh-k"><span>${a.name}</span></div><b class="rh-learn">${rhOffWord(m, a)}</b><p class="p" style="margin-top:8px">${a.id === 'phone' && !m.P.android ? 'iPhone은 휴대폰 사용 숫자를 앱 밖으로 내주지 않아요. 이 축은 Android에서만 재요.' : '설정의 「모으는 것」에서 켤 수 있어요.'}</p></div>`
+    : !m.ready ? rhLearn(m)
+    : `<div class="card rh-hero"><div class="rh-k"><span>평소 거리</span><span class="fine tn">${F ? KE(`최근 7일 · 지표 ${F.n}개`, `Last 7 days · ${F.n} measures`) : ''}</span></div>
+      <div class="rh-big"><b class="tn">${F ? F.v.toFixed(1) : '–'}</b><span class="rh-lv l${F ? farLv(F.v) : 0}">${versusUsual(A && A.score, a.words)}</span></div>${rhBars(m, a.id)}</div>`;
+  return `${subhdr(a.name)}<div class="sec" style="padding-top:10px">${head}
+    <div class="card"><div class="ct" style="margin-bottom:2px"><h2>이 축을 이루는 지표</h2><span class="fine">평소 = 지난 진료 전 8주</span></div>${sigs.map(row).join('')}</div>
+    ${other.length ? `<div class="card"><div class="ct" style="margin-bottom:8px"><h2>함께 재는 것</h2><span class="fine tn">${other.length}개</span></div><div class="chips">${other.map(r => `<span class="chip" data-en="${esc(r[2])}">${esc(r[1])}</span>`).join('')}</div><p class="fine" style="margin-top:10px">모델과 연구에 써요. 화면에는 위 네 개만 보여 드려요.</p></div>` : ''}
+    <div class="endsp" aria-hidden="true"></div></div>`;
 }
 /* ── 진료 사이 — 지난 진료부터 다음 진료까지 하나의 시간축. 의사가 남긴 것으로 시작해, 평소와 달라진 것,
-   한 축 위의 레인(신호 넷 + 통화 기분 · 약 · 한 걸음 · 일정), 나에게 맞았던 것, 비슷한 리듬(참고)으로 이어지고
-   「진료 준비하기」로 끝난다. 희귀도와 신뢰도 %는 환자 화면에 두지 않는다(의사 화면과 자세히 보기에만) ── */
+   알아낸 것으로 이어지고 「진료 준비하기」로 끝난다. 평소 거리와 네 축, 지표별 모습은 오른쪽 위 메뉴의 「리듬」에 있다. 희귀도와 신뢰도 %는 환자 화면에 두지 않는다(의사 화면과 자세히 보기에만) ── */
 function axisStrip(m) {
   const P = m.P, mc = medChange(m), base = 56, a = Math.max(1, m.dLast), b = Math.max(1, m.dNext);
   return `<div class="axis" aria-label="평소를 잰 8주, 지난 진료, 오늘, 다음 진료">
@@ -9559,24 +9685,6 @@ function changedCard(m) {
         ${ins ? `<button type="button" class="crow-ins tap" data-insgo="${ins.id}">${I.spark}<span class="tx"><span>알아낸 것</span> · ${insT(ins)}</span>${I.chev}</button>` : ''}
         <div class="ra"><button type="button" class="soft ${inV ? '' : 'gray'}" data-rvisit="${key}" aria-pressed="${inV}">${inV ? I.check + '진료에 담았어요' : '진료에 담기'}</button><button type="button" class="soft ${asked ? '' : 'gray'}" data-rask="${s.id}" aria-pressed="${asked}">${asked ? I.check + '통화에서 물어볼게요' : '통화에서 물어봐 주세요'}</button></div></div>`; }).join('')}</div>`;
 }
-/* 한 축 — 신호 넷은 낮은 선 그래프로, 자기보고와 행동은 하루 한 칸. x축은 모두 지난 진료 다음 날부터 오늘까지 */
-/* 레인 눈금은 짧게 — 좁은 폭에서 「7시간 37분」이 잘리지 않게 */
-const laneFmt = s => s.id === 'dur' ? (v => `${v.toFixed(1)}시간`) : s.id === 'out' ? (v => `${(v / 60).toFixed(1)}시간`) : (v => s.fmt(v));
-function lanesCard(m) {
-  const since = m.P.last, days = m.days.filter(d => d.t > since && d.t <= TODAY), n = days.length;
-  const sig = RHYTHM_SIGS.map(id => sigOf(m, id)).filter(Boolean).map(s => {
-    const ok = !s.gated && !isNaN(s.recentVal), pts = s.series.filter(p => p.t > since).map(p => ({ t: p.t, v: p.v }));
-    const head = `<div class="ln-h"><b>${esc(s.name)}</b><small class="tn">${ok ? `평소 ${esc(s.rng(s.lo, s.hi))} · 요즘 ${esc(s.fmt(s.recentVal))}` : s.gated === 'baseline' ? '평소를 익히는 중 · 원값만' : s.gated === 'off' ? '꺼져 있어요' : '기록이 부족해 비교하지 않아요'}</small></div>`;
-    return `<div class="lane">${head}${valueTrace(pts, { t0: since + DAY, t1: TODAY, lo: ok ? s.lo : null, hi: ok ? s.hi : null, fmt: laneFmt(s), worse: s.worse, h: 92, endLabel: '오늘', label: `${s.name} · 지난 진료 이후`, mark: ok && s.out && s.onset && s.onset > since ? { t: s.onset, label: `${md(s.onset)}부터` } : null })}</div>`; }).join('');
-  const cell = (cls, st = '', title = '') => `<i class="${cls}"${st ? ` style="${st}"` : ''}${title ? ` title="${title}"` : ''}></i>`;
-  const lane = (lab, f, leg) => `<div class="dl"><small>${lab}</small><div class="dg" style="--n:${n}">${days.map(f).join('')}</div>${leg ? `<span class="leg">${leg}</span>` : ''}</div>`;
-  const dots = lane('통화 기분', d => d.mood == null ? cell('q', '', md(d.t)) : cell('v', `--v:${clamp(d.mood / 10, .08, 1).toFixed(2)}`, `${md(d.t)} ${d.mood}점`), '막대가 높을수록 좋은 날')
-    + lane('저녁 약', d => cell(d.med === true ? 'y' : d.med === false ? 'n' : 'q', '', md(d.t)), '채움 먹음 · 테두리 건너뜀')
-    + lane('한 걸음', d => cell(d.step === 'done' ? 'y' : d.step === 'rest' ? 'r' : 'q', '', md(d.t)), '채움 한 날 · 옅음 쉰 날')
-    + (days.some(d => d.ancN) ? lane('고정 일정', d => !d.ancN ? cell('q', '', md(d.t)) : cell(d.ancK >= d.ancN ? 'y' : d.ancK ? 'h' : 'n', '', `${md(d.t)} ${d.ancK}/${d.ancN}`), '채움 지킴') : '');
-  return `<div class="card lanes"><div class="ct" style="margin-bottom:4px"><h2>한 축으로 보기</h2><span class="fine">${md(since)} → 오늘</span></div>
-    <p class="fine">띠가 나의 평소예요. 진료실에서 이 기간을 떠올릴 때 보여 주세요.</p>${sig}<div class="dls">${dots}<div class="dx tn"><span>${md(since + DAY)}</span><span>오늘</span></div></div></div>`;
-}
 function pBetween(m) {
   const since = m.P.last, sigs = RHYTHM_SIGS.map(id => sigOf(m, id)).filter(Boolean), P = prepOf();
   const head = `<div class="ph"><div><h1>진료 사이</h1><p class="sub">${md(since)} 진료 이후 · ${dLabel(m)}</p></div><div class="ph-r">${topBtns()}</div></div>`;
@@ -9586,33 +9694,14 @@ function pBetween(m) {
     return `${head}<div class="sec">${coAppCard(m)}${axisStrip(m)}${handoffCard(m)}
       <div class="card"><div class="ct" style="margin-bottom:6px"><h2>평소를 익히는 중</h2><span class="fine">8주 중 ${wk}주</span></div><div class="rbar"><i style="width:${Math.max(4, wk / 8 * 100)}%"></i></div>
         <p class="p" style="margin-top:10px">잠드는 시각, 수면, 걸음, 집 밖 시간이 쌓이고 있어요. 8주가 차면 그때부터 나의 평소와 견줘 볼게요. 그 전에는 비교하지 않아요. 통화와 한 걸음, 진료 준비는 지금부터 쓸 수 있어요.</p></div>
-      ${lanesCard(m)}${cta}${cover}<div class="endsp" aria-hidden="true"></div></div>`; }
+      ${cta}${cover}<div class="endsp" aria-hidden="true"></div></div>`; }
   const inR = sigs.filter(s => !s.gated && !s.out).map(s => s.name);
-  return `${head}<div class="sec">${coAppCard(m)}${axisStrip(m)}${handoffCard(m)}${changedCard(m)}${lanesCard(m)}
+  return `${head}<div class="sec">${coAppCard(m)}${axisStrip(m)}${handoffCard(m)}${changedCard(m)}
     ${inR.length ? `<div class="inr pt">평소 범위 ${inR.map(n => `<i>${esc(n)}</i>`).join('')}</div>` : ''}
     ${insStrip(m)}${cta}${cover}<div class="endsp" aria-hidden="true"></div></div>`;
 }
 
-/* ── 이번 주 리듬 날씨 — 네 지표를 페치 얼굴 넷으로. 좋아짐은 반짝, 달라짐은 구름, 그 사이는 평온 ── */
-const sigMood = g => g.gated || isNaN(g.recentVal) ? 'usual' : moodOfZ(g.out, goodSide(g) > 0);
-const MOOD_WORD = { better: '반짝', usual: '평소', worse: '흐림' };
-function rhythmWeather(m, sigs, pickId) {
-  const moods = sigs.map(g => [g, sigMood(g)]), w = moods.filter(x => x[1] === 'worse').length, b = moods.filter(x => x[1] === 'better').length;
-  const nm = moods.filter(x => x[1] === 'worse').map(x => agHeadName(x[0])), joined = nm.map((n, i) => josaKo(n, i < nm.length - 1 ? '과/와' : '이/가')).join(' ');
-  const [title, face, line] = w >= 2 ? ['구름 많음', 'sleepy', nm.length >= 3 ? `${josaKo(nm[0], '을/를')} 비롯해 ${['', '한', '두', '세', '네'][nm.length]} 가지가 평소와 달라요. 하나씩 같이 되돌려요.` : `${joined} 평소와 달라요. 하나씩 같이 되돌려요.`]
-    : w === 1 ? ['구름 조금', 'calm', `${agHeadName(moods.find(x => x[1] === 'worse')[0])}만 평소와 달라요. 나머지는 잘 버티고 있어요.`]
-    : b ? ['맑음', 'cheer', '평소보다 좋아진 게 있어요. 무엇이 도왔는지 적어 둘까요?'] : ['맑음', 'calm', '평소 리듬 안이에요. 이대로도 충분해요.'];
-  /* English is built here — the Korean line hangs on particles and counting words the dictionary can't follow */
-  const nmE = nm.map(n => I18N.tx(n).toLowerCase()), lineEn = I18N.lang !== 'en' ? null
-    : w >= 2 ? `${nm.length >= 3 ? `${['', 'One', 'Two', 'Three', 'Four'][nm.length]} things, starting with ${nmE[0]},` : nmE.join(' and ').replace(/^./, c => c.toUpperCase())} are off from usual. Let's bring them back one at a time.`
-    : w === 1 ? `Only one thing is off from usual: ${I18N.tx(agHeadName(moods.find(x => x[1] === 'worse')[0])).toLowerCase()}. The rest is holding up well.` : null;
-  return `<div class="card"><div class="wx">${fetch3d('wx', face, 64)}<div><span class="t">이번 주 리듬 날씨</span><b>${title}</b><p>${esc(lineEn || line)}</p></div></div>
-    <div class="wx-row">${moods.map(([g, md_]) => `<button type="button" data-rsig="${g.id}" aria-pressed="${g.id === pickId}">${pebble(md_, 30)}${esc(g.short)}<em>${MOOD_WORD[md_]}</em></button>`).join('')}</div></div>`;
-}
 /* ── 하루 곡선 — 2주 관찰의 결과. 아침이 나쁘다고 가정하지 않고 그 사람의 하루 모양을 그대로 보여 준다 ── */
-const AM_WHY = [['dream', '꿈이 남았어요'], ['alone', '혼자라는 느낌'], ['body', '몸이 무거워요'], ['idk', '모르겠어요']];
-const AM_NEED = [['people', '사람'], ['out', '밖'], ['rest', '쉬기']];
-const amWake = (c, t) => { const w = (isWe(t) ? c.wakeWe : c.wakeWd) ?? c.wakeWd ?? c.wakeWe; return w == null ? null : Math.round(w / 5) * 5; };
 const amAbout = t => hhmm(Math.round(t / 10) * 10);   // 'HH:MM쯤' — 깬 시각 중앙값에 낮은 시간을 더한 어림값이라 10분 단위로
 /* 가로는 깬 뒤 0/60/120분과 따로 떨어진 저녁 통화 칸, 세로는 0–10. 기준선(5) 아래에 머문 구간을 '낮은 시간'으로 칠한다.
    의사 화면(o.doc)은 날마다의 선과 눈금을 더하고 Humpback으로, 환자 화면은 중앙값만 잉크색으로 */
@@ -9635,54 +9724,6 @@ function amChart(m, o = {}) {
     + (eve && c.medE != null ? `<circle cx="${f(XE)}" cy="${f(Y(c.medE))}" r="4.2" fill="${ink}"/>` : '')
     + [[X(0), '깬 직후', 'start'], [X(60), '1시간', 'middle'], [X(120), '2시간', 'middle'], ...(eve ? [[XE, '저녁 통화', 'middle']] : [])].map(([x, l, a]) => `<text x="${f(x)}" y="${H - 8}" font-size="11.5" text-anchor="${a}" fill="var(--ink3)">${l}</text>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${eve ? '하루 곡선 · 깬 뒤 두 시간과 저녁 통화' : '하루 곡선 · 깬 뒤 두 시간'}" style="display:block;font-family:inherit">${g}</svg>`;
-}
-function amCard(m) {
-  const A = m.am; if (!A) return '';
-  const c = A.cur, live = A.live, prev = A.prev, on = S.share.am !== false;
-  const fine = '<p class="fine" style="margin-top:10px">알림 없이 잠금 화면 타일로만 물어요. 2주가 지나면 멈춰요. 진단이 아니라 내 하루의 모양이에요.</p>';
-  const head = `<div class="ct" style="margin-bottom:4px"><h2>하루 곡선<span class="en">2주 관찰</span></h2><span class="fine">${live ? (live.done ? `${md(live.from)}부터 · 오늘이 마지막 날` : `${md(live.from)}부터 · ${live.n}일째`) : '관찰 끝'}</span></div>`;
-  if (!c) return `<div class="card amc">${head}<p class="p">깬 직후 · 1시간 뒤 · 2시간 뒤에 한 번씩 누르면 저녁 통화 점수까지 이어 하루 모양을 그려요. ${AM_MIN}일 모이면 곡선이 나와요 · 지금 ${live ? live.k : 0}일</p>${fine}</div>`;
-  const low = c.len == null ? '시간이 지나며 올라와요' : c.len > 120 ? '두 시간이 지나도 낮은 편이에요' : `보통 깬 뒤 ${amLenKo(c.len)}쯤 지나 올라와요`;
-  const verdict = c.shape === 'rise' ? `깬 직후가 가장 낮고, ${low}` : c.shape === 'fall' ? '아침보다 저녁 통화 때가 더 낮은 편이에요' : '하루 중 크게 다르지 않아요';
-  const wake = amWake(c, TODAY + DAY);
-  return `<div class="card amc">${head}<div class="verdict" style="font-size:20px">${esc(verdict)}</div>
-    <div class="precise tn">${c.n}일 중 ${c.k}일 기록${prev && prev.len != null && c.len != null ? ` · 지난 관찰(${md(prev.from)}–${md(prev.to)})에는 ${amLenKo(prev.len)}` : ''}</div>
-    <div style="margin-top:10px">${amChart(m)}</div>
-    <p class="fine">진한 선 이번 2주${prev ? ' · 점선 지난 관찰' : ''} · 칠한 곳은 ‘보통’ 아래에 머문 시간</p>
-    ${c.shape === 'rise' && c.len ? `<p class="p" style="margin-top:8px">‘아침마다 우울하다’보다 ‘깬 뒤 ${c.len > 120 ? '두 시간 넘게' : `${amLenKo(c.len)}쯤`} 낮다’에 가까워요. ${c.k}일 중 ${c.agree}일이 이런 모양이었어요.</p>` : ''}
-    ${c.low >= 10 ? `<p class="p" style="margin-top:8px"><b>깬 직후 ‘많이 낮아요’인 아침이 ${c.n}일 중 ${c.low}일이었어요.</b> 다음 진료 때 꼭 이야기해요.</p>` : ''}
-    ${wake != null ? `<button type="button" class="pv" id="am-preview">${I.alarm}내일 아침 ${hhmm(wake)} · 잠금 화면 타일 미리 보기</button>` : ''}
-    <div class="ra" style="margin-top:8px"><button type="button" class="soft ${on ? '' : 'gray'}" id="sh-am" aria-pressed="${on}">${on ? I.check + '선생님께 보여 줘요' : '선생님께 보여 주지 않아요'}</button></div>${fine}</div>`;
-}
-/* 내일 아침 미리 보기 — 깬 뒤 처음 휴대폰을 열 때의 잠금 화면 타일. 알림을 보내지 않으니 시연은 여기서 하고, 누른 값은 저장하지 않는다.
-   낮게 누르면 '왜'와 '지금 필요한 것'을 칩으로 고르고(꿈은 해석하지 않고 분류만), 다음 행동은 하나만 */
-function amPreview(m) {
-  const c = m.am && m.am.cur; if (!c) return;
-  const wake = amWake(c, TODAY + DAY), hold = c.shape === 'rise' && c.len ? wake + Math.min(c.len, 120) : null, st = { v: null, why: null, need: null };
-  const NEED_GO = { people: ['페치에게 털어놓기', 'vent'], out: ['신발 신고 문 밖까지 · 5분', 'out'], rest: ['오늘 아침은 쉬어 가요', 'rest'] };
-  const WHY_LINE = { dream: `꿈에서 묻어 온 감정일 수 있어요. 현실의 일인지는 ${hold ? amAbout(hold) : '조금'} 뒤에 봐도 늦지 않아요.`, alone: '외로움은 사람이 필요하다는 신호예요. 생각보다 닿는 쪽이 빨라요.', body: '몸이 먼저 깨야 하는 아침이에요.', idk: '' };
-  const next = () => { if (st.v == null || st.v > 4) return st.v == null ? '' : `<p class="p" style="margin-top:10px">${st.v > 0 ? '고마워요. 오늘 하루 곡선에 남겨 둘게요.' : '괜찮아요. 모르겠는 날도 있어요.'}</p>`;
-    return `<div class="amq">왜 그런 것 같아요?</div><div class="chips">${AM_WHY.map(([k, l]) => `<button type="button" class="chip ${st.why === k ? 'on' : ''}" data-amwhy="${k}" aria-pressed="${st.why === k}">${l}</button>`).join('')}</div>
-      ${st.why && WHY_LINE[st.why] ? `<p class="p" style="margin-top:8px">${esc(WHY_LINE[st.why])}</p>` : ''}
-      <div class="amq">지금 필요한 것</div><div class="chips">${AM_NEED.map(([k, l]) => `<button type="button" class="chip ${st.need === k ? 'on' : ''}" data-amneed="${k}" aria-pressed="${st.need === k}">${l}</button>`).join('')}</div>
-      ${st.need ? `<button type="button" class="btn" id="am-go" style="margin-top:12px">${esc(NEED_GO[st.need][0])}</button>` : ''}`; };
-  sheet(`<h2>내일 아침 ${hhmm(wake)} · 잠금 화면</h2><p class="p">깬 뒤 처음 휴대폰을 열 때 이 타일이 떠요. 소리와 진동은 없어요.</p>
-    <div class="amt"><div class="h"><span>${I.alarm}Fechner · 하루 곡선</span><span class="tn">${hhmm(wake)}</span></div>
-      ${hold ? `<b>지금은 결론 내리는 시간이 아니에요</b><small>보통 ${amAbout(hold)}쯤 올라와요 · 지난 2주 ${c.k}일 중 ${c.agree}일</small>` : ''}
-      <div class="amq">지금 기분은요?</div><div class="opts">${AM_OPTS.map(([v, l]) => `<button type="button" class="soft gray" data-amv="${v}">${l}</button>`).join('')}<button type="button" class="link" data-amv="0" style="width:auto;padding:8px 4px">모르겠어요</button></div></div>
-    <div id="am-next"></div>
-    <div class="amt" style="margin-top:12px"><div class="amq" style="margin-top:0">떠오르는 생각이 있으면</div><div class="amin"><input id="am-in" type="text" autocomplete="off" placeholder="예: 다 망한 것 같아" aria-label="떠오르는 생각"><button type="button" class="soft" id="am-ask">페치에게</button></div><div id="am-ans"></div></div>
-    <p class="fine" style="margin-top:10px">미리 보기라 누른 값은 저장하지 않아요. 위급할 때 연결은 시간과 상관없이 언제나 바로예요.</p>`, bg => {
-    const draw = () => { $('#am-next', bg).innerHTML = next(); bg.querySelectorAll('[data-amv]').forEach(b => b.classList.toggle('on', +b.dataset.amv === st.v));
-      bg.querySelectorAll('[data-amwhy]').forEach(b => b.onclick = () => { st.why = b.dataset.amwhy; draw(); });
-      bg.querySelectorAll('[data-amneed]').forEach(b => b.onclick = () => { st.need = b.dataset.amneed; draw(); });
-      const go = $('#am-go', bg); if (go) go.onclick = () => { const k = NEED_GO[st.need][1]; bg.remove(); if (k === 'vent') openVent(m); else if (k === 'out') openTask('out'); else toast('내일 아침은 쉬어 가요. 그것도 괜찮아요'); }; };
-    bg.querySelectorAll('[data-amv]').forEach(b => b.onclick = () => { st.v = +b.dataset.amv; st.why = st.need = null; draw(); });
-    const ask = () => { const v = $('#am-in', bg).value.trim(); if (!v) return; const r = answerF(m, v, wake + 25);
-      $('#am-ans', bg).innerHTML = `<div class="amr">${r.a}</div>${r.kind === 'crisis' ? '<button type="button" class="btn" id="am-help" style="margin-top:10px">지금 연결할 수 있는 곳</button>' : ''}`;
-      const h = $('#am-help', bg); if (h) h.onclick = () => { bg.remove(); helpSheet(); };
-      bg.querySelectorAll('#am-ans [data-rel]').forEach(b => b.onclick = () => { bg.remove(); relSheet(m); }); };
-    $('#am-ask', bg).onclick = ask; $('#am-in', bg).onkeydown = e => { if (e.key === 'Enter') ask(); }; });
 }
 /* 관계 메모 — 일어난 일 · 내가 붙인 해석 · 앞으로 일어날 것 같은 일을 따로 적고, 확인하고 싶은 마음은 30분 미뤄 본다.
    치료 모듈이 아니라 자기 관찰 기록이다. 적은 말은 이 휴대폰에만 남고, 진료에는 정해진 질문 한 줄만 간다 */
@@ -10522,9 +10563,9 @@ const CAT_AX = { move: ['이동·장소', 'Mobility and places'], anchor: ['고�
   ctx: ['맥락', 'Context'], sk: ['연구 센서', 'Research sensors'] };
 const CB = ['B', 'F', 'F'], CW = ['W', 'F', 'F'];
 const CATALOG = [
-  ['home_pct', '집에 있던 비율', 'Time at home', 'move', '%', ...CB, 'C', 'A'],
+  ['home_pct', '집에 있던 비율', 'Time at home', 'move', '%', ...CB, 'C', 'A', 'home_pct'],
   ['out_min', '집 밖에 있던 시간', 'Time outside home', 'move', '분', ...CB, 'C', 'A', 'out'],
-  ['dist_km', '이동 거리', 'Distance traveled', 'move', 'km', ...CB, 'C', 'A'],
+  ['dist_km', '이동 거리', 'Distance traveled', 'move', 'km', ...CB, 'C', 'A', 'dist_km'],
   ['loc_var', '위치 분산', 'Location variance', 'move', 'log', ...CB, 'S', 'A'],
   ['places_n', '들른 장소 수', 'Places visited', 'move', '개', ...CB, 'S', 'A', 'places'],
   ['entropy', '장소 엔트로피', 'Place entropy', 'move', '—', ...CB, 'S', 'A'],
@@ -10545,10 +10586,10 @@ const CATALOG = [
   ['wake_kept', '기상 약속 지킴', 'Wake time kept', 'anchor', '예/아니오', ...CB, 'S', 'A'],
   ['start_sd', '하루 시작 규칙성', 'Day-start regularity', 'anchor', '분', ...CB, 'M', 'A'],
   ['steps', '걸음 수', 'Steps', 'act', '보', ...CB, 'C', 'A', 'steps'],
-  ['walk_min', '걷거나 뛴 시간', 'Walking time', 'act', '분', ...CB, 'S', 'A'],
+  ['walk_min', '걷거나 뛴 시간', 'Walking time', 'act', '분', ...CB, 'S', 'A', 'walk_min'],
   ['vehicle_min', '탈것 시간', 'Time in vehicles', 'act', '분', ...CB, 'M', 'A'],
-  ['still_max', '낮 최장 정지', 'Longest still period', 'act', '분', ...CB, 'M', 'A'],
-  ['first_step', '첫 걸음 시각', 'First step', 'act', '시각', ...CB, 'S', 'A'],
+  ['still_max', '낮 최장 정지', 'Longest still period', 'act', '분', ...CB, 'M', 'A', 'still_max'],
+  ['first_step', '첫 걸음 시각', 'First step', 'act', '시각', ...CB, 'S', 'A', 'first_step'],
   ['l5', '가장 조용한 5시간', 'Least active 5 hours', 'act', '보/시간', ...CB, 'M', 'A'],
   ['m10', '가장 활발한 10시간', 'Most active 10 hours', 'act', '보/시간', ...CB, 'M', 'A'],
   ['ra', '상대 진폭', 'Relative amplitude', 'act', '0–1', ...CB, 'S', 'A'],
@@ -10569,8 +10610,8 @@ const CATALOG = [
   ['awakenings', '5분 넘게 깬 횟수', 'Awakenings over 5 min', 'sleep', '회', ...CW, 'M', 'A'],
   ['deep_pct', '깊은 잠 비율', 'Deep sleep share', 'sleep', '%', ...CW, 'M', 'A'],
   ['rem_pct', '렘수면 비율', 'REM share', 'sleep', '%', ...CW, 'M', 'A'],
-  ['mid_sleep', '수면 중간 시각', 'Mid-sleep time', 'sleep', '시각', ...CB, 'M', 'A'],
-  ['onset_sd', '잠든 시각 들쭉날쭉함', 'Sleep onset variability', 'sleep', '분', ...CB, 'S', 'A'],
+  ['mid_sleep', '수면 중간 시각', 'Mid-sleep time', 'sleep', '시각', ...CB, 'M', 'A', 'mid_sleep'],
+  ['onset_sd', '잠든 시각 들쭉날쭉함', 'Sleep onset variability', 'sleep', '분', ...CB, 'S', 'A', 'onset_sd'],
   ['sri', '수면 규칙성 지수', 'Sleep regularity index', 'sleep', '−100–100', ...CB, 'M', 'A'],
   ['sjl', '사회적 시차', 'Social jet lag', 'sleep', '시간', ...CB, 'M', 'A'],
   ['long_sleep_pct', '10시간 넘게 잔 날 비율', 'Days over 10 h sleep', 'sleep', '%', ...CB, 'M', 'A'],
@@ -10582,9 +10623,9 @@ const CATALOG = [
   ['exercise', '운동 시간', 'Exercise time', 'body', '분', ...CW, 'S', 'A'],
   ['daylight', '햇빛 아래 있던 시간', 'Time in daylight', 'body', '분', 'W', 'F', 'N', 'M', 'A'],
   ['screen_min', '화면 켜진 시간', 'Screen time', 'phone', '분', 'O', 'N', 'F', 'S', 'A'],
-  ['unlocks', '잠금 해제 횟수', 'Unlocks', 'phone', '회', 'O', 'N', 'F', 'S', 'A'],
+  ['unlocks', '잠금 해제 횟수', 'Unlocks', 'phone', '회', 'O', 'N', 'F', 'S', 'A', 'unlocks'],
   ['first_use', '아침 첫 사용', 'First use', 'phone', '시각', 'O', 'N', 'F', 'M', 'A'],
-  ['last_use', '밤 마지막 사용', 'Last use', 'phone', '시각', 'O', 'N', 'F', 'M', 'A'],
+  ['last_use', '밤 마지막 사용', 'Last use', 'phone', '시각', 'O', 'N', 'F', 'M', 'A', 'last_use'],
   ['night_min', '새벽 사용 시간', 'Late-night use', 'phone', '분', 'O', 'T', 'F', 'S', 'A', 'night'],
   ['sns_min', 'SNS 시간', 'Social apps', 'phone', '분', 'O', 'T', 'F', 'S', 'A', 'snsv'],
   ['video_min', '영상 시간', 'Video apps', 'phone', '분', 'O', 'T', 'F', 'S', 'A'],
@@ -10640,7 +10681,7 @@ function namedApps() {
 }
 function pCatalog(m) {
   const rows = CATALOG.filter(r => CATV === 'all' || r[5] === CATV), n = t => CATALOG.filter(r => r[5] === t).length;
-  const live = id => { const s = id && sigOf(m, id); return s && !s.gated && !isNaN(s.recentVal) ? s.fmt(s.recentVal) : ''; };
+  const live = id => { const s = id && sigAny(m, id); return s && !s.gated && !isNaN(s.recentVal) ? s.fmt(s.recentVal) : ''; };
   const g = Object.entries(CAT_AX).map(([k, [ko, enN]]) => { const rs = rows.filter(r => r[3] === k); if (!rs.length) return '';
     return `<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 2px"><h2 data-en="${enN}">${ko}</h2><span class="fine num">${rs.length}</span></div>${rs.map(r => { const v = live(r[10]);
       return `<div class="cat-r"><div class="cat-n"><b data-en="${esc(r[2])}">${esc(r[1])}</b><code>${r[0]}</code></div><div class="cat-m"><span>${esc(r[4])}</span><span>iPhone ${CAT_G[r[6]]}</span><span>Android ${CAT_G[r[7]]}</span><span class="pill ${r[5] === 'B' ? '' : 'mute'}">${CAT_TIER[r[5]]}</span>${r[8] === 'C' ? '<span class="pill good">판단에 쓰는 핵심</span>' : `<span class="pill mute">${CAT_USE[r[8]]}</span>`}${r[9] === 'D' ? '<span class="pill mute">휴대폰 안에만</span>' : ''}${v ? `<span class="pill good num"><span>지금</span> <span>${esc(v)}</span></span>` : ''}</div></div>`; }).join('')}${k === 'phone' ? namedApps() : ''}</div>`; }).join('');
@@ -11213,7 +11254,7 @@ function doNow(m, act) {
 function bindP(m) {
   const on = (id, fn) => { const e = $('#' + id); if (e) e.onclick = ev => { if (e.classList.contains('btn')) btnPop(e); fn(ev); }; };
   const all = (sel, fn) => document.querySelectorAll('#view ' + sel).forEach(b => b.onclick = ev => fn(b, ev));
-  on('back', pop); ['go-settings', 'go-settings2', 'go-settings3'].forEach(id => on(id, () => push('settings')));
+  on('back', pop); on('go-menu', hamMenu); ['go-settings', 'go-settings2', 'go-settings3'].forEach(id => on(id, () => push('settings')));
   on('go-visit', () => goTab('visit')); on('emo-go', moodSheet); on('add-self', addSelfSheet);
   on('go-fetch', fetchOpen); on('go-hard', hardSheet); on('go-prep', () => push('prep'));
   on('md-early', () => { S.medEarly = true; save(); renderP(); });
@@ -11225,10 +11266,10 @@ function bindP(m) {
   all('[data-now]', b => doNow(m, b.dataset.now));
   all('[data-conf]', b => confSheet(m, b.dataset.conf));
   /* 리듬 */
-  all('[data-rsig]', b => { S.rhythmSig = b.dataset.rsig; save(); renderP(); if (b.dataset.rtop) $('#view').scrollTop = 0; });
   all('[data-rvisit]', b => { const P = prepOf(), k = b.dataset.rvisit; if (P.ok.includes(k)) P.ok = P.ok.filter(x => x !== k); else { P.ok = [...P.ok, k]; P.hide = P.hide.filter(x => x !== k); } save(); renderP(); if (P.ok.includes(k)) toast('진료 준비에 담았어요'); });
   all('[data-rask]', b => { const k = b.dataset.rask, a = S.callAsk || []; S.callAsk = a.includes(k) ? a.filter(x => x !== k) : [...a, k]; save(); renderP(); if (S.callAsk.includes(k)) toast('오늘 통화에서 물어볼게요'); });
-  on('r-more', () => { S.rhythmMore = !S.rhythmMore; save(); renderP(); });
+  all('[data-rhax]', b => push('axis', b.dataset.rhax));
+  all('[data-rhd]', b => { const d = $('#rh-day'); if (d) d.innerHTML = rhDayLine(m, +b.dataset.rhd); document.querySelectorAll('#view [data-rhd]').forEach(x => x.classList.toggle('on', x === b)); });
   ['go-anc', 'go-anc2', 'go-anc3'].forEach(id => on(id, () => push('anchors'))); on('go-cat', () => push('catalog'));
   all('[data-anc]', b => ancSheet(b.dataset.anc)); on('anc-add', () => ancSheet(null)); on('anc-shot', ttSheet); on('anc-none', starterSheet); on('anc-life', lifeSheet);
   on('anc-new-yes', () => { const A = ancA(); if (!ancPl('lib')) A.places.push({ id: 'lib', n: '중앙도서관', go: 30 }); A.items.push({ id: 'lib', kind: 'routine', n: '도서관', days: [2], h: '19:00', dur: 90, place: 'lib', src: 'seen', wake: false, tone: 'soft', lead: 60 }); save(); renderP(); rcptBar('화요일 19:00 도서관을 등록했어요', '루틴으로 넣어 뒀어요'); });
@@ -11236,7 +11277,6 @@ function bindP(m) {
   all('[data-catf]', b => { CATV = b.dataset.catf; renderP(); });
   all('[data-named]', b => { const k = b.dataset.named; S.appsNamed = S.appsNamed.includes(k) ? S.appsNamed.filter(x => x !== k) : [...S.appsNamed, k]; save(); renderP(); });
   all('[data-rel]', () => relSheet(m));
-  on('am-preview', () => amPreview(m)); on('sh-am', () => { S.share.am = S.share.am === false; save(); rebuild(); renderAll(); toast(S.share.am ? '하루 곡선을 선생님께 보여 줘요' : '하루 곡선은 선생님께 가지 않아요'); });
   all('[data-corr]', b => { SIGV.corr = b.dataset.corr === '1'; renderP(); });
   on('fold-f', () => { SIGV.open = !SIGV.open; renderP(); });
   if ($('#view .sgo')) bindStepGo();
@@ -13831,12 +13871,12 @@ const PN = {
     x: ['첫 카드의 버튼을 눌러 보세요.', 'Tap the button on the first card.'] },
   between: { t: ['진료 사이', 'Between visits'],
     d: [['지난 진료부터 다음 진료까지를 한 줄 시간축에 펼쳐요. 약을 바꾼 날에는 핀이 꽂혀요.', 'Lays out the time from the last visit to the next on one axis, with a pin on the day the medication changed.'],
-      ['선생님이 남긴 말, 평소와 달라진 신호, 잠 · 걸음 · 집 밖 시간 같은 줄기를 겹쳐 보여 줘요.', 'Stacks the doctor\'s note, the signals that moved away from usual, and lanes such as sleep, steps and time outside.'],
+      ['선생님이 남긴 말과 평소와 달라진 신호를 보여 줘요. 평소 거리와 네 축은 오른쪽 위 메뉴의 「리듬」에 있어요.', 'Shows the doctor\'s note and the signals that moved away from usual. Distance from usual and the four axes live under "Rhythm" in the top-right menu.'],
       ['여기는 평소와 달라진 것을 보는 곳이에요. 같은 축에서 알아낸 것이 있으면 그 줄 아래에 한 줄로 이어 줘요.', 'This tab shows what moved away from usual. When Fetch learned something on the same axis, it is linked right under that row.']],
     w: [['지금은 몇 주가 「요즘 어떠셨어요?」 한 질문으로 압축돼요. 기억 대신 기록으로 돌아봐요.', 'Today, weeks get squeezed into one question, "How have you been?" Here people look back with records, not memory.'],
       ['약을 바꾼 직후의 변화는 따로 표시해 진료로 넘겨요. 원인을 앱이 짐작하지 않아요.', 'Changes right after a medication change are marked and passed to the visit. The app does not guess the cause.'],
       ['환자도 의사가 볼 것과 같은 것을 먼저 봐요.', 'Patients see first what their doctor will see.']],
-    x: ['줄기 하나를 눌러 평소 범위와 비교해 보세요.', 'Tap a lane to compare it with the usual range.'] },
+    x: ['달라진 신호 하나를 눌러 평소 범위와 비교해 보세요.', 'Tap a changed signal to compare it with the usual range.'] },
   'fx-home': { t: ['페치', 'Fetch'],
     d: [['만화풍 숲길이에요. 징검다리와 바위는 하나씩 다르게 깎였고, 나무는 가지가 갈라지며 자라요. 길 끝이 밝아서 눈이 숲 안쪽으로 가요.', 'A cel-shaded forest path. Each stepping stone and rock is carved differently, and the trees grow branching limbs. Light at the end of the path draws the eye in.'],
       ['페치 말풍선이 「지금 할 것」을 하나 권해요. 오늘 탭 첫 카드와 같은 것이고, 어느 쪽에서 눌러도 같이 바뀌어요.', 'Fetch\'s speech bubble suggests one thing to do now. It is the same as the first card on Today, and acting on either updates both.'],
@@ -13930,6 +13970,24 @@ const PN = {
     d: [['도움이 된 것을 모아 둔 곳이에요. 나에게 맞았던 것, 잘 지켜 온 것, 비슷한 리듬의 사람들(참고 · 진단 아님)이 여기 있어요.', 'This is where what helped is gathered: what suited the person, what they kept up, and people with a similar rhythm (a reference, not a diagnosis).'],
       ['달라진 것은 진료 사이에 두고, 같은 축이면 서로 오갈 수 있게 이어요.', 'What changed stays in Between visits, and the two link to each other when they share an axis.']],
     w: [['원인이라고 말하지 않고, 진단하지 않아요. 먼저 움직인 신호의 이름으로만 불러요.', 'It never claims a cause or a diagnosis. Patterns are named only by the signal that moved first.']] },
+  menu: { t: ['메뉴', 'Menu'],
+    d: [['오른쪽 위 버튼을 누르면 작은 메뉴가 열려요. 「리듬」과 「설정」이 있어요.', 'The top-right button opens a small menu with "Rhythm" and "Settings".'],
+      ['「리듬」은 자동으로 잰 지표를 평소 거리 하나와 네 축으로 보여 주는 화면이에요.', '"Rhythm" shows the passively measured data as one distance-from-usual number and four axes.']],
+    w: [['매일 볼 것은 탭에 두고, 측정을 깊이 보는 화면은 한 번 더 들어가서 봐요. 진료 사이 탭이 가벼워져요.', 'Daily things stay in the tabs, and the deeper measurement view sits one step in, so Between visits stays light.']],
+    x: ['「리듬」을 눌러 보세요.', 'Tap "Rhythm".'] },
+  's-rhythm': { t: ['리듬', 'Rhythm'],
+    d: [['맨 위는 평소 거리 하나예요. 기록된 지표마다 평소 폭의 몇 배만큼 벗어났는지 평균 낸 값이고, 2를 넘으면 달라졌다고 봐요.', 'The top is one number, distance from usual: how many usual widths each recorded measure moved, averaged. Above 2 counts as changed.'],
+      ['막대는 지난 진료 2주 전부터 오늘까지 하루 한 칸이에요. 색은 네 축의 몫이라 무엇이 먼저 움직였는지 보여요. 막대를 누르면 그날 값이 나와요.', 'Each bar is one day from two weeks before the last visit to today. Colours are each axis\'s share, so you can see what moved first. Tap a bar for that day.'],
+      ['아래는 네 축(수면 리듬 · 활동 · 이동 · 폰 리듬), 일정 · 마음 카드, 그리고 107개 지표 중 오늘 들어온 것이에요.', 'Below are the four axes (sleep rhythm, activity, mobility, phone rhythm), the schedule and mind cards, and which of the 107 daily measures came in today.']],
+    w: [['WHOOP의 Recovery와 Oura의 Readiness처럼 종합 값 하나를 크게 두고 그 아래 기여 요인을 보여 줘요. 걸음 수 같은 원지표를 맨 위에 두는 운동 · 수면 앱과 다르게 보여요.', 'Like WHOOP Recovery and Oura Readiness, one composite sits on top with its contributors below. That sets it apart from fitness and sleep apps that lead with raw step counts.'],
+      ['측정 체계 그대로예요. 107개를 재고, 네 축으로 묶고, 한 문장으로 말해요. 원지표 숫자는 축을 눌러야 나와요.', 'It mirrors the measurement system: measure 107 things, group them into four axes, say it in one sentence. Raw numbers appear only after tapping an axis.'],
+      ['같은 사람의 평소와만 견주고, 진단이나 원인은 말하지 않아요.', 'It compares only with the person\'s own usual and never names a diagnosis or a cause.']],
+    x: ['막대 하나를 누르고, 「네 축」에서 수면 리듬을 눌러 보세요.', 'Tap a bar, then tap Sleep rhythm under "Four axes".'] },
+  's-axis': { t: ['축 하나', 'One axis'],
+    d: [['그 축의 평소 거리와 하루 막대, 그리고 축을 이루는 지표 넷이에요. 지표마다 요즘 값과 평소 범위를 띠 위에 보여 줘요.', 'The axis\'s distance from usual, its daily bars, and the four measures that make it up, each shown as a recent value on the usual band.'],
+      ['판단에 쓰는 지표는 자세히 보기 · 진료에 담기 · 통화에서 물어봐 주세요로 이어져요.', 'Measures used for judgement lead to detail, adding to the visit, or asking on the call.'],
+      ['아래 「함께 재는 것」은 같은 묶음에서 모델과 연구에만 쓰는 지표예요.', '"Also measured" lists the measures in the same group that only the model and research use.']],
+    w: [['사람은 축과 한 문장을 보고, 원지표는 필요할 때 열어 봐요. 107개 전부는 모델이 써요.', 'People read axes and a sentence and open raw numbers only when they want to. The model uses all 107.']] },
   hard: { t: ['지금 힘들어요', 'I\'m struggling'],
     d: [['세 갈래: 페치에게 털어놓기 · 지금 바로 전화하기(109 · 1577-0199) · 닫기.', 'Three ways out: let it out to Fetch, call now (109 or 1577-0199), or close.'],
       ['이 화면을 연 것은 기록하지 않아요.', 'Opening this screen is not recorded.']],
@@ -14092,6 +14150,7 @@ function pnKey() {
   if (S.view === 'nudge') return ND.sel && PN['nd-' + ND.sel] ? 'nd-' + ND.sel : 'nudge';
   if ($('#onb') && S.onb) { const id = (OB_STEPS[S.onb.i] || {}).id || '', k = 'onb-' + (id.startsWith('perm') ? 'perm' : id); return PN[k] ? k : 'onb'; }
   if ($('#call')) return 'call';
+  if ($('#hm-bg')) return 'menu';
   const sh = [...document.querySelectorAll('#screen .sheet-bg')].pop();
   if (sh) { if ($('#help-close', sh)) return 'help'; if ($('#hard-close', sh)) return 'hard'; if ($('#batt-go', sh)) return 'batt'; if ($('.todo', sh) && !$('.fxs-hd', sh)) return 'fx-todo'; }
   const top = S.stack[S.stack.length - 1];
