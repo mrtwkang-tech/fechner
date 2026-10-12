@@ -65,24 +65,44 @@ button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:trans
 /* 아이콘의 돌 그림자 — 기본은 옅은 페치 라일락, 색 있는 바탕(버튼 · 동그라미 · 선택된 탭) 위에서는 아이콘 색을 옅게 */
 :root{--ic-tint:color-mix(in srgb,var(--fetch) 24%,transparent)}
 svg .ti{fill:var(--ic-tint);stroke:none}
-.btn,.soft:not(.gray),.glyph,.nd-node,.ncall,.di,.send,.okc,.pill,.callx,.nd-go,.duo-btn,.tile,.cin button,.ig-cam,.wallet-chip,.dw-ic,.fx-doors,.plan-go,.onb-go,.vdone,.tabs [aria-selected="true"],.ins-chip,.onb-pi{--ic-tint:color-mix(in srgb,currentColor 20%,transparent)}
+.btn,.soft:not(.gray),.glyph,.ncall,.di,.send,.okc,.pill,.callx,.duo-btn,.tile,.cin button,.ig-cam,.wallet-chip,.dw-ic,.fx-doors,.plan-go,.onb-go,.vdone,.tabs [aria-selected="true"],.ins-chip,.onb-pi{--ic-tint:color-mix(in srgb,currentColor 20%,transparent)}
 svg{display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ── 셸 — 보기 셋: 환자 앱 · 개입 · 의사 대시보드 ─────────────────── */
 .shell{max-width:1500px;margin:0 auto}
-.top{display:flex;align-items:center;gap:10px 14px;padding:14px 0 12px;flex-wrap:wrap}
-.top .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
+.top{position:relative;display:flex;align-items:center;gap:10px 16px;padding:12px 0 13px;margin-bottom:18px;flex-wrap:wrap;border-bottom:1px solid var(--sh-line)}
+.top .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;min-width:150px}
 .top .logo svg{width:24px;height:24px}
-.top .note{color:var(--sh-sub);font-size:13px;flex:1;min-width:200px}
-.seg{display:inline-flex;background:var(--sh-card);border:2px solid var(--sh-line);border-radius:14px;padding:3px;gap:2px}
-.seg button{padding:7px 13px;border-radius:10px;color:var(--sh-sub);font-weight:700;font-size:13px}
-.seg button[aria-pressed="true"]{background:var(--link-tint);color:var(--ink);box-shadow:inset 0 0 0 2px var(--link)}
+/* 장 셋 + 단계 — 기존 보기 단추(#vw-*)가 곧 장 */
+.sh-chs{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.sh-ch{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:14px;border:2px solid transparent;color:var(--sh-sub);font-weight:700;font-size:14px;transition:background .2s var(--ease-soft)}
+.sh-ch b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--paper);border:2px solid var(--line);color:var(--sh-sub)}
+.sh-ch b svg{width:13px;height:13px}
+.sh-ch:hover{background:var(--paper)}
+.sh-ch[aria-current="step"]{color:var(--ink);background:var(--link-tint);border-color:var(--link)}
+.sh-ch[aria-current="step"] b{background:var(--link);border-color:var(--link);color:var(--on)}
+.sh-ch.done b{background:var(--primary-tint);border-color:var(--primary);color:var(--primary-lip)}
+.sh-stp{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-weight:800;font-size:14px;color:var(--ink)}
+.sh-stp .num{min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+.sh-stp button{width:34px;height:34px;border-radius:50%;border:2px solid var(--sh-line);border-bottom-width:3px;background:var(--sh-card);display:grid;place-items:center;color:var(--ink)}
+.sh-stp button svg{width:14px;height:14px}
+.sh-stp button:disabled{opacity:.35;cursor:default}
+.sh-tr{display:flex;align-items:center;gap:8px}
+.sh-mn{position:relative}
+.sh-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:230px;background:var(--sh-card);border:2px solid var(--sh-line);border-radius:14px;padding:6px;box-shadow:var(--soft-shadow);display:grid;gap:2px}
+.sh-menu[hidden]{display:none}
+.sh-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:9px 11px;border-radius:10px;font-weight:700;font-size:14px;color:var(--ink)}
+.sh-menu button small{font-weight:500;font-size:12px;color:var(--sh-sub)}
+.sh-menu button:hover,.sh-menu button[aria-checked="true"]{background:var(--link-tint)}
+.sh-prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--link);border-radius:0 3px 3px 0;transition:width .35s var(--ease-soft)}
 .tbtn{color:var(--sh-sub);font-size:13px;font-weight:700;border:2px solid var(--sh-line);border-bottom-width:4px;border-radius:12px;padding:6px 12px;background:var(--sh-card)}
 .tbtn[aria-pressed="true"]{color:var(--ink);background:var(--link-tint);border-color:var(--link)}
 .stage{display:flex;gap:28px;align-items:flex-start;justify-content:center}
 .stage>section{display:none}
-.stage[data-view="app"] .app-col,.stage[data-view="nudge"] .nudge-col,.stage[data-view="doctor"] .doc-col{display:flex}
+.stage[data-view="app"] .app-col,.stage[data-view="doctor"] .doc-col{display:flex}
+.stage[data-view="nudge"] .nudge-col{display:contents}
+.stage[data-view="app"],.stage[data-view="nudge"]{flex-wrap:wrap}
 .app-col{flex:0 0 auto;flex-direction:column;align-items:center;gap:10px}
 .doc-col{flex:1 1 0;min-width:0;flex-direction:column}
 .caption{font-size:12px;color:var(--sh-sub)}
@@ -146,14 +166,31 @@ svg{display:block}
 .kbd .bot{height:62px;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 26px 0;color:var(--ios-ink)}
 .kbd .bot svg{width:26px;height:26px}
 
-/* ── Interventions view — the day as a stream crossed on stepping stones + one iPhone (lock screen, home screen, calls, Dynamic Island) ─────
-   The light of the stream follows the day: warm morning, clear afternoon, lilac evening, dusk at night. Each nudge is a pebble laid in the water,
-   alternating banks like stepping stones; Fetch sits on the stone for "now". Same pebble language as the app icons. */
-.nudge-col{flex-direction:row;gap:36px;align-items:flex-start;justify-content:center;flex-wrap:wrap;font-family:var(--round)}
-.nd-list{flex:0 1 410px;min-width:300px;display:flex;flex-direction:column;gap:10px;max-height:calc(902px * var(--fit,1) + 30px);overflow-y:auto;padding:4px 8px 24px 2px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.nd-hd{display:flex;gap:12px;align-items:center}
-.nd-hd h2{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
-.nd-hd p{font-size:13px;color:var(--ink2);line-height:1.55;margin-top:4px}
+/* ── Interventions view — the day as one ribbon above the iPhone (lock screen, home screen, calls, Dynamic Island) and one card beside it.
+   Each scene is a pebble on the ribbon, grouped morning → night, with a marker for "now". Same pebble colours as the app icons. */
+.nudge-col{font-family:var(--round)}
+/* 하루 띠 — 폰 위 한 줄. 묶음(아침 · 낮 · 저녁 · 밤) 아래 장면 돌, 시각, 짧은 이름 */
+.nd-list{order:0;flex:1 0 100%;display:flex;justify-content:center;gap:2px;overflow-x:auto;padding:2px 4px 6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;font-family:var(--round)}
+.rb-u{flex:0 0 auto;display:flex;flex-direction:column;gap:8px}
+.rb-u h4{display:flex;align-items:center;gap:6px;padding-left:8px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--ink2)}
+.rb-u h4 i{width:8px;height:8px;border-radius:50%;background:var(--uc)}
+.rb-ss{position:relative;display:flex;align-items:flex-start}
+.rb-ss::before{content:"";position:absolute;left:10px;right:10px;top:20px;height:3px;border-radius:2px;background:var(--line)}
+.rb-s{position:relative;width:86px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 2px;text-align:center;color:var(--ink2)}
+.rb-s .ic{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,var(--line));color:color-mix(in srgb,var(--c) 78%,var(--ink));transition:transform .2s var(--ease-soft),box-shadow .2s var(--ease-soft)}
+.rb-s .ic>svg{width:21px;height:21px;--ic-tint:color-mix(in srgb,currentColor 20%,transparent)}
+.rb-s .ic em{position:absolute;right:-5px;bottom:-5px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on);box-shadow:0 0 0 2px var(--card)}
+.rb-s .ic em svg{width:11px;height:11px}
+.rb-s.rest .ic{box-shadow:0 0 0 3px var(--line);color:var(--ink3)}
+.rb-s:hover .ic{transform:translateY(-2px)}
+.rb-s[aria-pressed="true"] .ic{background:var(--c);color:var(--fg,var(--on));box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 24%,transparent);transform:scale(1.08)}
+.rb-s time{margin-top:5px;font-family:var(--round-num);font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.rb-s .t{font-size:12.5px;line-height:1.3;max-width:84px}
+.rb-s[aria-pressed="true"] .t{color:var(--ink);font-weight:800}
+.rb-now{flex:0 0 auto;width:66px;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:2px}
+.rb-now i{width:3px;height:38px;border-radius:2px;background:var(--ink)}
+.rb-now b{font-family:var(--round-num);font-size:11.5px;font-weight:800;white-space:nowrap;padding:3px 7px;border-radius:8px;background:var(--ink);color:var(--on)}
+.stage[data-view="nudge"] .nd-dev{order:1}
 /* what really switches on */
 .nd-tg{display:flex;gap:6px;flex-wrap:wrap}
 .nd-tg button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px 0 10px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px rgba(17,24,39,.1);color:var(--ink2);font:700 12.5px var(--round);transition:transform .18s var(--ease-soft),background .2s,box-shadow .2s}
@@ -163,55 +200,13 @@ svg{display:block}
 .nd-tg button:active{transform:scale(.97)}
 .nd-tgn{font-size:12px;color:var(--ink2);line-height:1.5;margin:-2px 2px 0}
 .nd-tgn:empty{display:none}
-/* the stream */
-.nd-path{position:relative;flex:0 0 auto;display:flex;flex-direction:column;margin-top:6px;padding:12px 0 18px;border-radius:30px;overflow:hidden;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--bee) 12%,var(--card)) 0%,color-mix(in srgb,var(--macaw) 9%,var(--card)) 30%,color-mix(in srgb,var(--fetch) 13%,var(--card)) 66%,color-mix(in srgb,var(--humpback) 14%,var(--card)) 100%)}
-.nd-path::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:92px;margin-left:-46px;border-radius:46px;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--macaw) 16%,transparent),color-mix(in srgb,var(--macaw) 22%,transparent) 40%,color-mix(in srgb,var(--humpback) 24%,transparent))}
-.nd-path::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:92px;margin-left:-46px;opacity:.5;
-  background:repeating-linear-gradient(170deg,transparent 0 22px,rgba(255,255,255,.55) 22px 24px,transparent 24px 46px)}
-.nd-unit{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:14px 16px 4px;font-size:12.5px;color:var(--ink2)}
-.nd-unit:first-child{margin-top:2px}
-.nd-unit i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);color:color-mix(in srgb,var(--uc) 70%,var(--ink))}
-.nd-unit i svg{width:16px;height:16px}
-.nd-unit b{font-size:15px;font-weight:800;color:var(--ink)}
-.nd-row{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:76px;padding:0 16px}
-.nd-row.r{flex-direction:row-reverse;text-align:right}
-.nd-node{position:relative;flex:0 0 auto;margin-left:calc(50% - 46px);width:60px;height:54px;padding:0;background:none;color:var(--fg,var(--on));display:grid;place-items:center;transition:transform .2s var(--ease-soft)}
-.nd-row.r .nd-node{margin-left:0;margin-right:calc(50% - 46px)}
-.nd-node .stone{position:absolute;inset:0;width:60px;height:54px;overflow:visible}
-.nd-node .stone path{fill:color-mix(in srgb,var(--c) 84%,#fff);filter:drop-shadow(0 7px 10px color-mix(in srgb,var(--c) 32%,transparent))}
-.nd-node>svg:not(.stone){position:relative;width:26px;height:26px;--ic-tint:color-mix(in srgb,currentColor 22%,transparent)}
-.nd-node.done .stone path{fill:color-mix(in srgb,var(--c) 42%,#fff)}
-.nd-node.done>svg:not(.stone){color:color-mix(in srgb,var(--c) 70%,var(--ink))}
-.nd-node.rest .stone path{fill:color-mix(in srgb,var(--hare) 60%,#fff)}
-.nd-node:hover{transform:translateY(-2px)}
-.nd-node:active{transform:scale(.95)}
-.nd-node[aria-pressed="true"]::before{content:"";position:absolute;inset:-9px -10px -8px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent);animation:ndglow 2.4s ease-in-out infinite}
-@keyframes ndglow{50%{opacity:.55;transform:scale(1.06)}}
-.nd-row .lbl{flex:1;min-width:0}
-.nd-row time{display:block;font-family:var(--round-num);font-size:12.5px;font-weight:700;color:var(--ink3);letter-spacing:.02em}
-.nd-row b{display:block;font-size:14.5px;font-weight:700;line-height:1.3;margin-top:1px;color:var(--ink)}
-.nd-row em{display:inline-block;font-style:normal;font-size:11px;font-weight:700;margin-top:4px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.8);color:color-mix(in srgb,var(--primary) 70%,var(--ink))}
-.nd-row em.rest{color:var(--ink2)}
-.nd-now{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin:6px 16px;padding:9px 12px;border-radius:18px;background:rgba(255,255,255,.86);box-shadow:var(--soft-shadow);color:var(--ink2);font-size:12.5px}
-.nd-now .nf{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center}
-.nd-now b{font-family:var(--round-num);font-weight:800;color:var(--ink)}
-.nd-pop{position:relative;z-index:2;margin:4px 14px 12px;border-radius:20px;padding:14px;background:var(--card);box-shadow:0 10px 30px color-mix(in srgb,var(--c) 22%,transparent),0 0 0 1.5px color-mix(in srgb,var(--c) 45%,transparent);animation:ndpop .38s var(--ease-soft) both}
-.nd-pop::before{content:"";position:absolute;top:-7px;left:var(--ax,60px);width:14px;height:14px;margin-left:-7px;background:var(--card);box-shadow:-1.5px -1.5px 0 color-mix(in srgb,var(--c) 45%,transparent);transform:rotate(45deg);border-top-left-radius:3px}
-@keyframes ndpop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
-.nd-pop .d{font-size:13px;line-height:1.55;color:var(--ink2)}
-.nd-pop .ck{margin-top:10px;background:var(--paper);border-radius:12px;padding:9px 11px}
-.nd-pop .ck small{display:block;font-size:11.5px;font-weight:800;color:var(--ink3);letter-spacing:.02em;margin-bottom:3px}
-.nd-pop ul{list-style:none}
-.nd-pop li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;font-weight:700;line-height:1.45;padding:3px 0;color:var(--ink)}
-.nd-pop li i{flex:0 0 18px;height:18px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on)}
-.nd-pop li i svg{width:11px;height:11px}
-.nd-pop li.no i{background:var(--hare)}
-.nd-pop li.no span{color:var(--ink2)}
-.nd-pop .no{font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:8px;line-height:1.5}
-.nd-go{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin-top:12px;border-radius:999px;background:var(--c);color:var(--fg,var(--on));font:700 15px var(--round);transition:transform .18s var(--ease-soft)}
-.nd-go:active{transform:scale(.98)}
+.cap-ck ul{list-style:none;margin-top:10px;display:grid;gap:2px}
+.cap-ck li{display:flex;gap:8px;align-items:flex-start;font-size:13px;font-weight:700;line-height:1.45;padding:3px 0;color:var(--ink)}
+.cap-ck li i{flex:0 0 18px;height:18px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on)}
+.cap-ck li i svg{width:11px;height:11px}
+.cap-ck li.no i{background:var(--hare)}
+.cap-ck li.no span{color:var(--ink2)}
+.cap-ck .no{font-size:13px;font-weight:700;color:var(--ink2);margin-top:8px;line-height:1.5}
 .nd-note{font-size:12.5px;color:var(--ink2);background:var(--paper);border-radius:18px;padding:11px 13px;line-height:1.55;margin-top:6px}
 .nd-dev{display:flex;flex-direction:column;align-items:center;gap:10px}
 /* why now, why this — the policy at one decision point (assumed numbers) */
@@ -239,7 +234,7 @@ svg{display:block}
 .wsay .wait{font-size:12px;color:var(--ink3);margin-top:3px;line-height:1.5}
 .wev{margin-top:8px}
 .wev summary{font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer}
-.nd-pop .wev li{display:flex;flex-direction:column;gap:1px;font-size:12px;font-weight:400;line-height:1.45;padding:4px 0}
+.cap .wev li{display:flex;flex-direction:column;gap:1px;font-size:12px;font-weight:400;line-height:1.45;padding:4px 0}
 .wev li b{font-weight:800;color:var(--ink)}
 .wev li span{color:var(--ink2)}
 .wfoot{font-size:11px;color:var(--ink3);margin-top:8px;line-height:1.5}
@@ -2305,29 +2300,66 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
 .jrn-body .fine{font-size:12.5px;color:var(--ink3)}
 .fxs-hd{display:flex;gap:14px;align-items:center}
 
-/* 발표 메모 — 화면 양옆(환자 앱 · 개입) 또는 위 띠(의사 대시보드) */
-.pn{flex:0 1 300px;min-width:190px;max-width:320px;align-self:center;display:flex;flex-direction:column;gap:12px;color:var(--sh-ink);font-size:14.5px;line-height:1.6}
-.pn .pn-k{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sh-sub)}
-.pn h3{font-family:var(--display);font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
-.pn ul{list-style:none;display:grid;gap:10px}
-.pn li{position:relative;padding-left:14px}
-.pn li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--primary)}
-.pn-r li::before,.pn-s .pn-c+.pn-c li::before{background:var(--fox)}
-.pn-try{font-size:13.5px;color:var(--sh-sub);border-top:1px solid var(--sh-line);padding-top:10px}
-.pn-try b{color:var(--sh-ink)}
-.pn.in{animation:pnIn .35s var(--ease-soft)}
-@keyframes pnIn{from{opacity:0;transform:translateY(6px)}}
-.stage[data-view="nudge"] .nudge-col{order:1}.stage[data-view="nudge"] .pn-r{order:2}
-@media (min-width:1260px){.stage[data-view="nudge"] .nudge-col{flex:0 0 auto;flex-wrap:nowrap}}
-@media (max-width:1259px){.stage[data-view="nudge"] .pn{display:none!important}}
-.pn-s{max-width:none;flex-direction:row;flex-wrap:wrap;gap:12px 36px;align-self:auto;padding:2px 2px 18px}
-.pn-s .pn-c{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:8px}
-.pn-s h3{font-size:21px}
-@media (max-width:980px){.pn-l,.pn-r{display:none!important}}
-@media (prefers-reduced-motion:reduce){.pn.in{animation:none}}
+/* 설명 카드 — 화면 바로 옆에 하나. 제목 · 한두 문장 · 눌러 보기, 나머지는 펼치기 뒤 */
+.capw{order:2;flex:0 1 420px;min-width:300px;align-self:center;display:flex;flex-direction:column;gap:12px;font-family:var(--sans);color:var(--ink)}
+.capw[hidden]{display:none}
+.stage[data-view="doctor"] .capw{flex:0 0 340px;min-width:0;align-self:flex-start;position:sticky;top:12px}
+.cap{position:relative;display:flex;flex-direction:column;gap:13px;padding:22px 24px;border-radius:22px;background:var(--sh-card);border:2px solid var(--sh-line);box-shadow:var(--soft-shadow)}
+.cap::before{content:"";position:absolute;left:-11px;top:var(--ay,64px);width:18px;height:18px;background:var(--sh-card);border-left:2px solid var(--sh-line);border-bottom:2px solid var(--sh-line);transform:rotate(45deg);border-radius:0 0 0 4px}
+.cap.in{animation:capIn .35s var(--ease-soft)}
+@keyframes capIn{from{opacity:0;transform:translateY(6px)}}
+.cap-eb{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--sh-sub)}
+.cap-eb .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--link))}
+.cap h2{font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.cap>p{font-size:15.5px;line-height:1.65}
+.cap-box{display:grid;gap:3px;padding:11px 13px;border-radius:14px;background:var(--paper);font-size:14px;line-height:1.6}
+.cap-box b{font-size:12px;font-weight:800;color:var(--sh-sub)}
+.cap-try{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-radius:14px;background:var(--link-tint);font-size:14px;line-height:1.55}
+.cap-try b{flex:none;padding-top:2px;font-size:12px;font-weight:800;color:var(--doc)}
+.cap details{border-top:2px solid var(--paper);padding-top:11px}
+.cap summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--ink)}
+.cap summary::-webkit-details-marker{display:none}
+.cap summary em{font-style:normal;font-weight:800;color:var(--sh-sub);font-variant-numeric:tabular-nums}
+.cap summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--sh-sub);border-bottom:2px solid var(--sh-sub);transform:rotate(-45deg);transition:transform .2s var(--ease-soft)}
+.cap details[open]>summary::after{transform:rotate(45deg)}
+.cap-more ul{list-style:none;display:grid;gap:8px;margin-top:10px;font-size:14px;line-height:1.6}
+.cap-more li{position:relative;padding-left:14px}
+.cap-more li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.cap-more ul.w li::before{background:var(--fox)}
+.cap-more h5{margin-top:12px;font-size:12px;font-weight:800;color:var(--sh-sub)}
+.cap-go{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;background:var(--primary);box-shadow:0 4px 0 var(--primary-lip);color:var(--on);font-size:15.5px;font-weight:800;transition:transform .15s var(--ease-soft)}
+.cap-go svg{width:15px;height:15px}
+.cap-go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--primary-lip)}
+.cap-hint{text-align:center;font-size:12.5px;color:var(--sh-sub)}
+.cap-hint kbd{display:inline-block;margin-right:3px;padding:0 6px;border:1.5px solid var(--hare);border-bottom-width:3px;border-radius:6px;font:700 11.5px var(--sans);color:var(--ink)}
+.cap-fine{font-size:12px;line-height:1.55;color:var(--ink3)}
+.cap-end{font-size:14px;font-weight:700;color:var(--primary-lip)}
+.cap.min{padding:16px 22px}
+.cap.min::before{top:22px}
+.cap-who{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--paper)}
+.cap-who>i{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;background:var(--fetch-tint);color:color-mix(in srgb,var(--fetch) 60%,var(--ink))}
+.cap-who b{display:block;font-size:15px}
+.cap-who span{font-size:13px;color:var(--sh-sub)}
+.cap-three{list-style:none;display:grid;gap:12px}
+.cap-three li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.cap-three li>i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;background:color-mix(in srgb,var(--c) 16%,var(--card));color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.cap-three b{display:block;font-size:15px}
+.cap-three span{font-size:14px;line-height:1.5;color:var(--sh-sub)}
+.ndc .nd-why{margin-top:10px}
+.cap-foot{display:flex;flex-direction:column;gap:8px;padding:0 4px}
+.cap-foot summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:13.5px;font-weight:700;color:var(--doc)}
+.cap-foot summary::-webkit-details-marker{display:none}
+.cap-foot summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.cap-foot details[open]>summary::after{transform:rotate(45deg)}
+/* 환자 쪽에서 온 줄 — 같은 보라색 테두리와 꼬리표 */
+.st-hl{position:relative;outline:3px solid var(--fetch);outline-offset:3px;border-radius:12px;animation:stHl 1.1s ease-in-out 2}
+@keyframes stHl{50%{outline-color:color-mix(in srgb,var(--fetch) 35%,transparent)}}
+.st-tag{position:absolute;right:96px;top:-13px;z-index:2;padding:2px 10px;border-radius:999px;border:2px solid var(--fetch);background:var(--fetch-tint);color:color-mix(in srgb,var(--fetch) 55%,var(--ink));font-size:12px;font-weight:800;white-space:nowrap}
+@media (max-width:1100px){.stage[data-view="doctor"]{flex-direction:column}.stage[data-view="doctor"] .capw{flex-basis:auto;position:static;width:100%}}
+@media (prefers-reduced-motion:reduce){.cap.in,.st-hl{animation:none}}
 
 @media print{
-  body{background:var(--card);padding:0}.top,.pn,.app-col,.nudge-col,.doc .list,.subnav,.dh .acts,.caption,.dbar,.alert .aa,.ackline .lnk{display:none!important}.stage .doc-col{display:flex!important}
+  body{background:var(--card);padding:0}.top,.capw,.app-col,.nudge-col,.doc .list,.subnav,.dh .acts,.caption,.dbar,.alert .aa,.ackline .lnk{display:none!important}.stage .doc-col{display:flex!important}
   .doc{grid-template-columns:1fr;border:0;box-shadow:none;min-height:0}.dbody{overflow:visible}
 }
 
@@ -2539,21 +2571,21 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
 <div class="shell">
   <header class="top">
     <span class="logo" id="logo">Fechner</span>
-    <span class="note">예시 환자 6명의 기록은 생성한 데이터입니다. 환자 앱과 개입은 이수아 님의 iPhone 17 Pro, 선생님 대시보드는 담당 외래와 학생상담센터의 화면. 앱 연결과 전송은 화면에서만 흉내 냅니다.</span>
-    <div class="seg" role="group" aria-label="보기">
-      <button type="button" id="vw-app" aria-pressed="true">환자 앱</button>
-      <button type="button" id="vw-nudge" aria-pressed="false">개입 · 알림과 전화</button>
-      <button type="button" id="vw-doctor" aria-pressed="false">선생님 대시보드</button>
+    <nav class="sh-chs" aria-label="데모 순서">
+      <button type="button" class="sh-ch" id="vw-app" data-i18n-skip><b>1</b><span></span></button>
+      <button type="button" class="sh-ch" id="vw-nudge" data-i18n-skip><b>2</b><span></span></button>
+      <button type="button" class="sh-ch" id="vw-doctor" data-i18n-skip><b>3</b><span></span></button>
+      <span class="sh-stp"><button type="button" id="st-prev"></button><span id="st-n" class="num" aria-live="polite"></span><button type="button" id="st-next"></button></span>
+    </nav>
+    <div class="sh-tr">
+      <button type="button" class="tbtn" id="lang" data-i18n-skip>English</button>
+      <div class="sh-mn"><button type="button" class="tbtn" id="cap-mode" aria-haspopup="true" aria-expanded="false" data-i18n-skip></button><div class="sh-menu" id="cap-menu" hidden data-i18n-skip></div></div>
+      <div class="sh-mn"><button type="button" class="tbtn" id="more" aria-haspopup="true" aria-expanded="false">⋯</button><div class="sh-menu" id="more-menu" hidden>
+        <button type="button" id="fetch-open">페치</button><button type="button" id="pal-open">팔레트</button><button type="button" id="reset">처음 상태로</button></div></div>
     </div>
-    <button type="button" class="tbtn" id="lang" data-i18n-skip>English</button>
-    <button type="button" class="tbtn" id="fetch-open">페치</button>
-    <button type="button" class="tbtn" id="pn-tog" aria-pressed="true" data-i18n-skip>설명</button>
-    <button type="button" class="tbtn" id="pal-open">팔레트</button>
-    <button type="button" class="tbtn" id="reset">처음 상태로</button>
+    <i class="sh-prog" id="prog" aria-hidden="true"></i>
   </header>
-  <div class="pn pn-s" id="pn-s" hidden data-i18n-skip></div>
   <main class="stage" id="stage" data-view="app">
-    <aside class="pn pn-l" id="pn-l" hidden data-i18n-skip></aside>
     <section class="app-col" aria-label="환자 앱">
       <div class="dev-fit"><div class="device"><i class="b-act"></i><i class="b-vup"></i><i class="b-vdn"></i><i class="b-pwr"></i><i class="b-cam"></i>
         <div class="screen" id="screen">
@@ -2565,7 +2597,6 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
       </div></div>
       <span class="caption">환자 앱 · 이수아 님의 iPhone 17 Pro</span>
     </section>
-    <aside class="pn pn-r" id="pn-r" hidden data-i18n-skip></aside>
     <section class="nudge-col" aria-label="개입 · 알림과 전화">
       <div class="nd-list" id="nd-list"></div>
       <div class="nd-dev">
@@ -2583,6 +2614,7 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
       </div>
       <p class="caption" id="doc-cap" style="margin-top:10px">의사 대시보드 · 정신건강의학과 외래 · 진료 전 확인용</p>
     </section>
+    <aside class="capw" id="capw" aria-label="설명"></aside>
   </main>
   <dialog class="pal" id="pal" aria-label="팔레트"></dialog>
   <dialog class="pal fsheet" id="fsheet" aria-label="페치 캐릭터"></dialog>
@@ -2944,7 +2976,7 @@ function amHold(m, now, t = TODAY) {
 
 /* 개인 상태 — localStorage. 환자 앱은 PATIENTS[0], 의사 메모는 환자별 */
 const KEY = 'fechner-v3';
-const FRESH = () => ({ view: 'app', tab: 'today', stack: [], dtab: 'sum', dpat: 'sua', range: 28, filter: 'all', q: '',
+const FRESH = () => ({ view: 'app', story: { step: 0, mode: 'guide' }, tab: 'today', stack: [], dtab: 'sum', dpat: 'sua', range: 28, filter: 'all', q: '',
   call: null, step: null, stepId: null, stepPlan: null, stepLog: {}, feel: null, med: null, medTime: '21:00', fx: [], callTime: '21:30', ndPlan: { [TODAY]: { k: 'lunch', at: TODAY - DAY + 22 * 36e5 } }, ndMem: null,
   perms: { sleep: true, activity: true, phone: true, place: true, heart: true },
   share: { life: true, med: true, call: true, step: true, am: true, anc: true }, agenda: ['약을 바꾸고 나서 아침에 머리가 무거운 게 계속 갈까요?'],
@@ -3237,7 +3269,6 @@ const I18N_EN = {
 "근거가 있는 관찰만 · 성격 꼬리표는 붙이지 않아요": "Only observations with evidence · no personality labels",
 "페치: 알아낸 게 하나 있어요. 봉투를 열어 볼래요?": "Fetch: I found something. Want to open the envelope?",
 "오늘 했어요": "Done today",
-"그래서 지금은 아무것도 보내지 않아요. 오른쪽 iPhone도 조용해요.": "So nothing is sent right now. The iPhone on the right stays quiet too.",
 "그래도 미리 보기": "Preview anyway",
 /* 첫 만남 — 2026-10 */
 "페치와 처음 만나기": "Meeting Fetch",
@@ -3745,7 +3776,6 @@ const I18N_EN = {
 "· 건너뜀": "· skipped",
 "· 남은 것": "· still to do",
 "· 먹음": "· taken",
-"· 수아 님은 앱을 보는 중": "· Sua is looking at the app",
 "· 잔존 #%": "· # % still active",
 "· 지금 #/#": "· now #/#",
 "· 평소 #,#보 · #/#부터 · 신뢰도 #% → 활동": "· usual #,# steps · since #/# · confidence #% → activity",
@@ -4673,7 +4703,6 @@ const I18N_EN = {
 "앞으로 일어날 것 같은 일": "What I feel will happen",
 "앱 강제 종료": "App force-quit",
 "앱 권한이 낮아져 그날 기록을 받지 못했어요": "App permissions were lowered, so that day's record didn't come in",
-"앱 밖에서 페치가 먼저 다가가는 수아 님의 하루예요. 개울의 돌을 누르면 오른쪽 iPhone에서 그 시각 그대로 일어나요.": "Sua's day, where Fetch reaches out first outside the app. Tap a stone in the stream and it happens on the iPhone on the right at that time.",
 "앱 배경": "App background",
 "앱 사용 이벤트 (앱 실명 미보관)": "App usage events (app names not kept)",
 "앱 실명": "App names",
@@ -6647,7 +6676,6 @@ const I18N_EN = {
 "마이크를 쓸 수 없어요 · 채팅으로 이어가도 돼요": "The microphone isn't available · you can keep going in chat",
 "데일리콜 오늘 쉼": "Daily call · resting today",
 "환자 답 「@」 · #/# 통화": "Patient's answer \"@\" · #/# call",
-"선생님 대시보드": "Clinician dashboard",
 "상담 선생님과 정한 실천": "Practice agreed with my counselor",
 "상담사 대시보드 · 학생상담센터 · 회기 전 확인용": "Counselor dashboard · student counseling center · pre-session review",
 "상담": "Counseling",
@@ -7268,6 +7296,8 @@ const I18N_EN = {
 "평소보다 훨씬 앞으로 당겨졌어요": "Much earlier than usual",
 "평소보다 훨씬 줄었어요": "Much lower than usual",
 "평소보다 훨씬 늘었어요": "Much higher than usual",
+"데모 순서": "Demo order",
+"설명": "Notes"
 };
 </script>
 <script>
@@ -9284,8 +9314,8 @@ function hamMenu(ev) {
   const bg = document.createElement('div'); bg.className = 'hm-bg'; bg.id = 'hm-bg';
   bg.innerHTML = `<nav class="hm" role="menu" aria-label="메뉴" style="top:${(br.bottom - sr.top) / k + 8}px;right:${(sr.right - br.right) / k}px">
     ${it('rhythm', I.rhythm, '리듬', '평소 거리 · 네 축 · 재고 있는 지표')}<i class="hm-sep"></i>${it('settings', I.gear, '설정', '알림 · 지난 대화 · 모으는 것')}</nav>`;
-  host.appendChild(bg); pnRender();
-  const close = () => { bg.remove(); document.removeEventListener('keydown', onKey); pnRender(); };
+  host.appendChild(bg); capRender();
+  const close = () => { bg.remove(); document.removeEventListener('keydown', onKey); capRender(); };
   const onKey = e => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', onKey);
   bg.onclick = e => { if (e.target === bg) close(); };
@@ -12531,8 +12561,6 @@ const SC = id => ND_SC.find(s => s.id === id);
 /* 보류한 기능의 장면(습관 가로채기 · 봉투)은 흐름에서 뺀다 */
 const ndParked = id => (id === 'habit' && PARK.habits) || (id === 'insight' && PARK.envelope);
 const ND_UNITS = { morn: ['아침', '고정 일정 · 깨우기', '--bee'], day: ['낮', '안부 · 한 걸음', '--seuseuro'], eve: ['저녁', '편지 · 복약 · 데일리콜', '--fetch'], night: ['밤', '조용한 시간', '--eel'] };
-const ND_STONES = ["M58.36 27.00C58.48 31.50 55.27 37.25 51.85 40.74C48.43 44.22 42.79 46.73 37.85 47.91C32.91 49.09 26.82 49.21 22.19 47.81C17.56 46.41 12.96 43.00 10.07 39.53C7.19 36.06 5.19 31.39 4.85 27.00C4.51 22.61 5.19 16.81 8.03 13.18C10.86 9.56 16.91 6.30 21.83 5.25C26.75 4.20 32.67 5.47 37.55 6.88C42.44 8.29 47.68 10.35 51.14 13.71C54.61 17.06 58.24 22.50 58.36 27.00Z", "M47.63 49.22C44.17 52.11 37.68 53.16 32.82 52.65C27.97 52.14 22.50 49.29 18.50 46.15C14.51 43.01 10.63 38.31 8.84 33.82C7.06 29.32 6.88 23.60 7.80 19.18C8.72 14.76 11.14 10.30 14.37 7.30C17.60 4.30 22.56 1.23 27.16 1.20C31.76 1.16 38.08 3.88 41.96 7.08C45.84 10.28 48.52 15.71 50.45 20.41C52.39 25.11 54.03 30.50 53.56 35.30C53.08 40.10 51.08 46.32 47.63 49.22Z", "M23.56 54.62C19.14 53.71 14.28 49.28 11.66 45.16C9.04 41.03 7.88 34.98 7.86 29.89C7.83 24.81 9.10 18.85 11.51 14.66C13.92 10.47 18.29 6.77 22.33 4.75C26.36 2.72 31.36 1.85 35.71 2.51C40.07 3.18 45.56 5.16 48.45 8.74C51.34 12.32 53.13 18.96 53.04 23.99C52.94 29.02 50.36 34.49 47.88 38.93C45.39 43.36 42.20 47.99 38.14 50.61C34.09 53.23 27.97 55.53 23.56 54.62Z", "M4.36 39.12C2.33 35.10 2.78 28.53 4.38 23.92C5.98 19.31 10.00 14.63 13.97 11.45C17.93 8.27 23.39 5.56 28.17 4.85C32.95 4.13 38.57 5.26 42.66 7.16C46.75 9.06 50.55 12.43 52.74 16.25C54.92 20.08 56.78 25.61 55.77 30.10C54.76 34.59 50.68 40.12 46.68 43.17C42.68 46.23 36.79 47.60 31.77 48.42C26.75 49.23 21.13 49.60 16.57 48.05C12.00 46.50 6.39 43.14 4.36 39.12Z", "M4.57 14.45C6.46 10.36 11.88 6.63 16.49 5.01C21.09 3.40 27.26 3.65 32.21 4.78C37.17 5.91 42.68 8.50 46.22 11.80C49.75 15.10 52.36 20.19 53.41 24.58C54.47 28.97 54.19 34.04 52.55 38.13C50.91 42.22 47.73 47.12 43.59 49.11C39.45 51.11 32.58 51.36 27.70 50.12C22.82 48.88 18.08 45.12 14.32 41.70C10.57 38.27 6.78 34.11 5.16 29.56C3.53 25.02 2.68 18.54 4.57 14.45Z", "M24.02 -0.72C28.40 -1.79 34.70 0.14 38.82 2.75C42.95 5.35 46.59 10.34 48.78 14.92C50.98 19.50 52.38 25.43 51.99 30.25C51.60 35.07 49.23 40.28 46.45 43.84C43.67 47.39 39.52 50.32 35.30 51.58C31.08 52.84 25.27 53.40 21.13 51.39C16.99 49.39 12.52 44.16 10.46 39.57C8.39 34.98 8.39 28.93 8.74 23.86C9.09 18.78 10.00 13.23 12.55 9.13C15.10 5.04 19.64 0.34 24.02 -0.72Z", "M48.00 5.08C51.56 7.85 53.96 13.98 54.48 18.84C55.01 23.69 53.37 29.64 51.14 34.20C48.91 38.77 45.14 43.55 41.12 46.25C37.10 48.94 31.55 50.32 27.03 50.35C22.52 50.38 17.65 48.96 14.04 46.43C10.43 43.91 6.38 39.70 5.38 35.21C4.37 30.72 5.70 23.98 8.01 19.51C10.32 15.04 15.06 11.27 19.25 8.39C23.44 5.51 28.35 2.78 33.15 2.22C37.94 1.67 44.44 2.32 48.00 5.08Z", "M55.54 39.34C53.68 43.44 48.29 47.22 43.70 48.87C39.10 50.52 32.94 50.33 27.97 49.24C23.01 48.15 17.47 45.61 13.91 42.34C10.35 39.07 7.70 33.99 6.61 29.61C5.52 25.23 5.75 20.16 7.36 16.06C8.96 11.96 12.10 7.03 16.22 5.00C20.35 2.97 27.22 2.67 32.11 3.86C37.00 5.06 41.77 8.78 45.55 12.17C49.34 15.56 53.16 19.70 54.82 24.23C56.48 28.75 57.39 35.23 55.54 39.34Z"];   // stepping stones, picked in order so neighbours differ
-const ND_UNIT_IC = { morn: 'alarm', day: 'sun', eve: 'moon', night: 'bed' };
 
 /* ── Fetch's voice on the lock screen — built from what really happened between Suah and Fetch.
    A memory hook is one real thing: a class kept this morning, words from a call, the feeling after a step, a night she vented.
@@ -13523,53 +13551,40 @@ function playNudge(id, force) {
   ND.id = id; ND.sel = id; ND.day = 0; SND.boot();
   ND.screen.querySelectorAll('.ios-banner,.rich,.ltr,.ios-sheet,.coin-pop').forEach(x => x.remove());
   ND.island.rest(); ND.screen.classList.remove('aod');
-  if (S.view === 'nudge') { renderNudge(); $('#nd-list .nd-pop')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  if (S.view === 'nudge') { renderNudge(); $('#nd-list [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }
   ndEvery(60000, () => ndSet(ND.min + 1));
   if (!ndChecks(id).go && !force) { const at = SC(id).at(); ndSet(at); inQuiet(at) ? ndLock({ aod: true }) : id === 'lockcall' || id === 'stack' || id === 'anchor' ? ndLock() : ndHome(); return; }
   ND_RUN[id](run);
 }
 
 /* ── left panel — the day's path ─────────────────────────────────── */
-function ndPop(sc, side) {
-  const { L, go } = ndChecks(sc.id);
-  return `<div class="nd-pop" style="--c:var(${sc.c});${sc.fg ? `--fg:var(${sc.fg});` : ''}--ax:${side === 'r' ? 'calc(50% + 2px)' : 'calc(50% - 30px)'}">
-    <p class="d">${esc(sc.s)}</p>
-    ${ndWhy(sc.id)}
-    <div class="ck"><small>보내기 전에 확인한 것</small><ul>${L.map(([ok, t]) => `<li class="${ok ? 'ok' : 'no'}"><i>${ok ? I.check : I.x}</i><span>${esc(t)}</span></li>`).join('')}</ul></div>
-    ${go ? '' : '<p class="no">그래서 지금은 아무것도 보내지 않아요. 오른쪽 iPhone도 조용해요.</p>'}
-    <button type="button" class="nd-go" data-replay="${sc.id}"${go ? '' : ' data-force="1"'}>${go ? '다시 재생' : '그래도 미리 보기'}</button></div>`;
-}
+/* 하루 띠 — 아침 → 밤의 장면을 폰 위에 가로로. 돌을 누르면 그 시각 그대로 iPhone에서 일어나고, 설명은 옆 카드 하나가 맡는다 */
 function renderNudge() {
   ndMount();
-  const L = $('#nd-list'), top = L.scrollTop;
-  const tg = [['snd', NDP.snd, ND_SPK, '벨소리 · 알림음'], ['vox', NDP.vox, ND_VOICE, '페치 목소리'], ['rn', RN.on, I.bell, '내 기기에도 알림']];
-  let html = `<header class="nd-hd">${f3('nd-hd', 'calm', 56)}<div><h2>개입 · 알림과 전화</h2><p>앱 밖에서 페치가 먼저 다가가는 수아 님의 하루예요. 개울의 돌을 누르면 오른쪽 iPhone에서 그 시각 그대로 일어나요.</p></div></header>
-    <div class="nd-tg" role="group" aria-label="실제로 켜지는 기능">${tg.map(([k, on, ic, l]) => `<button type="button" data-tg="${k}" aria-pressed="${on}">${ic}<span>${l}</span></button>`).join('')}</div><p class="nd-tgn" role="status">${esc(ND.tgNote)}</p><div class="nd-path">`;
-  let k = 0, nowShown = false;
+  const L = $('#nd-list'), x0 = L.scrollLeft, en = I18N.lang === 'en' ? 1 : 0;
+  let html = '', nowShown = false;
   for (const u of ['morn', 'day', 'eve', 'night']) {
-    const [nm, sub, c] = ND_UNITS[u];
-    html += `<div class="nd-unit" style="--uc:var(${c})"><i>${I[ND_UNIT_IC[u]]}</i><b>${nm}</b><span>${sub}</span></div>`;
+    html += `<div class="rb-u" style="--uc:var(${ND_UNITS[u][2]})"><h4><i></i>${en ? ND_UNIT_EN[u] : ND_UNITS[u][0]}</h4><div class="rb-ss">`;
     for (const sc of ND_SC.filter(s => s.u === u && !ndParked(s.id)).sort((a, b) => a.at() - b.at())) {
-      const at = sc.at();
-      if (!nowShown && at > NOW_MIN) { nowShown = true; html += `<div class="nd-now"><span class="nf">${mascot('calm', 32)}</span><span><b>지금 ${hhmm(NOW_MIN)}</b> · 수아 님은 앱을 보는 중</span></div>`; }
-      const st = ndState(sc.id), side = k % 2 ? 'r' : 'l', shape = ND_STONES[k++ % ND_STONES.length], on = ND.sel === sc.id;
-      html += `<div class="nd-row ${side}"><button type="button" class="nd-node${st ? ' ' + st : ''}" style="--c:var(${st === 'rest' ? '--hare' : sc.c});${sc.fg && st !== 'rest' ? `--fg:var(${sc.fg});` : ''}" data-nd="${sc.id}" aria-pressed="${on}" aria-label="${hhmm(at)} ${esc(sc.t)}"><svg class="stone" viewBox="0 0 60 54" aria-hidden="true"><path d="${shape}"/></svg>${st === 'done' ? I.check : st === 'rest' ? I.moon : sc.ic}</button>
-        <div class="lbl"><time>${hhmm(at)}</time><b>${esc(sc.t)}</b>${st ? `<em class="${st}">${st === 'done' ? '오늘 했어요' : '오늘은 쉬어 가요'}</em>` : ''}</div></div>`;
-      if (on) html += ndPop(sc, side);
+      const at = sc.at(), st = ndState(sc.id), on = ND.sel === sc.id;
+      if (!nowShown && at > NOW_MIN) { nowShown = true; html += `<div class="rb-now"><i></i><b>${KE('지금', 'Now')} ${hhmm(NOW_MIN)}</b></div>`; }
+      html += `<button type="button" class="rb-s${st ? ' ' + st : ''}" style="--c:var(${st === 'rest' ? '--hare' : sc.c});${sc.fg && st !== 'rest' ? `--fg:var(${sc.fg});` : ''}" data-nd="${sc.id}" aria-pressed="${on}" aria-label="${hhmm(at)} ${esc(sc.t)}">
+        <span class="ic">${st === 'rest' ? I.moon : sc.ic}${st === 'done' ? `<em>${I.check}</em>` : ''}</span><time>${hhmm(at)}</time><span class="t">${esc((ND_SHORT[sc.id] || [sc.t, sc.t])[en])}</span></button>`;
     }
+    html += '</div></div>';
   }
-  html += `</div>${ndPolCard()}<p class="nd-note">개입 원칙 — 데일리콜은 하루 한 번, 등록한 일정 전화는 따로 하루 한 번까지 · 밤 10시부터 아침 8시는 조용히(깨워도 된다고 한 일정만 예외) · 언제든 「오늘은 쉬어요」 · 위기 연결은 사용권 없이 무료. 기기 오른쪽 옆 버튼은 진짜처럼 잠그고, 울릴 때 누르면 소리를 꺼요. 다이내믹 아일랜드 크기는 Apple HIG(Live Activities) 기준이에요.</p>`;
-  L.innerHTML = html; L.scrollTop = top;
+  L.innerHTML = html; L.scrollLeft = x0;
   L.querySelectorAll('[data-nd]').forEach(b => b.onclick = () => playNudge(b.dataset.nd));
-  L.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => playNudge(b.dataset.replay, !!b.dataset.force));
-  L.querySelectorAll('[data-tg]').forEach(b => b.onclick = async () => {
-    const t = b.dataset.tg;
-    if (t === 'snd') { NDP.snd = !NDP.snd; ndSaveP(); if (NDP.snd) { SND.boot(); SND.play('noti'); } else ndRing(false); ND.tgNote = NDP.snd ? '벨소리와 알림음이 켜졌어요. 컴퓨터 소리를 켜 두세요.' : '소리 없이 화면과 진동만 움직여요.'; }
-    else if (t === 'vox') { NDP.vox = !NDP.vox; ndSaveP(); if (!NDP.vox) VOX.stop(); ND.tgNote = !NDP.vox ? '페치가 자막으로만 이야기해요.' : VOX.has() ? `페치 목소리 · ${VOX.v.name}` : '이 브라우저에는 한국어 목소리가 없어 자막으로만 나와요.'; }
-    else { const r = await RN.toggle(); ND.tgNote = { granted: '이제 iPhone 화면의 알림이 이 기기에도 떠요. 이 탭이 열려 있는 동안만이에요.', denied: '알림 권한이 꺼져 있어요. 주소창 옆 사이트 설정에서 켤 수 있어요.', unsupported: '이 브라우저는 웹 알림을 못 써요. iPhone은 홈 화면에 추가한 앱에서만 돼요.', off: '내 기기 알림을 껐어요.', default: '알림 권한 창을 닫았어요.' }[r] || ''; if (r === 'granted') RN.send('Fechner', '이렇게 와요. 저녁에 한 번, 오늘 어땠는지 물으러 올게요.'); }
-    renderNudge();
-  });
   if (!ND.id) { ndSet(NOW_MIN); ndLock(); }
+  if (typeof capRender === 'function') capRender(true);
+}
+/* 실제로 켜지는 기능 — 소리 · 페치 목소리 · 내 기기 알림. 단추는 설명 카드 아래에 있다 */
+async function ndTg(b) {
+  const t = b.dataset.tg;
+  if (t === 'snd') { NDP.snd = !NDP.snd; ndSaveP(); if (NDP.snd) { SND.boot(); SND.play('noti'); } else ndRing(false); ND.tgNote = NDP.snd ? '벨소리와 알림음이 켜졌어요. 컴퓨터 소리를 켜 두세요.' : '소리 없이 화면과 진동만 움직여요.'; }
+  else if (t === 'vox') { NDP.vox = !NDP.vox; ndSaveP(); if (!NDP.vox) VOX.stop(); ND.tgNote = !NDP.vox ? '페치가 자막으로만 이야기해요.' : VOX.has() ? `페치 목소리 · ${VOX.v.name}` : '이 브라우저에는 한국어 목소리가 없어 자막으로만 나와요.'; }
+  else { const r = await RN.toggle(); ND.tgNote = { granted: '이제 iPhone 화면의 알림이 이 기기에도 떠요. 이 탭이 열려 있는 동안만이에요.', denied: '알림 권한이 꺼져 있어요. 주소창 옆 사이트 설정에서 켤 수 있어요.', unsupported: '이 브라우저는 웹 알림을 못 써요. iPhone은 홈 화면에 추가한 앱에서만 돼요.', off: '내 기기 알림을 껐어요.', default: '알림 권한 창을 닫았어요.' }[r] || ''; if (r === 'granted') RN.send('Fechner', '이렇게 와요. 저녁에 한 번, 오늘 어땠는지 물으러 올게요.'); }
+  if (typeof capRender === 'function') capRender(true);
 }
 function nudgeReset() { ndStop(); ND.id = null; ND.sel = null; ND.run++; NC = null; ND.day = 0; if (ND.screen) { ND.island.rest(); ND.screen.querySelectorAll('.ios-banner,.rich,.ltr,.ios-sheet,.coin-pop').forEach(x => x.remove()); ndSet(NOW_MIN); ndLock(); } if (S.view === 'nudge') renderNudge(); }
 </script>
@@ -13637,7 +13652,8 @@ function kbBind(input, scroller) {
 /* 기기를 창에 맞춘다 — 폭과 높이 중 좁은 쪽 기준, 최대 1배 */
 function fitDevices() {
   const top = ($('.top') || { getBoundingClientRect: () => ({ height: 60 }) }).getBoundingClientRect().height;
-  const s = Math.max(.5, Math.min(1, (window.innerHeight - top - 44) / 902, (window.innerWidth - 36) / 430));
+  const rb = S.view === 'nudge' ? ($('#nd-list')?.offsetHeight || 0) + 10 : 0;   // the day ribbon sits above the iPhone
+  const s = Math.max(.5, Math.min(1, (window.innerHeight - top - 62 - rb) / 902, (window.innerWidth - 36) / 430));   // 62 = bar margin + device caption
   document.documentElement.style.setProperty('--fit', s.toFixed(3));
 }
 
@@ -14005,9 +14021,9 @@ const PN = {
     d: [['시연에서는 평소가 생긴 8주 뒤의 오늘로 건너가요.', 'The demo jumps eight weeks ahead to a day when the usual is ready.']],
     w: [['평소가 쌓인 뒤에야 비교와 요약이 의미 있어져요.', 'Comparisons and summaries only make sense once the usual has built up.']] },
   nudge: { t: ['개입 · 알림과 전화', 'Interventions · notifications & calls'],
-    d: [['앱 밖에서 페치가 먼저 다가가는 하루예요. 왼쪽 돌을 누르면 오른쪽 iPhone에서 그 시각 그대로 일어나요.', 'A day in which Fetch reaches out from outside the app. Tap a stone on the left and it plays out on the iPhone at that time.'],
+    d: [['앱 밖에서 페치가 먼저 다가가는 하루예요. 위의 돌을 누르면 iPhone에서 그 시각 그대로 일어나요.', 'A day in which Fetch reaches out from outside the app. Tap a stone above and it plays out on the iPhone at that time.'],
       ['데일리콜은 하루 한 번, 일정 전화는 따로 하루 한 번까지. 밤 10시부터 아침 8시는 조용히.', 'One daily call a day, at most one schedule call on top. Quiet from 10 p.m. to 8 a.m.'],
-      ['장면을 펼치면 「왜 지금, 왜 이것」에서 페치가 무엇을 비교해 골랐는지 보여요. 수치는 시연용 가정이에요.', 'Open a scene to see, under "Why now, why this", what Fetch compared and picked. The numbers are assumptions for the demo.']],
+      ['장면을 고르면 옆 카드의 「어떻게 골랐나」에서 페치가 무엇을 비교해 골랐는지 보여요. 수치는 시연용 가정이에요.', 'Pick a scene and "How it chose" in the card beside it shows what Fetch compared and picked. The numbers are assumptions for the demo.']],
     w: [['기록과 회복 행동은 앱 안에서만 일어나지 않아요. 앱을 열지 않는 날이 가장 중요한 날일 수 있어요.', 'Recording and recovery do not only happen inside the app. The days the app stays closed may matter most.']] },
   'nd-anchor': { t: ['수업에 늦을 것 같을 때', 'Running late for class'],
     d: [['등록한 수업 전에 집에서 움직임이 없으면 알림을 보내고, 10분 뒤 전화해요.', 'No movement at home before a registered class sends a notification, then a call 10 minutes later.'],
@@ -14133,34 +14149,173 @@ function pnKey() {
   if (S.tab === 'fetch') { if (S.fxMenu) return 'fx-menu'; if (S.fxPlus) return 'fx-plus'; const k = 'fx-' + (S.fxMode || 'home'); return PN[k] ? k : 'fx-home'; }
   return PN[S.tab] ? S.tab : 'today';
 }
-const PN_L = { what: ['이 화면이 하는 일', 'What it does'], why: ['왜 필요한가', 'Why it matters'], try: ['눌러 보기', 'Try'], btn: ['설명', 'Notes'] };
-let pnLast = '', pnT = 0;
-function pnRender(force) {
-  const on = !S.pnOff, k = pnKey(), strip = S.view === 'doctor', l = $('#pn-l'), r = $('#pn-r'), s = $('#pn-s');
-  l.hidden = r.hidden = !on || strip; s.hidden = !on || !strip;
-  if (!on || (!force && k === pnLast)) return; pnLast = k;
-  const n = PN[k], en = I18N.lang === 'en' ? 1 : 0, L = x => PN_L[x][en], li = a => a.map(p => `<li>${esc(p[en])}</li>`).join('');
-  const what = `<span class="pn-k">${L('what')}</span><h3>${esc(n.t[en])}</h3><ul>${li(n.d)}</ul>`;
-  const why = `<span class="pn-k">${L('why')}</span><ul>${li(n.w)}</ul>${n.x ? `<p class="pn-try"><b>${L('try')}</b> ${esc(n.x[en])}</p>` : ''}`;
-  const show = (el, html) => { el.innerHTML = html; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
-  if (strip) show(s, `<div class="pn-c">${what}</div><div class="pn-c">${why}</div>`); else { show(l, what); show(r, why); }
+/* ── 설명 층 — 장 셋 · 12단계 · 화면 옆 설명 카드 하나 · 발표자 창 ─────────────────────
+   안내: 카드에는 제목 · 한두 문장 · 눌러 보기만 두고, 나머지와 「왜」는 펼치기 뒤에 둔다(설명은 대상 바로 옆, 하나만).
+   발표: 청중 화면에는 제목만, 메모 전체는 notes.html 창으로 보낸다(BroadcastChannel). 끄기: 장 표시만.
+   단계는 화면 상태만 맞춘다 — 기존 setView · S.tab · S.stack · playNudge · CO()를 그대로 쓴다. */
+const CH = [['수아의 하루', "Sua's day"], ['페치가 먼저 다가가요', 'Fetch reaches out first'], ['선생님이 보는 것', 'What the clinician sees']];
+const CH_C = ['--primary', '--fetch', '--doc'];
+const CAP_MODES = [['guide', '안내', 'Guide', '단계마다 화면 옆에 설명 카드', 'A caption card beside each screen'],
+  ['present', '발표', 'Present', '청중 화면엔 제목만, 메모는 별도 창', 'Titles only on screen, notes in a separate window'],
+  ['off', '끄기', 'Off', '설명 없이 화면만', 'Screens only, no captions']];
+const CAP_I = { prev: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>',
+  next: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>',
+  play: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6v10.8c0 .6.7 1 1.2.7l8.3-5.4c.5-.3.5-1 0-1.3L5.7 1.9c-.5-.3-1.2.1-1.2.7Z"/></svg>' };
+const stApp = (tab, stack) => () => { S.onb = null; S.tab = tab; S.stack = stack || []; S.fxMode = 'home'; S.fxMenu = false; S.fxPlus = false; save(); setView('app'); renderAll(); };
+const stNd = id => () => { setView('nudge'); playNudge(id, true); };
+const stDoc = sub => () => {
+  if (coOn()) { const c = CO(); c.with = false; if (sub === 'flow') Object.assign(c, { tab: 'stu', stu: 'sua', dtab: 'flow' }); else c.tab = 'today'; }
+  else { S.dpat = 'sua'; S.dtab = sub === 'flow' ? 'tl' : 'sum'; }
+  save(); setView('doctor'); renderAll();
+};
+/* 환자 쪽에서 본 것이 대시보드의 어느 줄로 이어지는지 — 같은 보라색으로 묶는다 */
+function stHi() {
+  const r = $('#doc [data-co-open="sua"]')?.closest('.ses') || $('#plist [data-p="sua"]'); if (!r) return;
+  r.classList.add('st-hl'); r.insertAdjacentHTML('beforeend', `<span class="st-tag">${KE('← 수아의 앱에서 온 기록', "← from Sua's app")}</span>`);
 }
-// Any render in the stage may change the screen; re-key after it settles
-new MutationObserver(ms => { if (ms.every(m => m.target.closest?.('.pn'))) return; clearTimeout(pnT); pnT = setTimeout(() => pnRender(), 60); })
+const STORY = [
+  { ch: 0, k: 'today', intro: true, go: stApp('today') },
+  { ch: 0, k: 'today', go: stApp('today') },
+  { ch: 0, k: 'fx-home', go: stApp('fetch') },
+  { ch: 0, k: 'between', go: stApp('between') },
+  { ch: 0, k: 's-rhythm', go: stApp('today', [{ name: 'rhythm' }]) },
+  ...['anchor', 'walk', 'letter', 'lockcall', 'quiet'].map(id => ({ ch: 1, k: 'nd-' + id, go: stNd(id) })),
+  { ch: 2, k: () => coOn() ? 'co-today' : 'doc-sum', go: stDoc('today'), hi: stHi,
+    link: () => coOn() ? KE('수아가 앱에서 한 실천과 상담에 가져갈 질문이 이 줄에 붙어요.', 'What Sua practiced in the app and the question she is bringing sit on this row.')
+      : KE('수아의 데일리콜과 생활 신호가 진료 전 요약으로 이어져요.', "Sua's daily calls and life signals carry into the pre-visit summary.") },
+  { ch: 2, k: () => coOn() ? 'co-flow' : 'doc-tl', go: stDoc('flow'), noTry: true,
+    link: () => KE('수아의 폰이 잰 생활 신호가 평소 범위 띠 위에 그대로 이어져요.', "Signals from Sua's phone continue here over her usual band.") }
+];
+const stK = st => typeof st.k === 'function' ? st.k() : st.k;
+const stMode = () => (S.story || (S.story = { step: 0, mode: S.pnOff ? 'off' : 'guide' })).mode;
+function stTo(i) {
+  stMode(); S.story.step = clamp(i, 0, STORY.length - 1); save();
+  const st = STORY[S.story.step]; st.go(); capRender(true); if (st.hi) st.hi();
+}
+const stGo = d => { stMode(); stTo(S.story.step + d); };
+
+const capLi = (a, en) => a.map(p => `<li>${esc(p[en])}</li>`).join('');
+function capMore(n, en, rest) {
+  const d = rest ? n.d.slice(1) : [], w = n.w || [];
+  if (!d.length && !w.length) return '';
+  return `<details class="cap-more"><summary>${d.length ? KE('더 보기 · 왜 필요한가', 'More · why it matters') : KE('왜 필요한가', 'Why it matters')}</summary>${d.length ? `<ul>${capLi(d, en)}</ul>` : ''}${w.length ? `<h5>${KE('왜 필요한가', 'Why it matters')}</h5><ul class="w">${capLi(w, en)}</ul>` : ''}</details>`;
+}
+const capEnd = on => on && S.story.step === STORY.length - 1 ? `<p class="cap-end">${KE('여기까지예요. 이제 어디든 직접 눌러 보세요.', "That's the tour. Now tap anything you like.")}</p>` : '';
+const capEb = t => `<div class="cap-eb"><i class="dot"></i>${t}</div>`;
+function capIntro(en) {
+  const P = M0().P, dl = Math.round((P.next - TODAY) / DAY);
+  const it = [[CH_C[0], CH[0][en], KE('폰이 잠 · 활동 · 이동을 평소와 견주고, 앱은 오늘 할 것 하나만 권해요.', 'The phone compares sleep, activity and movement with her usual; the app suggests just one thing for today.')],
+    [CH_C[1], CH[1][en], KE('앱을 열지 않은 날에도 페치가 알림과 전화로 한 걸음을 권해요.', 'Even on days she never opens the app, Fetch reaches out with a notification or a call.')],
+    [CH_C[2], CH[2][en], KE('진료 전에 달라진 것만 1분 안에 봐요.', 'Before the visit, the clinician sees only what changed, in under a minute.')]];
+  return `<div class="cap intro" style="--c:var(--primary)">${capEb(`${KE('시작하기', 'Start here')} · 1 / ${STORY.length}`)}
+    <h2>${KE('진료와 진료 사이,<br>사라지는 시간을 남겨요', 'Keeping the time<br>between visits')}</h2>
+    <div class="cap-who"><i>${KE('수아', 'Sua')}</i><div><b>${esc(coName('sua'))} · ${KE('대학원 2년', 'grad student, year 2')}</b><span>${KE(`우울로 외래 진료 중 · 다음 진료 ${md(P.next)} (D-${dl})`, `In outpatient care for depression · next visit ${md(P.next)} (in ${dl} days)`)}</span></div></div>
+    <ol class="cap-three">${it.map(([c, t, s], i) => `<li style="--c:var(${c})"><i>${i + 1}</i><div><b>${esc(t)}</b><span>${esc(s)}</span></div></li>`).join('')}</ol>
+    <button type="button" class="cap-go" id="st-start">${KE('시작하기', 'Start')}${CAP_I.next}</button>
+    <p class="cap-hint"><kbd>←</kbd><kbd>→</kbd> ${KE('방향키로도 넘겨요 · 언제든 직접 눌러 봐도 돼요', 'Arrow keys work too · tap anything at any time')}</p>
+    <p class="cap-fine">${KE('예시 환자 6명의 기록은 생성한 데이터예요. 앱 연결과 전송은 화면에서만 흉내 내요.', 'Records for the six example patients are generated. App connections and sending are only simulated on screen.')}</p></div>`;
+}
+function capNote(k, en, vi, st, onStep) {
+  const n = PN[k] || PN.today, link = onStep && st.link ? st.link() : '', x = onStep && st.noTry ? null : n.x;
+  return `<div class="cap" style="--c:var(${CH_C[vi]})">${capEb(esc(CH[vi][en]))}<h2>${esc(n.t[en])}</h2><p>${esc(n.d[0][en])}</p>
+    ${link ? `<div class="cap-box"><b>${KE('방금 본 것과 이어져요', 'Linked to what you just saw')}</b><span>${esc(link)}</span></div>` : ''}
+    ${x ? `<div class="cap-try"><b>${KE('눌러 보기', 'Try')}</b><span>${esc(x[en])}</span></div>` : ''}${capMore(n, en, true)}${capEnd(onStep)}</div>`;
+}
+/* 개입 — 설명 카드가 곧 판단 카드: 무슨 일이 일어나는지, 왜 지금인지, 보내기 전에 확인한 것(접힘), 어떻게 골랐나(접힘) */
+const ND_SHORT = { anchor: ['수업 늦을 때', 'Late for class'], stack: ['아침 안부', 'Morning hello'], walk: ['10분 걷기', '10-min walk'], two: ['걷는 중 전화', 'Call mid-walk'],
+  habit: ['인스타 열 때', 'Opening Instagram'], friend: ['툭 한마디', 'A passing note'], letter: ['페치의 편지', "Fetch's letter"], insight: ['알아낸 것', 'Something learned'],
+  med: ['저녁 약', 'Evening dose'], lockcall: ['데일리콜', 'Daily call'], callisland: ['다른 앱 중 전화', 'Call over an app'], quiet: ['조용한 시간', 'Quiet hours'] };
+const ND_UNIT_EN = { morn: 'Morning', day: 'Daytime', eve: 'Evening', night: 'Night' };
+const ND_NOTE = '개입 원칙 — 데일리콜은 하루 한 번, 등록한 일정 전화는 따로 하루 한 번까지 · 밤 10시부터 아침 8시는 조용히(깨워도 된다고 한 일정만 예외) · 언제든 「오늘은 쉬어요」 · 위기 연결은 사용권 없이 무료. 기기 오른쪽 옆 버튼은 진짜처럼 잠그고, 울릴 때 누르면 소리를 꺼요. 다이내믹 아일랜드 크기는 Apple HIG(Live Activities) 기준이에요.';
+const ndWhyLine = id => { if (ND_COMMIT[id]) return KE(...ND_COMMIT[id]); const d = ndDecide(id); return d ? KE(...d.pol.dp) : ''; };
+function capNd(en, st, onStep) {
+  const id = ND.sel, sc = id && SC(id);
+  if (!sc) { const n = PN.nudge; return `<div class="cap" style="--c:var(--fetch)">${capEb(esc(CH[1][en]))}<h2>${esc(n.t[en])}</h2><p>${esc(n.d[0][en])}</p>${capMore(n, en, true)}</div>`; }
+  const n = PN['nd-' + id], { L, go } = ndChecks(id), ok = L.filter(x => x[0]).length;
+  return `<div class="cap ndc" style="--c:var(${sc.c});${sc.fg ? `--fg:var(${sc.fg});` : ''}">${capEb(`${en ? ND_UNIT_EN[sc.u] : ND_UNITS[sc.u][0]} · ${hhmm(sc.at())}`)}
+    <h2>${esc(n ? n.t[en] : sc.t)}</h2><p>${esc(n ? n.d[0][en] : sc.s)}</p>
+    <div class="cap-box"><b>${KE('왜 지금', 'Why now')}</b><span>${esc(ndWhyLine(id))}</span></div>
+    <button type="button" class="cap-go" data-replay="${id}"${go ? '' : ' data-force="1"'}>${CAP_I.play}${go ? KE('다시 재생', 'Play again') : KE('그래도 미리 보기', 'Preview anyway')}</button>
+    <details class="cap-ck"><summary>${KE('보내기 전에 확인한 것', 'Checked before sending')}<em>${ok} / ${L.length}</em></summary><ul>${L.map(([o, t]) => `<li class="${o ? 'ok' : 'no'}"><i>${o ? I.check : I.x}</i><span>${esc(t)}</span></li>`).join('')}</ul>${go ? '' : `<p class="no">${KE('그래서 지금은 아무것도 보내지 않아요. iPhone도 조용해요.', 'So nothing goes out now, and the iPhone stays quiet.')}</p>`}</details>
+    <details class="cap-dec"><summary>${KE('어떻게 골랐나', 'How it chose')}</summary>${ndWhy(id)}</details>
+    ${n ? capMore({ d: [], w: n.w }, en, false) : ''}${capEnd(onStep)}</div>`;
+}
+function capNdFoot(mode) {
+  const tg = [['snd', NDP.snd, ND_SPK, '벨소리 · 알림음'], ['vox', NDP.vox, ND_VOICE, '페치 목소리'], ['rn', RN.on, I.bell, '내 기기에도 알림']];
+  return `<div class="cap-foot"><div class="nd-tg" role="group" aria-label="실제로 켜지는 기능">${tg.map(([k, on, ic, l]) => `<button type="button" data-tg="${k}" aria-pressed="${on}">${ic}<span>${l}</span></button>`).join('')}</div><p class="nd-tgn" role="status">${esc(ND.tgNote)}</p>
+    ${mode === 'guide' ? `<details class="cap-ev"><summary>${KE('근거 보기 · 연구 8가지와 개입 원칙', 'Evidence · eight studies and the rules')}</summary>${ndPolCard()}<p class="nd-note">${ND_NOTE}</p></details>` : ''}</div>`;
+}
+/* 발표자 창으로 보내는 한 장 — 같은 PN을 쓴다 */
+function capData(k, intro, en) {
+  if (intro) return { t: KE('진료와 진료 사이, 사라지는 시간을 남겨요', 'Keeping the time between visits'), d: [KE('수아를 소개하고 세 화면을 짚어 줘요.', 'Introduce Sua and point out the three screens.'), ...CH.map((c, j) => `${j + 1}. ${c[en]}`)], w: [], x: '' };
+  const sc = S.view === 'nudge' && ND.sel && SC(ND.sel), n = sc ? PN['nd-' + ND.sel] : PN[k] || PN.today;
+  if (sc && !n) return { t: sc.t, d: [sc.s], w: [], x: '' };
+  return { t: n.t[en], d: n.d.map(p => p[en]), w: (n.w || []).map(p => p[en]), x: n.x ? n.x[en] : '' };
+}
+const NB = typeof BroadcastChannel === 'function' ? new BroadcastChannel('fechner-pn') : null;
+let capLast = '', capLastK = '', capT = 0;
+function capRender(force) {
+  const mode = stMode(), en = I18N.lang === 'en' ? 1 : 0, vi = Math.max(0, VIEWS.indexOf(S.view)), N = STORY.length, i = S.story.step, st = STORY[i] || STORY[0], k = pnKey();
+  VIEWS.forEach((v, j) => { const b = $('#vw-' + v); b.setAttribute('aria-current', j === vi ? 'step' : 'false'); b.classList.toggle('done', j < vi); b.querySelector('b').innerHTML = j < vi ? I.check : String(j + 1); });
+  $('#st-n').textContent = `${i + 1} / ${N}`; $('#st-prev').disabled = i <= 0; $('#st-next').disabled = i >= N - 1;
+  $('#prog').style.width = ((i + 1) / N * 100).toFixed(1) + '%';
+  $('#cap-mode').textContent = `${KE('설명', 'Notes')} · ${CAP_MODES.find(x => x[0] === mode)[1 + en]}`;
+  const onStep = st.ch === vi && stK(st) === k, intro = !!st.intro && onStep;
+  const sig = [mode, k, i, intro, vi === 1 ? ND.sel : '', en].join('|');
+  if (!force && sig === capLast) return;
+  const D = capData(k, intro, en), nx = STORY[i + 1];
+  NB?.postMessage({ type: 'note', ch: CH[vi][en], n: i + 1, N, onStep, ...D, next: nx ? ((PN[stK(nx)] || {}).t || [])[en] || '' : '',
+    L: { what: KE('이 화면이 하는 일', 'What it does'), why: KE('왜 필요한가', 'Why it matters'), try: KE('눌러 보기', 'Try'), next: KE('다음', 'Next'), prev: KE('이전', 'Previous'), end: KE('마지막 단계예요', 'Last step'), off: KE('안내 단계 밖 · 직접 둘러보는 중', 'Off the guided path · exploring') } });
+  const w = $('#capw'), same = capLastK === k + '|' + intro, open = same ? [...w.querySelectorAll('details[open]')].map(d => d.className) : [];
+  capLast = sig; capLastK = k + '|' + intro;
+  w.hidden = mode === 'off' && vi !== 1;
+  const card = mode === 'off' ? '' : mode === 'present' ? `<div class="cap min" style="--c:var(${CH_C[vi]})"><h2>${esc(D.t)}</h2></div>`
+    : intro ? capIntro(en) : vi === 1 ? capNd(en, st, onStep) : capNote(k, en, vi, st, onStep);
+  w.innerHTML = card + (vi === 1 ? capNdFoot(mode) : '');
+  open.forEach(c => w.querySelector('details.' + c.split(' ')[0])?.setAttribute('open', ''));
+  if (!same) w.querySelector('.cap')?.classList.add('in');
+  $('#st-start', w)?.addEventListener('click', () => stGo(1));
+  w.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => playNudge(b.dataset.replay, !!b.dataset.force));
+  w.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => ndTg(b));
+}
+// Any render in the stage may change the screen; re-key after it settles. The card itself and the nudge iPhone's animations don't count
+new MutationObserver(ms => { if (ms.every(m => m.target.closest?.('#capw, #nscreen'))) return; clearTimeout(capT); capT = setTimeout(() => capRender(), 60); })
   .observe($('#stage'), { subtree: true, childList: true, attributes: true, attributeFilter: ['data-view', 'aria-pressed'] });
-$('#pn-tog').textContent = PN_L.btn[I18N.lang === 'en' ? 1 : 0];
-$('#pn-tog').setAttribute('aria-pressed', String(!S.pnOff));
-$('#pn-tog').onclick = () => { S.pnOff = !S.pnOff; save(); $('#pn-tog').setAttribute('aria-pressed', String(!S.pnOff)); pnRender(true); };
+const capWin = () => window.open('notes.html', 'fechner-notes', 'popup,width=560,height=880');
+if (NB) NB.onmessage = e => { const m = e.data || {}; if (m.type !== 'cmd') return; if (m.cmd === 'next') stGo(1); else if (m.cmd === 'prev') stGo(-1); else capRender(true); };
 /* ── 셸 ─────────────────────────────────────────────────────────── */
 const VIEWS = ['app', 'nudge', 'doctor'];
 function setView(v) {
   if (!VIEWS.includes(v)) v = v === 'doctor' ? 'doctor' : 'app';
+  if (v !== 'nudge' && S.view === 'nudge' && typeof ndStop === 'function') ndStop();   // leaving the interventions view stops its scene
   S.view = v; save(); $('#stage').dataset.view = v;
-  VIEWS.forEach(k => $('#vw-' + k).setAttribute('aria-pressed', String(k === v)));
   if (v === 'nudge' && typeof renderNudge === 'function') renderNudge();
-  fitDevices();
+  fitDevices(); capRender(true);
 }
-VIEWS.forEach(k => $('#vw-' + k).onclick = () => setView(k));
+/* 위 줄 — 장 셋은 그 장의 첫 단계로, ◀ ▶ · 방향키 · 클리커(PageUp/PageDown)는 한 단계씩 */
+VIEWS.forEach((v, j) => { const b = $('#vw-' + v); b.querySelector('span').textContent = CH[j][I18N.lang === 'en' ? 1 : 0]; b.onclick = () => stTo(STORY.findIndex(s => s.ch === j)); });
+$('#st-prev').innerHTML = CAP_I.prev; $('#st-next').innerHTML = CAP_I.next;
+$('#st-prev').setAttribute('aria-label', KE('이전 단계', 'Previous step')); $('#st-next').setAttribute('aria-label', KE('다음 단계', 'Next step')); $('#more').setAttribute('aria-label', KE('더 보기', 'More'));
+$('#st-prev').onclick = () => stGo(-1); $('#st-next').onclick = () => stGo(1);
+const mnSet = (b, m, on) => { m.hidden = !on; b.setAttribute('aria-expanded', String(on)); };
+const mnClose = () => { mnSet($('#cap-mode'), $('#cap-menu'), false); mnSet($('#more'), $('#more-menu'), false); };
+function capMenu() {
+  const m = stMode(), en = I18N.lang === 'en';
+  $('#cap-menu').innerHTML = CAP_MODES.map(([k, ko, e, sko, se]) => `<button type="button" role="menuitemradio" aria-checked="${m === k}" data-cm="${k}"><b>${en ? e : ko}</b><small>${en ? se : sko}</small></button>`).join('')
+    + (m === 'present' ? `<button type="button" data-cm="win"><b>${KE('발표자 창 다시 열기', 'Reopen the presenter window')}</b></button>` : '');
+  $('#cap-menu').querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { const v = b.dataset.cm; mnClose(); if (v === 'win') return capWin(); S.story.mode = v; save(); capRender(true); if (v === 'present') capWin(); });
+}
+$('#cap-mode').onclick = e => { e.stopPropagation(); const open = $('#cap-menu').hidden; mnClose(); if (open) { capMenu(); mnSet($('#cap-mode'), $('#cap-menu'), true); } };
+$('#more').onclick = e => { e.stopPropagation(); const open = $('#more-menu').hidden; mnClose(); if (open) mnSet($('#more'), $('#more-menu'), true); };
+$('#more-menu').addEventListener('click', () => mnClose());
+document.addEventListener('click', e => { if (!e.target.closest?.('.sh-mn')) mnClose(); });
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented) return;
+  if (e.key === 'Escape') return mnClose();
+  if (e.target.closest?.('input, textarea, select, [contenteditable="true"], [role="slider"], dialog')) return;
+  const d = e.key === 'ArrowRight' || e.key === 'PageDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'PageUp' ? -1 : 0;
+  if (d) { e.preventDefault(); stGo(d); }
+});
 $('#pal-open').onclick = openPalette;
 $('#fetch-open').onclick = openFetchSheet;
 $('#logo').insertAdjacentHTML('afterbegin', mascot('calm', 24));
@@ -14170,11 +14325,11 @@ $('#screen').style.setProperty('--kbd-h', $('#screen .kbd').offsetHeight + 'px')
 const APP_DI = island($('#screen'));
 $('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; VOX.stop(); EAR.stop(); try { localStorage.removeItem(KEY); localStorage.removeItem('fechner-v3-ph'); } catch (e) {} const ls = S.langSet; S = FRESH(); S.lang = I18N.lang; S.langSet = ls;
   convReset(VENT);
-  rebuild(); APP_DI.rest(); setView('app'); renderAll(); if (typeof nudgeReset === 'function') nudgeReset(); obStart(); };
+  rebuild(); APP_DI.rest(); setView('app'); renderAll(); if (typeof nudgeReset === 'function') nudgeReset(); obStart(); capRender(true); };
 window.addEventListener('resize', fitDevices);
 setView(S.view); renderAll();
 if (S.onb) obRender(0);
-pnRender(true);
+capRender(true);
 </script>
 <script type="module">
 /* ═════════════════════════════════════════════════════════════════════

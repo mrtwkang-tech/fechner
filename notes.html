@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fechner · 발표자 메모</title>
+<style>
+/* 발표자 창 — index.html의 설명 층이 BroadcastChannel 'fechner-pn'으로 보내는 한 장을 크게 보여 준다.
+   청중 화면에는 제목만 남고, 하는 일 · 왜 · 눌러 보기 · 다음 단계는 여기서만 본다. ◀ ▶ · 방향키 · 클리커로 넘긴다. */
+:root{--bg:#1F2328;--bar:#2B3036;--ink:#EEF1F4;--sub:#9AA3AD;--line:#3A4048;--btn:#2F353C;--macaw:#1CB0F6;--feather:#58CC02;--fox:#FF9600;
+  --sans:"Public Sans","Apple SD Gothic Neo","Pretendard Variable","Pretendard","Malgun Gothic",-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 26px;background:var(--bar);font-size:14px;font-weight:700;color:var(--sub)}
+header b{color:var(--ink);font-variant-numeric:tabular-nums}
+main{flex:1;overflow:auto;padding:26px 30px;display:flex;flex-direction:column;gap:22px}
+.off{font-size:13px;font-weight:700;color:var(--fox)}
+h1{font-size:30px;line-height:1.25;letter-spacing:-.01em}
+h2{font-size:12.5px;letter-spacing:.06em;color:#7FD0FB;margin-bottom:8px}
+ul{padding-left:20px;display:grid;gap:8px;font-size:18px;line-height:1.55}
+.why li::marker{color:var(--fox)}
+.try{font-size:17px;line-height:1.55}
+.nx{border-top:1px solid var(--line);padding-top:16px;font-size:15px;color:var(--sub)}
+.nx b{color:var(--ink)}
+footer{display:flex;gap:10px;padding:16px 30px 22px}
+footer button{flex:1;height:52px;border:0;border-radius:12px;background:var(--btn);color:var(--ink);font:800 16px var(--sans);cursor:pointer}
+footer button.p{background:var(--macaw);color:#05263A}
+footer button:disabled{opacity:.4;cursor:default}
+.wait{color:var(--sub);font-size:16px;line-height:1.6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><span id="ch">Fechner</span><b id="pos"></b></header>
+<main id="main"><p class="wait" id="wait">데모 창과 연결하는 중이에요. 데모 창의 「설명 · 발표」를 켜 두세요.<br>Connecting to the demo window. Keep "Notes · Present" on there.</p></main>
+<footer><button type="button" id="prev">◀</button><button type="button" class="p" id="next">▶</button></footer>
+<script>
+const ch = 'BroadcastChannel' in window ? new BroadcastChannel('fechner-pn') : null;
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const t0 = Date.now(); let last = null;
+const clock = () => { const s = Math.floor((Date.now() - t0) / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+function draw() {
+  const m = last; if (!m) return;
+  const L = m.L || {}, li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+  document.documentElement.lang = /[가-힣]/.test(m.t) ? 'ko' : 'en';
+  $('#ch').textContent = m.ch || ''; $('#pos').textContent = `${m.n} / ${m.N} · ${clock()}`;
+  $('#main').innerHTML = `${m.onStep ? '' : `<p class="off">${esc(L.off)}</p>`}<h1>${esc(m.t)}</h1>
+    ${m.d && m.d.length ? `<section><h2>${esc(L.what)}</h2><ul>${li(m.d)}</ul></section>` : ''}
+    ${m.w && m.w.length ? `<section class="why"><h2>${esc(L.why)}</h2><ul>${li(m.w)}</ul></section>` : ''}
+    ${m.x ? `<section><h2>${esc(L.try)}</h2><p class="try">${esc(m.x)}</p></section>` : ''}
+    <p class="nx">${m.next ? `${esc(L.next)} · <b>${m.n + 1} ${esc(m.next)}</b>` : esc(L.end)}</p>`;
+  $('#prev').textContent = `◀ ${L.prev || ''}`; $('#next').textContent = `${L.next || ''} ▶`;
+  $('#prev').disabled = m.n <= 1; $('#next').disabled = m.n >= m.N;
+}
+const send = cmd => ch && ch.postMessage({ type: 'cmd', cmd });
+if (ch) { ch.onmessage = e => { if (e.data && e.data.type === 'note') { last = e.data; draw(); } }; send('hello'); }
+else $('#wait').textContent = '이 브라우저는 창끼리 연결을 못 해요. / This browser cannot link windows.';
+setInterval(() => { if (last) $('#pos').textContent = `${last.n} / ${last.N} · ${clock()}`; }, 1000);
+$('#prev').onclick = () => send('prev'); $('#next').onclick = () => send('next');
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); send('next'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); send('prev'); }
+});
+</script>
+</body>
+</html>
