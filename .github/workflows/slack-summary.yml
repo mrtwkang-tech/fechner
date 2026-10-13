@@ -1,0 +1,37 @@
+# Posts a plain-Korean summary of every push to main to Slack #github, so teammates who don't read code
+# can follow what changed. Needs two repo secrets: ANTHROPIC_API_KEY and SLACK_WEBHOOK_URL.
+# The same workflow and script live in mrtwkang-tech/fechner and mrtwkang-tech/fechner-site; keep them in sync.
+
+name: Slack summary
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: pip install "anthropic>=1.13,<2"
+
+      - name: Summarize and post
+        run: python .github/scripts/slack_summary.py
+        env:
+          REPO_LABEL: 앱 데모
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
