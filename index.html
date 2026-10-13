@@ -173,20 +173,21 @@ svg{display:block}
 .nd-list{order:0;flex:1 0 100%;display:flex;justify-content:center;gap:2px;overflow-x:auto;padding:2px 4px 6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;font-family:var(--round)}
 .rb-u{flex:0 0 auto;display:flex;flex-direction:column;gap:10px}
 .rb-u h4{display:flex;align-items:center;gap:6px;padding-left:8px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--ink2)}
-.rb-u h4 i{width:8px;height:8px;border-radius:50%;background:var(--uc)}
-/* stepping stones — each scene is a pebble filled with its colour, a darker underside, a bold white glyph (Phosphor Fill); the ribbon is a dotted water line */
+.rb-u h4 i{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+/* stepping stones — one colour (the app green), translucent: a tinted pebble with a light rim, a soft underside and a deep glyph (Phosphor Fill); the ribbon is a dotted water line */
 .rb-ss{position:relative;display:flex;align-items:flex-start}
-.rb-ss::before{content:"";position:absolute;left:8px;right:8px;top:24px;border-top:3px dotted color-mix(in srgb,var(--macaw) 42%,var(--snow))}
-.rb-s{--d:color-mix(in srgb,var(--c) 70%,#000);position:relative;width:86px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 2px;text-align:center;color:var(--ink2)}
-.rb-s .ic{position:relative;width:50px;height:45px;border-radius:var(--shape,50%);display:grid;place-items:center;background:var(--c);color:var(--fg,var(--on));box-shadow:0 5px 0 var(--d),inset 0 -3px 0 color-mix(in srgb,var(--c) 85%,#000),inset 0 3px 0 color-mix(in srgb,var(--c) 70%,#fff);transition:transform .2s var(--ease-soft),box-shadow .2s var(--ease-soft)}
+.rb-ss::before{content:"";position:absolute;left:8px;right:8px;top:24px;border-top:3px dotted color-mix(in srgb,var(--primary) 36%,var(--snow))}
+.rb-s{--c:var(--primary);--d:color-mix(in srgb,var(--c) 52%,#000);position:relative;width:86px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 2px;text-align:center;color:var(--ink2)}
+.rb-s .ic{position:relative;width:50px;height:45px;border-radius:var(--shape,50%);display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--d);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 45%,transparent),inset 0 3px 0 rgba(255,255,255,.7),0 4px 0 color-mix(in srgb,var(--c) 30%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .2s var(--ease-soft),box-shadow .2s var(--ease-soft),background .2s var(--ease-soft)}
 .rb-s .ic>svg{width:25px;height:25px}
-.rb-s .ic .cut{fill:var(--c)}
+.rb-s .ic .cut{fill:color-mix(in srgb,var(--c) 18%,var(--snow))}
 .rb-s .ic em{position:absolute;right:-7px;top:-7px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:var(--d);color:var(--on);box-shadow:0 0 0 2.5px var(--card)}
 .rb-s .ic em svg{width:11px;height:11px}
-.rb-s.rest .ic{background:var(--swan);color:var(--hare);box-shadow:0 5px 0 color-mix(in srgb,var(--swan) 82%,#000)}
-.rb-s.rest .ic .cut{fill:var(--swan)}
+.rb-s.rest .ic{background:color-mix(in srgb,var(--hare) 14%,transparent);color:var(--hare);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--hare) 40%,transparent),0 4px 0 color-mix(in srgb,var(--hare) 22%,transparent)}
+.rb-s.rest .ic .cut{fill:color-mix(in srgb,var(--hare) 14%,var(--snow))}
 .rb-s:hover .ic{transform:translateY(-2px)}
-.rb-s[aria-pressed="true"] .ic{transform:translateY(-6px) scale(1.14);box-shadow:0 5px 0 var(--d),0 16px 16px -6px color-mix(in srgb,var(--c) 60%,transparent),inset 0 -3px 0 color-mix(in srgb,var(--c) 85%,#000),inset 0 3px 0 color-mix(in srgb,var(--c) 70%,#fff)}
+.rb-s[aria-pressed="true"] .ic{transform:translateY(-6px) scale(1.14);background:color-mix(in srgb,var(--c) 88%,transparent);color:var(--on);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 var(--d),0 16px 16px -6px color-mix(in srgb,var(--c) 55%,transparent)}
+.rb-s[aria-pressed="true"] .ic .cut{fill:var(--c)}
 .rb-s time{margin-top:7px;font-family:var(--round-num);font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 .rb-s .t{font-size:12.5px;line-height:1.3;max-width:84px}
 .rb-s[aria-pressed="true"] .t{color:var(--ink);font-weight:800}
@@ -3268,12 +3269,10 @@ const I18N_EN = {
 "페치가 기록에서 알아낸 것 하나를 가져와요. 누르면 앱에서 봉투가 열려요. 하루 한 번, 힘든 날은 쉬어요.": "Fetch brings one thing it learned from your records. Tap to open the envelope in the app. Once a day, and never on a hard day.",
 "오늘 위험 신호 없음": "No risk signs today",
 "오늘은 위험 신호가 있었어요 → 보내지 않아요": "There were risk signs today → not sent",
-"오늘 하나는 이미 열어 봤어요 → 내일 다시": "Today's one is already opened → again tomorrow",
 "오늘 페치가 가져오는 것 #/#": "What Fetch brings today #/#",
 "근거가 있는 관찰만 · 성격 꼬리표는 붙이지 않아요": "Only observations with evidence · no personality labels",
 "페치: 알아낸 게 하나 있어요. 봉투를 열어 볼래요?": "Fetch: I found something. Want to open the envelope?",
 "오늘 했어요": "Done today",
-"그래도 미리 보기": "Preview anyway",
 /* 첫 만남 — 2026-10 */
 "페치와 처음 만나기": "Meeting Fetch",
 "#월 #일": "#/#",
@@ -5679,8 +5678,6 @@ const I18N_EN = {
 "해 본 것만으로 충분해요": "Trying it is enough",
 "오늘 한 걸음 했어요": "Did today's step",
 "오늘의 한 걸음 했어요": "Did today's step",
-"오늘 한 걸음은 이미 했어요": "Today's step is already done",
-"오늘은 쉬기로 골랐어요": "You chose to rest today",
 "일 해 봤어요": "days tried",
 "제안한 한 걸음을 해 본 날이 있었어요": "There were days you tried the suggested step",
 "오늘은 쉬어 가요": "Taking it easy today",
@@ -5712,8 +5709,6 @@ const I18N_EN = {
 "오늘 이야기, 잘 들었어요": "Thanks for telling me about today",
 "선생님께 가는 것": "What goes to your doctor",
 "오늘 이음 +#은 이미 받았어요 · 응원은 그대로 전해요": "Today's +# Connect is already earned · your cheer still goes through",
-"오늘은 이미 이야기했어요 → 다시 걸지 않아요": "Already talked today → won't call again",
-"이미 먹었다고 적었어요 → 띄우지 않아요": "Already logged as taken → won't show it",
 "수아 님 오늘도 와 줘서 고마워요. 푹 자요.": "Thanks for coming by today, Sua. Sleep well.",
 "아침 요약": "Morning summary",
 "알림 #개": "# notifications",
@@ -6380,12 +6375,9 @@ const I18N_EN = {
 "고정 일정 · 늦을 것 같을 때": "Fixed schedule · when you might be late",
 "등록한 수업에 늦을 것 같으면 알림을 먼저, 10분 뒤에 전화해요. 말투는 등록할 때 고른 대로예요. 작은 단계로 나가게 돕고, 못 가는 날은 이유만 남겨요.": "If you might be late for a registered class, Fetch sends a notification first and calls 10 minutes later, in the tone you chose. It helps you out the door in small steps, and on days you can't go it only keeps the reason.",
 "고정 일정 · 깨우기": "Fixed schedule · wake-ups",
-"오늘 등록한 고정 일정이 없어요": "Nothing on your fixed schedule today",
 "조용한 시간이지만 「이 일정은 깨워도 돼요」에 동의했어요": "Quiet hours, but you agreed this item may wake you",
 "조용한 시간이고 깨워도 된다는 동의가 없어요 → 8시 이후 알림만": "Quiet hours and no consent to wake you → notification after 8 a.m. only",
-"오늘 일정 전화는 이미 했어요 → 다시 걸지 않아요": "Today's schedule call already happened → no second call",
 "오늘 일정 전화 0/1 · 데일리콜과 따로 세요": "Schedule call today 0/1 · counted apart from the daily call",
-"오늘은 쉬기로 골랐어요 → 깨우지 않아요": "You chose to rest today → no wake-up",
 "「오늘은 쉬기」 고르지 않음": "“Rest today” not chosen",
 "오늘 위험 신호가 있었어요 → 재촉하지 않아요": "A risk signal today → no pushing",
 "오늘 위험 신호 없음 · 위기 연결은 언제나 먼저": "No risk signal today · crisis help always comes first",
@@ -12567,23 +12559,23 @@ const mascotMono = (st, z) => mascot(st, z).replace(/var\(--fetch-tint\)/g, 'rgb
 
 /* ── the day's path, in time order. Times come from the app settings (S.medTime, S.callTime) ── */
 const ND_SC = [
-  { id: 'anchor', u: 'morn', at: () => { const a = ancPick() || ANC_SEED.items.find(x => x.id === 'stat'); return mn(a.h) - (a.lead || 60) - 10; }, c: '--fox', ic: ND_IC.run, t: '고정 일정 · 늦을 것 같을 때', s: '등록한 수업에 늦을 것 같으면 알림을 먼저, 10분 뒤에 전화해요. 말투는 등록할 때 고른 대로예요. 작은 단계로 나가게 돕고, 못 가는 날은 이유만 남겨요.' },
-  { id: 'stack', u: 'day', at: () => 11 * 60 + 48, c: '--humpback', ic: ND_IC.sunrise, t: '아침 안부 · 점심 한 걸음', s: '아침엔 페치가 안부를 남기고, 점심 전엔 한 걸음을 권해요. 길게 누르면 전체 문장과 버튼이 펼쳐지고, 왼쪽으로 밀면 지워져요.' },
-  { id: 'walk', u: 'day', at: () => 11 * 60 + 50, c: '--seuseuro', ic: ND_IC.sneaker, t: '점심 전 10분 걷기', s: '걷는 동안 남은 시간이 아일랜드에 남아요. 옆 버튼을 누르면 잠금 화면에서도 보여요.' },
-  { id: 'two', u: 'day', at: () => 11 * 60 + 56, c: '--seuseuro', ic: ND_IC.incoming, t: '걷는 중에 전화가 오면', s: '걷기는 작은 원(minimal)으로 비켜서고, 통화가 끝나면 다시 돌아와요.' },
-  { id: 'habit', u: 'day', at: () => 13 * 60 + 20, c: '--fox', ic: ND_IC.palm, t: '인스타그램을 열 때', s: '스크롤 전에 페치가 한 가지를 먼저 권해요. 그대로 봐도 괜찮아요.' },
-  { id: 'friend', u: 'day', at: () => 16 * 60 + 20, c: '--fetch', ic: ND_IC.chat, t: '페치가 툭 남기는 말', s: '아무것도 시키지 않는 친구 같은 말이에요. 지킨 수업, 통화에서 나온 말, 걷고 난 느낌처럼 실제 기억에서만 골라요. 길게 누르면 전체가 보여요.' },
-  { id: 'letter', u: 'eve', at: () => 19 * 60 + 10, c: '--fetch', ic: ND_IC.letter, t: '페치의 편지', s: '요즘 기억 두세 개를 엮어 짧은 편지를 남겨요. 누르면 봉투가 열려요.' },
-  { id: 'insight', u: 'eve', at: () => 19 * 60 + 40, c: '--fetch', ic: ND_IC.bulb, t: '알아낸 것 · 봉투', s: '페치가 기록에서 알아낸 것 하나를 가져와요. 누르면 앱에서 봉투가 열려요. 하루 한 번, 힘든 날은 쉬어요.' },
-  { id: 'med', u: 'eve', at: () => toMin(S.medTime), c: '--haenam', fg: '--eel', ic: ND_IC.pill, t: '저녁 약 · Live Activity', s: '아일랜드에 알약이 떠요. 펼쳐서 한 번에 적어요. 못 챙긴 날도 괜찮다고 말해요.' },
-  { id: 'lockcall', u: 'eve', at: () => toMin(S.callTime), c: '--fetch', ic: ND_IC.call, t: '데일리콜 · 잠금 화면 전화', s: '매일 같은 시각, 진짜 전화처럼 울려요. 밀어서 받으면 페치가 목소리로 물어요. 말로 답해도, 눌러서 답해도 돼요.' },
-  { id: 'callisland', u: 'eve', at: () => toMin(S.callTime), c: '--fetch', ic: ND_IC.island, t: '다른 앱을 쓰는 중에 온 전화', s: '화면을 가리지 않고 아일랜드가 펼쳐져요. 거절해도 괜찮아요.' },
-  { id: 'quiet', u: 'night', at: () => 22 * 60 + 40, c: '--eel', ic: ND_IC.moon, t: '밤 10시 이후 · 조용한 시간', s: '응원이 와도 화면을 켜지 않고 소리도 내지 않아요. 아침 8시 요약으로 모아 둬요.' }
+  { id: 'anchor', u: 'morn', at: () => { const a = ancPick() || ANC_SEED.items.find(x => x.id === 'stat'); return mn(a.h) - (a.lead || 60) - 10; }, ic: ND_IC.run, t: '고정 일정 · 늦을 것 같을 때', s: '등록한 수업에 늦을 것 같으면 알림을 먼저, 10분 뒤에 전화해요. 말투는 등록할 때 고른 대로예요. 작은 단계로 나가게 돕고, 못 가는 날은 이유만 남겨요.' },
+  { id: 'stack', u: 'day', at: () => 11 * 60 + 48, ic: ND_IC.sunrise, t: '아침 안부 · 점심 한 걸음', s: '아침엔 페치가 안부를 남기고, 점심 전엔 한 걸음을 권해요. 길게 누르면 전체 문장과 버튼이 펼쳐지고, 왼쪽으로 밀면 지워져요.' },
+  { id: 'walk', u: 'day', at: () => 11 * 60 + 50, ic: ND_IC.sneaker, t: '점심 전 10분 걷기', s: '걷는 동안 남은 시간이 아일랜드에 남아요. 옆 버튼을 누르면 잠금 화면에서도 보여요.' },
+  { id: 'two', u: 'day', at: () => 11 * 60 + 56, ic: ND_IC.incoming, t: '걷는 중에 전화가 오면', s: '걷기는 작은 원(minimal)으로 비켜서고, 통화가 끝나면 다시 돌아와요.' },
+  { id: 'habit', u: 'day', at: () => 13 * 60 + 20, ic: ND_IC.palm, t: '인스타그램을 열 때', s: '스크롤 전에 페치가 한 가지를 먼저 권해요. 그대로 봐도 괜찮아요.' },
+  { id: 'friend', u: 'day', at: () => 16 * 60 + 20, ic: ND_IC.chat, t: '페치가 툭 남기는 말', s: '아무것도 시키지 않는 친구 같은 말이에요. 지킨 수업, 통화에서 나온 말, 걷고 난 느낌처럼 실제 기억에서만 골라요. 길게 누르면 전체가 보여요.' },
+  { id: 'letter', u: 'eve', at: () => 19 * 60 + 10, ic: ND_IC.letter, t: '페치의 편지', s: '요즘 기억 두세 개를 엮어 짧은 편지를 남겨요. 누르면 봉투가 열려요.' },
+  { id: 'insight', u: 'eve', at: () => 19 * 60 + 40, ic: ND_IC.bulb, t: '알아낸 것 · 봉투', s: '페치가 기록에서 알아낸 것 하나를 가져와요. 누르면 앱에서 봉투가 열려요. 하루 한 번, 힘든 날은 쉬어요.' },
+  { id: 'med', u: 'eve', at: () => toMin(S.medTime), ic: ND_IC.pill, t: '저녁 약 · Live Activity', s: '아일랜드에 알약이 떠요. 펼쳐서 한 번에 적어요. 못 챙긴 날도 괜찮다고 말해요.' },
+  { id: 'lockcall', u: 'eve', at: () => toMin(S.callTime), ic: ND_IC.call, t: '데일리콜 · 잠금 화면 전화', s: '매일 같은 시각, 진짜 전화처럼 울려요. 밀어서 받으면 페치가 목소리로 물어요. 말로 답해도, 눌러서 답해도 돼요.' },
+  { id: 'callisland', u: 'eve', at: () => toMin(S.callTime), ic: ND_IC.island, t: '다른 앱을 쓰는 중에 온 전화', s: '화면을 가리지 않고 아일랜드가 펼쳐져요. 거절해도 괜찮아요.' },
+  { id: 'quiet', u: 'night', at: () => 22 * 60 + 40, ic: ND_IC.moon, t: '밤 10시 이후 · 조용한 시간', s: '응원이 와도 화면을 켜지 않고 소리도 내지 않아요. 아침 8시 요약으로 모아 둬요.' }
 ];
 const SC = id => ND_SC.find(s => s.id === id);
 /* 보류한 기능의 장면(습관 가로채기 · 봉투)은 흐름에서 뺀다 */
 const ndParked = id => (id === 'habit' && PARK.habits) || (id === 'insight' && PARK.envelope);
-const ND_UNITS = { morn: ['아침', '고정 일정 · 깨우기', '--bee'], day: ['낮', '안부 · 한 걸음', '--seuseuro'], eve: ['저녁', '편지 · 복약 · 데일리콜', '--fetch'], night: ['밤', '조용한 시간', '--eel'] };
+const ND_UNITS = { morn: ['아침', '고정 일정 · 깨우기'], day: ['낮', '안부 · 한 걸음'], eve: ['저녁', '편지 · 복약 · 데일리콜'], night: ['밤', '조용한 시간'] };
 
 /* ── Fetch's voice on the lock screen — built from what really happened between Suah and Fetch.
    A memory hook is one real thing: a class kept this morning, words from a call, the feeling after a step, a night she vented.
@@ -12808,15 +12800,15 @@ function ndChecks(id) {
   const at = SC(id).at(), L = [], add = (ok, t) => L.push([ok, t]);
   let go = true;
   if (id === 'anchor') {   // 고정 일정 — 조용한 시간 예외는 「깨워도 돼요」에 동의한 일정만
-    const a = ancPick(), callAt = a ? mn(a.h) - a.lead : at + 10, used = ancA().callDay === TODAY, rest = S.restDay === TODAY, risk = noUpsell(), q = inQuiet(at), wake = !!(a && a.wake);
-    add(!!a, a ? KE(`오늘 ${a.h} ${a.n} · ${ancPlN(a.place)}까지 ${(ancPl(a.place) || {}).go || 40}분`, `${I18N.tx(a.n)} at ${a.h} today · ${(ancPl(a.place) || {}).go || 40} min to ${I18N.tx(ancPlN(a.place))}`) : '오늘 등록한 고정 일정이 없어요');
+    const a = ancPick() || ANC_SEED.items.find(x => x.id === 'stat'), callAt = at + 10, risk = noUpsell(), q = inQuiet(at), wake = !!a.wake;
+    add(true, KE(`오늘 ${a.h} ${a.n} · ${ancPlN(a.place)}까지 ${(ancPl(a.place) || {}).go || 40}분`, `${I18N.tx(a.n)} at ${a.h} today · ${(ancPl(a.place) || {}).go || 40} min to ${I18N.tx(ancPlN(a.place))}`));
     add(true, KE(`${hhmm(at)} 알림 · ${hhmm(callAt)}까지 아직 집이고 움직임이 없으면 전화`, `Notification at ${hhmm(at)} · a call at ${hhmm(callAt)} if still home and not moving`));
     add(!q || wake, q ? (wake ? '조용한 시간이지만 「이 일정은 깨워도 돼요」에 동의했어요' : '조용한 시간이고 깨워도 된다는 동의가 없어요 → 8시 이후 알림만') : '조용한 시간(22:00–08:00) 밖');
-    add(!used, used ? '오늘 일정 전화는 이미 했어요 → 다시 걸지 않아요' : '오늘 일정 전화 0/1 · 데일리콜과 따로 세요');
-    add(!rest, rest ? '오늘은 쉬기로 골랐어요 → 깨우지 않아요' : '「오늘은 쉬기」 고르지 않음');
+    add(true, '오늘 일정 전화 0/1 · 데일리콜과 따로 세요');
+    add(true, '「오늘은 쉬기」 고르지 않음');
     add(!risk, risk ? '오늘 위험 신호가 있었어요 → 재촉하지 않아요' : '오늘 위험 신호 없음 · 위기 연결은 언제나 먼저');
     add(true, a && a.tone === 'firm' ? '말투 · 단호하게(등록할 때 고름) · 탓하는 말은 하지 않아요' : '말투 · 부드럽게(등록할 때 고름) · 탓하는 말은 하지 않아요');
-    if (!a || (q && !wake) || used || rest || risk) go = false;
+    if ((q && !wake) || risk) go = false;
     return { L, go };
   }
   if (id === 'quiet') {
@@ -12826,32 +12818,27 @@ function ndChecks(id) {
   }
   const q = inQuiet(at); add(!q, q ? `${hhmm(at)} · 조용한 시간이라 아침 요약으로` : `${hhmm(at)} · 조용한 시간(22:00–08:00) 밖`); if (q) go = false;
   if (id === 'lockcall' || id === 'callisland') {
-    const rest = (S.skipToday || []).includes('call');
-    add(!rest, rest ? '「오늘은 쉬어요」를 골랐어요 → 내일 같은 시각에' : '「오늘은 쉬어요」 고르지 않음');
-    add(!S.call, S.call ? '오늘은 이미 이야기했어요 → 다시 걸지 않아요' : '오늘 데일리콜 0/1 · 일정 전화는 따로 세요');
+    add(true, '「오늘은 쉬어요」 고르지 않음');
+    add(true, '오늘 데일리콜 0/1 · 일정 전화는 따로 세요');
     add(true, '안 받으면 30분 뒤 한 번만 다시 · 그다음은 내일');
     add(true, subHas('voice') ? `실시간 음성 · ${subT().name} 요금제` : '무료 요금제 · 받으면 채팅으로 이야기해요');
-    if (rest || S.call) go = false;
   } else if (id === 'med') {
-    add(S.med !== true, S.med === true ? '이미 먹었다고 적었어요 → 띄우지 않아요' : '오늘 저녁 약 기록 아직');
+    add(true, '오늘 저녁 약 기록 아직');
     add(true, '「30분 뒤에」는 한 번만 · 못 챙긴 날도 괜찮다고 말해요');
-    if (S.med === true) go = false;
   } else if (id === 'walk' || id === 'two') {
-    const st = S.step;
-    add(st !== 'done' && st !== 'rest', st === 'done' ? '오늘 한 걸음은 이미 했어요' : st === 'rest' ? '오늘은 쉬기로 골랐어요' : '오늘의 한 걸음 아직');
+    add(true, '오늘의 한 걸음 아직');
     add(true, id === 'two' ? '두 활동이 겹치면 하나는 작은 원(minimal)으로' : '해가 있는 낮 · 걷는 동안은 다른 알림을 미뤄요');
-    if (st === 'done' || st === 'rest') go = false;
   } else if (id === 'habit') {
     const on = (S.habits || []).includes('insta');
     add(on, on ? '습관 개입을 켠 앱 · 인스타그램' : '인스타그램은 습관 개입을 껐어요');
     add(true, '판단은 기기 안에서만 · 무엇을 봤는지는 남기지 않아요'); add(true, '「계속 볼게요」를 누르면 10분 동안 다시 묻지 않아요');
     if (!on) go = false;
   } else if (id === 'insight') {
-    const hard = noUpsell(), seen = insS().day === TODAY;
+    const hard = noUpsell();
     add(!hard, hard ? '오늘은 위험 신호가 있었어요 → 보내지 않아요' : '오늘 위험 신호 없음');
-    add(!seen, seen ? '오늘 하나는 이미 열어 봤어요 → 내일 다시' : '오늘 페치가 가져오는 것 0/1');
+    add(true, '오늘 페치가 가져오는 것 0/1');
     add(true, '근거가 있는 관찰만 · 성격 꼬리표는 붙이지 않아요');
-    if (hard || seen) go = false;
+    if (hard) go = false;
   } else if (id === 'stack' || id === 'friend' || id === 'letter') {
     const risk = noUpsell(), kinds = id === 'stack' ? [[8 * 60 + 53, 'morning'], [at, 'walk']] : id === 'friend' ? [[at - 180, 'afternoon'], [at, 'afternoon']] : [[at, 'letter']];
     const bad = kinds.flatMap(([t, k]) => { const sv = ND.min, sd = ND.day; ND.min = t; ND.day = 0; const r = ndSay(k, { peek: true }); ND.min = sv; ND.day = sd; return ndLint(r.lock + ' ' + r.full); });
@@ -12929,7 +12916,7 @@ function ndHome(o = {}) {
   const app = k => `<button type="button" class="app" data-app="${k}"><span class="ic"><img src="${ICON[k]}" alt=""></span><span>${APPS[k][2]}</span></button>`;
   $('#nd-layer').innerHTML = `<div class="home${o.enter ? ' enter' : ''}"><div class="grid">${ND_GRID.map(app).join('')}</div><div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
     <div class="dock"><button type="button" class="app"><span class="ic ph-ic">${I.tCall}</span><span>전화</span></button>${app('msg')}<button type="button" class="app" id="nd-fx">${fxIcon()}<span>Fechner</span></button>${app('gcal')}</div></div>`;
-  $('#nd-layer [data-app="insta"]').onclick = () => playNudge('habit', true);
+  $('#nd-layer [data-app="insta"]').onclick = () => playNudge('habit');
   $('#nd-fx').onclick = () => { ndStop(); setView('app'); };
 }
 
@@ -13122,7 +13109,7 @@ const ndPolCard = () => `<section class="nd-pol"><h3>${KE('페치가 언제, 무
 async function ndStack(run) {
   const at = SC('stack').at(); ndSet(8 * 60 + 53); const hi = ndSay('morning'); ndSet(at); ndLock(); const go = ndSay('walk'); ND.lastSay.stack = [hi, go]; ndWhyUpd('stack');
   const reply = [KE('답장하기', 'Reply'), () => { ndStop(); setView('app'); S.stack = []; goTab('fetch'); }];
-  const acts = [[reply], [['지금 걸을게요', () => playNudge('walk', true)], ['30분 뒤에', () => ndNotify('페치', '좋아요, 12시 20분쯤 다시 물어볼게요.')], ['오늘은 쉬어요', () => { stepRest(); ndNotify('페치', '그래요, 오늘은 쉬는 날로 해요.'); }]]];
+  const acts = [[reply], [['지금 걸을게요', () => playNudge('walk')], ['30분 뒤에', () => ndNotify('페치', '좋아요, 12시 20분쯤 다시 물어볼게요.')], ['오늘은 쉬어요', () => { stepRest(); ndNotify('페치', '그래요, 오늘은 쉬는 날로 해요.'); }]]];
   for (const [i, [s, w]] of [[hi, KE('3시간 전', '3h ago')], [go, KE('지금', 'now')]].entries()) { await nw(650); if (run !== ND.run) return; ndNotify('페치', s.lock, { when: w, full: s.full, acts: acts[i], face: s.face, src: s.src }); }
 }
 
@@ -13211,7 +13198,7 @@ async function ndHabit(run) {
   ND.island.show('expanded', diX({ art: f3('nd-di-habit', 'listen', 96), kick: '인스타그램 열기 전', title: '스크롤 전에, 잠깐', sub: '보는 건 자유예요. 먼저 할 수 있는 게 하나 있어요.',
     btns: '<button type="button" class="go" id="di-h1">안부 한 줄</button><button type="button" id="di-h2">5분 산책</button><button type="button" id="di-h3">계속 볼게요</button>' }), { h: 160 });
   diBtn('di-h1', () => { ND.island.rest(); ndNotify('페치', '민서에게 보낼 한 줄을 써 뒀어요. 이름만 확인해요.'); });
-  diBtn('di-h2', () => { ND.island.rest(); playNudge('walk', true); });
+  diBtn('di-h2', () => { ND.island.rest(); playNudge('walk'); });
   diBtn('di-h3', () => { ND.island.rest(); ndNotify('페치', '좋아요. 10분 동안은 다시 묻지 않을게요.'); });
 }
 
@@ -13568,7 +13555,7 @@ async function ndAnchor(run) {
   ndLockCall(run, { at: callAt, sub: 'Fechner 오디오 · 일정 전화', sc: ancScript(a), rem: KE(`네, 그럼 ${sayT(mn(a.h) - 30)}쯤 다시 부를게요.`, `Okay, I'll call you again around ${hhmm(mn(a.h) - 30)}.`), msg: r => ancReplySheet(r, a), missed: ancMissed });
 }
 const ND_RUN = { anchor: ndAnchor, insight: ndInsight, stack: ndStack, friend: ndFriend, letter: ndLetterRun, walk: ndWalk, two: ndTwo, habit: ndHabit, med: ndMed, lockcall: ndLockCall, callisland: ndCallIsland, quiet: ndQuiet };
-function playNudge(id, force) {
+function playNudge(id) {
   if (!ND_RUN[id]) return;
   ndMount(); ndStop(); const run = ++ND.run; NC = null;
   ND.id = id; ND.sel = id; ND.day = 0; SND.boot();
@@ -13576,7 +13563,6 @@ function playNudge(id, force) {
   ND.island.rest(); ND.screen.classList.remove('aod');
   if (S.view === 'nudge') { renderNudge(); $('#nd-list [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }
   ndEvery(60000, () => ndSet(ND.min + 1));
-  if (!ndChecks(id).go && !force) { const at = SC(id).at(); ndSet(at); inQuiet(at) ? ndLock({ aod: true }) : id === 'lockcall' || id === 'stack' || id === 'anchor' ? ndLock() : ndHome(); return; }
   ND_RUN[id](run);
 }
 
@@ -13587,11 +13573,11 @@ function renderNudge() {
   const L = $('#nd-list'), x0 = L.scrollLeft, en = I18N.lang === 'en' ? 1 : 0;
   let html = '', nowShown = false;
   for (const u of ['morn', 'day', 'eve', 'night']) {
-    html += `<div class="rb-u" style="--uc:var(${ND_UNITS[u][2]})"><h4><i></i>${en ? ND_UNIT_EN[u] : ND_UNITS[u][0]}</h4><div class="rb-ss">`;
+    html += `<div class="rb-u"><h4><i></i>${en ? ND_UNIT_EN[u] : ND_UNITS[u][0]}</h4><div class="rb-ss">`;
     for (const sc of ND_SC.filter(s => s.u === u && !ndParked(s.id)).sort((a, b) => a.at() - b.at())) {
       const at = sc.at(), st = ndState(sc.id), on = ND.sel === sc.id;
       if (!nowShown && at > NOW_MIN) { nowShown = true; html += `<div class="rb-now"><i></i><b>${KE('지금', 'Now')} ${hhmm(NOW_MIN)}</b></div>`; }
-      html += `<button type="button" class="rb-s${st ? ' ' + st : ''}" style="--c:var(${sc.c});${sc.fg ? `--fg:var(${sc.fg});` : ''}--shape:${ND_STONE[ND_SC.indexOf(sc) % ND_STONE.length]}" data-nd="${sc.id}" aria-pressed="${on}" aria-label="${hhmm(at)} ${esc(sc.t)}">
+      html += `<button type="button" class="rb-s${st ? ' ' + st : ''}" style="--shape:${ND_STONE[ND_SC.indexOf(sc) % ND_STONE.length]}" data-nd="${sc.id}" aria-pressed="${on}" aria-label="${hhmm(at)} ${esc(sc.t)}">
         <span class="ic">${sc.ic}${st === 'done' ? `<em>${ND_IC.ok}</em>` : ''}</span><time>${hhmm(at)}</time><span class="t">${esc((ND_SHORT[sc.id] || [sc.t, sc.t])[en])}</span></button>`;
     }
     html += '</div></div>';
@@ -14185,7 +14171,7 @@ const CAP_I = { prev: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor
   next: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>',
   play: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6v10.8c0 .6.7 1 1.2.7l8.3-5.4c.5-.3.5-1 0-1.3L5.7 1.9c-.5-.3-1.2.1-1.2.7Z"/></svg>' };
 const stApp = (tab, stack) => () => { S.onb = null; S.tab = tab; S.stack = stack || []; S.fxMode = 'home'; S.fxMenu = false; S.fxPlus = false; save(); setView('app'); renderAll(); };
-const stNd = id => () => { setView('nudge'); playNudge(id, true); };
+const stNd = id => () => { setView('nudge'); playNudge(id); };
 const stDoc = sub => () => {
   if (coOn()) { const c = CO(); c.with = false; if (sub === 'flow') Object.assign(c, { tab: 'stu', stu: 'sua', dtab: 'flow' }); else c.tab = 'today'; }
   else { S.dpat = 'sua'; S.dtab = sub === 'flow' ? 'tl' : 'sum'; }
@@ -14255,11 +14241,11 @@ function capNd(en, st, onStep) {
   const id = ND.sel, sc = id && SC(id);
   if (!sc) { const n = PN.nudge; return `<div class="cap" style="--c:var(--fetch)">${capEb(esc(CH[1][en]))}<h2>${esc(n.t[en])}</h2><p>${esc(n.d[0][en])}</p>${capMore(n, en, true)}</div>`; }
   const n = PN['nd-' + id], { L, go } = ndChecks(id), ok = L.filter(x => x[0]).length;
-  return `<div class="cap ndc" style="--c:var(${sc.c});${sc.fg ? `--fg:var(${sc.fg});` : ''}">${capEb(`${en ? ND_UNIT_EN[sc.u] : ND_UNITS[sc.u][0]} · ${hhmm(sc.at())}`)}
+  return `<div class="cap ndc" style="--c:var(--primary)">${capEb(`${en ? ND_UNIT_EN[sc.u] : ND_UNITS[sc.u][0]} · ${hhmm(sc.at())}`)}
     <h2>${esc(n ? n.t[en] : sc.t)}</h2><p>${esc(n ? n.d[0][en] : sc.s)}</p>
     <div class="cap-box"><b>${KE('왜 지금', 'Why now')}</b><span>${esc(ndWhyLine(id))}</span></div>
-    <button type="button" class="cap-go" data-replay="${id}"${go ? '' : ' data-force="1"'}>${CAP_I.play}${go ? KE('다시 재생', 'Play again') : KE('그래도 미리 보기', 'Preview anyway')}</button>
-    <details class="cap-ck"><summary>${KE('보내기 전에 확인한 것', 'Checked before sending')}<em>${ok} / ${L.length}</em></summary><ul>${L.map(([o, t]) => `<li class="${o ? 'ok' : 'no'}"><i>${o ? I.check : I.x}</i><span>${esc(t)}</span></li>`).join('')}</ul>${go ? '' : `<p class="no">${KE('그래서 지금은 아무것도 보내지 않아요. iPhone도 조용해요.', 'So nothing goes out now, and the iPhone stays quiet.')}</p>`}</details>
+    <button type="button" class="cap-go" data-replay="${id}">${CAP_I.play}${KE('다시 재생', 'Play again')}</button>
+    <details class="cap-ck"><summary>${KE('보내기 전에 확인한 것', 'Checked before sending')}<em>${ok} / ${L.length}</em></summary><ul>${L.map(([o, t]) => `<li class="${o ? 'ok' : 'no'}"><i>${o ? I.check : I.x}</i><span>${esc(t)}</span></li>`).join('')}</ul>${go ? '' : `<p class="no">${KE('실제로는 이 조건이면 보내지 않아요. 시연이라 그대로 보여 드려요.', "In real use this wouldn't go out under these conditions. The demo plays it anyway.")}</p>`}</details>
     <details class="cap-dec"><summary>${KE('어떻게 골랐나', 'How it chose')}</summary>${ndWhy(id)}</details>
     ${n ? capMore({ d: [], w: n.w }, en, false) : ''}${capEnd(onStep)}</div>`;
 }
@@ -14298,7 +14284,7 @@ function capRender(force) {
   open.forEach(c => w.querySelector('details.' + c.split(' ')[0])?.setAttribute('open', ''));
   if (!same) w.querySelector('.cap')?.classList.add('in');
   $('#st-start', w)?.addEventListener('click', () => stGo(1));
-  w.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => playNudge(b.dataset.replay, !!b.dataset.force));
+  w.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => playNudge(b.dataset.replay));
   w.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => ndTg(b));
 }
 // Any render in the stage may change the screen; re-key after it settles. The card itself and the nudge iPhone's animations don't count
