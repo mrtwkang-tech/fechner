@@ -1364,6 +1364,8 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .onb-pg{height:6px;border-radius:6px;background:color-mix(in srgb,var(--fetch) 12%,var(--track));overflow:hidden}
 .onb-pg i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--fetch) 60%,#fff),var(--fetch));transition:width .7s var(--ease-soft)}
 .onb-day{font-size:12px;font-weight:600;color:var(--ink3)}
+.onb-r{display:flex;align-items:center;gap:10px}
+.onb-all{font-size:13px;font-weight:700;color:var(--ink2);padding:7px 12px;border-radius:999px;background:var(--card);box-shadow:var(--soft-shadow),0 0 0 1px rgba(17,24,39,.04)}
 .onb-body{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;padding:14px 24px 0}
 .onb-body::-webkit-scrollbar{display:none}
 .onb-body.fwd>*{animation:obin .55s var(--ease-soft) both}
@@ -14660,11 +14662,11 @@ function obRender(dir = 1) {
   let el = $('#onb'); if (!el) { el = document.createElement('div'); el.id = 'onb'; el.className = 'onb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '페치와 처음 만나기'); $('#screen').appendChild(el); }
   const prog = Math.round(o.i / (OB_STEPS.length - 1) * 100);
   el.dataset.step = st.id; $('#screen').classList.remove('typing');
-  el.innerHTML = `<div class="sbar">${sbarHTML('20:10')}</div><div class="onb-top">${o.i ? `<button type="button" class="onb-bk" id="ob-back" aria-label="뒤로">${I.back}</button>` : '<span></span>'}<div class="onb-pg" aria-hidden="true"><i style="width:${prog}%"></i></div><span class="onb-day">7월 23일</span></div>
+  el.innerHTML = `<div class="sbar">${sbarHTML('20:10')}</div><div class="onb-top">${o.i ? `<button type="button" class="onb-bk" id="ob-back" aria-label="뒤로">${I.back}</button>` : '<span></span>'}<div class="onb-pg" aria-hidden="true"><i style="width:${prog}%"></i></div><span class="onb-r"><span class="onb-day">7월 23일</span>${st.id === 'jump' ? '' : '<button type="button" class="onb-all" id="ob-skipall">건너뛰기</button>'}</span></div>
     <div class="onb-body ${dir > 0 ? 'fwd' : dir < 0 ? 'bwd' : ''}">${st.html(a)}</div>`;
   st.bind?.(el, a);
   const go = $('#ob-next', el); if (go && !go.onclick) go.onclick = () => st.next ? st.next(el, a) : obGo(1);
-  $('#ob-back', el)?.addEventListener('click', () => obGo(-1));
+  $('#ob-back', el)?.addEventListener('click', () => obGo(-1)); $('#ob-skipall', el)?.addEventListener('click', obSkip);
   st.enter?.(a);
 }
 function obGo(d) { const o = S.onb; if (!o) return; VOX.stop(); EAR.stop(); OB_STEPS[o.i].leave?.(); o.i = clamp(o.i + d, 0, OB_STEPS.length - 1); save(); obRender(d); }
@@ -14687,6 +14689,12 @@ function obFinish() {
   const el = $('#onb'); if (el) { el.classList.add('out'); setTimeout(() => el.remove(), 520); }
   APP_DI.show('compact', `<span class="lead">${mascot('cheer', 20)}</span><span class="trail" style="color:var(--on)">${I18N.tx('평소가 생겼어요')}</span>`, { w: 250 });
   setTimeout(() => APP_DI.rest(), 2800);
+}
+/* 건너뛰기 — 시연에서 바로 지금(8주 뒤)으로. 고른 것은 그대로 두고, 고정 일정을 아직 안 골랐으면 수아의 시간표를 그대로 쓴다 */
+function obSkip() {
+  const o = S.onb; if (!o) return; OB_STEPS[o.i].leave?.(); EAR.stop(); $('#screen').classList.remove('typing'); $('#onb .ios-al-bg')?.remove();
+  if (!o.a.anc || !o.a.anc.mode) o.a.anc = { ...(o.a.anc || {}), mode: 'shot' };
+  obFinish();
 }
 /* ── 발표 메모 — 지금 보이는 화면의 기능(왼쪽)과 필요(오른쪽)를 빈 공간에 띄운다.
    환자 앱 · 개입은 화면 양옆, 의사 대시보드는 위쪽 띠. 줄마다 [한국어, 영어] — 번역층을 거치지 않고 언어에 맞는 쪽을 쓴다 ── */
@@ -14849,7 +14857,8 @@ const PN = {
       ['첫마디는 오늘 어땠는지예요. 받지 않아도 아무 일 없어요.', 'The first question is how the day went. Nothing happens if the person does not pick up.']] },
   onb: { t: ['페치와 처음 만나기', 'First meeting with Fetch'],
     d: [['페치가 굴러 들어와 이름, 연결 코드, 다음 진료, 권한, 데일리콜 시각, 고정 일정을 한 화면에 하나씩 물어요.', 'Fetch rolls in and asks one thing per screen: name, connection code, next visit, permissions, call time and fixed schedule.']],
-    w: [['처음부터 많은 것을 요구하지 않아요. 질문 하나에 답 하나.', 'It never asks for much at once: one question, one answer.']] },
+    w: [['처음부터 많은 것을 요구하지 않아요. 질문 하나에 답 하나.', 'It never asks for much at once: one question, one answer.']],
+    x: ['시연이 급하면 오른쪽 위 「건너뛰기」로 바로 지금(9/17)으로 가요.', 'Short on time? "Skip" at the top right goes straight to today (9/17).'] },
   'onb-code': { t: ['연결 코드', 'Connection code'],
     d: [['다니는 병원이나 상담센터의 코드를 넣으면 담당 선생님 화면과 이어지고, 기관이 비용을 내요.', 'A clinic or counseling-center code links the app to the doctor\'s dashboard and makes the institution pay.']],
     w: [['환자가 돈을 내지 않아도 되어야 치료 중인 누구나 쓸 수 있어요.', 'Patients should not have to pay, so anyone in treatment can use it.']] },
