@@ -171,24 +171,28 @@ svg{display:block}
 .nudge-col{font-family:var(--round)}
 /* 하루 띠 — 폰 위 한 줄. 묶음(아침 · 낮 · 저녁 · 밤) 아래 장면 돌, 시각, 짧은 이름 */
 .nd-list{order:0;flex:1 0 100%;display:flex;justify-content:center;gap:2px;overflow-x:auto;padding:2px 4px 6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;font-family:var(--round)}
-.rb-u{flex:0 0 auto;display:flex;flex-direction:column;gap:8px}
+.rb-u{flex:0 0 auto;display:flex;flex-direction:column;gap:10px}
 .rb-u h4{display:flex;align-items:center;gap:6px;padding-left:8px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--ink2)}
 .rb-u h4 i{width:8px;height:8px;border-radius:50%;background:var(--uc)}
+/* stepping stones — each scene is a pebble filled with its colour, a darker underside, a bold white glyph (Phosphor Fill); the ribbon is a dotted water line */
 .rb-ss{position:relative;display:flex;align-items:flex-start}
-.rb-ss::before{content:"";position:absolute;left:10px;right:10px;top:20px;height:3px;border-radius:2px;background:var(--line)}
-.rb-s{position:relative;width:86px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 2px;text-align:center;color:var(--ink2)}
-.rb-s .ic{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,var(--line));color:color-mix(in srgb,var(--c) 78%,var(--ink));transition:transform .2s var(--ease-soft),box-shadow .2s var(--ease-soft)}
-.rb-s .ic>svg{width:21px;height:21px;--ic-tint:color-mix(in srgb,currentColor 20%,transparent)}
-.rb-s .ic em{position:absolute;right:-5px;bottom:-5px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on);box-shadow:0 0 0 2px var(--card)}
+.rb-ss::before{content:"";position:absolute;left:8px;right:8px;top:24px;border-top:3px dotted color-mix(in srgb,var(--macaw) 42%,var(--snow))}
+.rb-s{--d:color-mix(in srgb,var(--c) 70%,#000);position:relative;width:86px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 2px;text-align:center;color:var(--ink2)}
+.rb-s .ic{position:relative;width:50px;height:45px;border-radius:var(--shape,50%);display:grid;place-items:center;background:var(--c);color:var(--fg,var(--on));box-shadow:0 5px 0 var(--d),inset 0 -3px 0 color-mix(in srgb,var(--c) 85%,#000),inset 0 3px 0 color-mix(in srgb,var(--c) 70%,#fff);transition:transform .2s var(--ease-soft),box-shadow .2s var(--ease-soft)}
+.rb-s .ic>svg{width:25px;height:25px}
+.rb-s .ic .cut{fill:var(--c)}
+.rb-s .ic em{position:absolute;right:-7px;top:-7px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:var(--d);color:var(--on);box-shadow:0 0 0 2.5px var(--card)}
 .rb-s .ic em svg{width:11px;height:11px}
-.rb-s.rest .ic{box-shadow:0 0 0 3px var(--line);color:var(--ink3)}
+.rb-s.rest .ic{background:var(--swan);color:var(--hare);box-shadow:0 5px 0 color-mix(in srgb,var(--swan) 82%,#000)}
+.rb-s.rest .ic .cut{fill:var(--swan)}
 .rb-s:hover .ic{transform:translateY(-2px)}
-.rb-s[aria-pressed="true"] .ic{background:var(--c);color:var(--fg,var(--on));box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 24%,transparent);transform:scale(1.08)}
-.rb-s time{margin-top:5px;font-family:var(--round-num);font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.rb-s[aria-pressed="true"] .ic{transform:translateY(-6px) scale(1.14);box-shadow:0 5px 0 var(--d),0 16px 16px -6px color-mix(in srgb,var(--c) 60%,transparent),inset 0 -3px 0 color-mix(in srgb,var(--c) 85%,#000),inset 0 3px 0 color-mix(in srgb,var(--c) 70%,#fff)}
+.rb-s time{margin-top:7px;font-family:var(--round-num);font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 .rb-s .t{font-size:12.5px;line-height:1.3;max-width:84px}
 .rb-s[aria-pressed="true"] .t{color:var(--ink);font-weight:800}
+@media (prefers-reduced-motion:reduce){.rb-s .ic{transition:none}.rb-s:hover .ic,.rb-s[aria-pressed="true"] .ic{transform:none}}
 .rb-now{flex:0 0 auto;width:66px;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:2px}
-.rb-now i{width:3px;height:38px;border-radius:2px;background:var(--ink)}
+.rb-now i{width:3px;height:44px;border-radius:2px;background:var(--ink)}
 .rb-now b{font-family:var(--round-num);font-size:11.5px;font-weight:800;white-space:nowrap;padding:3px 7px;border-radius:8px;background:var(--ink);color:var(--on)}
 .stage[data-view="nudge"] .nd-dev{order:1}
 /* what really switches on */
@@ -12527,6 +12531,25 @@ const f3 = (name, st, size, extra = '') => typeof fetch3d === 'function' ? fetch
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 const ND_BUBBLE = sv('<path d="M4 5h16v11H9.5L4 20z"/>'), ND_SPK = sv('<path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/>');
+/* day-strip glyphs — Phosphor Icons Fill (MIT License, © Phosphor Icons, phosphoricons.com); the Dynamic Island pill is drawn here */
+const ndPh = d => `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+const ND_IC = {
+  run: ndPh('M120,56a32,32,0,1,1,32,32A32,32,0,0,1,120,56Zm103.28,74.08a8,8,0,0,0-10.6-4c-.25.12-26.71,10.72-72.18-20.19-52.29-35.54-88-7.77-89.51-6.57a8,8,0,1,0,10,12.48c.26-.21,25.12-19.5,64.07,3.27-4.25,13.35-12.76,31.82-25.25,47-18.56,22.48-41.11,32.56-67,30A8,8,0,0,0,31.2,208a92.29,92.29,0,0,0,9.34.47c27.38,0,52-12.38,71.63-36.18.57-.69,1.14-1.4,1.69-2.1C133.31,175.29,168,190.3,168,232a8,8,0,0,0,16,0c0-24.65-10.08-45.35-29.15-59.86a104.29,104.29,0,0,0-31.31-15.81A169.31,169.31,0,0,0,139,124c26.14,16.09,46.84,20,60.69,20,12.18,0,19.06-3,19.67-3.28A8,8,0,0,0,223.28,130.08Z'),
+  sunrise: ndPh('M248,160a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H56.45a73.54,73.54,0,0,1-.45-8,72,72,0,0,1,144,0,73.54,73.54,0,0,1-.45,8H240A8,8,0,0,1,248,160Zm-40,32H48a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16ZM80.84,59.58a8,8,0,0,0,14.32-7.16l-8-16a8,8,0,0,0-14.32,7.16ZM20.42,103.16l16,8a8,8,0,1,0,7.16-14.31l-16-8a8,8,0,1,0-7.16,14.31ZM216,112a8,8,0,0,0,3.57-.84l16-8a8,8,0,1,0-7.16-14.31l-16,8A8,8,0,0,0,216,112ZM164.42,63.16a8,8,0,0,0,10.74-3.58l8-16a8,8,0,0,0-14.32-7.16l-8,16A8,8,0,0,0,164.42,63.16Z'),
+  sneaker: ndPh('M70.8,184H32a8,8,0,0,1,0-16H70.8a8,8,0,1,1,0,16Zm32,16H48a8,8,0,0,0,0,16h54.8a8,8,0,1,0,0-16Zm128.36-33.37-28.63-14.31A47.74,47.74,0,0,1,176,109.39V80a8,8,0,0,0-7.93-8A48.05,48.05,0,0,1,120,24.07a8,8,0,0,0-12.83-6.44L45.11,64.68a4,4,0,0,0-.41,6l51.44,51.44a8.19,8.19,0,0,1,.6,11.09,8,8,0,0,1-11.71.43l-53-53a4,4,0,0,0-6.44,1.09,16,16,0,0,0,3.12,18.22L142.4,213.66a8,8,0,0,0,5.66,2.34H224a16,16,0,0,0,16-16V180.94A15.92,15.92,0,0,0,231.16,166.63Z'),
+  incoming: ndPh('M223.88,183.08A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08ZM152,112h40a8,8,0,0,0,0-16H171.32l34.34-34.34a8,8,0,0,0-11.32-11.32L160,84.69V64a8,8,0,0,0-16,0v40A8,8,0,0,0,152,112Z'),
+  chat: ndPh('M132,24A100.11,100.11,0,0,0,32,124v84a16,16,0,0,0,16,16h84a100,100,0,0,0,0-200ZM88,140a12,12,0,1,1,12-12A12,12,0,0,1,88,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,132,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,176,140Z'),
+  letter: ndPh('M228.44,89.34l-96-64a8,8,0,0,0-8.88,0l-96,64A8,8,0,0,0,24,96V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V96A8,8,0,0,0,228.44,89.34ZM96.72,152,40,192V111.53Zm16.37,8h29.82l56.63,40H56.46Zm46.19-8L216,111.53V192Z'),
+  bulb: ndPh('M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-50.34,2.34a8,8,0,0,0-11.32,0L128,132.69l-26.34-26.35a8,8,0,0,0-11.32,11.32L120,147.31V184a8,8,0,0,0,16,0V147.31l29.66-29.65A8,8,0,0,0,165.66,106.34Z'),
+  pill: ndPh('M216.43,39.6a53.27,53.27,0,0,0-75.33,0L39.6,141.09a53.26,53.26,0,0,0,75.32,75.31L216.43,114.91A53.32,53.32,0,0,0,216.43,39.6Zm-11.32,64-50.75,50.74-52.69-52.68,50.75-50.75a37.26,37.26,0,0,1,52.69,52.69ZM189.68,82.34a8,8,0,0,1,0,11.32l-24,24a8,8,0,1,1-11.31-11.32l24-24A8,8,0,0,1,189.68,82.34Z'),
+  call: ndPh('M144.27,45.93a8,8,0,0,1,9.8-5.66,86.22,86.22,0,0,1,61.66,61.66,8,8,0,0,1-5.66,9.8A8.23,8.23,0,0,1,208,112a8,8,0,0,1-7.73-5.93,70.35,70.35,0,0,0-50.33-50.34A8,8,0,0,1,144.27,45.93Zm-2.33,41.8c13.79,3.68,22.65,12.55,26.33,26.34A8,8,0,0,0,176,120a8.23,8.23,0,0,0,2.07-.27,8,8,0,0,0,5.66-9.8c-5.12-19.16-18.5-32.54-37.66-37.66a8,8,0,1,0-4.13,15.46Zm72.43,78.73-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L126.87,168c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L89.54,41.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,24,88c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,214.37,166.46Z'),
+  moon: ndPh('M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm65.14,94.33A88.07,88.07,0,0,1,105.67,46.86a8,8,0,0,0-10.6-9.06A96,96,0,1,0,218.2,160.93a8,8,0,0,0-9.06-10.6Z'),
+  palm: ndPh('M216,104v48a88,88,0,0,1-176,0V64a16,16,0,0,1,32,0v56a8,8,0,0,0,16,0V32a16,16,0,0,1,32,0v80a8,8,0,0,0,16,0V48a16,16,0,0,1,32,0v80.67A48.08,48.08,0,0,0,128,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V104a16,16,0,0,1,32,0Z'),
+  ok: ndPh('M243.31,90.91l-128.4,128.4a16,16,0,0,1-22.62,0l-71.62-72a16,16,0,0,1,0-22.61l20-20a16,16,0,0,1,22.58,0L104,144.22l96.76-95.57a16,16,0,0,1,22.59,0l19.95,19.54A16,16,0,0,1,243.31,90.91Z'),
+  island: '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><rect x="16" y="78" width="224" height="100" rx="50"/><circle cx="74" cy="128" r="24" class="cut"/><rect x="150" y="112" width="12" height="32" rx="6" class="cut"/><rect x="172" y="100" width="12" height="56" rx="6" class="cut"/><rect x="194" y="114" width="12" height="28" rx="6" class="cut"/></svg>'
+};
+/* stone outlines — every pebble on the ribbon is a little different */
+const ND_STONE = ['54% 46% 52% 48% / 58% 54% 46% 42%', '47% 53% 44% 56% / 52% 60% 40% 48%', '56% 44% 50% 50% / 46% 52% 48% 54%', '50% 50% 57% 43% / 55% 45% 55% 45%', '44% 56% 48% 52% / 60% 50% 50% 40%', '52% 48% 45% 55% / 48% 56% 44% 52%', '49% 51% 55% 45% / 57% 47% 53% 43%', '55% 45% 47% 53% / 50% 58% 42% 50%', '46% 54% 52% 48% / 54% 46% 54% 46%', '53% 47% 49% 51% / 47% 55% 45% 53%'];
 const ND_VOICE = sv('<path d="M12 4.6v14.8M8 8.2v7.6M16 8.2v7.6M4.4 11v2M19.6 11v2"/>'), ND_CC = sv('<path d="M3.4 7.6c0-1.4 1.1-2.4 2.4-2.4h12.4c1.4 0 2.4 1.1 2.4 2.4v8.8c0 1.4-1.1 2.4-2.4 2.4H5.8c-1.4 0-2.4-1.1-2.4-2.4Z"/><path d="M10.4 10.4a2.2 2.2 0 1 0 0 3.2M16.6 10.4a2.2 2.2 0 1 0 0 3.2"/>', '', 'M20.82 13.21C20.80 14.29 19.83 15.62 18.80 16.41C17.78 17.19 16.10 17.73 14.65 17.94C13.19 18.15 11.41 18.08 10.07 17.67C8.73 17.27 7.42 16.39 6.62 15.52C5.81 14.65 5.28 13.49 5.25 12.43C5.21 11.38 5.52 10.02 6.40 9.19C7.27 8.37 9.04 7.67 10.48 7.48C11.93 7.29 13.66 7.63 15.07 8.04C16.48 8.45 17.99 9.05 18.95 9.92C19.91 10.78 20.84 12.13 20.82 13.21Z');
 const ND_TORCH = sv('<path d="M8 3h8l-1.2 5H9.2z"/><path d="M9.2 8h5.6v11.5a1.5 1.5 0 0 1-1.5 1.5h-2.6a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M12 12v3"/>');
 const ND_CAM = sv('<path d="M4 8h3.2L9 5h6l1.8 3H20v11H4z"/><circle cx="12" cy="13" r="3.4"/>');
@@ -12544,18 +12567,18 @@ const mascotMono = (st, z) => mascot(st, z).replace(/var\(--fetch-tint\)/g, 'rgb
 
 /* ── the day's path, in time order. Times come from the app settings (S.medTime, S.callTime) ── */
 const ND_SC = [
-  { id: 'anchor', u: 'morn', at: () => { const a = ancPick() || ANC_SEED.items.find(x => x.id === 'stat'); return mn(a.h) - (a.lead || 60) - 10; }, c: '--fox', ic: I.alarm, t: '고정 일정 · 늦을 것 같을 때', s: '등록한 수업에 늦을 것 같으면 알림을 먼저, 10분 뒤에 전화해요. 말투는 등록할 때 고른 대로예요. 작은 단계로 나가게 돕고, 못 가는 날은 이유만 남겨요.' },
-  { id: 'stack', u: 'day', at: () => 11 * 60 + 48, c: '--humpback', ic: I.bell, t: '아침 안부 · 점심 한 걸음', s: '아침엔 페치가 안부를 남기고, 점심 전엔 한 걸음을 권해요. 길게 누르면 전체 문장과 버튼이 펼쳐지고, 왼쪽으로 밀면 지워져요.' },
-  { id: 'walk', u: 'day', at: () => 11 * 60 + 50, c: '--seuseuro', ic: I.walk, t: '점심 전 10분 걷기', s: '걷는 동안 남은 시간이 아일랜드에 남아요. 옆 버튼을 누르면 잠금 화면에서도 보여요.' },
-  { id: 'two', u: 'day', at: () => 11 * 60 + 56, c: '--seuseuro', ic: I.phone, t: '걷는 중에 전화가 오면', s: '걷기는 작은 원(minimal)으로 비켜서고, 통화가 끝나면 다시 돌아와요.' },
-  { id: 'habit', u: 'day', at: () => 13 * 60 + 20, c: '--fox', ic: I.spark, t: '인스타그램을 열 때', s: '스크롤 전에 페치가 한 가지를 먼저 권해요. 그대로 봐도 괜찮아요.' },
-  { id: 'friend', u: 'day', at: () => 16 * 60 + 20, c: '--fetch', ic: ND_BUBBLE, t: '페치가 툭 남기는 말', s: '아무것도 시키지 않는 친구 같은 말이에요. 지킨 수업, 통화에서 나온 말, 걷고 난 느낌처럼 실제 기억에서만 골라요. 길게 누르면 전체가 보여요.' },
-  { id: 'letter', u: 'eve', at: () => 19 * 60 + 10, c: '--fetch', ic: I.envelope, t: '페치의 편지', s: '요즘 기억 두세 개를 엮어 짧은 편지를 남겨요. 누르면 봉투가 열려요.' },
-  { id: 'insight', u: 'eve', at: () => 19 * 60 + 40, c: '--fetch', ic: I.envelope, t: '알아낸 것 · 봉투', s: '페치가 기록에서 알아낸 것 하나를 가져와요. 누르면 앱에서 봉투가 열려요. 하루 한 번, 힘든 날은 쉬어요.' },
-  { id: 'med', u: 'eve', at: () => toMin(S.medTime), c: '--haenam', fg: '--eel', ic: I.pill, t: '저녁 약 · Live Activity', s: '아일랜드에 알약이 떠요. 펼쳐서 한 번에 적어요. 못 챙긴 날도 괜찮다고 말해요.' },
-  { id: 'lockcall', u: 'eve', at: () => toMin(S.callTime), c: '--fetch', ic: I.tCall, t: '데일리콜 · 잠금 화면 전화', s: '매일 같은 시각, 진짜 전화처럼 울려요. 밀어서 받으면 페치가 목소리로 물어요. 말로 답해도, 눌러서 답해도 돼요.' },
-  { id: 'callisland', u: 'eve', at: () => toMin(S.callTime), c: '--fetch', ic: I.call, t: '다른 앱을 쓰는 중에 온 전화', s: '화면을 가리지 않고 아일랜드가 펼쳐져요. 거절해도 괜찮아요.' },
-  { id: 'quiet', u: 'night', at: () => 22 * 60 + 40, c: '--eel', ic: I.moon, t: '밤 10시 이후 · 조용한 시간', s: '응원이 와도 화면을 켜지 않고 소리도 내지 않아요. 아침 8시 요약으로 모아 둬요.' }
+  { id: 'anchor', u: 'morn', at: () => { const a = ancPick() || ANC_SEED.items.find(x => x.id === 'stat'); return mn(a.h) - (a.lead || 60) - 10; }, c: '--fox', ic: ND_IC.run, t: '고정 일정 · 늦을 것 같을 때', s: '등록한 수업에 늦을 것 같으면 알림을 먼저, 10분 뒤에 전화해요. 말투는 등록할 때 고른 대로예요. 작은 단계로 나가게 돕고, 못 가는 날은 이유만 남겨요.' },
+  { id: 'stack', u: 'day', at: () => 11 * 60 + 48, c: '--humpback', ic: ND_IC.sunrise, t: '아침 안부 · 점심 한 걸음', s: '아침엔 페치가 안부를 남기고, 점심 전엔 한 걸음을 권해요. 길게 누르면 전체 문장과 버튼이 펼쳐지고, 왼쪽으로 밀면 지워져요.' },
+  { id: 'walk', u: 'day', at: () => 11 * 60 + 50, c: '--seuseuro', ic: ND_IC.sneaker, t: '점심 전 10분 걷기', s: '걷는 동안 남은 시간이 아일랜드에 남아요. 옆 버튼을 누르면 잠금 화면에서도 보여요.' },
+  { id: 'two', u: 'day', at: () => 11 * 60 + 56, c: '--seuseuro', ic: ND_IC.incoming, t: '걷는 중에 전화가 오면', s: '걷기는 작은 원(minimal)으로 비켜서고, 통화가 끝나면 다시 돌아와요.' },
+  { id: 'habit', u: 'day', at: () => 13 * 60 + 20, c: '--fox', ic: ND_IC.palm, t: '인스타그램을 열 때', s: '스크롤 전에 페치가 한 가지를 먼저 권해요. 그대로 봐도 괜찮아요.' },
+  { id: 'friend', u: 'day', at: () => 16 * 60 + 20, c: '--fetch', ic: ND_IC.chat, t: '페치가 툭 남기는 말', s: '아무것도 시키지 않는 친구 같은 말이에요. 지킨 수업, 통화에서 나온 말, 걷고 난 느낌처럼 실제 기억에서만 골라요. 길게 누르면 전체가 보여요.' },
+  { id: 'letter', u: 'eve', at: () => 19 * 60 + 10, c: '--fetch', ic: ND_IC.letter, t: '페치의 편지', s: '요즘 기억 두세 개를 엮어 짧은 편지를 남겨요. 누르면 봉투가 열려요.' },
+  { id: 'insight', u: 'eve', at: () => 19 * 60 + 40, c: '--fetch', ic: ND_IC.bulb, t: '알아낸 것 · 봉투', s: '페치가 기록에서 알아낸 것 하나를 가져와요. 누르면 앱에서 봉투가 열려요. 하루 한 번, 힘든 날은 쉬어요.' },
+  { id: 'med', u: 'eve', at: () => toMin(S.medTime), c: '--haenam', fg: '--eel', ic: ND_IC.pill, t: '저녁 약 · Live Activity', s: '아일랜드에 알약이 떠요. 펼쳐서 한 번에 적어요. 못 챙긴 날도 괜찮다고 말해요.' },
+  { id: 'lockcall', u: 'eve', at: () => toMin(S.callTime), c: '--fetch', ic: ND_IC.call, t: '데일리콜 · 잠금 화면 전화', s: '매일 같은 시각, 진짜 전화처럼 울려요. 밀어서 받으면 페치가 목소리로 물어요. 말로 답해도, 눌러서 답해도 돼요.' },
+  { id: 'callisland', u: 'eve', at: () => toMin(S.callTime), c: '--fetch', ic: ND_IC.island, t: '다른 앱을 쓰는 중에 온 전화', s: '화면을 가리지 않고 아일랜드가 펼쳐져요. 거절해도 괜찮아요.' },
+  { id: 'quiet', u: 'night', at: () => 22 * 60 + 40, c: '--eel', ic: ND_IC.moon, t: '밤 10시 이후 · 조용한 시간', s: '응원이 와도 화면을 켜지 않고 소리도 내지 않아요. 아침 8시 요약으로 모아 둬요.' }
 ];
 const SC = id => ND_SC.find(s => s.id === id);
 /* 보류한 기능의 장면(습관 가로채기 · 봉투)은 흐름에서 뺀다 */
@@ -13568,8 +13591,8 @@ function renderNudge() {
     for (const sc of ND_SC.filter(s => s.u === u && !ndParked(s.id)).sort((a, b) => a.at() - b.at())) {
       const at = sc.at(), st = ndState(sc.id), on = ND.sel === sc.id;
       if (!nowShown && at > NOW_MIN) { nowShown = true; html += `<div class="rb-now"><i></i><b>${KE('지금', 'Now')} ${hhmm(NOW_MIN)}</b></div>`; }
-      html += `<button type="button" class="rb-s${st ? ' ' + st : ''}" style="--c:var(${st === 'rest' ? '--hare' : sc.c});${sc.fg && st !== 'rest' ? `--fg:var(${sc.fg});` : ''}" data-nd="${sc.id}" aria-pressed="${on}" aria-label="${hhmm(at)} ${esc(sc.t)}">
-        <span class="ic">${st === 'rest' ? I.moon : sc.ic}${st === 'done' ? `<em>${I.check}</em>` : ''}</span><time>${hhmm(at)}</time><span class="t">${esc((ND_SHORT[sc.id] || [sc.t, sc.t])[en])}</span></button>`;
+      html += `<button type="button" class="rb-s${st ? ' ' + st : ''}" style="--c:var(${sc.c});${sc.fg ? `--fg:var(${sc.fg});` : ''}--shape:${ND_STONE[ND_SC.indexOf(sc) % ND_STONE.length]}" data-nd="${sc.id}" aria-pressed="${on}" aria-label="${hhmm(at)} ${esc(sc.t)}">
+        <span class="ic">${sc.ic}${st === 'done' ? `<em>${ND_IC.ok}</em>` : ''}</span><time>${hhmm(at)}</time><span class="t">${esc((ND_SHORT[sc.id] || [sc.t, sc.t])[en])}</span></button>`;
     }
     html += '</div></div>';
   }
