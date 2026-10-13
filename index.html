@@ -80,8 +80,8 @@ svg{display:block}
 .sh-ch b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--paper);border:2px solid var(--line);color:var(--sh-sub)}
 .sh-ch b svg{width:13px;height:13px}
 .sh-ch:hover{background:var(--paper)}
-.sh-ch[aria-current="step"]{color:var(--ink);background:var(--link-tint);border-color:var(--link)}
-.sh-ch[aria-current="step"] b{background:var(--link);border-color:var(--link);color:var(--on)}
+.sh-ch[aria-current="step"]{color:var(--ink);background:var(--primary-tint);border-color:var(--primary)}
+.sh-ch[aria-current="step"] b{background:var(--primary);border-color:var(--primary);color:var(--on)}
 .sh-ch.done b{background:var(--primary-tint);border-color:var(--primary);color:var(--primary-lip)}
 .sh-stp{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-weight:800;font-size:14px;color:var(--ink)}
 .sh-stp .num{min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
@@ -94,10 +94,10 @@ svg{display:block}
 .sh-menu[hidden]{display:none}
 .sh-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:9px 11px;border-radius:10px;font-weight:700;font-size:14px;color:var(--ink)}
 .sh-menu button small{font-weight:500;font-size:12px;color:var(--sh-sub)}
-.sh-menu button:hover,.sh-menu button[aria-checked="true"]{background:var(--link-tint)}
-.sh-prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--link);border-radius:0 3px 3px 0;transition:width .35s var(--ease-soft)}
+.sh-menu button:hover,.sh-menu button[aria-checked="true"]{background:var(--primary-tint)}
+.sh-prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--primary);border-radius:0 3px 3px 0;transition:width .35s var(--ease-soft)}
 .tbtn{color:var(--sh-sub);font-size:13px;font-weight:700;border:2px solid var(--sh-line);border-bottom-width:4px;border-radius:12px;padding:6px 12px;background:var(--sh-card)}
-.tbtn[aria-pressed="true"]{color:var(--ink);background:var(--link-tint);border-color:var(--link)}
+.tbtn[aria-pressed="true"]{color:var(--ink);background:var(--primary-tint);border-color:var(--primary)}
 .stage{display:flex;gap:28px;align-items:flex-start;justify-content:center}
 .stage>section{display:none}
 .stage[data-view="app"] .app-col,.stage[data-view="doctor"] .doc-col{display:flex}
@@ -2314,13 +2314,13 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
 .cap.in{animation:capIn .35s var(--ease-soft)}
 @keyframes capIn{from{opacity:0;transform:translateY(6px)}}
 .cap-eb{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--sh-sub)}
-.cap-eb .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--link))}
+.cap-eb .dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
 .cap h2{font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
 .cap>p{font-size:15.5px;line-height:1.65}
 .cap-box{display:grid;gap:3px;padding:11px 13px;border-radius:14px;background:var(--paper);font-size:14px;line-height:1.6}
 .cap-box b{font-size:12px;font-weight:800;color:var(--sh-sub)}
-.cap-try{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-radius:14px;background:var(--link-tint);font-size:14px;line-height:1.55}
-.cap-try b{flex:none;padding-top:2px;font-size:12px;font-weight:800;color:var(--doc)}
+.cap-try{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-radius:14px;background:var(--primary-tint);font-size:14px;line-height:1.55}
+.cap-try b{flex:none;padding-top:2px;font-size:12px;font-weight:800;color:var(--primary-lip)}
 .cap details{border-top:2px solid var(--paper);padding-top:11px}
 .cap summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--ink)}
 .cap summary::-webkit-details-marker{display:none}
@@ -2347,7 +2347,7 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
 .cap-who span{font-size:13px;color:var(--sh-sub)}
 .cap-three{list-style:none;display:grid;gap:12px}
 .cap-three li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
-.cap-three li>i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;background:color-mix(in srgb,var(--c) 16%,var(--card));color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.cap-three li>i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;background:var(--primary-tint);color:var(--primary-lip)}
 .cap-three b{display:block;font-size:15px}
 .cap-three span{font-size:14px;line-height:1.5;color:var(--sh-sub)}
 .ndc .nd-why{margin-top:10px}
@@ -14163,7 +14163,6 @@ function pnKey() {
    발표: 청중 화면에는 제목만, 메모 전체는 notes.html 창으로 보낸다(BroadcastChannel). 끄기: 장 표시만.
    단계는 화면 상태만 맞춘다 — 기존 setView · S.tab · S.stack · playNudge · CO()를 그대로 쓴다. */
 const CH = [['수아의 하루', "Sua's day"], ['페치가 먼저 다가가요', 'Fetch reaches out first'], ['선생님이 보는 것', 'What the clinician sees']];
-const CH_C = ['--primary', '--fetch', '--doc'];
 const CAP_MODES = [['guide', '안내', 'Guide', '단계마다 화면 옆에 설명 카드', 'A caption card beside each screen'],
   ['present', '발표', 'Present', '청중 화면엔 제목만, 메모는 별도 창', 'Titles only on screen, notes in a separate window'],
   ['off', '끄기', 'Off', '설명 없이 화면만', 'Screens only, no captions']];
@@ -14213,20 +14212,20 @@ const capEnd = on => on && S.story.step === STORY.length - 1 ? `<p class="cap-en
 const capEb = t => `<div class="cap-eb"><i class="dot"></i>${t}</div>`;
 function capIntro(en) {
   const P = M0().P, dl = Math.round((P.next - TODAY) / DAY);
-  const it = [[CH_C[0], CH[0][en], KE('폰이 잠 · 활동 · 이동을 평소와 견주고, 앱은 오늘 할 것 하나만 권해요.', 'The phone compares sleep, activity and movement with her usual; the app suggests just one thing for today.')],
-    [CH_C[1], CH[1][en], KE('앱을 열지 않은 날에도 페치가 알림과 전화로 한 걸음을 권해요.', 'Even on days she never opens the app, Fetch reaches out with a notification or a call.')],
-    [CH_C[2], CH[2][en], KE('진료 전에 달라진 것만 1분 안에 봐요.', 'Before the visit, the clinician sees only what changed, in under a minute.')]];
-  return `<div class="cap intro" style="--c:var(--primary)">${capEb(`${KE('시작하기', 'Start here')} · 1 / ${STORY.length}`)}
+  const it = [[CH[0][en], KE('폰이 잠 · 활동 · 이동을 평소와 견주고, 앱은 오늘 할 것 하나만 권해요.', 'The phone compares sleep, activity and movement with her usual; the app suggests just one thing for today.')],
+    [CH[1][en], KE('앱을 열지 않은 날에도 페치가 알림과 전화로 한 걸음을 권해요.', 'Even on days she never opens the app, Fetch reaches out with a notification or a call.')],
+    [CH[2][en], KE('진료 전에 달라진 것만 1분 안에 봐요.', 'Before the visit, the clinician sees only what changed, in under a minute.')]];
+  return `<div class="cap intro">${capEb(`${KE('시작하기', 'Start here')} · 1 / ${STORY.length}`)}
     <h2>${KE('진료와 진료 사이,<br>사라지는 시간을 남겨요', 'Keeping the time<br>between visits')}</h2>
     <div class="cap-who"><i>${KE('수아', 'Sua')}</i><div><b>${esc(coName('sua'))} · ${KE('대학원 2년', 'grad student, year 2')}</b><span>${KE(`우울로 외래 진료 중 · 다음 진료 ${md(P.next)} (D-${dl})`, `In outpatient care for depression · next visit ${md(P.next)} (in ${dl} days)`)}</span></div></div>
-    <ol class="cap-three">${it.map(([c, t, s], i) => `<li style="--c:var(${c})"><i>${i + 1}</i><div><b>${esc(t)}</b><span>${esc(s)}</span></div></li>`).join('')}</ol>
+    <ol class="cap-three">${it.map(([t, s], i) => `<li><i>${i + 1}</i><div><b>${esc(t)}</b><span>${esc(s)}</span></div></li>`).join('')}</ol>
     <button type="button" class="cap-go" id="st-start">${KE('시작하기', 'Start')}${CAP_I.next}</button>
     <p class="cap-hint"><kbd>←</kbd><kbd>→</kbd> ${KE('방향키로도 넘겨요 · 언제든 직접 눌러 봐도 돼요', 'Arrow keys work too · tap anything at any time')}</p>
     <p class="cap-fine">${KE('예시 환자 6명의 기록은 생성한 데이터예요. 앱 연결과 전송은 화면에서만 흉내 내요.', 'Records for the six example patients are generated. App connections and sending are only simulated on screen.')}</p></div>`;
 }
 function capNote(k, en, vi, st, onStep) {
   const n = PN[k] || PN.today, link = onStep && st.link ? st.link() : '', x = onStep && st.noTry ? null : n.x;
-  return `<div class="cap" style="--c:var(${CH_C[vi]})">${capEb(esc(CH[vi][en]))}<h2>${esc(n.t[en])}</h2><p>${esc(n.d[0][en])}</p>
+  return `<div class="cap">${capEb(esc(CH[vi][en]))}<h2>${esc(n.t[en])}</h2><p>${esc(n.d[0][en])}</p>
     ${link ? `<div class="cap-box"><b>${KE('방금 본 것과 이어져요', 'Linked to what you just saw')}</b><span>${esc(link)}</span></div>` : ''}
     ${x ? `<div class="cap-try"><b>${KE('눌러 보기', 'Try')}</b><span>${esc(x[en])}</span></div>` : ''}${capMore(n, en, true)}${capEnd(onStep)}</div>`;
 }
@@ -14239,9 +14238,9 @@ const ND_NOTE = '개입 원칙 — 데일리콜은 하루 한 번, 등록한 일
 const ndWhyLine = id => { if (ND_COMMIT[id]) return KE(...ND_COMMIT[id]); const d = ndDecide(id); return d ? KE(...d.pol.dp) : ''; };
 function capNd(en, st, onStep) {
   const id = ND.sel, sc = id && SC(id);
-  if (!sc) { const n = PN.nudge; return `<div class="cap" style="--c:var(--fetch)">${capEb(esc(CH[1][en]))}<h2>${esc(n.t[en])}</h2><p>${esc(n.d[0][en])}</p>${capMore(n, en, true)}</div>`; }
+  if (!sc) { const n = PN.nudge; return `<div class="cap">${capEb(esc(CH[1][en]))}<h2>${esc(n.t[en])}</h2><p>${esc(n.d[0][en])}</p>${capMore(n, en, true)}</div>`; }
   const n = PN['nd-' + id], { L, go } = ndChecks(id), ok = L.filter(x => x[0]).length;
-  return `<div class="cap ndc" style="--c:var(--primary)">${capEb(`${en ? ND_UNIT_EN[sc.u] : ND_UNITS[sc.u][0]} · ${hhmm(sc.at())}`)}
+  return `<div class="cap ndc">${capEb(`${en ? ND_UNIT_EN[sc.u] : ND_UNITS[sc.u][0]} · ${hhmm(sc.at())}`)}
     <h2>${esc(n ? n.t[en] : sc.t)}</h2><p>${esc(n ? n.d[0][en] : sc.s)}</p>
     <div class="cap-box"><b>${KE('왜 지금', 'Why now')}</b><span>${esc(ndWhyLine(id))}</span></div>
     <button type="button" class="cap-go" data-replay="${id}">${CAP_I.play}${KE('다시 재생', 'Play again')}</button>
@@ -14278,7 +14277,7 @@ function capRender(force) {
   const w = $('#capw'), same = capLastK === k + '|' + intro, open = same ? [...w.querySelectorAll('details[open]')].map(d => d.className) : [];
   capLast = sig; capLastK = k + '|' + intro;
   w.hidden = mode === 'off' && vi !== 1;
-  const card = mode === 'off' ? '' : mode === 'present' ? `<div class="cap min" style="--c:var(${CH_C[vi]})"><h2>${esc(D.t)}</h2></div>`
+  const card = mode === 'off' ? '' : mode === 'present' ? `<div class="cap min"><h2>${esc(D.t)}</h2></div>`
     : intro ? capIntro(en) : vi === 1 ? capNd(en, st, onStep) : capNote(k, en, vi, st, onStep);
   w.innerHTML = card + (vi === 1 ? capNdFoot(mode) : '');
   open.forEach(c => w.querySelector('details.' + c.split(' ')[0])?.setAttribute('open', ''));
