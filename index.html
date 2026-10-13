@@ -1091,15 +1091,8 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .nx1 .act2 .soft{justify-content:center}
 .nx1 .link{padding:12px 0 2px}
 .nx1+.plan3{margin-top:12px}
-/* 페치가 기억하는 말 — 첫 발 카드 · 앱으로 시작하기 · 세 걸음 · 앱 바꾸기 · AI 넘겨주기 */
+/* 페치가 기억하는 말 — 말풍선 · 세 걸음 · 다른 앱 링크 · AI 앱으로 이어 가기 */
 .sd1 .k{flex-wrap:wrap}.sd1 .sd-due{margin-left:auto;font-weight:700;color:var(--ink2)}
-.sd-apps{margin-top:12px;background:var(--card);border-radius:24px;padding:14px 16px 12px;box-shadow:0 4px 18px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.03)}
-.sd-apps .h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.sd-apps .h .link{width:auto;padding:0;font-size:13px}
-.sd-apps .strip{display:flex;gap:14px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}.sd-apps .strip::-webkit-scrollbar{display:none}
-.sd-apps .strip button{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto;width:56px;font-size:12px;font-weight:600;color:var(--ink2)}
-.sd-apps .strip button span{max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sd-list .gw-sug{padding:12px 2px 2px;gap:16px}
-.sd-h{font-size:13px;font-weight:700;color:var(--ink2);padding:14px 0 6px}
 .gw-me.sd-q small{display:block;font-size:12.5px;color:var(--ink3);font-weight:600;margin-bottom:2px}
 .sd-steps{list-style:none;margin:0;padding:12px 14px;background:var(--card);border-radius:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
 .sd-steps li{display:flex;gap:10px;align-items:flex-start;opacity:.55}.sd-steps li.now,.sd-steps li.done{opacity:1}
@@ -1108,11 +1101,9 @@ button.chip:active{transform:translateY(2px);border-bottom-width:2px;margin-bott
 .sd-steps b{display:block;font-size:14.5px}.sd-steps small{display:block;font-size:12.5px;color:var(--ink3);margin-top:1px}
 .sd-box{background:var(--card);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
 .sd-oh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0 6px;font-size:13px;font-weight:700;color:var(--ink2)}
-.sd-appchip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 8px 4px 5px;font-size:13px;font-weight:700;color:var(--ink)}
-.sd-appchip .cv{display:grid;transform:rotate(90deg);color:var(--ink3)}.sd-appchip .cv svg{width:12px;height:12px}
-.sd-ai{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:10px 12px;text-align:left;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
-.sd-ai div{min-width:0;flex:1}.sd-ai b{display:block;font-size:14px}.sd-ai span{display:block;font-size:12.5px;color:var(--ink3)}
-.sd-ai .go{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--primary-ink);background:var(--primary-tint);padding:6px 10px;border-radius:999px}
+.sd-say .sd-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sd-alt{align-self:flex-start;font-size:13px;font-weight:700;color:var(--primary-ink);padding:4px 2px;text-decoration:underline;text-underline-offset:3px}.fine .sd-alt{margin-left:6px;padding:0}
+.sd-link{margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.7;color:var(--ink2)}
 .sd-exit{display:flex;gap:6px;flex-wrap:wrap}.sd-exit button{font-size:13px;font-weight:600;color:var(--ink2);background:rgba(255,255,255,.78);border-radius:999px;padding:7px 12px}
 .cd-said{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;font-weight:700;line-height:1.4}.cd-said span{flex:1}
 .cd-said button{flex:0 0 auto;font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 11px}
@@ -3327,6 +3318,8 @@ const rebuild = () => { for (const k in MODELS) delete MODELS[k]; };
 <script>
 /* 영어 사전 — I18N 번역층이 읽는다. 열쇠는 화면에 그려진 한국어 문장(숫자는 #), 값은 영어 */
 const I18N_EN = {
+"메일 초안 · 알람 · 나갈 곳 고르기 같은 거요. 보내기 전엔 항상 보여 줘요.": "Like email drafts, alarms or picking a place to go. You always see it before anything is sent.",
+"할 일을 하나 적어 주면 제가 준비해 올게요": "Give me one task and I'll go get it ready",
 "#:# 말해 둔 일이 멈췄을 때": "#:# When something you said stalls",
 "카카오맵": "Waze",
 "네이버 메일": "Outlook",
@@ -11269,7 +11262,6 @@ function agendaDraft(m) { const q = []; if (m.med.fx.length) q.push('약을 늘�
    선생님께는 개수 · 종류 · 시작에 필요했던 도움 단계만 간다. 일 이름 · 초안 · 고른 앱은 가지 않는다 */
 /* 같은 일을 하는 앱 묶음 — 일 안에서 바꾸고, 고른 앱은 역할마다 기억한다 */
 const ROLE = { msg: ['msg', 'sms'], map: ['naver', 'kmap'], mail: ['gmail', 'nmail'], alba: ['albamon', 'alba2'], job: ['linkedin', 'saramin'], alarm: ['alarmy', 'clock'], grocery: ['grocery', 'kurly'], ai: ['chatgpt', 'claude', 'gemini'] };
-const ROLE_NAME = { msg: ['안부 · 문의', 'Messages'], map: ['길찾기', 'Directions'], mail: ['메일', 'Email'], alba: ['알바 보기', 'Part-time jobs'], job: ['공고 보기', 'Job posts'], alarm: ['알람', 'Alarm'], grocery: ['장보기', 'Groceries'], ai: ['AI에게 묻기', 'Ask an AI'] };
 const W_ROLE = { out: 'map', mail: 'mail', absent: 'mail', friend: 'msg', alba: 'alba', job: 'job', alarm: 'alarm', grocery: 'grocery' };
 const appFor = r => { const L = ROLE[r] || [], p = (S.appPref || {})[r]; return L.includes(p) && linkOn(p) ? p : L.find(linkOn) || L[0]; };
 const wApp = w => W_ROLE[w.id] ? appFor(W_ROLE[w.id]) : w.app;
@@ -11364,7 +11356,7 @@ function saidLine(x) {
 }
 /* 진행 — 문턱을 넘은 것만 「시작」이다. 스레드를 연 것은 알림을 멈추는 신호일 뿐 */
 function saidStart(id, lvl) { const L = S.said || [], x = L.find(y => y.id === id); if (!x) return;
-  L.splice(L.indexOf(x), 1); saidLog().push({ ...x, st: 'start', go: TODAY, lvl }); S.task = S.task && S.task.said === id ? { said: id, done: true, at: Date.now() } : S.task; save(); rebuild(); renderAll(); }
+  L.splice(L.indexOf(x), 1); saidLog().push({ ...x, st: 'start', go: TODAY, lvl, pick: S.task && S.task.said === id ? S.task.pick ?? x.pick : x.pick }); S.task = S.task && S.task.said === id ? { said: id, done: true, at: Date.now() } : S.task; save(); rebuild(); renderAll(); }
 function saidLater(id) { const x = (S.said || []).find(y => y.id === id); if (!x) return; x.due += 7 * DAY; x.later = TODAY; x.nAt = null; save(); toast(KE(`${saidDueTxt(x).replace(/까지$/, '')}로 옮겼어요`, `Moved to ${md(x.due)}`)); }
 function saidLet(id) { const L = S.said || [], x = L.find(y => y.id === id); if (!x) return; L.splice(L.indexOf(x), 1); saidLog().push({ ...x, st: 'let', let: TODAY, lvl: saidLvl(x) }); save(); toast(KE('놓아줬어요. 괜찮아요.', "Let it go. That's okay.")); }
 function saidDel(id) { const L = S.said || [], i = L.findIndex(y => y.id === id); if (i >= 0) { L.splice(i, 1); save(); } }   // 지우기 — 기록에도 남기지 않는다
@@ -11375,86 +11367,88 @@ function saidStats() {
   return { n: all.length, go: all.filter(x => x.go).length, let: all.filter(x => x.let).length, kinds: tally(all.map(x => KE(SAID_KIND[x.wk][1], SAID_KIND[x.wk][2]))), lvl };
 }
 
-/* ── 일 맡기기 첫 화면 — 멈춘 하나의 첫 발 · 앱으로 시작하기 · 바로 맡길 일 ── */
-function saidCard(m) {
+/* ── 일 맡기기 — 멈춘 말이 있으면 페치가 말풍선 하나로 꺼낸다. 출처 · 기한 칩 · 앱 목록은 내밀지 않는다(필요할 때 필요한 것 하나) ── */
+function saidBubble(m) {
   const x = saidNow(); if (!x) return '';
-  const w = WORKS.find(y => y.id === x.wk), app = w ? wApp(w) : 'fetch', L = saidLine(x);
-  return `<div class="nx1 sd1"><div class="k">${appIcon(app, 's22')}<span>${saidSrcNm(x)} · ${saidWhen(x.at)}</span><span class="sd-due">${saidDueTxt(x)}</span></div><b class="t">${esc(L.head)}</b><p class="s">${esc(L.sub)}</p>
-    <button type="button" class="soft lg main" data-said="${x.id}">${I.check}${KE('열어 보기', 'Open it')}</button>
-    <div class="act2"><button type="button" class="soft gray" data-said-later="${x.id}">${KE('이번 주는 미룰래요', 'Not this week')}</button><button type="button" class="soft gray" data-said-let="${x.id}">${KE('놓아줄래요', 'Let it go')}</button></div></div>`;
+  const L = saidLine(x), d = new Date(x.due).getUTCDay(), soon = x.src !== 'lms' && x.due - TODAY <= 2 * DAY;
+  const sub = (soon ? KE(`${DOW1[d]}요일까지라고 했죠. `, `You said by ${ND_DOW_EN[d]}. `) : '') + (x.wk === 'alba' ? KE('보는 건 1분이면 돼요.', 'Looking takes a minute.') : KE('오늘은 두 번째 걸음 하나만이에요.', 'Today is just the second step.'));
+  return `<div class="gw-says work sd-say">${fetch3d('work', 'fetch', 72)}<div class="gw-bub"><b>${esc(L.head)}</b><span>${esc(sub)}</span>
+    <div class="sd-btns"><button type="button" class="soft sm" data-said="${x.id}">${KE('볼래요', 'Show me')}</button><button type="button" class="soft gray sm" data-said-later="${x.id}">${KE('이번 주는 미룰래요', 'Not this week')}</button><button type="button" class="soft gray sm" data-said-let="${x.id}">${KE('놓아줄래요', 'Let it go')}</button></div></div></div>`;
 }
-const saidRows = () => { const x = saidNow(); if (!x) return []; const w = WORKS.find(y => y.id === x.wk); return [{ title: saidLine(x).head, act: 'said:' + x.id, label: KE('열어 보기', 'Open it'), app: w ? wApp(w) : 'fetch' }]; };
-/* 앱으로 시작하기 — 페치가 그 앱으로 할 일이 있는 앱만. 「이 앱으로 무엇이든」은 만들지 않는다 */
-function appJobs() {
-  const out = [];
-  WORKS.forEach(w => { if (w.id === 'absent') return; const a = wApp(w); if (!linkOn(a) || a === 'fetch' || a === 'visit') return; const r = out.find(o => o.a === a); if (r) r.w.push(w.id); else out.push({ a, w: [w.id] }); });
-  if (ROLE.ai.some(linkOn)) out.push({ a: 'ai', w: [] });
-  return out;
-}
-const appRow = () => `<div class="sd-apps"><div class="h"><b>${KE('앱으로 시작하기', 'Start from an app')}</b><button type="button" class="link" id="sd-more">${KE('연결 더 하기', 'Connect more')}</button></div><div class="strip">${appJobs().map(x => { const k = x.a === 'ai' ? appFor('ai') : x.a; return `<button type="button" data-sd-app="${x.a}">${appIcon(k, 's44')}<span>${appNm(k)}</span></button>`; }).join('')}</div></div>`;
-/* 첫 발 스레드 — 본인이 한 말 → 세 걸음 → 준비물 → 앱에서 보기 · 같이 5분. 문턱은 본인이 넘는다 */
+const saidRows = () => { const x = saidNow(); if (!x) return []; const w = WORKS.find(y => y.id === x.wk); return [{ title: saidLine(x).head, act: 'said:' + x.id, label: KE('볼래요', 'Show me'), app: w ? wApp(w) : 'fetch' }]; };
+/* 같은 역할의 다른 앱이 연결돼 있을 때만, 조용한 글자 링크 하나 */
+const altLink = (r, app, ko = '다른 앱에서 볼래요', en = 'Use another app') => r && ROLE[r].some(k => k !== app && linkOn(k)) ? `<button type="button" class="sd-alt" data-sd-role="${r}">${KE(ko, en)}</button>` : '';
+/* 첫 발 스레드 — 본인이 한 말 → 세 걸음 → 준비물 → 앱에서 보기 · 같이 5분. 문턱은 본인이 넘는다.
+   넘은 뒤에만, 그 일을 페치보다 잘하는 AI 앱으로 이어 가기를 권한다 */
 function saidThread(m) {
   const x = saidGet(S.task.said); if (!x) return '';
-  const w = WORKS.find(y => y.id === x.wk), lv = saidLvl(x), app = w ? wApp(w) : 'fetch', pick = S.task.pick ?? null, ST = SAID_STEPS[x.wk];
+  const w = WORKS.find(y => y.id === x.wk), lv = saidLvl(x), app = w ? wApp(w) : 'fetch', pick = S.task.pick ?? null, ST = SAID_STEPS[x.wk], r = W_ROLE[x.wk];
   const say = (t, st = 'listen') => `<div class="gw-turn"><span class="gw-av">${fetch3d('work', st, 44)}</span><div class="gw-a">${t}</div></div>`;
   const me = `<div class="gw-me sd-q"><small>${saidFrom(x)}</small>${esc(saidSay(x))}</div>`;
-  if (x.st === 'start') return `<div class="gw-chat">${me}${say(`<b>${KE('시작했어요', 'You started')}</b>`, 'cheer')}<div class="rcpt"><span class="okc">${I.check}</span>${esc(KE(SAID_STEPS[x.wk][1][0], SAID_STEPS[x.wk][1][2]))} · ${saidWhen(x.go)}</div><p class="fine">${KE('여기까지가 오늘의 몫이에요. 나머지는 다음에 같이 봐요.', "That's today's part. We'll look at the rest another time.")}</p><div class="gw-act2"><button type="button" class="soft gray" id="tk-back">${KE('돌아가기', 'Back')}</button></div></div>`;
+  if (x.st === 'start') { const ai = appFor('ai'), aiOn = ROLE.ai.some(linkOn) && !S.task.aiNo;
+    return `<div class="gw-chat">${me}${say(`<b>${KE('시작했어요', 'You started')}</b>`, 'cheer')}<div class="rcpt"><span class="okc">${I.check}</span>${esc(KE(ST[1][0], ST[1][2]))} · ${saidWhen(x.go)}</div>
+      ${aiOn && x.hand ? `${say(KE(`${appNm(x.handApp || ai)}에 넘겼어요. 거기서 이어 가면 돼요.`, `Handed over to ${appNm(x.handApp || ai)}. Pick it up there.`))}<div class="gw-act2"><button type="button" class="soft gray" id="tk-back">${KE('돌아가기', 'Back')}</button></div>`
+        : aiOn ? `${say(KE(`여기서부터는 ${josaKo(appNm(ai), '이/가')} 저보다 잘해요. 지금까지 정한 걸 넘겨 둘게요.`, `From here, ${appNm(ai)} does this better than I do. I'll hand over what we've settled.`))}<div class="gw-act2"><button type="button" class="soft" data-sd-ai="${x.id}">${appIcon(ai, 's22')}${KE(`${roKo(appNm(ai))} 이어 가기`, `Continue in ${appNm(ai)}`)}</button><button type="button" class="soft gray" id="sd-ai-no">${KE('괜찮아요', 'No thanks')}</button></div>`
+        : `<p class="fine">${KE('여기까지가 오늘의 몫이에요. 나머지는 다음에 같이 봐요.', "That's today's part. We'll look at the rest another time.")}</p><div class="gw-act2"><button type="button" class="soft gray" id="tk-back">${KE('돌아가기', 'Back')}</button></div>`}</div>`; }
   const steps = `<ol class="sd-steps">${ST.map(([t, s, te, se], i) => `<li class="${i === 0 ? 'done' : i === 1 ? 'now' : ''}"><i>${i === 0 ? I.check : i + 1}</i><div><b>${esc(KE(t, te))}</b><small>${esc(KE(s, se))}</small></div></li>`).join('')}</ol>`;
-  const chip = W_ROLE[x.wk] ? `<button type="button" class="sd-appchip" data-sd-role="${W_ROLE[x.wk]}">${appIcon(app, 's22')}${appNm(app)}<span class="cv">${I.chev}</span></button>` : `<span class="sd-appchip">${appIcon(app, 's22')}${appNm(app)}</span>`;
-  const opts = lv >= 2 && w && w.opts && x.wk !== 'lms' ? `<div class="sd-box"><div class="sd-oh"><span>${KE('준비해 둔 것', 'Ready for you')}</span>${chip}</div><div class="opt">${w.opts.map(([t, s], i) => `<button type="button" data-opt="${i}" aria-pressed="${pick === i}">${appIcon(app, 's30')}<div><b>${t}</b><span>${s}</span></div>${pick === i ? `<span class="r" style="color:var(--primary-ink)">${I.check}</span>` : ''}</button>`).join('')}</div>
-      ${x.wk === 'alba' && pick != null ? `<div class="draft"><div class="l">${KE('문의 문장 · 보내는 건 직접', 'Message to ask · you send it')}</div><textarea id="sd-msg">${esc(KE(`안녕하세요, ${w.opts[pick][0]} 공고 보고 연락드려요. 아직 자리 있을까요?`, `Hi, I saw your post for ${I18N.tx(w.opts[pick][0])}. Is the spot still open?`))}</textarea></div>` : ''}</div>`
-    : `<div class="sd-box"><div class="sd-oh"><span>${KE('열 앱', 'Opens in')}</span>${chip}</div></div>`;
+  const opts = lv >= 2 && w && w.opts && x.wk !== 'lms' ? `<div class="sd-box"><div class="sd-oh"><span>${KE(`${appNm(app)}에서 골라 왔어요`, `Picked from ${appNm(app)}`)}</span></div><div class="opt">${w.opts.map(([t, s], i) => `<button type="button" data-opt="${i}" aria-pressed="${pick === i}">${appIcon(app, 's30')}<div><b>${t}</b><span>${s}</span></div>${pick === i ? `<span class="r" style="color:var(--primary-ink)">${I.check}</span>` : ''}</button>`).join('')}</div>
+      ${x.wk === 'alba' && pick != null ? `<div class="draft"><div class="l">${KE('문의 문장 · 보내는 건 직접', 'Message to ask · you send it')}</div><textarea id="sd-msg">${esc(KE(`안녕하세요, ${w.opts[pick][0]} 공고 보고 연락드려요. 아직 자리 있을까요?`, `Hi, I saw your post for ${I18N.tx(w.opts[pick][0])}. Is the spot still open?`))}</textarea></div>` : ''}${altLink(r, app)}</div>` : altLink(r, app);
   const five = `<button type="button" class="soft${lv >= 3 ? '' : ' gray'}" id="sd-five">${KE('5분 같이 하기', '5 minutes together')}</button>`, open = `<button type="button" class="soft${lv >= 3 ? ' gray' : ''}" id="sd-open">${lv >= 3 ? '' : I.check}${KE(`${appNm(app)}에서 보기`, `Open ${appNm(app)}`)} <span class="demo">${KE('시연', 'Demo')}</span></button>`;
-  const ai = ROLE.ai.some(linkOn) ? `<button type="button" class="sd-ai" data-sd-ai="${x.id}">${appIcon(appFor('ai'), 's30')}<div><b>${KE('막막하면 AI에게 물어볼 글', 'Stuck? A question for an AI')}</b><span>${KE(`${appNm(appFor('ai'))}에 넘길 글을 써 둘게요`, `I'll write it for ${appNm(appFor('ai'))}`)}</span></div><span class="go">${KE('넘겨주기', 'Hand off')}</span></button>` : '';
   const line = lv >= 3 ? KE('세 걸음으로 나눠 봤어요. 두 번째는 5분만 같이 해 봐요.', "I split it into three steps. Let's do five minutes of the second one together.") : lv >= 2 ? KE('세 걸음으로 나눠 봤어요. 첫 걸음은 제가 해 뒀고, 오늘은 두 번째만 하면 돼요.', 'I split it into three steps. I did the first one; today is just the second.') : KE('세 걸음으로 나눠 봤어요. 오늘은 두 번째 하나만요.', 'I split it into three steps. Today is just the second one.');
   return `<div class="gw-chat">${me}${say(line)}${steps}${opts}
-    <div class="gw-act2 sd-go">${lv >= 3 ? five + open : open + five}</div>${ai}
+    <div class="gw-act2 sd-go">${lv >= 3 ? five + open : open + five}</div>
     <div class="sd-exit"><button type="button" data-sd-x="later">${KE('이번 주는 미룰래요', 'Not this week')}</button><button type="button" data-sd-x="let">${KE('놓아줄래요', 'Let it go')}</button><button type="button" data-sd-x="did">${KE('벌써 했어요', 'Already did it')}</button></div>
     <p class="fine">${KE('보내기 · 지원 · 제출은 직접 해요. 페치는 여기까지 준비해요.', 'Sending, applying and submitting are yours. Fetch gets things ready up to here.')}</p></div>`;
 }
-/* 같은 일, 다른 앱 */
+/* 같은 일, 다른 앱 — 본인이 「다른 앱」을 눌렀을 때만 열린다 */
 function roleSheet(r) {
   sheet(`<h2>${KE('어느 앱으로 할까요?', 'Which app should it use?')}</h2><p class="p">${KE('같은 일을 다른 앱으로 할 수 있어요. 고른 앱은 다음에도 써요.', 'The same job can go to another app. The one you pick is used next time too.')}</p>
     <div style="margin-top:6px">${ROLE[r].map(k => { const on = appFor(r) === k, lk = linkOn(k); return `<button type="button" class="row tap sd-rr" data-rr="${k}"${lk ? '' : ' data-off="1"'}><div style="display:flex;align-items:center;gap:12px">${appIcon(k, 's30')}<div><div class="t">${appNm(k)}</div><div class="s">${lk ? on ? KE('지금 이 앱으로 열어요', 'Opens in this app now') : KE('연결돼 있어요', 'Connected') : KE('연결 안 됨', 'Not connected')}</div></div></div>${on ? `<span class="okc">${I.check}</span>` : lk ? '' : `<span class="soft gray sm">${KE('연결하기', 'Connect')}</span>`}</button>`; }).join('')}</div>
     <p class="fine" style="margin-top:10px">${KE('어느 앱이든 보내기 전엔 늘 보여 줘요.', 'Whatever the app, you always see it before it goes.')}</p>`,
     bg => bg.querySelectorAll('[data-rr]').forEach(b => b.onclick = () => { bg.remove(); if (b.dataset.off) return appsSheet(); S.appPref = { ...(S.appPref || {}), [r]: b.dataset.rr }; save(); renderP(); }));
 }
-/* 앱부터 — 그 앱으로 페치가 할 수 있는 일만 */
-function appJobSheet(a) {
-  const ai = a === 'ai', k = ai ? appFor('ai') : a, J = appJobs().find(x => x.a === a) || { w: [] }, ws = J.w.map(id => WORKS.find(w => w.id === id));
-  const said = saidA().filter(x => x.st === 'wait' && (ai || (WORKS.find(w => w.id === x.wk) && wApp(WORKS.find(w => w.id === x.wk)) === a)));
-  sheet(`<div class="app-sheet-h">${appIcon(k, 's44')}<div><h2>${KE(`${roKo(appNm(k))} 할 수 있는 일`, `What Fetch can do with ${appNm(k)}`)}</h2><p class="p">${KE('페치가 준비하고, 보내는 건 직접 해요.', 'Fetch gets it ready. You send it.')}</p></div></div>
-    ${said.length ? `<div class="sd-h">${KE('기억해 둔 말에서', 'From what you said')}</div>${said.map(x => `<button type="button" class="row tap" data-sj-said="${x.id}" style="width:100%;text-align:left"><div><div class="t">${esc(saidSay(x))}</div><div class="s">${saidSrcNm(x)} · ${saidWhen(x.at)}</div></div><span class="chev">${I.chev}</span></button>`).join('')}` : ''}
-    ${ws.length ? `<div class="sd-h">${KE('바로 맡길 수 있는 일', 'Hand off now')}</div>${ws.map(w => `<button type="button" class="row tap" data-sj-w="${w.id}" style="width:100%;text-align:left"><div><div class="t">${SHORT[w.id] || wTitle(w)}</div><div class="s">${esc(w.sub)}</div></div><span class="chev">${I.chev}</span></button>`).join('')}` : ''}
-    ${ai ? `<p class="fine" style="margin-top:10px">${said.length ? KE('기억해 둔 일의 첫 걸음에 쓸 질문만 넘겨요. 기분 · 약 · 이름은 넣지 않아요.', 'Only a question for the first step goes over. No mood, meds or names.') : KE('기억해 둔 말이 생기면 그 첫 걸음에 쓸 질문을 넘길 수 있어요.', 'Once Fetch remembers something you said, it can hand off a question for its first step.')}</p>` : ''}`,
-    bg => { bg.querySelectorAll('[data-sj-said]').forEach(b => b.onclick = () => { bg.remove(); if (ai) aiSheet(b.dataset.sjSaid); else openSaid(b.dataset.sjSaid); }); bg.querySelectorAll('[data-sj-w]').forEach(b => b.onclick = () => { bg.remove(); openTask(b.dataset.sjW); }); });
+/* AI 앱으로 이어 가기 — 본인이 시작한 뒤에만. 그 일을 페치보다 잘하는 앱으로, 지금까지 정한 맥락을 담아 「보내기」 한 번에.
+   iPhone은 처음 한 번 단축어(Ask ChatGPT · Ask Claude 인텐트)를 연결하면 그다음부터 바로 실행되고, Android는 입력창이 채워진 채 열린다.
+   기분 · 약 · 이름 · 통화 내용은 넣지 않고, 마음 이야기가 섞이면 넘기지 않는다 */
+function saidAiq(x) {
+  const w = WORKS.find(y => y.id === x.wk), o = w && w.opts && x.pick != null ? w.opts[x.pick][0] : null, oe = o ? I18N.tx(o) : null;
+  return ({
+    alba: o ? [`주말 오전, 집에서 걸어서 15분 안의 카페 알바를 구하고 있어요. 「${o}」 공고에 문의하려고 해요. 사장님께 보낼 문의 문자와 짧은 자기소개를 같이 써 줘.`, `I'm looking for a weekend-morning cafe job within a 15-minute walk of home. I want to ask about the "${oe}" post. Write a short message to the owner and a brief self-introduction with me.`]
+      : ['주말 오전, 집에서 걸어서 15분 안의 카페 알바를 구하고 있어요. 공고 3개를 봤어요. 하나를 고를 때 볼 점과, 사장님께 보낼 문의 문자를 같이 써 줘.', "I'm looking for a weekend-morning cafe job within a 15-minute walk of home. I looked at three posts. Help me pick one and write the message to the owner."],
+    job: [`데이터 · 리서치 신입 공고${o ? ` 「${o}」` : ''}에 지원하려고 해요. 지원 동기 초안과 이력서에서 강조할 점을 같이 정리해 줘.`, `I want to apply to an entry-level data or research post${oe ? ` ("${oe}")` : ''}. Help me draft why I'm applying and what to stress in my résumé.`],
+    lms: ['신경과학특론 과제 3을 시작했어요. 남은 일은 2개예요. 첫 문단 뼈대부터 같이 잡고, 이어서 개요를 짜 줘.', "I've started assignment 3 for Advanced Neuroscience. Two parts are left. Let's sketch the first paragraph together, then outline the rest."],
+    mail: ['교수님께 미팅 요청 메일을 쓰고 있어요. 논문 2장 결과 정리 때문에 이번 주에 30분을 요청하려고 해요. 짧고 정중하게 다듬어 줘.', "I'm writing a meeting request to my professor: 30 minutes this week about writing up the Chapter 2 results. Help me make it short and polite."],
+    friend: ['오래 연락 못 한 친구에게 먼저 연락하려고 해요. 부담 없이 보낼 첫 문장 3개와, 답이 오면 이어 갈 말을 같이 생각해 줘.', "I want to reach out first to a friend I haven't talked to in a while. Suggest three easy first lines, and what to say if they reply."],
+    out: ['집 근처에서 걸어서 10분 안의 곳에 가 보려고 해요. 가서 30분쯤 보낼 만한 것들을 같이 생각해 줘.', "I'm going somewhere within a 10-minute walk of home. Help me think of things to do there for about 30 minutes."],
+    alarm: ['내일부터 같은 시각에 일어나 보려고 해요. 일어나서 첫 10분에 할 일을 같이 짜 줘.', "I'm trying to get up at the same time from tomorrow. Help me plan the first ten minutes after waking."] })[x.wk];
 }
-/* AI에게 넘겨주기 — 일 내용만, 첫 발 크기로. 복사하고 앱을 연다(주소에 싣지 않는다). 마음 이야기는 넘기지 않는다 */
-const SAID_AIQ = { alba: ['주말 오전에 걸어서 15분 안에 갈 수 있는 카페 알바를 찾고 있어요. 공고를 고를 때 볼 기준 3가지만 짧게 알려 주고, 사장님께 보낼 문의 문장 첫 줄만 같이 만들어 줘.', "I'm looking for a weekend-morning cafe job within a 15-minute walk. Give me just three things to check when choosing a post, and help me write only the first line of a message to the owner."],
-  job: ['데이터 · 리서치 신입 공고를 볼 때 확인할 것 3가지만 짧게 알려 줘.', 'Give me just three things to check when reading entry-level data or research job posts.'],
-  lms: ['과제 첫 문단의 뼈대를 3줄로만 같이 잡아 줘. 본문은 내가 쓸게.', "Help me sketch only a three-line outline for the first paragraph of my assignment. I'll write the rest."],
-  mail: ['교수님께 보낼 미팅 요청 메일을 짧고 정중하게 다듬는 법 3가지만 알려 줘.', 'Give me three quick ways to make a short meeting-request email to a professor sound polite.'],
-  friend: ['오래 연락 안 한 친구에게 부담 없이 보낼 첫 문장 3개만 추천해 줘.', 'Suggest three easy first lines to text a friend I have not talked to in a while.'],
-  out: ['집 근처에서 10분 안에 갈 수 있는 조용한 곳을 고르는 기준 3가지만 알려 줘.', 'Give me three things to look for in a quiet place within a 10-minute walk of home.'],
-  alarm: ['아침에 덜 힘들게 일어나는 방법 3가지만 짧게 알려 줘.', 'Give me three short tips for getting up in the morning with less struggle.'] };
 function aiSheet(id) {
   const x = saidGet(id), a = appFor('ai'); if (!x) return;
-  sheet(`<div class="app-sheet-h">${appIcon(a, 's44')}<div><h2>${KE(`${appNm(a)}에게 넘길 글`, `What goes to ${appNm(a)}`)}</h2><p class="p">${KE(`고쳐도 돼요. 복사해서 ${josaKo(appNm(a), '을/를')} 열어요.`, `Edit it if you like. It's copied, then ${appNm(a)} opens.`)}</p></div></div>
+  sheet(`<div class="app-sheet-h">${appIcon(a, 's44')}<div><h2>${KE(`${appNm(a)}에게 보낼 글`, `What goes to ${appNm(a)}`)}</h2><p class="p">${KE(`고쳐도 돼요. 보내면 ${appNm(a)}에서 바로 시작해요.`, `Edit it if you like. Send it and ${appNm(a)} picks it up right away.`)}</p></div></div>
     <div class="sd-aip">${ROLE.ai.map(k => `<button type="button" data-ai="${k}" aria-pressed="${k === a}"${linkOn(k) ? '' : ' disabled'}>${appIcon(k, 's22')}${appNm(k)}</button>`).join('')}</div>
-    <div class="draft" style="margin-top:10px"><div class="l">${KE('넘길 글', 'What goes over')}</div><textarea id="ai-q">${esc(KE(...SAID_AIQ[x.wk]))}</textarea></div>
+    <div class="draft" style="margin-top:10px"><div class="l">${KE('보낼 글', 'What goes over')}</div><textarea id="ai-q">${esc(KE(...saidAiq(x)))}</textarea></div>
     <div class="sd-no"><span>${KE('넣지 않은 것', 'Left out')}</span><b>${KE('기분', 'Mood')}</b><b>${KE('약', 'Meds')}</b><b>${KE('이름', 'Names')}</b><b>${KE('통화 내용', 'Call content')}</b></div>
     <div id="ai-warn"></div>
-    <button type="button" class="btn" id="ai-go" style="margin-top:12px">${KE(`복사하고 ${appNm(a)} 열기`, `Copy and open ${appNm(a)}`)} <span class="demo">${KE('시연', 'Demo')}</span></button><button type="button" class="btn ghost" id="ai-x">${KE('닫기', 'Close')}</button>
-    <p class="fine" style="margin-top:8px">${KE('마음 이야기는 넘기지 않아요. 오늘 밤 통화에서 시작됐는지만 물어볼게요.', "Feelings never go over. In tonight's call I'll only ask whether it got started.")}</p>`,
+    <button type="button" class="btn" id="ai-go" style="margin-top:12px">${appIcon(a, 's22')}${KE(`${roKo(appNm(a))} 보내기`, `Send to ${appNm(a)}`)} <span class="demo">${KE('시연', 'Demo')}</span></button><button type="button" class="btn ghost" id="ai-x">${KE('닫기', 'Close')}</button>
+    <p class="fine" style="margin-top:8px">${KE('마음 이야기는 넘기지 않아요.', 'Feelings never go over.')}</p>`,
     bg => { $('#ai-x', bg).onclick = () => bg.remove();
       bg.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => { S.appPref = { ...(S.appPref || {}), ai: b.dataset.ai }; save(); bg.remove(); aiSheet(id); });
       $('#ai-go', bg).onclick = () => { const v = $('#ai-q', bg).value, k = answerF(M0(), v).kind;
         if (k === 'crisis' || k === 'vent') { $('#ai-warn', bg).innerHTML = `<div class="sd-warn"><b>${KE('이 글에는 마음 이야기가 섞여 있어요', 'This has some of how you feel in it')}</b><span>${KE('그 이야기는 다른 곳에 넘기지 않고 저랑 해요.', "That part stays here, with me.")}</span><button type="button" class="soft sm" id="ai-vent">${KE('털어놓기로', 'Go to venting')}</button></div>`; $('#ai-vent', bg).onclick = () => { bg.remove(); openVent(M0(), v); }; return; }
-        try { navigator.clipboard?.writeText(v); } catch (e) {}
-        const y = (S.said || []).find(z => z.id === id); if (y) { y.hand = TODAY; y.lvl = 2; y.seen = TODAY; save(); }
-        bg.remove(); rcptBar(KE('글을 복사했어요', 'Copied'), KE(`${appNm(a)}에 붙여 넣으면 돼요 · 시연`, `Paste it into ${appNm(a)} · demo`)); };
+        bg.remove(); (S.aiLink || {})[a] ? aiSend(id, a) : aiLinkSheet(id, a, v); };
     });
 }
+/* 처음 한 번 연결 — iPhone은 다른 앱의 인텐트를 직접 부를 수 없어 단축어를 한 번 설치해 둔다. 그다음부터는 보내기 한 번 */
+function aiLinkSheet(id, a, v) {
+  sheet(`<div class="app-sheet-h">${appIcon(a, 's44')}<div><h2>${KE('한 번만 연결해 둘게요', 'Connect once')}</h2><p class="p">${KE(`연결해 두면 다음부터는 보내기 한 번에 ${appNm(a)}에서 바로 시작해요.`, `After this, one tap on Send starts it right in ${appNm(a)}.`)}</p></div></div>
+    <ol class="sd-link"><li>${KE(`단축어 「페치 → ${appNm(a)}」를 추가해요`, `Add the "Fetch → ${appNm(a)}" shortcut`)}</li><li>${KE(`${appNm(a)}에 로그인돼 있으면 끝이에요`, `If you're signed in to ${appNm(a)}, you're done`)}</li></ol>
+    <button type="button" class="btn" id="al-go" style="margin-top:12px">${KE('연결하기', 'Connect')} <span class="demo">${KE('시연', 'Demo')}</span></button><button type="button" class="btn ghost" id="al-skip">${KE('이번엔 그냥 열기', 'Just open it this time')}</button>
+    <p class="fine" style="margin-top:8px">${KE(`보낼 글은 ${appNm(a)}로만 가요. 페치는 보낸 글을 따로 남기지 않아요.`, `The text goes only to ${appNm(a)}. Fetch keeps no copy of it.`)}</p>`,
+    bg => { $('#al-go', bg).onclick = () => { bg.remove(); S.aiLink = { ...(S.aiLink || {}), [a]: true }; save(); aiSend(id, a); };
+      $('#al-skip', bg).onclick = () => { bg.remove(); try { navigator.clipboard?.writeText(v); } catch (e) {} aiMark(id, a); rcptBar(KE(`${josaKo(appNm(a), '을/를')} 열었어요`, `Opened ${appNm(a)}`), KE('이번엔 글을 붙여 넣어 주세요 · 시연', 'Paste the text in this time · demo')); }; });
+}
+const aiMark = (id, a) => { const y = saidGet(id); if (y) { y.hand = TODAY; y.handApp = a; save(); } renderP(); };
+function aiSend(id, a) { aiMark(id, a); rcptBar(KE(`${appNm(a)}에서 시작했어요`, `Started in ${appNm(a)}`), KE('보낸 글로 바로 이어져요 · 시연', 'It picks up from what you sent · demo')); }
 function openSaid(id) { saidSeen(id); S.task = { said: id, at: Date.now() }; S.fetchMode = 'work'; S.fetchView = 'thread'; S.tab = 'fetch'; S.fxMode = 'chat'; S.stack = []; save(); navDir = 'tab'; renderP(); }
 /* 통화 끝 — 오늘 통화에서 기억한 말과 지우기. 모르는 사이 적히는 일이 없게 늘 보여 준다 */
 function saidDoneCard() {
@@ -11462,24 +11456,22 @@ function saidDoneCard() {
   return `<div class="cd-card"><small>${I.spark}${KE('페치가 기억해 둔 말', 'What Fetch will remember')}</small>${L.map(x => `<div class="cd-said"><span>「${esc(saidSay(x))}」</span><button type="button" data-said-del="${x.id}">${KE('지우기', 'Delete')}</button></div>`).join('')}<p class="cd-fine">${KE('멈춰 있으면 첫 걸음만 준비해 둘게요.', "If it stalls, I'll get just the first step ready.")}</p></div>`;
 }
 const bindSaidDel = root => root.querySelectorAll('[data-said-del]').forEach(b => b.onclick = () => { saidDel(b.dataset.saidDel); const r = b.closest('.cd-said'); if (r) { const c = r.closest('.cd-card'); r.remove(); if (c && !c.querySelector('.cd-said')) c.remove(); } else renderP(); });
-/* 통화에서 한 번만 묻기 — 넘겨 둔 일이 시작됐는지, 또는 알림 뒤에도 멈춰 있으면 미룰지 */
+/* 통화에서 한 번만 묻기 — 알림 뒤에도 멈춰 있으면 미룰지 */
 function saidAskOf() {
-  const L = saidA().filter(x => x.st === 'wait'), h = L.find(x => x.hand && x.hand >= TODAY - DAY && x.ask !== TODAY);
-  if (h) return { x: h, q: KE(`${h.hand === TODAY ? '아까' : '어제'} 넘겨 둔 ${saidT(h)} 준비, 시작됐어요?`, `The ${saidT(h)} prep you handed off, did it get started?`), o: [[KE('시작했어요', 'I started'), 'go'], [KE('아직이요', 'Not yet'), 'wait'], [KE('이번 주는 미룰래요', 'Not this week'), 'later']] };
+  const L = saidA().filter(x => x.st === 'wait');
   const n = L.find(x => x.nAt && x.nAt < TODAY && !x.seen && saidStall(x) && x.ask !== TODAY);
   if (n) return { x: n, q: KE(`${saidT(n)}은 이번 주는 미룰까요?`, `Should we put the ${saidT(n)} off this week?`), o: [[KE('이번 주에 해 볼래요', "I'll try this week"), 'wait'], [KE('아직 모르겠어요', 'Not sure yet'), 'wait'], [KE('네, 미룰래요', 'Yes, put it off'), 'later']] };
   return null;
 }
 function saidApply(a) { if (!a) return; const [id, v] = a, x = (S.said || []).find(y => y.id === id); if (!x) return; x.ask = TODAY;
   if (v === 'go') saidStart(id, x.lvl ?? 2); else if (v === 'later') { x.due += 7 * DAY; x.later = TODAY; x.nAt = null; } save(); }
-/* 설정 — 페치가 기억하는 것 · 같은 일, 고른 앱 · 페치가 맡지 않는 일 */
+/* 설정 — 페치가 기억하는 것 · 페치가 맡지 않는 일 */
 const SAID_NOT = [['검색 · 조사', 'Searching and research'], ['쇼핑 비교 · 결제', 'Shopping and paying'], ['여행 · 예약', 'Travel and bookings'], ['과제 대신 쓰기', 'Writing assignments for you'], ['남 대신 답장', 'Replying for you'], ['일정 자동 관리', 'Running your calendar']];
 function saidMemCard() {
   const L = saidA().filter(x => x.st === 'wait');
   return `<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>${KE('페치가 기억하는 것', 'What Fetch remembers')}</h2><span class="fine">${KE('셋까지', 'Up to three')}</span></div>
     ${L.length ? L.map(x => `<div class="row"><div style="min-width:0"><div class="t">「${esc(saidSay(x))}」</div><div class="s">${saidSrcNm(x)} · ${saidWhen(x.at)}</div></div><button type="button" class="soft gray sm" data-said-del="${x.id}">${KE('지우기', 'Delete')}</button></div>`).join('') : `<p class="fine" style="padding:8px 0">${KE('지금은 기억하는 말이 없어요.', 'Nothing remembered right now.')}</p>`}
-    <p class="fine" style="padding:8px 0 10px">${KE('기한이 지나고 이틀이 지나면 조용히 놓아줘요. 선생님께는 개수와 종류만 가요.', 'Two days after the due date it is quietly let go. Your care team sees only counts and kinds.')}</p></div>
-  <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>${KE('같은 일, 고른 앱', 'Same job, your app')}</h2><span class="fine">${KE('일 안에서도 바꿀 수 있어요', 'You can switch inside a task too')}</span></div>${['msg', 'map', 'mail', 'alba', 'ai'].map(r => `<button type="button" class="row tap" data-sd-role="${r}" style="width:100%;text-align:left"><div class="t">${KE(...ROLE_NAME[r])}</div><div style="display:flex;align-items:center;gap:8px">${appIcon(appFor(r), 's22')}<span class="s" style="margin:0">${appNm(appFor(r))}</span><span class="chev">${I.chev}</span></div></button>`).join('')}</div>`;
+    <p class="fine" style="padding:8px 0 10px">${KE('기한이 지나고 이틀이 지나면 조용히 놓아줘요. 선생님께는 개수와 종류만 가요.', 'Two days after the due date it is quietly let go. Your care team sees only counts and kinds.')}</p></div>`;
 }
 const saidNotCard = () => `<div class="card"><div class="ct" style="margin-bottom:8px"><h2>${KE('페치가 맡지 않는 일', "What Fetch doesn't take on")}</h2></div><div class="chips">${SAID_NOT.map(x => `<span class="chip lock">${KE(...x)}</span>`).join('')}</div><div class="fine" style="margin-top:8px">${KE('대신 시작은 같이 해요. 보내기 · 지원 · 제출은 늘 직접 해요.', 'Fetch helps you start instead. Sending, applying and submitting are always yours.')}</div></div>`;
 /* 선생님 화면 한 줄 — 개수 · 종류 · 도움 단계. 일 이름 · 초안 · 고른 앱은 가지 않는다 */
@@ -11521,7 +11513,7 @@ function taskThread(m) { const T = S.task, w = WORKS.find(x => x.id === T.id); i
   else if (w.draft) body = `${say('초안을 써 뒀어요. 고쳐도 되고, 그대로 보내도 돼요.')}<div class="draft"><div class="l">받는 사람</div>${w.draft.to}<div class="l" style="margin-top:8px">제목</div>${w.draft.subject}<div class="l" style="margin-top:8px">본문</div><textarea id="tk-body">${I18N.lang === 'en' ? w.draft.bodyEn : w.draft.body}</textarea></div>${act('보내기')}`;
   else if (w.id === 'agenda') { const q = agendaDraft(m); body = `${say('이번 주 기록에서 질문 두 개를 뽑았어요.')}<div class="draft">${q.map((x, i) => `<div style="font-weight:600;margin-top:${i ? 6 : 0}px">${i + 1}. ${x}</div>`).join('')}</div>${act('진료 탭에 담기', `data-q="${esc(q.join('|'))}"`)}`; }
   else body = `${say(`${w.steps[0]}만 하면 돼요. 하나 골라 봐요.`)}<div class="opt">${w.opts.map(([t, s], i) => `<button type="button" data-opt="${i}" aria-pressed="${pick === i}">${appIcon(app, 's30')}<div><b>${t}</b><span>${s}</span></div>${pick === i ? `<span class="r" style="color:var(--primary-ink)">${I.check}</span>` : ''}</button>`).join('')}</div>${w.draftOf && pick != null ? `<div class="draft"><div class="l">보낼 문장 · 고쳐도 돼요</div><textarea id="tk-body">${w.draftOf(w.opts[pick][0])}</textarea></div>` : ''}${act(w.steps[1], pick == null ? 'disabled' : '')}`;
-  return `<div class="gw-chat"><div class="gw-me">${appIcon(app, 's22')}${esc(SHORT[w.id] || wTitle(w))}</div>${body}${W_ROLE[w.id] && !T.done ? `<div class="sd-box"><div class="sd-oh"><span>${KE('열 앱', 'Opens in')}</span><button type="button" class="sd-appchip" data-sd-role="${W_ROLE[w.id]}">${appIcon(app, 's22')}${appNm(app)}<span class="cv">${I.chev}</span></button></div></div>` : ''}<p class="fine">${josaKo(APPS[app][2], '과/와')} 이어진 일이에요. 보내기 전엔 항상 보여 줘요.</p></div>`; }
+  return `<div class="gw-chat"><div class="gw-me">${appIcon(app, 's22')}${esc(SHORT[w.id] || wTitle(w))}</div>${body}<p class="fine">${josaKo(APPS[app][2], '과/와')} 이어진 일이에요. 보내기 전엔 항상 보여 줘요.${T.done ? '' : altLink(W_ROLE[w.id], app, '다른 앱으로', 'Use another app')}</p></div>`; }
 function runTask(m, w, payload) { const sub = w.doneTxt(payload); S.works[w.id] = { done: true, at: hhmm(NOW_MIN), title: wTitle(w), sub, app: wApp(w) };
   const sx = (S.said || []).find(y => y.wk === w.id && y.st === 'wait'); if (sx) saidStart(sx.id, sx.lvl ?? saidLvl(sx));   // 맡긴 일을 끝냈으면 그 일로 기억해 둔 말도 시작한 것
   if (w.id === 'phone') S.phoneRem = true; if (w.id === 'med' && payload) S.medTime = payload; if (w.id === 'agenda' && payload) payload.split('|').forEach(q => { if (!S.agenda.includes(q)) S.agenda.push(q); });
@@ -11543,6 +11535,8 @@ const CHIPS = [['why', '왜 이렇게 봤어요?'], ['flip', '뒤집을 수 있�
 const chipsRow = () => `<div class="gw-chips">${CHIPS.map(([k, l]) => `<button type="button" data-chip="${k}">${l}</button>`).join('')}</div>`;
 function askPanel(m) { const a = m.ask; if (!a || !a.ask || (S.ema && S.ema.t === TODAY)) return '';
   return `<div class="ask"><b>오늘 한 가지만 물을게요</b><div class="fine">${esc(a.reason)}</div><div class="q">${esc(a.item.q)}</div><div class="opts">${EMA_OPTS.map(([v, l]) => `<button type="button" class="soft gray" data-ema="${v}" data-ema-id="${a.item.id}">${l}</button>`).join('')}<button type="button" class="link" id="ema-skip" style="width:auto">지금은 말고</button></div><div class="fine" style="margin-top:8px">${esc(a.rule)}</div></div>`; }
+/* 일 — 빈 자리에 봉투를 든 페치가 이 모드가 하는 일을 건넨다. 처음 나타날 때 데굴 굴러 들어온다 */
+const fetchIntro = () => `<div class="gw-says work">${fetch3d('work', 'fetch', 72)}<div class="gw-bub"><b>할 일을 하나 적어 주면 제가 준비해 올게요</b><span>메일 초안 · 알람 · 나갈 곳 고르기 같은 거요. 보내기 전엔 항상 보여 줘요.</span></div></div>`;
 /* ═════════════════════════════════════════════════════════════════════
    페치 탭 — 새 대화는 페치가 먼저 말하는 첫 화면(오늘 한 줄 · 준비해 둔 일 · 세 문). 대화 하나는 한 종류
    서랍(≡): 지난 대화와 일을 오늘 · 어제 · 지난 7일 · 지난 진료 이후로 묶는다. 모두 이 기기에만 남고, 털어놓기는 제목을 숨긴다
@@ -11666,11 +11660,13 @@ function askBody(m) {
   const thread = chat.map((c, i) => `<div class="gw-me">${esc(c.q)}</div><div class="gw-turn"><span class="gw-av">${av(c, i)}</span><div class="gw-a">${c.a}${c.work ? `<div class="gw-act2" style="margin-top:8px"><button type="button" class="soft" data-now="work:${c.work}">${I.check}${esc(SHORT[c.work] || '걸어 두기')}</button></div>` : ''}${i === chat.length - 1 ? `<div class="gw-act" style="margin-top:8px"><button type="button" data-act="copy" aria-label="복사">${I.copy}</button><button type="button" data-act="up" aria-label="도움이 됐어요">${I.thumbU}</button><button type="button" data-act="down" aria-label="아쉬워요">${I.thumbD}</button></div>` : ''}</div></div>`).join('');
   return `<div class="gw-chat">${agentCard(m, !chat.length)}${chipsRow()}${askPanel(m)}${thread}</div>`;
 }
-/* 일 맡기기 — 맨 위엔 멈춘 하나의 첫 발(없으면 지금 할 것), 그 아래 앱으로 시작하기 · 바로 맡길 일. 할 일 목록은 만들지 않는다 */
+/* 일 맡기기 — 멈춘 말이 있으면 페치가 그것 하나만 말로 꺼낸다. 없으면 지금 할 것 하나와 「할 일을 적어 주면 준비해 올게요」.
+   앱 목록 · 할 일 목록을 먼저 내밀지 않는다(생산성 앱이 아니다) */
 function workBody(m) {
   if (S.task) return S.task.said ? saidThread(m) : taskThread(m);
+  const said = saidBubble(m); if (said) return said;
   const list = sugList(m);
-  return `${saidCard(m) || nextCard(m)}${S.dayOpen ? planCard(m) : ''}${appRow()}<div class="sd-apps sd-list"><div class="h"><b>${KE('바로 맡길 수 있는 일', 'Hand off now')}</b></div><div class="gw-sug">${list.length ? list.map(({ w, d }) => `<button type="button" data-work="${w.id}" class="${d ? 'done' : ''}">${appIcon(wApp(w))}<span class="tx">${SHORT[w.id] || wTitle(w)}</span>${d ? `<span class="okc">${I.check}</span>` : ''}</button>`).join('') : '<div class="fine">오늘은 여기까지. 내일 아침에 다시 골라 둘게요.</div>'}</div></div>`;
+  return `${nextCard(m)}${S.dayOpen ? `${planCard(m)}<div class="gw-sug">${list.length ? list.map(({ w, d }) => `<button type="button" data-work="${w.id}" class="${d ? 'done' : ''}">${appIcon(wApp(w))}<span class="tx">${SHORT[w.id] || wTitle(w)}</span>${d ? `<span class="okc">${I.check}</span>` : ''}</button>`).join('') : '<div class="fine">오늘은 여기까지. 내일 아침에 다시 골라 둘게요.</div>'}</div>` : fetchIntro()}`;
 }
 /* 입력창 — 묻기 · 일 · 첫 화면. 털어놓기는 ventComposer */
 function fxComp(kind, m) {
@@ -12043,12 +12039,12 @@ function bindP(m) {
   on('tk-copy', () => { const t = $('#tk-body'); try { navigator.clipboard?.writeText(t ? t.value : ''); } catch (e) {} rcptBar(KE('복사했어요', 'Copied'), KE('원하는 곳에 붙여 넣으면 돼요', 'Paste it wherever you like')); });
   /* 페치가 기억하는 말 — 첫 발 · 미루기 · 놓아주기 · 앱 바꾸기 · AI에게 넘기기 */
   all('[data-said]', b => openSaid(b.dataset.said)); all('[data-said-later]', b => { saidLater(b.dataset.saidLater); renderP(); }); all('[data-said-let]', b => { saidLet(b.dataset.saidLet); renderP(); });
-  all('[data-sd-app]', b => appJobSheet(b.dataset.sdApp)); all('[data-sd-role]', b => roleSheet(b.dataset.sdRole)); all('[data-sd-ai]', b => aiSheet(b.dataset.sdAi)); on('sd-more', appsSheet);
+  all('[data-sd-role]', b => roleSheet(b.dataset.sdRole)); all('[data-sd-ai]', b => aiSheet(b.dataset.sdAi)); on('sd-ai-no', () => { if (S.task) { S.task.aiNo = true; save(); renderP(); } });
   all('[data-said-del]', b => { saidDel(b.dataset.saidDel); renderP(); });
   if (S.task && S.task.said && !S.task.done) { const id = S.task.said, x = saidGet(id);
-    on('sd-open', () => { const w = WORKS.find(y => y.id === x.wk), a = w ? wApp(w) : 'fetch'; saidStart(id, saidLvl(x)); rcptBar(KE(`${josaKo(appNm(a), '을/를')} 열었어요`, `Opened ${appNm(a)}`), KE('여기서부터는 직접 해요 · 시연', 'From here it is yours · demo')); });
+    on('sd-open', () => { const w = WORKS.find(y => y.id === x.wk), a = w ? wApp(w) : 'fetch'; saidStart(id, saidLvl(x)); rcptBar(KE(`${josaKo(appNm(a), '을/를')} 열었어요`, `Opened ${appNm(a)}`), KE('보내는 건 직접 해요 · 시연', 'You send it yourself · demo')); });
     on('sd-five', () => push('stepgo', { id: 'task', size: 'base', said: id }));
-    all('[data-sd-x]', b => { const v = b.dataset.sdX; S.task = null; if (v === 'later') saidLater(id); else if (v === 'let') saidLet(id); else { saidStart(id, 0); toast(KE('혼자 해냈네요', 'You did it on your own')); } save(); renderP(); }); }
+    all('[data-sd-x]', b => { const v = b.dataset.sdX; if (v === 'did') { saidStart(id, 0); rcptBar(KE('혼자 해냈네요', 'You did it on your own'), KE('기억에서 내려놓을게요', "I'll stop holding onto it")); return; } S.task = null; if (v === 'later') saidLater(id); else saidLet(id); save(); renderP(); }); }
   on('gw-menu', () => openDrawer(m)); on('gw-plus', appsSheet); on('gw-new', newConv);
   all('[data-door]', b => { const d = b.dataset.door; S.fetchView = 'thread'; S.fetchMode = d; if (d === 'chat') { S.chat = []; S.askId = null; } else if (d === 'vent') convReset(VENT); else S.task = null; save(); renderP(); });
   all('[data-th]', b => openThread(b.dataset.th));
@@ -14726,16 +14722,16 @@ const PN = {
     x: ['「오늘 좀 지쳤어」, 「요즘 왜 늦게 자지?」, 「교수님께 미팅 메일 보내 줘」를 차례로 보내 보세요.', 'Send "I\'m so exhausted today", "Why am I sleeping late?" and "Email my professor about a meeting" one by one.'] },
   'fx-work': { t: ['일 맡기기', 'Handing off a task'],
     d: [['맨 위에는 멈춰 있는 한 가지만 나와요. 통화에서 본인이 말했거나, LMS 마감이 다가오는데 손대지 않은 일이에요. 할 일 목록은 만들지 않아요.', 'Only one stalled thing shows at the top: something the person said in a call, or an LMS deadline they have not touched. There is no task list.'],
-      ['「앱으로 시작하기」는 연결된 앱마다 페치가 할 수 있는 일만 보여 줘요. 같은 일을 다른 앱으로 바꿀 수도 있어요(카카오톡 · 문자, 알바몬 · 알바천국).', '"Start from an app" shows only what Fetch can do with each connected app. The same job can also switch apps (KakaoTalk or Texts, Albamon or Albacheonguk).']],
+      ['앱 목록이나 할 일 목록을 먼저 내밀지 않아요. 필요할 때 필요한 것 하나를 페치가 말로 꺼내요. 앱 이름은 준비한 것 안에서만 나오고, 다른 앱은 본인이 원할 때만 바꿔요.', 'No app grid or task list comes first. Fetch brings up the one thing that is needed, in its own words. Apps are named only inside what is prepared, and switching apps happens only when the person asks.']],
     w: [['범용 에이전트처럼 무엇이든 끝까지 하지 않아요. 우울에서 회복을 만드는 건 스스로 해낸 경험이라서, 페치는 첫 걸음까지만 준비해요.', 'Fetch does not finish anything and everything like a general agent. Recovery from depression comes from doing things yourself, so Fetch prepares only the first step.'],
       ['힘든 날에는 알리지 않고 준비만 해 둬요. 미루기와 놓아주기가 늘 같은 무게로 옆에 있어요.', 'On hard days it prepares without notifying. Putting it off and letting it go always sit beside it with the same weight.']],
-    x: ['맨 위 카드의 「열어 보기」를 누르고, 앱 칩을 눌러 알바천국으로 바꿔 보세요.', 'Tap "Open it" on the top card, then tap the app chip and switch apps.'] },
+    x: ['페치 말풍선의 「볼래요」를 눌러 보세요.', 'Tap "Show me" in Fetch\'s bubble.'] },
   'fx-said': { t: ['첫 발', 'The first step'],
     d: [['본인이 한 말 → 세 걸음 → 준비물 순서예요. 첫 걸음은 페치가 해 두고, 오늘은 두 번째만 해요.', "The person's own words, then three steps, then what is prepared. Fetch does the first step; today is only the second."],
       ['지난번에 시작하게 해 준 도움보다 한 단계 낮게 시작해요. 쪼개기 · 준비물 · 같이 5분 중에서요.', 'It starts one level below the help that worked last time: splitting it up, materials, or five minutes together.'],
-      ['막히면 ChatGPT · Claude · Gemini에 넘길 글을 써 줘요. 일 내용만 넣고, 복사해서 앱을 열어요. 마음 이야기는 넘기지 않아요.', 'If they are stuck, it writes a question for ChatGPT, Claude or Gemini. Only the task goes in; it is copied and the app opens. Feelings never go over.']],
+      ['본인이 시작하기로 하면, 그 일을 페치보다 잘하는 AI 앱(ChatGPT · Claude · Gemini)으로 이어 가자고 해요. 지금까지 정한 걸 담은 글을 고쳐서 보내면 그 앱에서 바로 시작해요. iPhone은 처음 한 번 단축어를 연결하고, Android는 입력창이 채워진 채 열려요. 마음 이야기는 넘기지 않아요.', 'Once the person decides to start, Fetch offers to continue in an AI app (ChatGPT, Claude or Gemini) that does the work better. They edit a note with what has been settled and send it; the app starts on it right away. On iPhone a shortcut is connected once; on Android the composer opens prefilled. Feelings never go over.']],
     w: [['문의 · 지원 · 제출은 늘 본인이 해요. 그 순간이 「시작」으로 남고, 선생님께는 시작까지 필요했던 도움 단계만 가요.', 'Asking, applying and submitting are always theirs. That moment is kept as the start, and the care team sees only how much help it took.']],
-    x: ['「5분 같이 하기」를 누르거나, 「막막하면 AI에게 물어볼 글」을 열어 보세요.', 'Try "5 minutes together", or open "Stuck? A question for an AI".'] },
+    x: ['「알바천국에서 보기」를 누른 뒤 「ChatGPT로 이어 가기」를 눌러 보세요.', 'Tap the open button, then "Continue in ChatGPT".'] },
   'nd-said': { t: ['말해 둔 일이 멈췄을 때', 'When something you said stalls'],
     d: [['일요일 통화에서 「금요일까지 주말 알바 알아볼게요」라고 했는데 진행이 없어요. 페치가 걸어갈 만한 곳 3개를 골라 두고 한 번만 알려요.', "In Sunday's call she said she would look into a weekend job by Friday, and nothing has moved. Fetch picks three places within walking distance and tells her once."]],
     w: [['같은 일에는 알림 한 번만이에요. 또 멈추면 그날 통화에서 「이번 주는 미룰까요?」 하고 한 번만 물어요.', 'One notification per item. If it stalls again, that night\'s call asks once: "Should we put it off this week?"'],
