@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fechner · Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Public+Sans:wght@500;700;800&display=swap">
+<style>
+/* 라이브 피칭덱 — 1920×1080 무대를 창에 맞춰 줄이고, 제품 장에서는 실제 앱(index.html)을 iframe으로 띄워 장마다 그 화면으로 몰고 간다.
+   층: #bg(장 배경) → #live(앱 창) → #slides(글, 클릭은 통과) → #hud(진행 막대). 앱 창은 DOM에서 옮기지 않는다(옮기면 다시 로드된다). */
+:root{color-scheme:light;
+  --bg:#FAFAF6;--alt:#F1F4EC;--dark:#1D1A30;--card:#FFFFFD;--line:#E3E5DF;--line2:#DDE3D4;
+  --ink:#23262B;--body:#545A61;--muted:#6B7178;--green:#2F7A00;--leaf:#58CC02;--lime:#B6E68A;--tint:#EEF6E5;--tint2:#E7F4DA;
+  --purple:#6A3FC9;--lav:#C9B5FF;--ptint:#EFE8FD;--dbody:#B9B4CF;--dmut:#A9A3C4;--dcard:#2A2645;--dline:#3D3860;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo',system-ui,sans-serif;--num:'Public Sans','Noto Sans KR',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0E0E12;overflow:hidden}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;color:var(--ink)}
+html:not([lang=en]) en,html[lang=en] ko{display:none!important}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
+#bg{position:absolute;inset:0;transition:background .7s ease}
+#live{position:absolute;inset:0;pointer-events:none}
+#slides{position:absolute;inset:0;pointer-events:none}
+#hud{position:absolute;inset:0;pointer-events:none}
+
+/* ── 장 ── */
+.s{position:absolute;inset:0;padding:96px 120px 150px;display:none;flex-direction:column;gap:40px;word-break:keep-all;overflow-wrap:break-word}
+.s.on{display:flex}
+.s a,.s button,.s .hit{pointer-events:auto}
+aside.notes{display:none!important}
+.s.dark{color:#F4F2FA}
+.eb{font:700 24px/1.3 var(--sans);color:var(--green)}
+.dark .eb{color:var(--lav)}
+.eb.p{color:var(--purple)} .dark .eb.p{color:var(--lav)}
+h1{font:800 88px/1.18 var(--sans);letter-spacing:-2px}
+h2{font:700 56px/1.25 var(--sans);letter-spacing:-1px}
+h3{font:700 34px/1.3 var(--sans)}
+p{font:400 28px/1.5 var(--sans);color:var(--body)}
+.dark p{color:var(--dbody)}
+p.sm,.sm{font-size:24px;line-height:1.4}
+.mut{color:var(--muted)!important} .dark .mut{color:var(--dmut)!important}
+.num{font-family:var(--num)}
+b,strong{font-weight:700;color:inherit}
+.tb{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:32px}
+.col{display:flex;flex-direction:column}
+.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}.g28{gap:28px}.g36{gap:36px}
+.f1{flex:1;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px}
+.dark .card{background:var(--dcard);border-color:var(--dline)}
+.pill{display:inline-block;font:700 24px/1.3 var(--sans);border-radius:999px;padding:6px 18px;align-self:flex-start}
+.big{font:800 88px/1.05 var(--num);letter-spacing:-2px}
+.mid{font:800 56px/1.15 var(--num);letter-spacing:-1px}
+.band{background:var(--ink);border-radius:20px;padding:26px 40px;display:flex;align-items:center;gap:24px}
+.band p{color:#F4F5F0}
+.foot{position:absolute;left:120px;bottom:52px;right:260px;font:400 24px/1.3 var(--sans);color:var(--muted)}
+.dark .foot{color:var(--dmut)}
+/* 등장 */
+[data-in]{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i,0)*90ms)}
+.s.in [data-in]{opacity:1;transform:none}
+[data-b]{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+[data-b].shown{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-in],[data-b]{transition:none}}
+
+/* 라이브 장: 글은 왼쪽, 폰은 오른쪽 */
+.s.lr{padding-right:700px;justify-content:center;gap:36px}
+.s.ll{padding-left:700px;justify-content:center;gap:36px}
+.pt{display:flex;flex-direction:column;gap:10px}
+.chip{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:20px 28px}
+.chip .mid{flex:none;color:var(--green)}
+.dark .chip{background:var(--dcard);border-color:var(--dline)} .dark .chip .mid{color:var(--lav)}
+.s .cue{display:none!important}   /* 청중에겐 안 보인다. 대기 중인 동작은 쪽 번호 옆 점과 발표자 창으로 */
+#stage.cuewait #pn::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--leaf);margin-right:12px;vertical-align:1px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+/* ② 하루 띠 */
+.day{display:flex;align-items:center;gap:0;margin-bottom:4px}
+.day span{display:flex;align-items:center;gap:8px;font:700 24px/1 var(--num);color:var(--muted);padding:8px 16px;border-radius:999px;white-space:nowrap}
+.day span::before{content:'';width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.5}
+.day span.now{background:var(--ink);color:#F4F5F0}
+.day span.now::before{background:var(--lime);opacity:1}
+.day em{flex:0 0 28px;height:2px;background:var(--line2)}
+.dark .day span{color:var(--dmut)} .dark .day span.now{background:var(--lav);color:var(--dark)} .dark .day span.now::before{background:var(--dark)}
+.dark .day em{background:var(--dline)}
+
+/* ── 앱 창 ── */
+.lf{position:absolute;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.lf.on{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.lf .plate{position:absolute;inset:0;border-radius:72px;box-shadow:0 40px 90px -30px rgba(10,12,30,.5),0 10px 30px -10px rgba(10,12,30,.25)}
+.lf.desk .plate{border-radius:16px;box-shadow:0 24px 70px -24px rgba(10,12,30,.32)}
+.lf .win{position:absolute;inset:0;overflow:hidden;pointer-events:auto}
+.lf.desk .win{border-radius:16px}
+.lf .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s}
+.lf.nolive .poster{opacity:1}
+.lf iframe{position:absolute;left:0;top:0;border:0;background:transparent;transform-origin:0 0;opacity:0;transition:opacity .25s}
+.lf.ready iframe{opacity:1}
+.lf.nolive iframe{opacity:0!important;pointer-events:none}
+.replay{position:absolute;right:-64px;bottom:0;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:700 22px/1 var(--sans);cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s}
+.lf.on:hover .replay{opacity:1}
+
+/* ── HUD ── */
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--leaf);transition:width .4s ease}
+#pn{position:absolute;right:120px;bottom:52px;font:500 24px/1.3 var(--num);color:var(--muted)}
+#stage.dk #pn{color:var(--dmut)}
+#chs{position:absolute;right:120px;top:26px;display:none;gap:10px}
+#chs.on{display:flex}
+#chs b{font:700 22px/1 var(--sans);padding:8px 14px;border-radius:999px;background:rgba(35,38,43,.06);color:var(--muted)}
+#chs b.on{background:var(--ink);color:#F4F5F0}
+#stage.dk #chs b{background:rgba(255,255,255,.08);color:var(--dmut)} #stage.dk #chs b.on{background:var(--lav);color:var(--dark)}
+#black{position:fixed;inset:0;background:#000;display:none;z-index:50}
+#black.on{display:block}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(20,20,24,.86);color:#fff;font:600 15px/1.4 var(--sans);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .25s;z-index:60;pointer-events:none}
+#toast.on{opacity:1}
+#report{position:fixed;left:12px;top:12px;max-width:900px;max-height:90vh;overflow:auto;background:#fff;color:#111;font:12px/1.45 ui-monospace,Menlo,monospace;padding:12px;border-radius:8px;z-index:70;white-space:pre-wrap;display:none}
+#report.on{display:block}
+
+/* ── 정지 장 공용 ── */
+.stat{width:250px;flex:none;background:var(--ink);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.stat .n{font:800 64px/1.1 var(--num);letter-spacing:-1px;color:var(--lime)}
+.stat p{font-size:24px;line-height:1.35;color:#E4E7DF;font-weight:500}
+.fail{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;gap:24px}
+.fail h3{font-size:40px}
+.fail .to{font:700 24px/1.4 var(--sans);border-top:1px solid var(--line);padding-top:10px;color:var(--ink)}
+.fail .to.g{color:var(--green)}
+.grid2x2{display:grid;grid-template-columns:200px 1fr 1fr;gap:16px}
+.tile{border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.tile p:first-child{font-size:28px;font-weight:700;line-height:1.3;color:var(--ink)}
+.tile p:last-child{font-size:24px;font-weight:700}
+.t-see{background:#E3F5D3;border:2px solid var(--leaf)} .t-see p:last-child{color:var(--green)}
+.t-part{background:var(--card);border:2px dashed var(--leaf)} .t-part p:last-child{color:var(--green)}
+.t-ask{background:#F1EBFD;border:2px solid #C3AEF5} .t-ask p:last-child{color:var(--purple)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{font:500 24px/1.3 var(--sans);background:#EEF1EA;border-radius:999px;padding:6px 18px;color:var(--ink)}
+table.cmp{width:100%;border-collapse:collapse;font:400 24px/1.3 var(--sans);color:var(--ink)}
+table.cmp th{text-align:left;font-weight:700;background:#EEF1EA;padding:12px 14px}
+table.cmp td{padding:11px 14px;border-bottom:1px solid var(--line)}
+table.cmp td.c,table.cmp th.c{text-align:center}
+table.cmp tr.me td{background:#E3F5D3;font-weight:700}
+.tier{flex:1;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.tier.best{border:3px solid var(--leaf);padding:28px}
+.tier p.sm b{color:var(--ink)}
+.stage3{flex:1;background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:38px;display:flex;flex-direction:column;gap:14px}
+.stage3.now{border:3px solid var(--leaf);padding:36px}
+.arrow{flex:0 0 44px;align-self:center;height:26px;background:#9DBB86;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+.rm{flex:1;background:var(--card);border-top:8px solid #9DBB86;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:10px}
+.rm.now{border-top-color:var(--leaf)}
+.av{width:96px;height:96px;border-radius:50%;background:#E3F5D3;display:grid;place-items:center;font:700 32px/1 var(--sans);color:var(--green)}
+.ask{background:var(--dcard);border:1px solid var(--dline);border-radius:24px;padding:34px 40px;display:flex;align-items:center;gap:40px}
+.ask .k{width:130px;flex:none;font:700 28px/1.3 var(--sans);color:var(--lav)}
+.ask .v{width:470px;flex:none;font:800 56px/1.2 var(--num);letter-spacing:-1px;color:#F4F2FA}
+.tl{position:relative;height:150px;margin:6px 0 18px}
+.tl .pt2 p{white-space:nowrap}
+.tl .ln{position:absolute;left:0;right:0;top:44px;height:4px;background:var(--line2);border-radius:2px}
+.tl .ln i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--leaf);border-radius:2px;transition:width 1.4s ease .3s}
+.s.in .tl .ln i{width:58%}
+.tl .pt2{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;gap:10px;transform:translateX(-50%);text-align:center}
+.tl .pt2 b{width:28px;height:28px;border-radius:50%;background:var(--card);border:4px solid var(--line2);margin-top:32px}
+.tl .pt2.now b{border-color:var(--leaf);background:var(--leaf);box-shadow:0 0 0 8px rgba(88,204,2,.18)}
+.tl .pt2 p{font-size:24px;line-height:1.3}
+.tl .pt2 p b2{display:block;font:700 28px/1.3 var(--num);color:var(--ink)}
+.chap{flex:1;background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:32px 34px;display:flex;flex-direction:column;gap:10px}
+.chap .n{font:800 24px/1 var(--num);color:#fff;background:var(--ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+
+/* ── 발표자 창 ── */
+body.presenter{background:#1F2328;color:#EEF1F4;overflow:auto}
+.pr{display:flex;flex-direction:column;min-height:100%}
+.pr header{display:flex;justify-content:space-between;align-items:center;padding:14px 26px;background:#2B3036;font:700 15px var(--sans);color:#9AA3AD;gap:12px}
+.pr header b{color:#EEF1F4;font-variant-numeric:tabular-nums}
+.pr main{flex:1;padding:24px 30px;display:flex;flex-direction:column;gap:18px}
+.pr h1{font:700 30px/1.25 var(--sans);letter-spacing:0;color:#EEF1F4}
+.pr .notes{font:400 20px/1.65 var(--sans);color:#E3E7EB;white-space:pre-wrap}
+.pr .cue{display:block;font:700 18px/1.4 var(--sans);color:#FFB45A}
+.pr .nx{border-top:1px solid #3A4048;padding-top:14px;font:400 16px/1.4 var(--sans);color:#9AA3AD}
+.pr footer{display:flex;gap:10px;padding:16px 30px 22px}
+.pr footer button{flex:1;height:54px;border:0;border-radius:12px;background:#2F353C;color:#EEF1F4;font:800 16px var(--sans);cursor:pointer}
+.pr footer button.p{background:var(--leaf);color:#0B2A00}
+.pr .late{color:#FF8A7A} .pr .early{color:#8FE08A}
+
+/* ── 인쇄(백업 PDF) ── */
+body.print{background:#fff;overflow:auto;height:auto}
+body.print #stage{position:relative;transform:none!important;background:none;height:auto;overflow:visible}
+body.print #slides{position:relative;inset:auto}
+body.print .s{position:relative;display:flex!important;width:1920px;height:1080px;break-after:page;overflow:hidden}
+body.print [data-in],body.print [data-b]{opacity:1!important;transform:none!important}
+body.print .cue{display:none!important}
+body.print #live,body.print #hud,body.print #bg{display:none}
+body.print .s .pimg{position:absolute;object-fit:contain}
+@page{size:1920px 1080px;margin:0}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="bg"></div>
+<div id="live"></div>
+<div id="slides">
+
+<!-- ═══════════ 1 · 표지 ═══════════ -->
+<section class="s dark lr" id="cover" data-bg="cover" data-sec="main" data-live="cover" data-t="15">
+  <p class="num" style="font:800 40px/1 var(--num);letter-spacing:-1px;color:#F4F2FA" data-in>Fechner</p>
+  <h1 data-in style="--i:1"><ko>진료와 진료 사이,<br>사라지는 시간을<br>남깁니다</ko><en>Keeping the time<br>between visits</en></h1>
+  <p data-in style="--i:2;font-size:34px"><ko>우울을 매일 재고, 오늘 한 걸음을 돕고,<br>진료실에 전하는 AI 컴패니언 페치</ko><en>Fetch, an AI companion that tracks depression<br>every day, helps with one step today,<br>and carries it into the clinic.</en></p>
+  <p class="sm mut" data-in style="--i:3"><ko>강태우 · 이다민 · 노연서 · 2026년 10월</ko><en>Taewoo Kang · Damin Lee · Yeonseo Noh · October 2026</en></p>
+  <aside class="notes"><ko>안녕하세요, Fechner입니다. 정신건강 진료는 6분이면 끝나지만, 우울은 진료실 밖에서 몇 주 동안 움직입니다. 저희는 그 사이 시간을 재고, 버티게 돕고, 다음 진료실에 전하는 AI 컴패니언 페치를 만듭니다. 오른쪽 화면은 그림이 아니라 실제로 돌아가는 저희 앱입니다.</ko><en>Hi, we're Fechner. A psychiatry visit is over in about six minutes, but depression moves for weeks outside the clinic. We're building Fetch, an AI companion that measures that time, helps people get through it, and carries it into the next visit. The phone on the right isn't a picture. It's our app, running live.</en></aside>
+</section>
+
+<!-- ═══════════ 2 · 문제 ═══════════ -->
+<section class="s" id="problem" data-bg="light" data-sec="main" data-t="50" style="padding-top:88px;padding-bottom:140px;gap:24px">
+  <div class="tb"><p class="eb" data-in><ko>문제</ko><en>Problem</en></p>
+  <h2 data-in style="--i:1"><ko>진료 사이 몇 주 동안 생기는 네 가지 실패</ko><en>Four failures in the weeks between visits</en></h2></div>
+  <div class="grid2x2">
+    <div style="display:flex;align-items:center" data-in style="--i:2"><svg width="64" height="64" viewBox="0 0 96 96" aria-hidden="true"><path d="M14 54L6 62M82 54l8 8" stroke="#CE82FF" stroke-width="7" stroke-linecap="round"/><path d="M48 10c22 0 38 14 38 36s-14 40-38 40S10 68 10 46 26 10 48 10z" fill="#CE82FF"/><path d="M33 50l7 3M63 50l-7 3" stroke="#3B2A58" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="57" r="3.5" fill="#3B2A58"/><circle cx="58" cy="57" r="3.5" fill="#3B2A58"/><path d="M41 70c4-3 10-3 14 0" stroke="#3B2A58" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
+    <div style="display:flex;align-items:center;padding:0 28px" data-in style="--i:2"><p style="font-size:28px;font-weight:700;color:var(--green)"><ko>환자</ko><en>Patient</en></p></div>
+    <div style="display:flex;align-items:center;padding:0 28px" data-in><p style="font-size:28px;font-weight:700;color:var(--ink)"><ko>의사 · 상담사</ko><en>Doctor · counselor</en></p></div>
+    <div style="display:flex;align-items:center" data-b="1"><h3><ko>측정의<br>어려움</ko><en>Hard to<br>measure</en></h3></div>
+    <div class="fail" data-b="1"><div class="stat"><p class="n">11%</p><p><ko>하고 싶은 말을<br>다 하고 나온 환자</ko><en>of patients said<br>all they meant to</en></p></div>
+      <div class="col f1 g8"><h3><ko>설명의 실패</ko><en>Failure to explain</en></h3><p><ko>짧은 진료에서 <b>몇 주를 기억만으로</b> 다시 짜 맞춰야 한다.</ko><en>One short visit rebuilds <b>weeks from memory</b>.</en></p><div class="f1"></div><p class="to g">→ <ko>매일 통화 · 진료 준비 한 장</ko><en>Daily call · one-page visit prep</en></p></div></div>
+    <div class="fail" data-b="1"><div class="stat"><p class="n">15.7%</p><p><ko>의원의 PHQ-9<br>재평가 시행률</ko><en>PHQ-9 re-assessment<br>rate at clinics</en></p></div>
+      <div class="col f1 g8"><h3><ko>판단의 실패</ko><en>Failure to judge</en></h3><p><ko>진술 말고는 근거가 없어, 약을 바꿔도 <b>확인할 데이터가 없다.</b></ko><en><b>No data</b> beyond what she says to check a med change.</en></p><div class="f1"></div><p class="to">→ <ko>임상가 화면 · PHQ-9 재평가</ko><en>Clinician screen · PHQ-9</en></p></div></div>
+    <div style="display:flex;align-items:center" data-b="2"><h3><ko>개입의<br>어려움</ko><en>Hard to<br>intervene</en></h3></div>
+    <div class="fail" data-b="2"><div class="stat"><p class="n">3.3%</p><p><ko>정신건강 앱을<br>30일 뒤에도<br>쓰는 사람</ko><en>still use a mental<br>health app<br>after 30 days</en></p></div>
+      <div class="col f1 g8"><h3><ko>지속의 실패</ko><en>Failure to persist</en></h3><p><ko>나빠질수록 병원은 멀어지는데, 그 사이 쓸 <b>도구가 없다.</b></ko><en>Worse days push the clinic away, with <b>nothing to use</b> in between.</en></p><div class="f1"></div><p class="to g">→ <ko>페치의 전화 · 오늘 한 걸음</ko><en>Fetch's call · one step today</en></p></div></div>
+    <div class="fail" data-b="2"><div class="stat"><p class="n"><ko>6.4분</ko><en>6.4 min</en></p><p><ko>외래 재진<br>1회 진료 시간</ko><en>for one<br>follow-up visit</en></p></div>
+      <div class="col f1 g8"><h3><ko>연결의 실패</ko><en>Failure to connect</en></h3><p><ko>회복은 진료실 밖에서 일어나는데, 병원은 <b>그 시간에 닿지 않는다.</b></ko><en>Recovery happens outside; the clinic <b>can't reach that time.</b></en></p><div class="f1"></div><p class="to">→ <ko>회기 사이 실천 · 안전 신호</ko><en>Session practice · safety flags</en></p></div></div>
+  </div>
+  <p class="foot"><ko>출처: Barry 외, BMJ 2000(35명 중 4명) · 심평원 우울증 외래 2차 적정성 평가 · Baumel 외, JMIR 2019 · 2020 전국의사조사(전 진료과)</ko><en>Sources: Barry et al., BMJ 2000 · HIRA quality review (Korea) · Baumel et al., JMIR 2019 · 2020 Korean Physician Survey</en></p>
+  <aside class="notes"><ko>진료 사이 몇 주 동안 네 가지가 실패합니다. 먼저 측정이에요. 환자는 몇 주를 기억만으로 설명해야 하고, 하고 싶은 말을 다 하고 나오는 환자는 11%뿐입니다. 의사는 진술 말고는 판단할 근거가 없어서, 의원에서 PHQ-9로 다시 재는 비율이 15.7%에 그칩니다. (→) 다음은 개입이에요. 나빠질수록 병원은 멀어지는데 그 사이 쓸 도구가 없고, 정신건강 앱을 30일 뒤에도 쓰는 사람은 3.3%입니다. 병원은 6분 남짓한 진료 말고는 그 시간에 닿지 못합니다.</ko><en>Four things fail in the weeks between visits. First, measurement. Patients have to rebuild weeks from memory, and only 11% leave having said everything they meant to. Doctors have little to judge by beyond what they hear; Korean clinics re-check the PHQ-9 only 15.7% of the time. (→) Then intervention. As people get worse the clinic feels farther away, and there's nothing to use in between: only 3.3% still use a mental health app after 30 days. And the clinic can't reach that time beyond a six-minute visit.</en></aside>
+</section>
+
+<!-- ═══════════ 3 · 고객과 시장 ═══════════ -->
+<section class="s" id="customer" data-bg="light" data-sec="main" data-t="30" style="gap:44px">
+  <div class="tb"><p class="eb" data-in><ko>고객과 시장</ko><en>Customers and market</en></p>
+  <h2 data-in style="--i:1"><ko>쓰는 사람, 데려오는 사람, 내는 사람</ko><en>Who uses it, who brings them, who pays</en></h2></div>
+  <div class="row">
+    <div class="card f1 col g16" data-in style="--i:2"><p class="eb"><ko>쓰는 사람</ko><en>Users</en></p><p class="big" style="color:var(--ink)"><ko>19.4만 명</ko><en>194K</en></p><h3><ko>진료·상담 중인 20대</ko><en>People in their 20s in care</en></h3><p><ko>2024년 우울증 진료 인원 중 가장 많은 연령대. 전체 110.7만 명은 2018년보다 47% 늘었다.</ko><en>The largest age group among 1.107M people treated for depression in Korea in 2024, a total up 47% since 2018.</en></p></div>
+    <div class="card f1 col g16" data-in style="--i:3"><p class="eb"><ko>데려오는 사람</ko><en>Referrers</en></p><p class="big" style="color:var(--ink)"><ko>무료</ko><en>Free</en></p><h3><ko>대학 상담센터 · 정신과 의원</ko><en>Counseling centers · clinics</en></h3><p><ko>상담사·의사 화면은 늘 무료. 상담사 한 명이 재학생 212~1,505명을 맡는다.</ko><en>Counselor and doctor screens are always free. One university counselor covers 212–1,505 students.</en></p></div>
+    <div class="card f1 col g16" data-in style="--i:4"><p class="eb"><ko>내는 사람</ko><en>Payers</en></p><p class="big" style="color:var(--ink)">₩4,900~</p><h3><ko>환자 본인, 또는 학교</ko><en>The patient, or the school</en></h3><p><ko>월 구독. 대학 상담센터는 지원금으로 학생 구독을 미리 낸다.</ko><en>Monthly subscription. University centers prepay student plans from their support budget.</en></p></div>
+  </div>
+  <div class="row" data-in style="--i:5">
+    <div class="f1" style="background:var(--tint);border-radius:20px;padding:24px 40px;display:flex;align-items:center;gap:28px"><p class="num" style="font:800 34px/1.2 var(--num);color:var(--green);white-space:nowrap"><ko>TAM 연 1,315억 원</ko><en>TAM ₩131.5B/yr</en></p><p class="sm"><ko>우울증 진료 110.7만 명 × 플러스 연 11.88만 원</ko><en>1.107M in depression care × Plus ₩118,800/yr (≈ $94M)</en></p></div>
+    <div class="f1" style="background:var(--tint);border-radius:20px;padding:24px 40px;display:flex;align-items:center;gap:28px"><p class="num" style="font:800 34px/1.2 var(--num);color:var(--green);white-space:nowrap"><ko>SAM 연 457억 원</ko><en>SAM ₩45.7B/yr</en></p><p class="sm"><ko>20·30대 우울증 진료 38.5만 명 × 연 11.88만 원</ko><en>385K people in their 20s–30s × ₩118,800/yr (≈ $33M)</en></p></div>
+  </div>
+  <p class="foot"><ko>출처: 건강보험심사평가원(2024 우울증 진료 인원) · 국민건강보험공단 자료(언론 보도) · 한국대학교육협의회(2022). 가격은 가설이다.</ko><en>Sources: HIRA (2024 depression care) · NHIS data (press) · Korean Council for University Education (2022). Prices are hypotheses; $1 = ₩1,400.</en></p>
+  <aside class="notes"><ko>쓰는 사람은 진료나 상담을 받고 있는 20대입니다. 2024년 우울증 진료 인원 중 가장 많은 19만 4천 명이에요. 데려오는 사람은 상담사와 의사고, 이분들께는 늘 무료입니다. 돈은 환자 본인이 내거나, 대학 상담센터가 지원금으로 학생 몫을 미리 냅니다.</ko><en>Our users are people in their 20s who are already in treatment or counseling: 194,000 in Korea in 2024, the largest age group. Counselors and doctors bring them in, and their screens are always free. The patient pays, or a university counseling center prepays for its students from its support budget.</en></aside>
+</section>
+
+<!-- ═══════════ 4 · 수아의 진료 사이 ═══════════ -->
+<section class="s" id="overview" data-bg="alt" data-sec="main" data-t="30" style="gap:30px">
+  <div class="tb"><p class="eb" data-in><ko>솔루션 · 한 사람의 진료 사이로 보기</ko><en>Solution · seen through one person's weeks</en></p>
+  <h2 data-in style="--i:1"><ko>수아의 진료 사이, 세 장면</ko><en>Sua's time between visits, in three scenes</en></h2>
+  <p data-in style="--i:2"><ko>수아(27)는 대학원생이다. 우울로 정신과 외래와 학생상담센터에 다닌다. <span class="mut">(예시 인물 · 생성한 데이터)</span></ko><en>Sua, 27, is a grad student in care for depression at a psychiatric clinic and her university counseling center. <span class="mut">(Example persona · generated data)</span></en></p></div>
+  <div class="tl" data-in style="--i:3">
+    <div class="ln"><i></i></div>
+    <div class="pt2" style="left:6%"><b></b><p><b2>8/20</b2><ko>지난 진료</ko><en>Last visit</en></p></div>
+    <div class="pt2 now" style="left:58%"><b></b><p><b2><ko>9/17 목 20:48</ko><en>Thu 9/17, 8:48 PM</en></b2><ko>오늘</ko><en>Today</en></p></div>
+    <div class="pt2" style="left:92%"><b></b><p><b2>9/24</b2><ko>다음 진료 · D-7</ko><en>Next visit · in 7 days</en></p></div>
+  </div>
+  <div class="row" style="gap:24px">
+    <div class="chap" data-in style="--i:4"><span class="n">1</span><h3><ko>수아의 하루</ko><en>Sua's day</en></h3><p class="sm"><ko>폰이 알아서 재고, 힘든 말은 페치에게. 오늘 할 것은 하나만.</ko><en>The phone measures on its own, hard words go to Fetch, and there's one thing to do today.</en></p><p class="pill" style="background:var(--tint2);color:var(--green)"><ko>잰다</ko><en>Measure</en></p></div>
+    <div class="chap" data-in style="--i:5"><span class="n">2</span><h3><ko>페치가 먼저 다가가요</ko><en>Fetch reaches out first</en></h3><p class="sm"><ko>앱을 열지 않은 날에도 알림과 전화로 한 걸음.</ko><en>Even on days she never opens the app, a note or a call brings one step.</en></p><p class="pill" style="background:var(--ptint);color:var(--purple)"><ko>돕는다</ko><en>Help</en></p></div>
+    <div class="chap" data-in style="--i:6"><span class="n">3</span><h3><ko>선생님이 보는 것</ko><en>What the clinician sees</en></h3><p class="sm"><ko>회기·진료 전 1분, 달라진 것만.</ko><en>One minute before the session or visit: only what changed.</en></p><p class="pill" style="background:#E9ECE4;color:var(--ink)"><ko>전한다</ko><en>Deliver</en></p></div>
+  </div>
+  <div class="band" data-in style="--i:7"><p><ko>판단은 언제나 상담사와 의사의 몫. Fechner는 기록하고, 요약하고, 평소와 견줄 뿐 진단하지 않는다.</ko><en>Judgment always stays with the counselor and the doctor. Fechner records, summarizes and compares with her usual. It never diagnoses.</en></p></div>
+  <aside class="notes"><ko>이제 제품을 한 사람의 시간으로 보여 드리겠습니다. 수아는 우울로 정신과와 학생상담센터에 다니는 대학원생이에요. 지난 진료는 8월 20일, 오늘은 9월 17일, 다음 진료는 일주일 뒤입니다. 세 장면으로 보겠습니다. 수아의 하루, 페치가 먼저 다가가는 순간들, 그리고 선생님이 보는 화면입니다. 판단은 언제나 임상가의 몫이고, 저희는 진단하지 않습니다.</ko><en>Let me show the product through one person's time. Sua is a grad student in care for depression at a psychiatric clinic and her campus counseling center. Her last visit was August 20, today is September 17, and the next visit is a week away. Three scenes: Sua's day, the moments when Fetch reaches out first, and what her clinicians see. Judgment always stays with the clinician; we never diagnose.</en></aside>
+</section>
+
+<!-- ═══════════ ① 수아의 하루 ═══════════ -->
+<section class="s lr" id="c1-today" data-bg="light" data-sec="main" data-ch="1" data-live="c1-today" data-t="25">
+  <div class="tb"><p class="eb" data-in><ko>① 수아의 하루 · 9/17 목</ko><en>① Sua's day · Thu 9/17</en></p>
+  <h2 data-in style="--i:1"><ko>오늘 할 것은 하나만</ko><en>Just one thing for today</en></h2></div>
+  <div class="pt" data-in style="--i:2"><h3><ko>폰이 알아서 잰 변화가 이유가 된다</ko><en>A change the phone noticed is the reason</en></h3><p><ko>잠드는 시각이 9/8부터 평소보다 늦어졌다. 그래서 오늘은 '내일 기상 알람 맞추기' 하나.</ko><en>Her bedtime has drifted later than usual since 9/8, so today's one thing is setting tomorrow's wake-up alarm.</en></p></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>따로 적지 않아도 채워진다</ko><en>It fills in without typing</en></h3><p><ko>데일리콜, 복약, 고정 일정, 상담에서 정한 실천이 '오늘'에 알아서 모인다.</ko><en>The daily call, meds, fixed schedule and counseling practice gather on Today by themselves.</en></p></div>
+  <p class="cue"><i></i><ko>→ 다음</ko><en>→ next</en></p>
+  <aside class="notes"><ko>수아의 '오늘' 화면입니다. 여기엔 할 일 목록이 없고, 오늘 할 것 하나만 있어요. 그 이유도 같이 보입니다. 폰이 잰 기록에서 잠드는 시각이 9월 8일부터 늦어졌거든요. 그래서 오늘은 내일 기상 알람 하나만 맞추자고 합니다. 데일리콜, 복약, 일정은 따로 적지 않아도 알아서 채워집니다.</ko><en>This is Sua's Today screen. There's no to-do list, just one thing for today, and the reason is right there: the phone noticed her bedtime drifting later since September 8. So today it only asks her to set tomorrow's wake-up alarm. The daily call, meds and schedule fill in without her typing anything.</en></aside>
+</section>
+
+<section class="s lr" id="c1-fetch" data-bg="light" data-sec="main" data-ch="1" data-live="c1-fetch" data-t="30">
+  <div class="tb"><p class="eb" data-in><ko>① 수아의 하루 · 페치</ko><en>① Sua's day · Fetch</en></p>
+  <h2 data-in style="--i:1"><ko>힘든 말은 페치에게</ko><en>The hard things go to Fetch</en></h2></div>
+  <div class="pt" data-in style="--i:2"><h3><ko>숲속의 페치가 말을 받아 준다</ko><en>Fetch listens, in its own forest</en></h3><p><ko>털어놓기는 언제나 무료. 위기 표현이 나오면 바로 위기 상담 번호로 잇는다.</ko><en>Venting is always free. Crisis words connect straight to a crisis line.</en></p></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>대화 원문은 임상가에게 가지 않는다</ko><en>The conversation never goes to clinicians</en></h3><p><ko>남는 건 본인이 고른 말과 점수뿐. 페치는 대화에서 알게 된 것을 다음 통화에 기억한다.</ko><en>Only what she chooses and the scores are shared. Fetch remembers what it learned for the next call.</en></p></div>
+  <p class="cue"><i></i><ko>→ 다음</ko><en>→ next</en></p>
+  <aside class="notes"><ko>페치 탭입니다. 숲속의 페치가 수아를 기다리고 있어요. 수아가 "요즘 논문 때문에 너무 막막해요"라고 털어놓으면, 페치는 정답을 주기보다 그 마음이 언제 시작됐는지 물어봅니다. 털어놓기는 언제나 무료고, 위기 표현이 나오면 바로 위기 상담 번호로 연결합니다. 대화 원문은 상담사나 의사에게 가지 않아요.</ko><en>This is the Fetch tab. Fetch is waiting in its forest. When Sua types that her thesis is going nowhere, Fetch doesn't hand her an answer; it asks when the feeling started. Venting is always free, and crisis words connect her straight to a crisis line. The conversation itself never goes to her counselor or doctor.</en></aside>
+</section>
+
+<section class="s lr" id="c1-between" data-bg="light" data-sec="main" data-ch="1" data-live="c1-between" data-t="30">
+  <div class="tb"><p class="eb" data-in><ko>① 수아의 하루 · 진료 사이</ko><en>① Sua's day · Between visits</en></p>
+  <h2 data-in style="--i:1"><ko>달라진 것과, 페치가 알게 된 것</ko><en>What changed, and what Fetch learned</en></h2></div>
+  <div class="pt" data-in style="--i:2"><h3><ko>기록에서: 여섯 영역이 평소에서 얼마나 벗어났나</ko><en>From the record: how far six areas moved from usual</en></h3><p><ko>수면·각성, 감각운동, 긍정·부정 정서, 인지, 사회 과정. 환자에게는 점수 대신 말과 그림으로.</ko><en>Sleep and arousal, movement, positive and negative feeling, thinking, people. Patients see words and pictures, not scores.</en></p></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>대화에서: 페치가 알게 된 수아</ko><en>From conversations: what Fetch knows about Sua</en></h3><p><ko>통화와 대화에서 알게 된 것이 영역별로 쌓이고, 다음 진료 전에 한 장으로 읽힌다.</ko><en>What Fetch learns in calls and chats builds up by area and reads as one page before the next visit.</en></p></div>
+  <p class="cue"><i></i><ko>→ 다음</ko><en>→ next</en></p>
+  <aside class="notes"><ko>'진료 사이' 탭입니다. 폰이 잰 기록으로 여섯 영역이 평소에서 얼마나 벗어났는지 보여 주는데, 환자에게는 숫자 대신 말과 그림으로 보여 줍니다. 우울한 사람에게 나쁜 숫자는 오히려 해가 되니까요. 그리고 페치와 나눈 대화에서 알게 된 것도 따로 쌓입니다. 이게 다음 진료 전에 한 장으로 정리됩니다.</ko><en>This is the Between Visits tab. From what the phone records, it shows how far six areas have moved from her usual, but in words and pictures, not numbers, because bad numbers can hurt someone who is depressed. Separately, what Fetch learns in conversation builds up too, and it all comes together as one page before the next visit.</en></aside>
+</section>
+
+<section class="s lr" id="c1-step" data-bg="light" data-sec="main" data-ch="1" data-live="c1-step" data-t="25">
+  <div class="tb"><p class="eb" data-in><ko>① 수아의 하루 · 오늘 한 걸음</ko><en>① Sua's day · One step</en></p>
+  <h2 data-in style="--i:1"><ko>권하는 데서 끝나지 않고, 실제로 하게</ko><en>Not just suggested. Actually done</en></h2></div>
+  <div class="pt" data-in style="--i:2"><h3><ko>언제·얼마나·막히면 어떻게를 먼저 정한다</ko><en>When, how much, and what if it gets hard</en></h3><p><ko>근거 있는 한 걸음 10가지를 작게·보통·크게 중에 고른다.</ko><en>Ten evidence-based steps, each in small, medium or large.</en></p></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>끝나면 센서와 타이머로 확인</ko><en>Sensors and timers confirm it</en></h3><p><ko>연속 기록도 벌점도 없다. 해낸 기록은 상담사 화면에 '회기 사이 실천'으로 간다.</ko><en>No streaks, no penalties. What she did reaches her counselor as practice between sessions.</en></p></div>
+  <div class="chip" data-in style="--i:4"><p class="mid">0.74</p><p class="sm"><ko>행동 활성화의 효과 크기(대조군 대비) · 26개 RCT, Ekers 외 2014</ko><en>Behavioral activation effect size vs. control · 26 RCTs, Ekers et al. 2014</en></p></div>
+  <p class="cue"><i></i><ko>→ 시작</ko><en>→ start</en></p>
+  <aside class="notes"><ko>돕는 방식의 바탕은 행동 활성화입니다. 오늘 한 걸음을 고르면, 언제 할지, 얼마나 할지, 막히면 어떻게 할지를 먼저 정해요. (→) 시작하면 타이머가 돌고, 끝나면 걸음 수나 타이머로 확인합니다. 연속 기록이나 벌점은 없어요.</ko><en>The way we help is grounded in behavioral activation. When Sua picks today's step, she first decides when, how much, and what to do if it gets hard. (→) Once she starts, the timer runs, and when she's done, steps or the timer confirm it. No streaks, no penalties.</en></aside>
+</section>
+
+<!-- ═══════════ ② 페치가 먼저 다가가요 ═══════════ -->
+<section class="s lr" id="c2-anchor" data-bg="morning" data-sec="main" data-ch="2" data-live="c2-anchor" data-t="35">
+  <div class="day" data-in><span class="now">07:50</span><em></em><span>13:10</span><em></em><span>16:20</span><em></em><span>19:10</span><em></em><span>21:30</span></div>
+  <div class="tb"><p class="eb p" data-in style="--i:1"><ko>② 페치가 먼저 다가가요 · 아침 7시 50분</ko><en>② Fetch reaches out first · 7:50 AM</en></p>
+  <h2 data-in style="--i:2"><ko>9시 수업인데 아직 집이면, 먼저 연락한다</ko><en>Class at 9 and still home? Fetch reaches out</en></h2></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>본인이 정한 일정이 기준</ko><en>Her own schedule is the anchor</en></h3><p><ko>수업·기상처럼 등록한 일정과, 폰 안에서만 계산한 위치로 판단한다.</ko><en>It uses the schedule she registered and location worked out on the phone itself.</en></p></div>
+  <div class="pt" data-in style="--i:4"><h3><ko>알림 한 번, 10분 뒤 짧은 전화</ko><en>One note, then a short call 10 minutes later</en></h3><p><ko>지금 나가요 / 가기 싫어요 / 다른 이유. 말투는 단호하게, 부드럽게 중에 본인이 고른다.</ko><en>Heading out / don't want to / another reason. She picks the tone, firm or gentle.</en></p></div>
+  <p class="cue"><i></i><ko>→ 전화 받기</ko><en>→ answer</en></p>
+  <aside class="notes"><ko>이제 앱을 열지 않은 순간들입니다. 아침 7시 50분, 9시 수업인데 수아가 아직 집에 있어요. 페치는 먼저 알림을 한 번 보내고, 10분 뒤에도 그대로면 짧게 전화합니다. (→ 전화 받기) 받으면 지금 나갈지, 가기 싫은지, 다른 이유가 있는지 세 갈래로 이야기해요. 말투는 수아가 직접 골라 둔 대로입니다.</ko><en>Now the moments when she never opened the app. 7:50 AM, class at nine, and Sua is still home. Fetch sends one note first, and if nothing changes in ten minutes, it calls briefly. (→ answer) She can say she's heading out, that she doesn't want to go, or that there's another reason, and Fetch uses the tone she chose in advance.</en></aside>
+</section>
+
+<section class="s lr" id="c2-said" data-bg="noon" data-sec="main" data-ch="2" data-live="c2-said" data-t="25">
+  <div class="day" data-in><span>07:50</span><em></em><span class="now">13:10</span><em></em><span>16:20</span><em></em><span>19:10</span><em></em><span>21:30</span></div>
+  <div class="tb"><p class="eb p" data-in style="--i:1"><ko>② 페치가 먼저 다가가요 · 오후 1시 10분</ko><en>② Fetch reaches out first · 1:10 PM</en></p>
+  <h2 data-in style="--i:2"><ko>말해 둔 일은, 첫 걸음까지만</ko><en>Things she mentioned: only the first step</en></h2></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>본인이 말한 것만 다룬다</ko><en>Only what she actually said</en></h3><p><ko>통화·캘린더·LMS에서 말한 일만. 목표를 지어내지 않고, 한 번에 3개까지만 기억한다.</ko><en>From calls, calendar or school LMS only. Fetch never invents goals and holds three at most.</en></p></div>
+  <div class="pt" data-in style="--i:4"><h3><ko>쪼개고, 준비하고, 5분 같이 시작</ko><en>Split, prepare, start five minutes together</en></h3><p><ko>지원·제출·보내기는 늘 본인이 한다. '해냈다'는 감각이 회복을 만든다.</ko><en>Applying, submitting and sending stay with her. The sense of having done it drives recovery.</en></p></div>
+  <p class="cue"><i></i><ko>→ 열어 보기</ko><en>→ open</en></p>
+  <aside class="notes"><ko>오후 1시 10분. 일요일 통화에서 수아가 주말 알바를 알아봐야 한다고 말했어요. 페치는 걸어갈 만한 곳 세 군데를 골라 두고 알려 줍니다. (→ 열어 보기) 열면 준비된 첫 걸음이 있어요. 거기까지가 페치 몫이고, 지원하고 보내는 건 언제나 수아가 합니다. 대신 해 주면 회복에 필요한 '해냈다'는 감각이 사라지니까요.</ko><en>1:10 PM. On Sunday's call Sua mentioned she needs to look for a weekend job. Fetch picked three places within walking distance and lets her know. (→ open) When she opens it, the first step is ready. That's as far as Fetch goes; applying and sending are always hers, because doing it for her would take away the sense of accomplishment recovery depends on.</en></aside>
+</section>
+
+<section class="s lr" id="c2-letter" data-bg="dusk" data-sec="main" data-ch="2" data-live="c2-letter" data-t="25">
+  <div class="day" data-in><span>07:50</span><em></em><span>13:10</span><em></em><span class="now">16:20</span><em></em><span class="now">19:10</span><em></em><span>21:30</span></div>
+  <div class="tb"><p class="eb p" data-in style="--i:1"><ko>② 페치가 먼저 다가가요 · 오후 4시 20분 · 저녁 7시 10분</ko><en>② Fetch reaches out first · 4:20 PM · 7:10 PM</en></p>
+  <h2 data-in style="--i:2"><ko>할 일만 묻지 않는다. 친구처럼 툭</ko><en>Not just reminders. A friend's note</en></h2></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>행동 제안은 하루 1~2번, 나머지는 친구의 말</ko><en>One or two nudges a day; the rest is friendship</en></h3><p><ko>통화에서 나온 이야기를 기억해서, 아무것도 요구하지 않는 짧은 말과 편지를 남긴다.</ko><en>Short notes and letters that remember what came up in calls and ask for nothing.</en></p></div>
+  <div class="pt" data-in style="--i:4"><h3><ko>힘든 날은 준비만 하고 조용히</ko><en>On hard days, it prepares quietly</en></h3><p><ko>기분이 낮은 날, 안전 확인 뒤, 쉬는 날, 조용한 시간에는 알리지 않는다.</ko><en>Low-mood days, after a safety check, rest days and quiet hours stay silent.</en></p></div>
+  <p class="cue"><i></i><ko>→ 편지</ko><en>→ letter</en></p>
+  <aside class="notes"><ko>모든 알림이 할 일이면 그건 리마인더 서비스예요. 페치의 알림은 대부분 친구 같은 말입니다. 통화에서 나온 이야기를 기억했다가, 아무것도 요구하지 않는 말을 툭 남겨요. (→ 편지) 저녁엔 편지도 옵니다. 그리고 기분이 낮은 날이나 조용한 시간엔 알리지 않아요.</ko><en>If every notification is a task, it's just a reminder service. Most of Fetch's notes are what a friend would say: it remembers what came up in calls and leaves a line that asks for nothing. (→ letter) In the evening, a letter arrives. And on low days or during quiet hours, it doesn't notify at all.</en></aside>
+</section>
+
+<section class="s lr dark" id="c2-call" data-bg="night" data-sec="main" data-ch="2" data-live="c2-call" data-t="30">
+  <div class="day" data-in><span>07:50</span><em></em><span>13:10</span><em></em><span>16:20</span><em></em><span>19:10</span><em></em><span class="now">21:30</span></div>
+  <div class="tb"><p class="eb p" data-in style="--i:1"><ko>② 페치가 먼저 다가가요 · 밤 9시 30분</ko><en>② Fetch reaches out first · 9:30 PM</en></p>
+  <h2 data-in style="--i:2"><ko>앱을 열 힘도 없는 날,<br>페치가 먼저 전화한다</ko><en>On days she can't open the app,<br>Fetch calls first</en></h2></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>"오늘 하루 어땠어요?"로 시작</ko><en>It starts with "How was your day?"</en></h3><p><ko>기분 점수, 복약, 돌아가며 한 문항. 통화 첫마디에 AI라고 밝힌다. 목소리는 라이트부터, 채팅은 무료.</ko><en>A mood score, meds and one rotating question. It says it's an AI up front. Voice from Lite; chat is free.</en></p></div>
+  <div class="chip" data-in style="--i:4"><p class="mid"><ko>2.2배</ko><en>2.2×</en></p><p class="sm"><ko>항우울제를 시작한 환자를 전화로 먼저 챙기자 증상이 절반 넘게 나아질 가능성(오즈비) · Simon 외, BMJ 2000 · 613명 RCT</ko><en>odds of a 50%+ symptom improvement when patients starting antidepressants got proactive phone care · Simon et al., BMJ 2000 · RCT, n=613</en></p></div>
+  <p class="cue"><i></i><ko>→ 전화 받기</ko><en>→ answer</en></p>
+  <aside class="notes"><ko>밤 9시 30분, 데일리콜입니다. 기존 앱은 열어 주기를 기다리지만, 정말 필요한 날은 앱을 열 힘도 없는 날이죠. 그래서 페치가 진짜 전화처럼 먼저 겁니다. (→ 전화 받기) "오늘 하루 어땠어요?"로 시작해서 기분을 10점 중 몇 점인지 묻고, 약을 먹었는지 묻습니다. 항우울제를 시작한 환자를 전화로 먼저 챙겼더니 증상이 절반 넘게 나아질 가능성이 2.2배 높았다는 연구가 있습니다.</ko><en>9:30 PM, the daily call. Other apps wait to be opened, but the days that matter most are the days you can't open anything. So Fetch calls first, like a real phone call. (→ answer) It starts with "How was your day?", asks for a mood score out of ten, then about meds. In a randomized trial, patients starting antidepressants who got proactive phone care had 2.2 times the odds of improving by half or more.</en></aside>
+</section>
+
+<!-- ═══════════ ③ 선생님이 보는 것 ═══════════ -->
+<section class="s" id="c3-counselor" data-bg="light" data-sec="main" data-ch="3" data-live="c3-counselor" data-t="30" style="padding-top:64px;gap:14px">
+  <p class="eb" data-in><ko>③ 선생님이 보는 것 · 다음 날 아침 9시 12분 · 학생상담센터</ko><en>③ What the clinician sees · next morning, 9:12 AM · campus counseling center</en></p>
+  <h2 data-in style="--i:1"><ko>상담사는 회기 전 1분, 먼저 볼 학생부터</ko><en>Counselors get one minute, most urgent student first</en></h2>
+  <p class="cue" style="position:absolute;right:120px;top:84px"><i></i><ko>→ 다음 탭</ko><en>→ next tab</en></p>
+  <aside class="notes"><ko>다음 날 아침, 상담사 화면입니다. 확인하지 않은 안전 신호가 맨 위에 오고, 오늘 회기 학생마다 실천과 가져온 질문이 붙어 있어요. (→) 수아의 회기 준비를 열면 접수 때보다 얼마나 나아졌는지, 기대만큼 안 나아지면 확인할 것이 함께 뜹니다. (→) 안전 탭에는 3단계 위기 대응과 안전 계획이 있습니다. 첫 파일럿에서는 AI가 쓴 문장 없이, 숫자를 옮기는 규칙 기반 요약만 씁니다.</ko><en>The next morning, the counselor's screen. Unchecked safety signals come first, and each student in today's sessions has their practice and the question they're bringing attached. (→) Opening Sua's session prep shows how far she's come since intake, with a checklist if she isn't improving as expected. (→) The safety tab holds a three-tier crisis protocol and her safety plan. In the first pilot we use rule-based summaries only, no AI-written text.</en></aside>
+</section>
+
+<section class="s" id="c3-doctor" data-bg="light" data-sec="main" data-ch="3" data-live="c3-doctor" data-t="30" style="padding-top:64px;gap:14px">
+  <p class="eb" data-in><ko>③ 선생님이 보는 것 · 진료 전 · 정신과 의원</ko><en>③ What the clinician sees · before the visit · psychiatric clinic</en></p>
+  <div class="row" style="align-items:flex-end;justify-content:space-between;gap:40px">
+    <h2 data-in style="--i:1"><ko>의사는 진료 전 30초, 달라진 것만</ko><en>Doctors get 30 seconds of what changed</en></h2>
+    <div data-in style="--i:2;background:var(--tint);border-radius:18px;padding:12px 24px;flex:none"><p class="num" style="font:800 30px/1.2 var(--num);color:var(--green)"><ko>관해율 29% → 74%</ko><en>Remission 29% → 74%</en></p><p class="sm"><ko>측정 기반 진료 · Guo 외 2015, 120명 RCT</ko><en>measurement-based care · Guo et al. 2015, RCT n=120</en></p></div>
+  </div>
+  <p class="cue" style="position:absolute;right:120px;top:40px"><i></i><ko>→ 근거</ko><en>→ evidence</en></p>
+  <aside class="notes"><ko>정신과 의원의 의사 화면입니다. 진료 전 30초 안에, 무엇이 언제부터 달라졌는지 한 문장으로 보여 줍니다. 수아가 가져온 질문과 복약 기록도 함께요. 아래에는 대기실에서 환자 폰으로 받은 PHQ-9가 자동 채점돼 있어요. 의원이 해야 하는데 못 하던 재평가를 대신하는 겁니다. (→) 근거 탭에서는 영역별 원래 기록을 볼 수 있어요. 측정을 바탕으로 진료했을 때 관해율이 29%에서 74%로 올랐다는 연구가 있습니다. 저희는 진단, 위험 점수, 약 권고를 만들지 않고, 진료 사이에 의사에게 알림을 보내지 않습니다.</ko><en>This is the doctor's screen at the clinic. Within 30 seconds before the visit it says, in one sentence, what changed and since when, along with the question Sua is bringing and her medication record. Below, the PHQ-9 she filled in on her phone in the waiting room is already scored, so the clinic gets the re-assessment it's supposed to do but rarely does. (→) The evidence tab shows the underlying records by domain. In a randomized trial, measurement-based care raised remission from 29% to 74%. We don't produce diagnoses, risk scores or medication advice, and we never alert doctors between visits.</en></aside>
+</section>
+
+<!-- ═══════════ 측정 ═══════════ -->
+<section class="s" id="measure" data-bg="light" data-sec="main" data-t="30" style="gap:40px">
+  <div class="tb"><p class="eb" data-in><ko>잰다 · 측정의 바탕</ko><en>Measure · the foundation</en></p>
+  <h2 data-in style="--i:1"><ko>폰이 보는 건 절반, 나머지는 페치가 매일 묻는다</ko><en>The phone sees half. Fetch asks about the rest daily</en></h2></div>
+  <div class="row" style="gap:64px">
+    <div class="col g20" style="width:820px">
+      <h3 style="font-size:28px" data-in style="--i:2"><ko>우울증 진단 기준 9개, 폰은 어디까지 보나</ko><en>Nine DSM-5 criteria: how much can a phone see?</en></h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px" data-in style="--i:3">
+        <div class="tile t-ask"><p><ko>우울한 기분</ko><en>Depressed mood</en></p><p><ko>물어야 앎</ko><en>Ask</en></p></div>
+        <div class="tile t-part"><p><ko>흥미·즐거움 저하</ko><en>Loss of interest</en></p><p><ko>일부만 봄</ko><en>Partly</en></p></div>
+        <div class="tile t-ask"><p><ko>체중·식욕 변화</ko><en>Appetite, weight</en></p><p><ko>물어야 앎</ko><en>Ask</en></p></div>
+        <div class="tile t-see"><p><ko>불면 · 과다수면</ko><en>Sleep too little or much</en></p><p><ko>폰이 봄</ko><en>Phone sees</en></p></div>
+        <div class="tile t-see"><p><ko>정신운동<br>지연·초조</ko><en>Slowed or restless</en></p><p><ko>폰이 봄</ko><en>Phone sees</en></p></div>
+        <div class="tile t-part"><p><ko>피로·기력 저하</ko><en>Fatigue</en></p><p><ko>일부만 봄</ko><en>Partly</en></p></div>
+        <div class="tile t-ask"><p><ko>무가치감 · 죄책감</ko><en>Worthless, guilty</en></p><p><ko>물어야 앎</ko><en>Ask</en></p></div>
+        <div class="tile t-part"><p><ko>집중력 저하</ko><en>Poor focus</en></p><p><ko>일부만 봄</ko><en>Partly</en></p></div>
+        <div class="tile t-ask"><p><ko>죽음·자살 생각</ko><en>Thoughts of death</en></p><p><ko>물어야 앎</ko><en>Ask</en></p></div>
+      </div>
+      <p class="sm" data-in style="--i:3"><ko>폰이 봄 2개 · 일부만 봄 3개 · 물어야 앎 4개</ko><en>Phone sees 2 · partly 3 · must ask 4</en></p>
+    </div>
+    <div class="col f1 g20" data-in style="--i:4">
+      <p class="eb"><ko>폰이 알아서</ko><en>The phone, on its own</en></p>
+      <div class="row" style="align-items:baseline;gap:16px"><p class="big" style="color:var(--ink)"><ko>113개</ko><en>113</en></p><h3><ko>일일 지표</ko><en>daily metrics</en></h3></div>
+      <p><ko>그중 73개는 iOS와 Android가 함께 모을 수 있는 것만, 특수 권한 없이 폰 하나로.</ko><en>73 of them work on both iOS and Android with just the phone and no special permissions.</en></p>
+      <p class="eb p" style="margin-top:12px"><ko>페치가 매일 묻는다</ko><en>Fetch asks every day</en></p>
+      <p><ko>폰이 못 보는 4개는 하루 한 통화로 채운다. 기분, 복약, 돌아가며 한 문항(기대 · 사람 · 집중).</ko><en>The four the phone can't see come from one daily call: mood, meds and one rotating question (anticipation · people · focus).</en></p>
+      <div class="chips"><span><ko>수면·각성</ko><en>Sleep · arousal</en></span><span><ko>감각운동</ko><en>Sensorimotor</en></span><span><ko>긍정 정서</ko><en>Positive valence</en></span><span><ko>부정 정서</ko><en>Negative valence</en></span><span><ko>인지</ko><en>Cognition</en></span><span><ko>사회 과정</ko><en>Social processes</en></span></div>
+      <p class="sm mut"><ko>모든 지표와 답은 NIMH RDoC 6영역으로 나눠 본다.</ko><en>Every metric and answer is sorted into the six NIMH RDoC domains.</en></p>
+    </div>
+  </div>
+  <p class="foot"><ko>DSM-5 우울증 기준 요약. 폰 측정 가능성은 Fechner 문헌 검토(2026.10): Saeb 2015, Zhang 2021, Wüthrich 2022 등. 폰으로 우울을 맞히는 기존 모델은 다른 집단에서 우연 수준이었다(GLOBEM, Xu 외 2022). 그래서 기록·요약·평소와 견줌까지만 한다.</ko><en>DSM-5 criteria summarized. Phone coverage from Fechner's literature review (Oct 2026): Saeb 2015, Zhang 2021, Wüthrich 2022 and others. Phone models that predict depression fell to chance on new cohorts (GLOBEM, Xu et al. 2022), so we stop at recording, summarizing and comparing with usual.</en></p>
+  <aside class="notes"><ko>측정의 바탕을 정리하겠습니다. 우울증 진단 기준 아홉 개 중에 폰이 직접 볼 수 있는 건 잠과 움직임 두 개뿐이고, 세 개는 일부만 보이고, 기분이나 죄책감 같은 네 개는 물어봐야 압니다. 그래서 폰은 113개 지표를 알아서 쌓고, 나머지는 페치가 매일 통화로 묻습니다. 모은 건 전부 RDoC 여섯 영역으로 나눠 봅니다. 그리고 우울을 맞힌다고는 말하지 않습니다. 기존 예측 모델은 다른 집단에선 거의 맞히지 못했거든요.</ko><en>A word on what sits under all of this. Of the nine criteria for depression, a phone can directly see only two, sleep and movement; three it sees partly; four, like mood and guilt, you have to ask about. So the phone collects 113 metrics on its own, and Fetch asks about the rest in a daily call. Everything is sorted into the six RDoC domains. And we don't claim to predict depression: existing phone models fell to chance on new populations.</en></aside>
+</section>
+
+<!-- ═══════════ 비즈니스 모델 ═══════════ -->
+<section class="s" id="model" data-bg="light" data-sec="main" data-t="25" style="gap:40px">
+  <div class="tb"><p class="eb" data-in><ko>비즈니스 모델</ko><en>Business model</en></p>
+  <h2 data-in style="--i:1"><ko>돈은 환자 구독에서만. 임상가는 무료, 학교는 선결제</ko><en>Revenue only from patients. Clinicians free, schools prepay</en></h2></div>
+  <div class="row" style="gap:24px" data-in style="--i:2">
+    <div class="tier"><p class="eb" style="color:var(--body)"><ko>무료</ko><en>Free</en></p><p class="mid">₩0</p><p class="sm"><b><ko>꼭 필요한 것은 모두</ko><en>Everything essential</en></b></p><p class="sm"><ko>털어놓기 · 위기 연결<br>데일리콜(채팅)<br>진료 준비 · 한 장 요약<br>페치 하루 3회</ko><en>Venting · crisis links<br>Daily call (chat)<br>Visit prep · one-pager<br>Fetch 3×/day</en></p></div>
+    <div class="tier"><p class="eb" style="color:var(--body)"><ko>라이트</ko><en>Lite</en></p><p class="mid">₩4,900</p><p class="sm"><b><ko>데일리콜을 목소리로</ko><en>The daily call, by voice</en></b></p><p class="sm"><ko>실시간 음성 데일리콜<br>페치 하루 10회</ko><en>Real-time voice call<br>Fetch 10×/day</en></p></div>
+    <div class="tier best"><p class="eb"><ko>플러스 · 학교가 내는 요금제</ko><en>Plus · what schools pay for</en></p><p class="mid">₩9,900</p><p class="sm"><b><ko>패턴까지</ko><en>Patterns too</en></b></p><p class="sm"><ko>비슷한 리듬의 사람들 패턴<br>심박 · HRV 함께 보기<br>페치 하루 30회</ko><en>Patterns from people with similar rhythms<br>Heart rate · HRV<br>Fetch 30×/day</en></p></div>
+    <div class="tier"><p class="eb" style="color:var(--body)"><ko>무제한</ko><en>Unlimited</en></p><p class="mid">₩19,900</p><p class="sm"><b><ko>사용권 걱정 없이</ko><en>No limits</en></b></p><p class="sm"><ko>페치 제한 없이</ko><en>Unlimited Fetch</en></p></div>
+  </div>
+  <div class="row" style="gap:24px" data-in style="--i:3">
+    <div class="f1" style="background:var(--tint);border-radius:20px;padding:24px 32px"><h3 style="font-size:28px"><ko>대학 상담센터</ko><en>University counseling centers</en></h3><p class="sm"><ko>연결 코드로 학생의 플러스를 센터가 지원금으로 미리 낸다.</ko><en>A link code lets the center prepay Plus for its students.</en></p></div>
+    <div class="f1" style="background:var(--tint);border-radius:20px;padding:24px 32px"><h3 style="font-size:28px"><ko>정신과 의원</ko><en>Psychiatric clinics</en></h3><p class="sm"><ko>의사 화면은 무료. 환자가 직접 구독한다.</ko><en>The doctor screen is free. Patients subscribe themselves.</en></p></div>
+    <div class="f1" style="background:var(--tint);border-radius:20px;padding:24px 32px"><h3 style="font-size:28px"><ko>일반 상담센터 · 나중</ko><en>Private counseling centers · later</en></h3><p class="sm"><ko>상담 기록 시스템을 조건 없이 무료로 준다.</ko><en>A free session-record system, with no strings attached.</en></p></div>
+  </div>
+  <p class="foot"><ko>사용권 10회 1,900원 · 30회 4,900원. 가격과 구성은 모두 가설(시연 앱 기준). 위기 연결은 어떤 요금제든 무료.</ko><en>Top-ups: 10 for ₩1,900 · 30 for ₩4,900. All prices and tiers are hypotheses (as in the demo app). Crisis links are free on every plan.</en></p>
+  <aside class="notes"><ko>돈은 환자 구독 한 곳에서만 들어옵니다. 털어놓기, 채팅 데일리콜, 진료 준비, 위기 연결은 언제나 무료예요. 목소리 통화는 월 4,900원 라이트부터, 사람들 사이의 패턴과 심박 데이터는 9,900원 플러스부터입니다. 대학 상담센터는 학생의 플러스를 지원금으로 미리 내고, 의사와 상담사는 돈을 내지 않습니다. 가격은 아직 가설이에요.</ko><en>Revenue comes from one place only: patient subscriptions. Venting, the chat daily call, visit prep and crisis links are always free. Voice calls start with Lite at ₩4,900 a month; patterns across people and heart data start with Plus at ₩9,900. University counseling centers prepay Plus for their students, and doctors and counselors never pay. Prices are still hypotheses.</en></aside>
+</section>
+
+<!-- ═══════════ 진입 전략 ═══════════ -->
+<section class="s" id="gtm" data-bg="alt" data-sec="main" data-t="20" style="gap:40px">
+  <div class="tb"><p class="eb" data-in><ko>진입 전략</ko><en>Go-to-market</en></p>
+  <h2 data-in style="--i:1"><ko>대학 상담센터에서 시작해, 정신과 의원으로 넓힌다</ko><en>Start at university counseling centers, then psychiatric clinics</en></h2></div>
+  <div class="row" style="gap:20px;align-items:stretch">
+    <div class="stage3 now" data-in style="--i:2"><p class="pill" style="background:var(--green);color:#FFFFFD"><ko>지금</ko><en>Now</en></p><h3><ko>대학 학생상담센터</ko><en>University counseling centers</en></h3><p><ko>KAIST·한양대 상담센터와 파일럿 구두 합의</ko><en>Pilots verbally agreed with KAIST and Hanyang University centers</en></p><p><ko>표준 기록 시스템이 없어 상담사 화면이 곧 기록 시스템</ko><en>No standard record system, so our counselor screen becomes it</en></p><p><ko>센터가 지원금으로 학생 구독을 선결제</ko><en>Centers prepay student plans</en></p></div>
+    <i class="arrow" data-in style="--i:3"></i>
+    <div class="stage3" data-in style="--i:3"><p class="pill" style="background:#E3E8DC;color:var(--ink)"><ko>다음</ko><en>Next</en></p><h3><ko>정신과 의원</ko><en>Psychiatric clinics</en></h3><p><ko>의사 화면은 무료, 환자가 직접 구독</ko><en>Free doctor screen; patients subscribe</en></p><p><ko>대기실 PHQ-9 재평가를 도와 의원 수가·평가 점수에 기여</ko><en>Waiting-room PHQ-9 re-assessment helps clinics bill and score on quality reviews</en></p><p><ko>EMR은 만들지 않고 붙여넣기부터, 그다음 EMR 업체 제휴</ko><en>No EMR of our own: paste first, then EMR vendor partnerships</en></p></div>
+    <i class="arrow" data-in style="--i:4"></i>
+    <div class="stage3" data-in style="--i:4"><p class="pill" style="background:#E3E8DC;color:var(--ink)"><ko>이후</ko><en>Later</en></p><h3><ko>일반 상담센터</ko><en>Private counseling centers</en></h3><p><ko>상담 기록 시스템을 조건 없이 무료로</ko><en>A free session-record system, no strings attached</en></p><p><ko>센터끼리 같은 척도와 최소 데이터로 비교할 바탕을 만든다</ko><en>A shared scale and minimum dataset across centers</en></p></div>
+  </div>
+  <div class="band" data-in style="--i:5"><p><ko>상담센터가 먼저인 이유: 20대가 모여 있고, 상담사는 의료법 밖이며, 학교가 미리 낼 수 있다.</ko><en>Why counseling centers first: that's where people in their 20s are, counselors sit outside medical-device and medical-law limits, and schools can prepay.</en></p></div>
+  <aside class="notes"><ko>시작은 대학 상담센터입니다. 상담센터엔 표준 기록 시스템이 없고, 20대가 모여 있고, 지원금으로 미리 낼 수 있어요. KAIST와 한양대 상담센터와는 파일럿을 구두로 합의했습니다. 다음은 정신과 의원이고, 이곳에선 PHQ-9 재평가를 돕는 화면으로 들어갑니다. EMR은 직접 만들지 않습니다.</ko><en>We start with university counseling centers. They have no standard record system, they serve people in their 20s, and they can prepay from their budgets. We have verbal pilot agreements with the KAIST and Hanyang University centers. Next come psychiatric clinics, where we enter through the PHQ-9 re-assessment workflow. We won't build an EMR.</en></aside>
+</section>
+
+<!-- ═══════════ 경쟁과 해자 ═══════════ -->
+<section class="s" id="compete" data-bg="light" data-sec="main" data-t="25" style="gap:32px">
+  <div class="tb"><p class="eb" data-in><ko>경쟁과 해자</ko><en>Competition and moat</en></p>
+  <h2 data-in style="--i:1"><ko>다른 곳은 한두 칸을 채우고, Fechner는 네 칸을 잇는다</ko><en>Others fill one or two boxes. Fechner connects all four</en></h2></div>
+  <table class="cmp" data-in style="--i:2">
+    <tr><th style="width:20%"><ko>제품</ko><en>Product</en></th><th style="width:25%"><ko>무엇</ko><en>What</en></th><th class="c" style="width:9%"><ko>잰다</ko><en>Measure</en></th><th class="c" style="width:9%"><ko>돕는다</ko><en>Help</en></th><th class="c" style="width:9%"><ko>전한다</ko><en>Deliver</en></th><th class="c" style="width:9%"><ko>안전망</ko><en>Safety</en></th><th style="width:19%"><ko>인허가 · 근거</ko><en>Clearance · evidence</en></th></tr>
+    <tr class="me"><td>Fechner</td><td><ko>진료 사이 기록·개입 · 한국</ko><en>Between-visit record and help · Korea</en></td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">◐</td><td><ko>없음(시연본)</ko><en>None (demo)</en></td></tr>
+    <tr><td><ko>블루케어</ko><en>Bluecare</en></td><td><ko>우울증 디지털치료기기</ko><en>Depression digital therapeutic</en></td><td class="c">○</td><td class="c">●</td><td class="c">–</td><td class="c">–</td><td><ko>식약처 허가 2025.6</ko><en>MFDS cleared 2025.6</en></td></tr>
+    <tr><td><ko>마인즈내비</ko><en>MindsNavi</en></td><td><ko>진단 보조</ko><en>Diagnostic aid</en></td><td class="c">◐</td><td class="c">○</td><td class="c">◐</td><td class="c">–</td><td><ko>식약처 허가 2025.4</ko><en>MFDS cleared 2025.4</en></td></tr>
+    <tr><td><ko>마인드카페</ko><en>Mindcafe</en></td><td><ko>커뮤니티 · 상담</ko><en>Community · counseling</en></td><td class="c">○</td><td class="c">●</td><td class="c">○</td><td class="c">◐</td><td><ko>회원 300만(회사 발표)</ko><en>3M members (company)</en></td></tr>
+    <tr><td><ko>클로바 케어콜</ko><en>CLOVA CareCall</en></td><td><ko>AI 안부전화</ko><en>AI check-in calls</en></td><td class="c">◐</td><td class="c">●</td><td class="c">–</td><td class="c">–</td><td><ko>지자체 도입</ko><en>Local governments</en></td></tr>
+    <tr><td>Apple Vitals</td><td><ko>건강 플랫폼</ko><en>Health platform</en></td><td class="c">●</td><td class="c">◐</td><td class="c">○</td><td class="c">○</td><td><ko>기본 탑재</ko><en>Built in</en></td></tr>
+    <tr><td>Mirah</td><td><ko>측정 기반 진료 · 미국</ko><en>Measurement-based care · US</en></td><td class="c">◐</td><td class="c">○</td><td class="c">●</td><td class="c">◐</td><td><ko>병원 도입</ko><en>Health systems</en></td></tr>
+    <tr><td>ChatGPT</td><td><ko>범용 AI</ko><en>General AI</en></td><td class="c">○</td><td class="c">◐</td><td class="c">○</td><td class="c">◐</td><td><ko>없음</ko><en>None</en></td></tr>
+  </table>
+  <div class="row" style="gap:24px" data-in style="--i:3">
+    <div class="f1" style="background:var(--tint);border-radius:20px;padding:22px 30px"><h3 style="font-size:28px"><ko>① 임상가가 데려온다</ko><en>① Clinicians bring users</en></h3><p class="sm"><ko>상담센터·의원이 환자를 데려오고, 학교가 미리 낸다. 획득 비용이 낮다.</ko><en>Centers and clinics bring patients and schools prepay, so acquisition is cheap.</en></p></div>
+    <div class="f1" style="background:var(--tint);border-radius:20px;padding:22px 30px"><h3 style="font-size:28px"><ko>② 기준선과 패턴이 쌓인다</ko><en>② Baselines and patterns compound</en></h3><p class="sm"><ko>폰 지표와 매일의 통화 답이 한 사람의 평소, 사람 사이 패턴으로 쌓인다.</ko><en>Phone metrics plus daily call answers build each person's usual and patterns across people.</en></p></div>
+    <div class="f1" style="background:var(--tint);border-radius:20px;padding:22px 30px"><h3 style="font-size:28px"><ko>③ 진료 흐름에 들어간다</ko><en>③ Built into the clinical workflow</en></h3><p class="sm"><ko>회기 준비와 PHQ-9 재평가에 자리 잡으면 바꾸기 어렵다.</ko><en>Once part of session prep and PHQ-9 re-assessment, we're hard to replace.</en></p></div>
+  </div>
+  <p class="foot"><ko>● 핵심 기능 · ◐ 일부 · ○ 없음 · – 공개 자료로 확인 못함. 출처: Fechner 경쟁 지형 조사(2026.10.1), 각 사 공개 자료·보도</ko><en>● core · ◐ partial · ○ none · – not confirmed in public sources. Source: Fechner competitive review (Oct 1, 2026), company materials and press</en></p>
+  <aside class="notes"><ko>진료 사이에 필요한 일은 재고, 돕고, 전하고, 위험할 때 사람에게 잇는 것입니다. 지금 서비스들은 이 중 한두 칸을 채웁니다. Fechner는 네 칸을 한 기록으로 잇고, 임상가가 데려오는 채널과 쌓이는 기준선, 진료 흐름 속 자리로 따라오기 어렵게 만듭니다.</ko><en>Between visits you need to measure, help, deliver, and connect to a person when there's risk. Existing services fill one or two of those boxes. Fechner ties all four into one record, and the moat is the clinician-led channel, baselines that compound, and a place inside the clinical workflow.</en></aside>
+</section>
+
+<!-- ═══════════ 지금까지 ═══════════ -->
+<section class="s" id="traction" data-bg="light" data-sec="main" data-t="20" style="gap:44px">
+  <div class="tb"><p class="eb" data-in><ko>지금까지</ko><en>Traction</en></p>
+  <h2 data-in style="--i:1"><ko>작동하는 시연, 두 곳의 파일럿 합의, 실제 페치 개발</ko><en>A working demo, two pilot agreements, the real Fetch in progress</en></h2></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+    <div class="card col g12" data-in style="--i:2"><p class="mid" style="color:var(--green)">$20K</p><p><ko>상금 수상([대회명]). KAIST E5 2라운드 진행 중.</ko><en>Prize won ([competition]). In round 2 of KAIST E5.</en></p></div>
+    <div class="card col g12" data-in style="--i:3"><p class="mid" style="color:var(--green)"><ko>2곳</ko><en>2 sites</en></p><p><ko>KAIST·한양대 학생상담센터와 파일럿 구두 합의. 서면 합의 전.</ko><en>Pilots verbally agreed with KAIST and Hanyang University counseling centers. Not yet signed.</en></p></div>
+    <div class="card col g12" data-in style="--i:4"><p class="mid" style="color:var(--green)"><ko>정신과 자문</ko><en>Psychiatrist</en></p><p><ko>정신건강의학과 전문의가 자문. 정신과 의원과 파일럿 논의 중.</ko><en>A board-certified psychiatrist advises us. Clinic pilots are in discussion.</en></p></div>
+    <div class="card col g12" data-in style="--i:5"><p class="mid" style="color:var(--green)"><ko>시연 앱</ko><en>Live demo</en></p><p><ko>환자 앱과 상담사·의사 화면, 한국어와 영어. 오늘 보신 그 앱이다.</ko><en>Patient app plus counselor and doctor screens, in Korean and English. The app you just saw.</en></p></div>
+    <div class="card col g12" data-in style="--i:6"><p class="mid" style="color:var(--purple)"><ko>실제 페치</ko><en>Real Fetch</en></p><p><ko>말하면 바로, 뻔하지 않게 답하는 음성 컴패니언을 만드는 중.</ko><en>Building a voice companion that answers instantly and never generically.</en></p></div>
+    <div class="card col g12" data-in style="--i:7"><p class="mid" style="color:var(--green)"><ko>38명</ko><en>38</en></p><p><ko>인터뷰 스프린트 10/15–11/15. 환자 20, 상담사 10, 의사 8명 목표.</ko><en>Interview sprint Oct 15–Nov 15: 20 patients, 10 counselors, 8 doctors (target).</en></p></div>
+  </div>
+  <aside class="notes"><ko>지금까지 상금 2만 달러를 받았고, KAIST E5 2라운드를 진행하고 있습니다. 두 대학 상담센터와 파일럿을 구두로 합의했고, 정신과 전문의의 자문을 받고 있어요. 오늘 보신 앱이 공개된 시연이고, 지금은 말하면 바로 답하는 실제 페치를 만들고 있습니다. 11월 중순까지 환자, 상담사, 의사 38명을 인터뷰합니다.</ko><en>So far we've won $20K in prize money and are in round two of KAIST E5. Two university counseling centers have verbally agreed to pilots, and a psychiatrist advises us. The app you just saw is our public demo, and we're now building the real Fetch, a voice companion that answers instantly. By mid-November we'll have interviewed 38 patients, counselors and doctors.</en></aside>
+</section>
+
+<!-- ═══════════ 로드맵 ═══════════ -->
+<section class="s" id="roadmap" data-bg="alt" data-sec="main" data-t="15" style="gap:40px">
+  <div class="tb"><p class="eb" data-in><ko>로드맵</ko><en>Roadmap</en></p>
+  <h2 data-in style="--i:1"><ko>12월까지 파일럿 준비, 내년 3월 첫 학기 파일럿</ko><en>Pilot-ready by December, first semester pilot in March</en></h2></div>
+  <div class="row" style="gap:24px">
+    <div class="rm now" data-in style="--i:2"><p class="num" style="font:800 28px/1.2 var(--num);color:var(--green)"><ko>2026.10–11 · 지금</ko><en>Oct–Nov 2026 · now</en></p><h3><ko>검증</ko><en>Validate</en></h3><p class="sm"><ko>환자·상담사·의사 인터뷰 38명</ko><en>Interview 38 patients, counselors, doctors</en></p><p class="sm"><ko>실제 페치 음성 검증</ko><en>Test the real voice Fetch</en></p><p class="sm"><ko>11/15에 결론 정리</ko><en>Conclusions by Nov 15</en></p></div>
+    <div class="rm" data-in style="--i:3"><p class="num" style="font:800 28px/1.2 var(--num);color:var(--body)"><ko>2026.12</ko><en>Dec 2026</en></p><h3><ko>파일럿 준비</ko><en>Pilot-ready</en></h3><p class="sm"><ko>IRB 신청과 측정 프로토콜</ko><en>IRB filing, measurement protocol</en></p><p class="sm"><ko>상담센터와 파일럿 조건 합의</ko><en>Pilot terms with the centers</en></p><p class="sm"><ko>시연을 실제 앱으로</ko><en>Demo becomes a real app</en></p></div>
+    <div class="rm" data-in style="--i:4"><p class="num" style="font:800 28px/1.2 var(--num);color:var(--body)"><ko>2027.3</ko><en>Mar 2027</en></p><h3><ko>첫 학기 파일럿</ko><en>First semester pilot</en></h3><p class="sm"><ko>KAIST·한양대 상담센터</ko><en>KAIST and Hanyang centers</en></p><p class="sm"><ko>2주 임시 기준선, 8주 평소</ko><en>2-week provisional baseline, 8-week usual</en></p><p class="sm"><ko>첫 학기 비용은 센터와 협의</ko><en>First-term pricing set with centers</en></p></div>
+    <div class="rm" data-in style="--i:5"><p class="num" style="font:800 28px/1.2 var(--num);color:var(--body)"><ko>그다음</ko><en>Then</en></p><h3><ko>의원으로</ko><en>Clinics</en></h3><p class="sm"><ko>정신과 의원 2~3곳, 8주</ko><en>2–3 psychiatric clinics, 8 weeks</en></p><p class="sm"><ko>대기실 척도 인정 여부 심평원 확인</ko><en>Confirm reimbursement for waiting-room scales</en></p><p class="sm"><ko>법인 설립과 앱 출시</ko><en>Incorporate and launch the app</en></p></div>
+  </div>
+  <div class="col g12" data-in style="--i:6"><h3 style="font-size:28px"><ko>파일럿 전에 먼저 등록할 지표</ko><en>Metrics we'll pre-register before the pilot</en></h3>
+    <div class="chips"><span><ko>30·90일 사용 지속 (기준: 앱 30일 3.3%)</ko><en>30- and 90-day retention (benchmark: 3.3% at 30 days)</en></span><span><ko>회기·진료 전 요약 열람</ko><en>Pre-visit summaries opened</en></span><span><ko>안 나아진 학생을 찾기까지 걸린 회기</ko><en>Sessions until a not-improving student is flagged</en></span><span><ko>안전 신호 확인까지 걸린 시간</ko><en>Time to acknowledge safety signals</en></span></div></div>
+  <aside class="notes"><ko>11월 중순까지 인터뷰 결론을 냅니다. 12월까지 IRB와 측정 프로토콜, 센터와의 조건을 마무리하고, 내년 3월 봄 학기에 첫 파일럿을 엽니다. 그다음이 정신과 의원입니다. 무엇으로 성과를 볼지는 파일럿 전에 먼저 등록해 두겠습니다.</ko><en>We'll draw conclusions from the interviews by mid-November. By December, the IRB, the measurement protocol and pilot terms with the centers are done, and the first pilot opens with the spring semester in March. Clinics come next. We'll pre-register how we measure success before the pilot starts.</en></aside>
+</section>
+
+<!-- ═══════════ 팀 ═══════════ -->
+<section class="s" id="team" data-bg="light" data-sec="main" data-t="15" style="gap:44px">
+  <div class="tb"><p class="eb" data-in><ko>팀</ko><en>Team</en></p>
+  <h2 data-in style="--i:1"><ko>공동창업자 세 명, 그리고 정신과 자문</ko><en>Three co-founders and a psychiatrist advisor</en></h2></div>
+  <div class="row">
+    <div class="card f1 col g16" data-in style="--i:2"><div class="av"><ko>태우</ko><en>TK</en></div><h3><ko>강태우 · 대표</ko><en>Taewoo Kang · CEO</en></h3><p class="eb"><ko>제품 · AI</ko><en>Product · AI</en></p><p><ko>한양대 유기나노공학과 3학년(휴학). 미국 서부에서 제품과 AI를 만든다.</ko><en>Hanyang University, Organic and Nano Engineering (on leave). Builds the product and AI from the US West Coast.</en></p></div>
+    <div class="card f1 col g16" data-in style="--i:3"><div class="av"><ko>연서</ko><en>YN</en></div><h3><ko>노연서</ko><en>Yeonseo Noh</en></h3><p class="eb"><ko>운영</ko><en>Operations</en></p><p><ko>KAIST 바이오및뇌공학과 2학년. 상담센터 협력과 팀 일정을 맡는다.</ko><en>KAIST Bio and Brain Engineering. Runs counseling-center partnerships and team operations.</en></p></div>
+    <div class="card f1 col g16" data-in style="--i:4"><div class="av"><ko>다민</ko><en>DL</en></div><h3><ko>이다민</ko><en>Damin Lee</en></h3><p class="eb"><ko>연구</ko><en>Research</en></p><p><ko>KAIST 바이오및뇌공학과 2학년. IRB, 측정 프로토콜, 동의 절차를 맡는다.</ko><en>KAIST Bio and Brain Engineering. Leads the IRB, measurement protocol and consent.</en></p></div>
+  </div>
+  <div class="row" style="gap:32px" data-in style="--i:5">
+    <div class="f1" style="background:var(--tint);border-radius:20px;padding:26px 36px"><h3 style="font-size:28px"><ko>자문</ko><en>Advisor</en></h3><p class="sm"><ko>정신건강의학과 전문의 [이름]</ko><en>Psychiatrist [name]</en></p></div>
+    <div style="flex:2;background:var(--ptint);border-radius:20px;padding:26px 36px"><h3 style="font-size:28px"><ko>찾는 사람</ko><en>Hiring</en></h3><p class="sm"><ko>CTO 공동창업자(AI 통화·개입 설계) · 행동 활성화 경험이 있는 임상가 · 리텐션 디자이너</ko><en>CTO co-founder (AI calls and interventions) · clinician with behavioral activation experience · retention designer</en></p></div>
+  </div>
+  <aside class="notes"><ko>팀은 공동창업자 세 명입니다. 강태우가 대표로 제품과 AI를, 노연서가 운영과 상담센터 협력을, 이다민이 IRB와 측정 연구를 맡습니다. 정신건강의학과 전문의의 자문을 받고 있고, 지금 AI 통화를 같이 설계할 CTO와 행동 활성화 경험이 있는 임상가를 찾고 있어요.</ko><en>We're three co-founders. Taewoo leads product and AI as CEO, Yeonseo runs operations and counseling-center partnerships, and Damin leads the IRB and measurement research. A psychiatrist advises us, and we're looking for a CTO to co-design the AI calls and a clinician with behavioral activation experience.</en></aside>
+</section>
+
+<!-- ═══════════ 원하는 것 ═══════════ -->
+<section class="s dark" id="ask" data-bg="cover" data-sec="main" data-t="20" style="gap:40px">
+  <div class="tb"><p class="eb" data-in><ko>함께할 것</ko><en>The ask</en></p>
+  <h2 data-in style="--i:1"><ko>우리가 지금 원하는 세 가지</ko><en>Three things we need now</en></h2></div>
+  <div class="col g20">
+    <div class="ask" data-in style="--i:2" data-aud="vc"><p class="k"><ko>① 투자</ko><en>① Funding</en></p><p class="v"><ko>시드 $1.5M</ko><en>$1.5M seed</en></p><p class="f1"><ko>2027년 3월 첫 학기 파일럿부터 정신과 의원 확장까지.<br>팀, 실제 페치와 AI, 파일럿과 인허가에 쓴다.</ko><en>From the March 2027 pilot through clinic expansion.<br>Team, the real Fetch and AI, pilots and regulatory.</en></p></div>
+    <div class="ask" data-in style="--i:3"><p class="k"><ko>② 사람</ko><en>② People</en></p><p class="v"><ko>CTO 공동창업자</ko><en>CTO co-founder</en></p><p class="f1"><ko>AI 통화와 개입을 함께 설계할 엔지니어.<br>행동 활성화 경험이 있는 임상가 자문도 찾는다.</ko><en>An engineer to co-design the AI calls and interventions.<br>Also a clinician advisor with behavioral activation experience.</en></p></div>
+    <div class="ask" data-in style="--i:4"><p class="k"><ko>③ 소개</ko><en>③ Intros</en></p><p class="v"><ko>파일럿 기관</ko><en>Pilot sites</en></p><p class="f1"><ko>대학 학생상담센터와 정신과 의원(2~3곳, 8주).<br>11/15까지 만날 환자·상담사·의사도 찾는다.</ko><en>University counseling centers and 2–3 clinics for 8 weeks.<br>Patients, counselors and doctors to interview by Nov 15.</en></p></div>
+  </div>
+  <p data-in style="--i:5;font:700 34px/1.3 var(--sans);color:#F4F2FA"><ko>진료와 진료 사이, 사라지는 시간을 남깁니다.</ko><en>Keeping the time between visits.</en></p>
+  <p class="foot"><ko>Fechner · [연락처] · fechner.vercel.app</ko><en>Fechner · [contact] · fechner.vercel.app</en></p>
+  <aside class="notes"><ko>마지막으로 저희가 원하는 건 세 가지입니다. 첫째, 150만 달러 시드입니다. 내년 3월 첫 학기 파일럿부터 정신과 의원 확장까지 쓰겠습니다. 둘째, AI 통화와 개입을 함께 설계할 CTO 공동창업자와 행동 활성화 경험이 있는 임상가를 찾고 있습니다. 셋째, 파일럿을 함께할 대학 상담센터와 정신과 의원, 그리고 11월 중순까지 만날 인터뷰 대상을 소개해 주세요. 진료와 진료 사이, 사라지는 시간을 남기겠습니다. 감사합니다.</ko><en>Finally, three asks. First, a $1.5M seed, to take us from the first semester pilot in March through clinic expansion. Second, a CTO co-founder to co-design the AI calls and interventions, and a clinician with behavioral activation experience. Third, introductions: university counseling centers and psychiatric clinics for pilots, and people to interview by mid-November. We want to keep the time between visits. Thank you.</en></aside>
+</section>
+
+<!-- ═══════════ 데모 부록 ═══════════ -->
+<section class="s dark" id="demo" data-bg="cover" data-sec="demo" data-t="5" style="justify-content:center;gap:24px">
+  <p class="eb" data-in><ko>데모 부록</ko><en>Demo appendix</en></p>
+  <h1 data-in style="--i:1"><ko>질문이 나오면,<br>직접 눌러 보며 답한다</ko><en>For questions,<br>we answer in the live app</en></h1>
+  <p data-in style="--i:2"><ko>모든 화면은 실제 앱이다. 폰과 대시보드를 그대로 눌러 볼 수 있다. R 키는 장면 다시 재생.</ko><en>Every screen is the real app; you can tap the phone and the dashboard. Press R to replay a scene.</en></p>
+  <aside class="notes"><ko>여기부터는 질문용 데모입니다.</ko><en>From here on, live demos for Q&amp;A.</en></aside>
+</section>
+
+<section class="s" id="d-free" data-bg="alt" data-sec="demo" data-live="d-free" style="padding-left:620px;padding-top:64px;gap:14px">
+  <p class="eb"><ko>데모 · 자유 체험</ko><en>Demo · free play</en></p>
+  <h2 style="font-size:44px"><ko>수아의 폰과 의사 화면, 직접 눌러 보기</ko><en>Sua's phone and the doctor's screen, hands-on</en></h2>
+  <aside class="notes"><ko>폰과 의사 화면을 자유롭게 눌러 보는 장입니다.</ko><en>Tap freely on the phone and the doctor screen.</en></aside>
+</section>
+
+<section class="s lr" id="d-crisis" data-bg="light" data-sec="demo" data-live="d-crisis">
+  <p class="eb"><ko>데모 · 안전</ko><en>Demo · safety</en></p>
+  <h2><ko>"지금 힘들어요"를 누르면</ko><en>When she taps "I'm struggling"</en></h2>
+  <p><ko>이야기하기, 전화하기, 안전 계획, 믿는 사람. 위기 번호는 언제나 무료로 바로 연결된다.</ko><en>Talk, call, safety plan or a trusted person. Crisis lines are always free and one tap away.</en></p>
+  <p class="cue"><i></i><ko>→ 위기 번호</ko><en>→ crisis lines</en></p>
+  <aside class="notes"><ko>안전 장치를 묻는 질문에 쓰는 장입니다. (→) 위기 번호 목록이 열립니다.</ko><en>For questions about safety. (→) Opens the crisis line list.</en></aside>
+</section>
+
+<section class="s lr" id="d-prep" data-bg="light" data-sec="demo" data-live="d-prep">
+  <p class="eb"><ko>데모 · 진료 준비</ko><en>Demo · visit prep</en></p>
+  <h2><ko>진료 준비 한 장, 그리고 회기 전 체크</ko><en>The one-page visit prep and the pre-session check</en></h2>
+  <p><ko>지난 진료 이후 → 말하고 싶은 것 → 불편했던 것 → 한 장. 회기 전에는 PHQ-9·GAD-7을 2분 안에.</ko><en>Since last visit → what to say → what bothered her → one page. Before a session, PHQ-9 and GAD-7 in two minutes.</en></p>
+  <p class="cue"><i></i><ko>→ 회기 전 체크</ko><en>→ pre-session check</en></p>
+  <aside class="notes"><ko>진료 준비 화면입니다. (→) 회기 전 PHQ-9·GAD-7 체크로 넘어갑니다. 9번 문항에 답이 있으면 바로 위기 안내가 뜹니다.</ko><en>The visit prep. (→) Then the pre-session PHQ-9 and GAD-7. Any answer on item 9 brings up crisis support right away.</en></aside>
+</section>
+
+<section class="s lr" id="d-walk" data-bg="noon" data-sec="demo" data-live="d-walk">
+  <p class="eb p"><ko>데모 · 오전 11시 50분</ko><en>Demo · 11:50 AM</en></p>
+  <h2><ko>같이 정한 10분 걷기, 잠금 화면에서</ko><en>The 10-minute walk, on the lock screen</en></h2>
+  <p><ko>걷는 동안 남은 시간이 다이내믹 아일랜드와 잠금 화면에 남는다. 도중에 엄마 전화가 와도 이어진다.</ko><en>Time left stays in the Dynamic Island and on the lock screen, even when Mom calls mid-walk.</en></p>
+  <p class="cue"><i></i><ko>→ 엄마 전화</ko><en>→ Mom calls</en></p>
+  <aside class="notes"><ko>점심 전 10분 걷기입니다. (→) 걷는 도중 엄마 전화가 와도 걷기는 작게 줄어들어 이어집니다.</ko><en>The walk before lunch. (→) When Mom calls mid-walk, the walk shrinks but keeps going.</en></aside>
+</section>
+
+<section class="s lr dark" id="d-night" data-bg="night" data-sec="demo" data-live="d-night">
+  <p class="eb p"><ko>데모 · 밤 9시 · 10시 40분</ko><en>Demo · 9:00 PM · 10:40 PM</en></p>
+  <h2><ko>저녁 약, 그리고 조용한 밤</ko><en>Evening meds, then a quiet night</en></h2>
+  <p><ko>약은 잠금 화면에서 한 번에. 밤 10시 40분부터는 알리지 않고 모아 두었다가 아침에 한 번만.</ko><en>Meds logged from the lock screen in one tap. From 10:40 PM nothing notifies; it waits for one morning summary.</en></p>
+  <p class="cue"><i></i><ko>→ 조용한 밤</ko><en>→ quiet night</en></p>
+  <aside class="notes"><ko>저녁 약 알림입니다. (→) 조용한 시간에는 알림을 모아 두었다가 아침에 한 번만 보여 줍니다.</ko><en>The evening meds reminder. (→) During quiet hours notes are held and shown once in the morning.</en></aside>
+</section>
+
+<section class="s lr dark" id="d-appcall" data-bg="night" data-sec="demo" data-live="d-appcall">
+  <p class="eb p"><ko>데모 · 앱 안 데일리콜</ko><en>Demo · in-app daily call</en></p>
+  <h2><ko>앱에서 바로 받는 데일리콜</ko><en>The daily call, from inside the app</en></h2>
+  <p><ko>무료 요금제는 같은 통화를 채팅으로. 통화가 끝나면 한 줄 돌아보기와 내일 한 걸음이 남는다.</ko><en>On the free plan the same call runs as chat. It ends with a one-line reflection and tomorrow's step.</en></p>
+  <aside class="notes"><ko>앱 안에서 바로 받는 데일리콜입니다.</ko><en>The daily call started inside the app.</en></aside>
+</section>
+
+<section class="s" id="d-coflow" data-bg="light" data-sec="demo" data-live="d-coflow" style="padding-top:64px;gap:14px">
+  <p class="eb"><ko>데모 · 상담사 흐름과 의뢰서</ko><en>Demo · counselor flow and referral</en></p>
+  <h2><ko>회기별 척도 흐름, 그리고 정신과 의뢰서</ko><en>Session-by-session scales, then a psychiatry referral</en></h2>
+  <p class="cue" style="position:absolute;right:120px;top:84px"><i></i><ko>→ 의뢰서</ko><en>→ referral</en></p>
+  <aside class="notes"><ko>상담사의 흐름 탭입니다. (→) 정신과 의뢰서가 미리 채워져 열립니다.</ko><en>The counselor's flow tab. (→) A pre-filled psychiatry referral opens.</en></aside>
+</section>
+
+<section class="s" id="d-docflow" data-bg="light" data-sec="demo" data-live="d-docflow" style="padding-top:64px;gap:14px">
+  <p class="eb"><ko>데모 · 의사 진료 흐름</ko><en>Demo · doctor's visit timeline</en></p>
+  <h2><ko>진료와 진료 사이를 한 줄의 시간축으로</ko><en>Visits and the time between, on one timeline</en></h2>
+  <aside class="notes"><ko>의사의 진료 흐름 탭입니다.</ko><en>The doctor's visit-timeline tab.</en></aside>
+</section>
+
+<!-- ═══════════ 정지 부록 ═══════════ -->
+<section class="s" id="ap-changes" data-bg="alt" data-sec="ap" style="gap:32px">
+  <div class="tb"><p class="eb"><ko>부록 A</ko><en>Appendix A</en></p><h2><ko>1차 발표 이후 바뀐 것</ko><en>What changed since our first pitch</en></h2></div>
+  <table class="cmp">
+    <tr><th style="width:28%"><ko>1차 미션 때</ko><en>Mission 1</en></th><th style="width:36%"><ko>지금</ko><en>Now</en></th><th style="width:36%"><ko>왜</ko><en>Why</en></th></tr>
+    <tr><td><ko>우리 선생님 방(같은 담당의 환자 모임)</ko><en>"Our doctor's room" (patient group)</en></td><td><ko>뺐다</ko><en>Removed</en></td><td><ko>진료 사이 기록과 개입에 집중</ko><en>Focus on the between-visit record and help</en></td></tr>
+    <tr><td><ko>나의 평소와만 비교</ko><en>Compare only with yourself</en></td><td><ko>평소 + 비슷한 사람들 사이의 패턴</ko><en>Usual + patterns across similar people</en></td><td><ko>사람 사이 패턴이 해석의 기준을 더한다</ko><en>Cross-person patterns add a reference</en></td></tr>
+    <tr><td><ko>71개 신호</ko><en>71 signals</en></td><td><ko>113개 일일 지표(기본 73개), RDoC 6영역</ko><en>113 daily metrics (73 base), six RDoC domains</en></td><td><ko>iOS·Android에서 실제로 모을 수 있는 것으로 다시 짰다</ko><en>Rebuilt around what iOS and Android can actually collect</en></td></tr>
+    <tr><td><ko>플러스 7,900원 · 프로 22,900원</ko><en>Plus ₩7,900 · Pro ₩22,900</en></td><td><ko>무료 · 라이트 4,900 · 플러스 9,900 · 무제한 19,900원</ko><en>Free · Lite ₩4,900 · Plus ₩9,900 · Unlimited ₩19,900</en></td><td><ko>목소리는 라이트부터, 학교가 플러스를 대신 낸다</ko><en>Voice from Lite; schools pay for Plus</en></td></tr>
+    <tr><td><ko>의사 대시보드 30초 요약</ko><en>30-second doctor summary</en></td><td><ko>상담사 화면 먼저, 의사 쪽은 PHQ-9 재평가까지</ko><en>Counselor screen first; doctors get PHQ-9 re-assessment</en></td><td><ko>파일럿이 상담센터이고, 의원이 이미 해야 하는 일에 붙는다</ko><en>Pilots are counseling centers; clinics already owe that work</en></td></tr>
+    <tr><td><ko>오늘의 한 걸음 제안</ko><en>Suggesting one step</en></td><td><ko>고정 일정 콜, 근거 있는 한 걸음 10가지, 일 맡기기</ko><en>Schedule calls, 10 evidence-based steps, first-step help</en></td><td><ko>권하는 데서 실제로 하게 하는 데로</ko><en>From suggesting to actually doing</en></td></tr>
+    <tr><td><ko>정지 화면 슬라이드</ko><en>Static screenshots</en></td><td><ko>실제 앱이 움직이는 라이브 덱</ko><en>A live deck running the real app</en></td><td><ko>보여 주는 게 설명보다 빠르다</ko><en>Showing beats describing</en></td></tr>
+  </table>
+  <aside class="notes"><ko>E5 1차 미션 발표 뒤에 바뀐 것들입니다.</ko><en>What changed after the first E5 mission pitch.</en></aside>
+</section>
+
+<section class="s" id="ap-data" data-bg="alt" data-sec="ap" style="gap:36px">
+  <div class="tb"><p class="eb"><ko>부록 B</ko><en>Appendix B</en></p><h2><ko>측정은 네 층으로 쌓인다</ko><en>Measurement is built in four layers</en></h2></div>
+  <div class="row" style="gap:16px;align-items:stretch">
+    <div class="card f1 col g8" style="padding:28px"><p class="eb"><ko>1 · 출처</ko><en>1 · Sources</en></p><p class="sm"><ko>폰 센서, 워치, 통화 답, 등록한 일정</ko><en>Phone sensors, watch, call answers, registered schedule</en></p></div><i class="arrow"></i>
+    <div class="card f1 col g8" style="padding:28px"><p class="eb"><ko>2 · 수집 경로</ko><en>2 · Collection</en></p><p class="sm"><ko>OS 건강 데이터, 위치, 통화 기록 화면</ko><en>OS health data, location, call records</en></p></div><i class="arrow"></i>
+    <div class="card f1 col g8" style="padding:28px"><p class="eb"><ko>3 · 원기록</ko><en>3 · Raw records</en></p><p class="sm"><ko>날것의 기록은 폰에서 먼저 계산</ko><en>Raw data is computed on the phone first</en></p></div><i class="arrow"></i>
+    <div class="f1 col g8" style="padding:28px;background:var(--ink);border-radius:24px"><p class="eb" style="color:var(--lime)"><ko>4 · 일일 지표</ko><en>4 · Daily metrics</en></p><p class="sm" style="color:#E4E7DF"><ko>113개, 단위·공식·기간이 정해진 숫자. 하루는 새벽 4시에 끊는다.</ko><en>113 numbers with fixed units, formulas and windows. Days end at 4 AM.</en></p></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+    <div class="tile t-see" style="padding:24px"><p><ko>기본 73개</ko><en>Base 73</en></p><p style="color:var(--body);font-weight:400"><ko>iOS·Android 둘 다, 폰만으로, 특수 승인 없이</ko><en>Both iOS and Android, phone only, no special approval</en></p></div>
+    <div class="card" style="padding:24px"><h3 style="font-size:28px"><ko>워치</ko><en>Watch</en></h3><p class="sm"><ko>심박·HRV와 수면. HRV는 iOS와 Android를 서로 비교하지 않는다</ko><en>Heart rate, HRV, sleep. HRV is never compared across iOS and Android</en></p></div>
+    <div class="card" style="padding:24px"><h3 style="font-size:28px"><ko>OS별</ko><en>OS-specific</en></h3><p class="sm"><ko>폰 사용 시간은 Android만. iPhone은 스크린타임 기준 넘김 알림만</ko><en>Phone use on Android only; iPhone gives Screen Time threshold events only</en></p></div>
+    <div class="card" style="padding:24px"><h3 style="font-size:28px"><ko>연구용</ko><en>Research</en></h3><p class="sm"><ko>SensorKit 등은 IRB 승인 파일럿 참여자에게만</ko><en>SensorKit and similar, for IRB-approved pilot participants only</en></p></div>
+  </div>
+  <div class="card" style="padding:24px 32px"><p class="sm" style="color:var(--ink)"><ko>위치는 10분마다 약 100m 정확도로. 좌표는 폰에 남고 서버엔 숫자만 간다. 앱 이름은 본인이 고른 앱만 기록한다.</ko><en>Location every 10 minutes at about 100 m. Coordinates stay on the phone; only numbers reach the server. App names are recorded only for apps she chooses.</en></p></div>
+  <aside class="notes"><ko>측정 구조를 묻는 질문에 여는 장입니다.</ko><en>For questions about the measurement pipeline.</en></aside>
+</section>
+
+<section class="s" id="ap-safety" data-bg="alt" data-sec="ap" style="gap:36px">
+  <div class="tb"><p class="eb"><ko>부록 C</ko><en>Appendix C</en></p><h2><ko>안전과 규제, 먼저 정해 둔 선</ko><en>Safety and regulation: lines drawn up front</en></h2></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>말의 경계</ko><en>Wording</en></h3><p class="sm"><ko>기록·요약·평소와 견줌. '재발 감지' '악화 예측' '위험도 점수'라고 쓰지 않는다.</ko><en>Record, summarize, compare with usual. Never "relapse detection", "prediction" or "risk score".</en></p></div>
+    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>의사 화면</ko><en>Doctor screen</en></h3><p class="sm"><ko>판독 초안은 숫자를 옮기는 틀만. AI 임상 소견은 넣지 않는다.</ko><en>Drafts only restate numbers. No AI clinical impressions.</en></p></div>
+    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>진료 사이 알림</ko><en>Between-visit alerts</en></h3><p class="sm"><ko>의사에게 보내지 않는다. 의료법 34조를 검토했다.</ko><en>None to doctors, per our review of Korean Medical Service Act Art. 34.</en></p></div>
+    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>AI임을 알린다</ko><en>AI disclosure</en></h3><p class="sm"><ko>AI 기본법에 따라 미리 알리고, 통화 첫마디에 'AI 페치예요'.</ko><en>Under Korea's AI Basic Act: notice up front, and "I'm Fetch, an AI" at the start of each call.</en></p></div>
+    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>위치</ko><en>Location</en></h3><p class="sm"><ko>위치기반서비스사업 신고. 임상가에게 장소 이름은 보여 주지 않는다.</ko><en>Location-service registration. Clinicians never see place names.</en></p></div>
+    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>상담 기록</ko><en>Session notes</en></h3><p class="sm"><ko>센터가 관리 주체, Fechner는 수탁자. 학습이나 패턴 분석에 쓰지 않는다.</ko><en>The center controls them; we process them. Never used for training or patterns.</en></p></div>
+    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>위기</ko><en>Crisis</en></h3><p class="sm"><ko>3단계 대응과 안전 계획. 상담사와 위기 신호를 나누려면 민감정보 별도 동의.</ko><en>Three-tier response and a safety plan. Sharing crisis flags needs separate consent.</en></p></div>
+    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px">LMS</h3><p class="sm"><ko>학생 비밀번호를 저장해 대신 로그인하지 않는다(정보통신망법 48조).</ko><en>We never store student passwords to log in for them (Network Act Art. 48).</en></p></div>
+  </div>
+  <p class="foot"><ko>Fechner 규제 지도(2026.10) 기준 내부 검토. 법률 자문 전이다.</ko><en>Internal review based on Fechner's regulation map (Oct 2026). Not yet reviewed by counsel.</en></p>
+  <aside class="notes"><ko>의료기기나 개인정보 관련 질문에 여는 장입니다.</ko><en>For questions about medical-device rules and privacy.</en></aside>
+</section>
+
+<section class="s" id="ap-sources" data-bg="alt" data-sec="ap" style="gap:32px">
+  <div class="tb"><p class="eb"><ko>부록 D</ko><en>Appendix D</en></p><h2><ko>숫자와 출처</ko><en>Numbers and sources</en></h2></div>
+  <div class="row" style="gap:48px">
+    <div class="col f1 g12">
+      <p class="sm" style="color:var(--ink)"><ko>외래 재진 6.4분(전 진료과) · 2020 전국의사조사</ko><en>6.4-min follow-up visit (all specialties) · 2020 Korean National Physician Survey</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>의원 PHQ-9 재평가 시행률 15.7% · 건강보험심사평가원 우울증 외래 2차 적정성 평가</ko><en>15.7% clinic PHQ-9 re-assessment · HIRA 2nd depression outpatient quality review</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>정신건강 앱 30일 사용 지속 3.3% · Baumel 외, JMIR 2019</ko><en>3.3% 30-day mental health app retention · Baumel et al., JMIR 2019</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>하고 싶은 말을 다 한 환자 11%(35명 중 4명) · Barry 외, BMJ 2000</ko><en>11% voiced all their agenda (4 of 35) · Barry et al., BMJ 2000</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>우울증 진료 110.7만 명, 20대 19.4만 명, 20·30대 38.5만 명(2024) · 건강보험심사평가원</ko><en>1.107M in depression care, 194K in their 20s, 385K in 20s–30s (2024) · HIRA</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>2018년 75.3만 명 대비 47% 증가 · 국민건강보험공단 자료(언론 보도)</ko><en>Up 47% from 753K in 2018 · NHIS data (press)</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>상담사 1명당 재학생 212~1,505명 · 한국대학교육협의회 2022</ko><en>212–1,505 students per counselor · KCUE 2022</en></p>
+    </div>
+    <div class="col f1 g12">
+      <p class="sm" style="color:var(--ink)"><ko>전화 관리 오즈비 2.22 · Simon 외, BMJ 2000, 1차 진료 환자 613명</ko><en>Phone care odds ratio 2.22 · Simon et al., BMJ 2000, 613 primary care patients</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>행동 활성화 효과 크기 0.74(26개 RCT) · Ekers 외 2014</ko><en>Behavioral activation effect size 0.74 (26 RCTs) · Ekers et al. 2014</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>측정 기반 진료 관해율 28.8% → 73.8% · Guo 외, Am J Psychiatry 2015, 120명 (메타분석: 관해 오즈비 1.83, Zhu 외 2021)</ko><en>Measurement-based care remission 28.8% → 73.8% · Guo et al., Am J Psychiatry 2015, n=120 (meta-analysis: remission OR 1.83, Zhu et al. 2021)</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>우울증 기준 9개의 폰 측정 가능성 · Fechner 문헌 검토 2026.10</ko><en>Phone coverage of the nine criteria · Fechner literature review, Oct 2026</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>다른 집단에서 우울 예측이 우연 수준 · Xu 외 2022, GLOBEM 497명</ko><en>Depression prediction at chance on new cohorts · Xu et al. 2022, GLOBEM n=497</en></p>
+      <p class="sm" style="color:var(--ink)"><ko>경쟁 표 · Fechner 경쟁 지형 조사(2026.10.1), 각 사 공개 자료·보도</ko><en>Competition table · Fechner competitive review (Oct 1, 2026), company materials, press</en></p>
+      <p class="sm" style="color:var(--purple)"><ko>가격, 사용권, 시장 규모 계산에 쓴 요금은 모두 가설</ko><en>Prices, top-ups and market-size prices are all hypotheses</en></p>
+    </div>
+  </div>
+  <aside class="notes"><ko>숫자의 출처를 묻는 질문에 답할 때 여는 장입니다. 2.2배는 확률이 두 배라는 뜻이 아니라 오즈비입니다.</ko><en>For questions about where the numbers come from. Note that 2.2× is an odds ratio, not a doubling of probability.</en></aside>
+</section>
+
+</div>
+<div id="hud"><div id="chs"><b data-c="1">①</b><b data-c="2">②</b><b data-c="3">③</b></div><div id="pn"></div><div id="prog"></div></div>
+</div>
+<div id="black"></div>
+<div id="toast"></div>
+<pre id="report"></pre>
+
+<script>
+'use strict';
+/* ═════════════ 설정 ═════════════ */
+const Q = new URLSearchParams(location.search);
+const MODE = Q.has('presenter') ? 'presenter' : Q.has('check') ? 'check' : Q.has('print') ? 'print' : 'deck';
+const APP_URL = Q.get('app') || 'index.html';
+const pref = (() => { try { return localStorage.getItem('fechner-deck-lang'); } catch (e) { return null; } })();
+let LANG = Q.get('lang') === 'en' || Q.get('lang') === 'ko' ? Q.get('lang') : (pref === 'en' ? 'en' : 'ko');
+document.documentElement.lang = LANG;
+const AUD = Q.get('aud');   // 'e5'이면 투자 줄을 숨긴다
+const tx = v => v && typeof v === 'object' && !Array.isArray(v) && ('ko' in v || 'en' in v) ? v[LANG] : v;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const BG = { light: '#FAFAF6', alt: '#F1F4EC', cover: 'radial-gradient(circle at 74% 46%, rgba(139,92,246,.42), rgba(29,26,48,0) 46%), #1D1A30',
+  morning: 'linear-gradient(160deg,#FFF6EA 0%,#FAFAF6 60%)', noon: 'linear-gradient(160deg,#F2F7EA 0%,#FAFAF6 60%)',
+  dusk: 'linear-gradient(160deg,#F5ECF6 0%,#FAF6F2 60%)', night: 'radial-gradient(circle at 74% 46%, rgba(139,92,246,.34), rgba(29,26,48,0) 50%), #17142A' };
+
+/* ═════════════ 장별 대본 ═════════════
+   frames: 쓸 앱 창과 자리. state: 장에 들어오면(리셋 뒤) 바로 실행. play: 차례대로.
+   단계: ['js', 코드] · ['wait', ms] · ['until', 선택자|식, ms] · ['cue', 이름] · ['click', 선택자] · ['key', 선택자, 키]
+         ['type', 선택자, 글, ms/글자] · ['range', 선택자, 값, ms] · ['scroll', 선택자|'doc', top] · ['enter', 선택자]
+   check: ?check에서 마지막에 참이어야 하는 식. needs/alt: 앱 버전에 없을 수 있는 화면. */
+const T = (ko, en) => ({ ko, en });
+const LIVE = {
+  cover: { frames: [['phone', 'R']], state: "__deck.app('fetch')", play: [], check: "S.tab==='fetch'" },
+  'c1-today': { frames: [['phone', 'R']], state: "__deck.app('today')",
+    play: [['wait', 2200], ['scroll', '#view', 420], ['wait', 2600], ['scroll', '#view', 0]], check: "S.tab==='today'" },
+  'c1-fetch': { frames: [['phone', 'R']], state: "__deck.app('fetch')",
+    play: [['wait', 1600], ['js', 'openVent(M0())'], ['until', '#vent-in', 4000], ['wait', 600],
+      ['type', '#vent-in', T('요즘 논문 때문에 너무 막막해요', 'My thesis is going nowhere and I feel stuck'), 70], ['wait', 500],
+      ['enter', '#vent-in'], ['until', 'VENT.msgs.length>=2 && !VENT.busy', 12000], ['wait', 400], ['blur']],
+    check: 'VENT.msgs.length>=2' },
+  'c1-between': { frames: [['phone', 'R']], state: "__deck.app('between')", needs: '!!SCREENS.knows',
+    play: [['wait', 2600], ['js', "push('knows')"], ['wait', 2600], ['scroll', '#view', 360]],
+    alt: { play: [['wait', 2600], ['js', "push('axis','ar')"], ['wait', 2200], ['scroll', '#view', 300]] },
+    check: "S.tab==='between'" },
+  'c1-step': { frames: [['phone', 'R']], state: "__deck.app('today')",
+    play: [['wait', 900], ['js', "stepPlanSheet('walk')"], ['wait', 1200], ['cue', T('시작', 'start')],
+      ['js', "document.querySelectorAll('#screen .sheet-bg').forEach(x=>x.remove()); stepStart('walk','mini')"], ['wait', 9000]],
+    check: "S.stack.some(x=>x.name==='stepgo')" },
+  'c2-anchor': { frames: [['phone', 'R']], state: '__deck.nudge()',
+    play: [['wait', 500], ['js', "playNudge('anchor')"], ['until', '#nd-callx', 8000], ['wait', 1600], ['cue', T('전화 받기', 'answer')],
+      ['key', '#nd-slide', 'Enter'], ['until', '#nd-ncall', 4000]],
+    check: "ND.sel==='anchor' && !!document.querySelector('#nd-ncall')" },
+  'c2-said': { frames: [['phone', 'R']], state: '__deck.nudge()',
+    play: [['wait', 500], ['js', "playNudge('said')"], ['wait', 2600], ['cue', T('열어 보기', 'open')],
+      ['js', "ndStop(); setView('app'); openSaid('alba')"], ['until', "S.fxMode==='chat'", 4000]],
+    check: "S.tab==='fetch' && S.fxMode==='chat'" },
+  'c2-letter': { frames: [['phone', 'R']], state: '__deck.nudge()',
+    play: [['wait', 500], ['js', "playNudge('friend')"], ['wait', 3400], ['cue', T('편지', 'letter')],
+      ['js', "playNudge('letter')"], ['wait', 1800], ['js', 'ndLetter()'], ['wait', 1500]],
+    check: "ND.sel==='letter'" },
+  'c2-call': { frames: [['phone', 'R']], state: '__deck.nudge()',
+    play: [['wait', 500], ['js', "playNudge('lockcall')"], ['until', '#nd-slide', 8000], ['wait', 1800], ['cue', T('전화 받기', 'answer')],
+      ['key', '#nd-slide', 'Enter'], ['until', '#nd-ncall #csl-in', 12000], ['wait', 900], ['range', '#nd-ncall #csl-in', 4, 900],
+      ['wait', 700], ['click', '#nd-ncall #csl-ok'], ['until', '#nd-ncall [data-o]', 9000], ['wait', 1600], ['click', '#nd-ncall [data-o="0"]'], ['wait', 1200]],
+    check: "!!document.querySelector('#nd-ncall')" },
+  'c3-counselor': { frames: [['desk', 'D']], state: "__deck.co({tab:'today'})",
+    play: [['wait', 1200], ['cue', T('다음 탭', 'next tab')], ['js', "__deck.co({tab:'stu',dtab:'prep'})"], ['wait', 600], ['cue', T('다음 탭', 'next tab')], ['js', "__deck.co({tab:'stu',dtab:'safe'})"]],
+    check: "S.view==='doctor' && CO().role==='counselor'" },
+  'c3-doctor': { frames: [['desk', 'D']], state: "__deck.doc('pre')",
+    play: [['wait', 2600], ['scroll', 'doc', 420], ['cue', T('근거', 'evidence')], ['scroll', 'doc', 0], ['js', "__deck.doc('ev')"]],
+    check: "S.view==='doctor' && CO().role==='doctor'" },
+  'd-free': { frames: [['phone', 'L'], ['desk', 'DR']], state: { phone: "__deck.app('today')", desk: "__deck.doc('pre')" }, play: [], check: 'true' },
+  'd-crisis': { frames: [['phone', 'R']], state: "__deck.app('fetch')",
+    play: [['wait', 900], ['js', 'hardSheet()'], ['cue', T('위기 번호', 'crisis lines')], ['js', "document.querySelectorAll('#screen .sheet-bg').forEach(x=>x.remove()); helpSheet()"]], check: 'true' },
+  'd-prep': { frames: [['phone', 'R']], state: "__deck.app('between',[{name:'prep'}])",
+    play: [['wait', 900], ['cue', T('회기 전 체크', 'pre-session check')], ['js', "SCK=null; push('scales')"]], check: 'true' },
+  'd-walk': { frames: [['phone', 'R']], state: '__deck.nudge()',
+    play: [['wait', 400], ['js', "playNudge('walk')"], ['cue', T('엄마 전화', 'Mom calls')], ['js', "playNudge('two')"]], check: "ND.sel==='two'||ND.sel==='walk'" },
+  'd-night': { frames: [['phone', 'R']], state: '__deck.nudge()',
+    play: [['wait', 400], ['js', "playNudge('med')"], ['cue', T('조용한 밤', 'quiet night')], ['js', "playNudge('quiet')"]], check: 'true' },
+  'd-appcall': { frames: [['phone', 'R']], state: "__deck.app('today')", play: [['wait', 900], ['js', "openCall('voice')"]], check: "!!document.querySelector('#call')" },
+  'd-coflow': { frames: [['desk', 'D']], state: "__deck.co({tab:'stu',dtab:'flow'})", play: [['cue', T('의뢰서', 'referral')], ['js', "coRefOpen('sua')"]], check: 'true' },
+  'd-docflow': { frames: [['desk', 'D']], state: "__deck.doc('flow')", play: [], check: 'true' }
+};
+
+/* 자리(무대 좌표). phone 창은 기기만 430×902로 잘라 보여 준다. desk는 대시보드를 1440폭으로 그려 비율대로 늘린다 */
+const SLOT = { R: { x: 1330, y: 89, w: 430, h: 902 }, L: { x: 120, y: 89, w: 430, h: 902 },
+  D: { x: 120, y: 214, w: 1680, h: 768 }, DR: { x: 620, y: 214, w: 1180, h: 768 } };
+const FRAME = { phone: { w: 520, h: 960 }, desk: { w: 1440, h: 1100 } };
+
+/* ═════════════ 앱 창 안에 심는 코드 ═════════════
+   메모리 저장소(발표자 본인의 데모 상태 보호) · 빈 BroadcastChannel(fechner-pn과 분리) · 오류 수집 · 키 넘기기 · 장면 도우미 */
+const SHIM = (kind, lang) => {
+  const seed = { 'fechner-v3': JSON.stringify({ lang, langSet: true, story: { step: 0, mode: 'off' }, view: kind === 'desk' ? 'doctor' : 'app' }),
+    'fechner-nd': JSON.stringify({ snd: false, vox: false, rn: false }) };
+  const css = `html,body{background:transparent!important}body{padding:0!important;overflow:hidden!important}
+.shell{max-width:none!important;margin:0!important}
+.top,#capw,.caption,#nd-list,#nd-cap,#doc-cap,.cap-band{display:none!important}
+:root{--fit:1!important}
+.stage{gap:0!important}
+html[data-deck=desk] .stage{display:block!important}
+html[data-deck=desk] .doc{border-radius:16px!important}
+::-webkit-scrollbar{display:none}`;
+  return `<script>(function(){
+var seed=${JSON.stringify(seed)};var M=new Map(Object.entries(seed));
+var store={getItem:function(k){return M.has(k)?M.get(k):null},setItem:function(k,v){M.set(k,String(v))},removeItem:function(k){M.delete(k)},clear:function(){M.clear()},key:function(i){return Array.from(M.keys())[i]||null},get length(){return M.size}};
+window.__deck={errors:[],kind:${JSON.stringify(kind)},ls:true};
+try{Object.defineProperty(window,'localStorage',{configurable:true,get:function(){return store}});}catch(e){__deck.ls=false;}
+var BC=function(){this.onmessage=null};BC.prototype.postMessage=function(){};BC.prototype.close=function(){};BC.prototype.addEventListener=function(){};BC.prototype.removeEventListener=function(){};
+window.BroadcastChannel=BC;window.open=function(){return null};
+addEventListener('error',function(e){__deck.errors.push(String(e.message||e))});
+addEventListener('unhandledrejection',function(e){__deck.errors.push(String(e.reason&&e.reason.message||e.reason))});
+var NAV=['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Home','End','Escape'];
+addEventListener('keydown',function(e){if(!e.isTrusted)return;var t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
+ var k=e.key,nav=NAV.indexOf(k)>=0||/^[bBrRsSlLpPaA]$/.test(k);
+ if(k==='PageDown'||k==='PageUp'||(nav&&!typing)){e.preventDefault();e.stopImmediatePropagation();try{parent.DECK&&parent.DECK.key(k,e.shiftKey)}catch(_){}}},true);
+document.documentElement.setAttribute('data-deck',${JSON.stringify(kind)});
+__deck.soft=function(view){
+ try{ndStop()}catch(e){} try{clearInterval(ctimer);CS=null}catch(e){} try{NC=null}catch(e){} try{SG=null}catch(e){} try{SCK=null}catch(e){}
+ try{VOX.stop();EAR.stop()}catch(e){}
+ document.querySelectorAll('#call,#onb,.sheet-bg,.toast,.co-mbg,.dtoast,.dw-bg').forEach(function(x){x.remove()});
+ var lang=S.lang;S=Object.assign(FRESH(),{lang:lang,langSet:true,story:{step:0,mode:'off'}});
+ try{convReset(VENT)}catch(e){} try{rebuild()}catch(e){} try{APP_DI.rest()}catch(e){}
+ setView(view||'app');renderAll();try{nudgeReset()}catch(e){} save();
+ try{document.activeElement&&document.activeElement.blur()}catch(e){} scrollTo(0,0);
+};
+__deck.app=function(tab,stack){stApp(tab,stack)()};
+__deck.nudge=function(){setView('nudge');nudgeReset()};
+__deck.co=function(o){var c=CO();Object.assign(c,{role:'counselor',tab:'today',stu:'sua',dtab:'prep',with:false},o||{});save();setView('doctor');renderAll()};
+__deck.doc=function(t){CO().role='doctor';S.dpat='sua';S.dtab=t||'pre';save();setView('doctor');renderAll()};
+__deck.mute=function(on){try{NDP.snd=!on;NDP.vox=!on}catch(e){}};
+})();<\/script><style>${css}</style>`;
+};
+
+/* ═════════════ 덱 ═════════════ */
+const stage = $('#stage'), SL = $$('#slides > section'), MAIN = SL.filter(s => s.dataset.sec === 'main');
+let cur = -1, step = 0, RUN = 0, cueRes = null, cueName = null, k = 1;
+const BC = 'BroadcastChannel' in window ? new BroadcastChannel('fechner-deck') : null;
+if (AUD === 'e5') $$('[data-aud="vc"]').forEach(x => x.remove());
+
+function fit() {
+  if (MODE === 'print' || MODE === 'presenter') return;
+  k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+}
+addEventListener('resize', fit);
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
+
+/* ── 앱 창 풀 ── */
+let APP_HTML = null, APP_TAG = '', APP_FAIL = false;
+const FR = [];                        // {kind, el, f, w, ready, slot, scale, busy}
+async function loadApp() {
+  try { const r = await fetch(APP_URL, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
+    APP_TAG = r.headers.get('etag') || r.headers.get('last-modified') || ''; APP_HTML = await r.text();
+  } catch (e) { APP_FAIL = true; console.warn('app load failed', e); }
+}
+function makeFrame(kind) {
+  const el = document.createElement('div'); el.className = 'lf ' + kind;
+  el.innerHTML = `<div class="plate"></div><div class="win"><img class="poster" alt=""></div><button class="replay" type="button" title="R">↻</button>`;
+  const f = document.createElement('iframe'); f.setAttribute('allow', 'autoplay; microphone'); f.title = kind === 'desk' ? 'Fechner clinician' : 'Fechner app';
+  f.style.width = FRAME[kind].w + 'px'; f.style.height = FRAME[kind].h + 'px';
+  el.querySelector('.win').appendChild(f); $('#live').appendChild(el);
+  el.querySelector('.replay').onclick = () => replay();
+  const fr = { kind, el, f, w: null, ready: null, slot: null, scale: 1, id: FR.length };
+  fr.ready = new Promise(res => {
+    if (APP_FAIL || !APP_HTML) { el.classList.add('nolive'); return res(false); }
+    let done = false; const fin = ok => { if (done) return; done = true; if (!ok) el.classList.add('nolive'); res(ok); };
+    f.addEventListener('load', async () => {
+      fr.w = f.contentWindow;
+      for (let i = 0; i < 60; i++) { if (fr.w && typeof fr.w.renderAll === 'function' && fr.w.__deck) break; await sleep(100); }
+      if (!fr.w || typeof fr.w.renderAll !== 'function') return fin(false);
+      el.classList.add('ready'); fin(true);
+    }, { once: true });
+    setTimeout(() => fin(false), 15000);
+    f.srcdoc = APP_HTML.replace(/<head>/i, '<head>' + SHIM(kind, LANG));
+  });
+  FR.push(fr); return fr;
+}
+const doc = fr => fr.f.contentDocument;
+function devRect(fr) {
+  const d = doc(fr); if (!d) return null;
+  let el;
+  if (fr.kind === 'desk') el = d.querySelector('.doc-col .doc');
+  else { const v = d.getElementById('stage')?.dataset.view; el = d.querySelector(v === 'nudge' ? '.nudge-col .device' : '.app-col .device'); }
+  if (!el) return null; const r = el.getBoundingClientRect(), w = fr.f.contentWindow;
+  return { x: r.left + w.scrollX, y: r.top + w.scrollY, w: r.width, h: r.height };
+}
+function align(fr) {
+  if (!fr.slot) return; const s = SLOT[fr.slot], r = devRect(fr); if (!r) return;
+  fr.scale = fr.kind === 'desk' ? s.w / r.w : 1;
+  const el = fr.el; el.style.left = s.x + 'px'; el.style.top = s.y + 'px'; el.style.width = s.w + 'px';
+  el.style.height = (fr.kind === 'desk' ? s.h : r.h) + 'px';
+  fr.f.style.transform = `scale(${fr.scale})`; fr.f.style.left = (-r.x * fr.scale) + 'px'; fr.f.style.top = (-r.y * fr.scale) + 'px';
+}
+setInterval(() => FR.forEach(fr => fr.el.classList.contains('on') && align(fr)), 400);
+function ev(fr, code) { if (!fr.w) return; try { return fr.w.eval(code); } catch (e) { (fr.w.__deck?.errors || []).push('eval: ' + e.message); console.warn('[deck eval]', code, e); } }
+
+/* 이번 장에 쓸 창 고르기: 폰은 지금 보이지 않는 쪽을 써서 준비가 끝난 뒤 교차해서 보여 준다 */
+function pick(kind, used) {
+  const pool = FR.filter(f => f.kind === kind && !used.includes(f));
+  if (kind === 'desk') return pool[0];
+  return pool.find(f => !f.el.classList.contains('on')) || pool[0];
+}
+
+async function enterLive(i, token) {
+  const s = SL[i], L = LIVE[s.dataset.live]; if (!L) return;
+  const used = [];
+  for (const [kind, slot] of L.frames) {
+    const fr = pick(kind, used); if (!fr) continue; used.push(fr); fr.slot = slot;
+    fr.el.querySelector('.poster').src = `pitch/posters/${LANG}/${s.id}${L.frames.length > 1 ? '-' + kind : ''}.png`;
+    fr.el.querySelector('.poster').onerror = function () { this.removeAttribute('src'); };
+    fr.want = token;
+  }
+  playDone.set(token, false);
+  const hideOthers = () => FR.forEach(fr => { if (!used.includes(fr) && fr.el.classList.contains('on')) { fr.el.classList.remove('on'); if (fr.w) ev(fr, 'try{ndStop();VOX.stop()}catch(e){}'); } });
+  for (const fr of used) {
+    const ok = await fr.ready; if (token !== RUN) return;
+    if (!ok) { fr.el.classList.add('on', 'nolive'); place(fr); continue; }
+    ev(fr, `__deck.soft(${JSON.stringify(fr.kind === 'desk' ? 'doctor' : 'app')})`);
+    const st = typeof L.state === 'object' ? L.state[fr.kind] : L.state; ev(fr, st);
+    await sleep(160); if (token !== RUN) return; align(fr);
+    fr.el.classList.add('on');
+  }
+  hideOthers();                       // 새 창이 뜬 뒤에 이전 창을 내린다(빈 화면 없이 교차)
+  const main = used[0]; if (!main || !main.w) { playDone.set(token, true); return; }
+  let play = L.play;
+  if (L.needs && !ev(main, L.needs)) play = (L.alt && L.alt.play) || play;
+  await runPlay(main, play, token, s);
+  playDone.set(token, true);
+}
+function place(fr) { const s = SLOT[fr.slot]; Object.assign(fr.el.style, { left: s.x + 'px', top: s.y + 'px', width: s.w + 'px', height: s.h + 'px' }); }
+
+async function runPlay(fr, steps, token, s) {
+  const d = () => doc(fr), q = sel => d()?.querySelector(sel);
+  for (const st of steps) {
+    if (token !== RUN) return;
+    const [op, a, b, c] = st;
+    try {
+      if (op === 'js') ev(fr, tx(a));
+      else if (op === 'wait') await sleep(MODE === 'check' ? Math.min(a, 1200) : a);
+      else if (op === 'until') { const t0 = Date.now(); const isSel = /^[#.\[]/.test(a);
+        while (Date.now() - t0 < (b || 5000)) { if (token !== RUN) return; if (isSel ? q(a) : ev(fr, a)) break; await sleep(100); } }
+      else if (op === 'cue') { cueName = tx(a); s.classList.add('cuewait'); stage.classList.add('cuewait'); post();
+        await new Promise(res => { cueRes = res; if (MODE === 'check') setTimeout(res, 1200); });
+        cueRes = null; cueName = null; s.classList.remove('cuewait'); stage.classList.remove('cuewait'); post(); }
+      else if (op === 'click') q(a)?.click();
+      else if (op === 'key') { const el = q(a); if (el) { el.focus?.(); el.dispatchEvent(new fr.w.KeyboardEvent('keydown', { key: b, bubbles: true })); } }
+      else if (op === 'enter') { const el = q(a); el?.dispatchEvent(new fr.w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); }
+      else if (op === 'type') { const el = q(a); if (el) { el.focus(); const text = tx(b); el.value = '';
+          for (const ch of text) { if (token !== RUN) return; el.value += ch; el.dispatchEvent(new fr.w.Event('input', { bubbles: true })); await sleep(MODE === 'check' ? 5 : c || 60); } } }
+      else if (op === 'range') { const el = q(a); if (el) { const from = +el.value, n = 8; for (let j = 1; j <= n; j++) { el.value = Math.round(from + (b - from) * j / n); el.dispatchEvent(new fr.w.Event('input', { bubbles: true })); await sleep((c || 800) / n); } el.dispatchEvent(new fr.w.Event('change', { bubbles: true })); } }
+      else if (op === 'scroll') { if (a === 'doc') fr.w.scrollTo({ top: b, behavior: 'smooth' }); else q(a)?.scrollTo({ top: b, behavior: 'smooth' }); }
+      else if (op === 'blur') { try { d().activeElement?.blur(); } catch (e) {} window.focus(); }
+    } catch (e) { console.warn('[deck step]', st, e); fr.w?.__deck?.errors.push('step ' + op + ': ' + e.message); }
+    align(fr);
+  }
+}
+
+/* ── 이동 ── */
+function builds(s) { return $$('[data-b]', s).map(x => +x.dataset.b); }
+function maxB(s) { return Math.max(0, ...builds(s)); }
+function showB(s) { $$('[data-b]', s).forEach(x => x.classList.toggle('shown', +x.dataset.b <= step)); }
+function go(i, opts = {}) {
+  i = Math.max(0, Math.min(SL.length - 1, i));
+  const prev = SL[cur]; if (prev) { prev.classList.remove('on', 'in', 'cuewait'); } stage.classList.remove('cuewait');
+  if (cueRes) { const r = cueRes; cueRes = null; r(); }
+  cur = i; RUN++; const s = SL[i];
+  step = opts.end ? maxB(s) : 0; showB(s);
+  s.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add('in')));
+  $('#bg').style.background = BG[s.dataset.bg] || BG.light;
+  stage.classList.toggle('dk', s.classList.contains('dark'));
+  const ch = s.dataset.ch; $('#chs').classList.toggle('on', !!ch); $$('#chs b').forEach(b => b.classList.toggle('on', b.dataset.c === ch));
+  const mi = MAIN.indexOf(s); $('#pn').textContent = mi >= 0 ? `${mi + 1} / ${MAIN.length}` : (s.dataset.sec === 'demo' ? 'Demo' : 'Appendix');
+  $('#prog').style.width = mi >= 0 ? `${(mi + 1) / MAIN.length * 100}%` : '0';
+  if (MODE !== 'check') history.replaceState(null, '', `${location.pathname}${location.search}#${s.id}`);
+  if (s.dataset.live) enterLive(i, RUN); else FR.forEach(fr => { fr.el.classList.remove('on'); if (fr.w) ev(fr, 'try{ndStop();VOX.stop()}catch(e){}'); });
+  t0slide = Date.now(); post();
+}
+function next() { const s = SL[cur]; if (cueRes) { const r = cueRes; cueRes = null; r(); return; } if (step < maxB(s)) { step++; showB(s); post(); return; } if (cur < SL.length - 1) go(cur + 1); }
+function prev() { const s = SL[cur]; if (step > 0) { step--; showB(s); post(); return; } if (cur > 0) go(cur - 1, { end: true }); }
+function replay() { const s = SL[cur]; if (s && s.dataset.live) { RUN++; enterLive(cur, RUN); } }
+function setLang(l) {
+  LANG = l; document.documentElement.lang = l; try { localStorage.setItem('fechner-deck-lang', l); } catch (e) {}
+  const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u);
+  FR.splice(0).forEach(fr => fr.el.remove()); boot(true); toast(l === 'en' ? 'English' : '한국어');
+}
+let jump = '';
+const DECK = window.DECK = {
+  key(key, shift) {
+    if (key === 'ArrowRight' || key === 'PageDown' || (key === ' ' && !shift)) next();
+    else if (key === 'ArrowLeft' || key === 'PageUp' || (key === ' ' && shift)) prev();
+    else if (key === 'Home') go(0); else if (key === 'End') go(MAIN.length - 1);
+    else if (/^[bB.]$/.test(key)) $('#black').classList.toggle('on');
+    else if (/^[rR]$/.test(key)) replay();
+    else if (/^[lL]$/.test(key)) setLang(LANG === 'ko' ? 'en' : 'ko');
+    else if (/^[aA]$/.test(key)) go(SL.findIndex(s => s.dataset.sec === 'demo'));
+    else if (/^[pP]$/.test(key)) window.open(`${location.pathname}?presenter&lang=${LANG}`, 'fechner-deck-notes', 'popup,width=760,height=920');
+    else if (/^[sS]$/.test(key)) { const fr = FR.find(f => f.el.classList.contains('on') && f.w); if (fr) { const on = ev(fr, 'NDP.snd'); ev(fr, `__deck.mute(${on})`); toast(on ? '소리 끔 · muted' : '소리 켬 · sound on'); } }
+    else if (/^[0-9]$/.test(key)) { jump += key; clearTimeout(DECK.jt); DECK.jt = setTimeout(() => { jump = ''; }, 1200); }
+    else if (key === 'Enter' && jump) { const n = +jump; jump = ''; if (MAIN[n - 1]) go(SL.indexOf(MAIN[n - 1])); }
+  }
+};
+addEventListener('keydown', e => { if (MODE === 'presenter') return; if (e.target.closest && e.target.closest('input,textarea')) return; DECK.key(e.key, e.shiftKey); if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', ' '].includes(e.key)) e.preventDefault(); });
+$('#bg').addEventListener('click', e => e.shiftKey ? prev() : next());
+$('#slides').addEventListener('click', e => { if (e.target.closest('a,button,.hit')) return; e.shiftKey ? prev() : next(); });
+addEventListener('hashchange', () => { const i = SL.findIndex(s => s.id === location.hash.slice(1)); if (i >= 0 && i !== cur) go(i); });
+
+/* ── 발표자 창 ── */
+let t0deck = Date.now(), t0slide = Date.now();
+function noteOf(s) { const a = s.querySelector('aside.notes'); if (!a) return ''; const el = a.querySelector(LANG === 'en' ? 'en' : 'ko'); return (el || a).textContent.trim(); }
+function titleOf(s) { const h = s && (s.querySelector('h2') || s.querySelector('h1')); if (!h) return ''; const el = h.querySelector(LANG === 'en' ? 'en' : 'ko'); return (el || h).textContent.replace(/\s+/g, ' ').trim(); }
+function post() {
+  if (!BC || MODE === 'presenter') return; const s = SL[cur]; if (!s) return;
+  const mi = MAIN.indexOf(s), budget = MAIN.slice(0, mi + 1).reduce((a, x) => a + (+x.dataset.t || 0), 0);
+  BC.postMessage({ type: 'state', i: cur, n: mi >= 0 ? mi + 1 : null, N: MAIN.length, id: s.id, title: titleOf(s), notes: noteOf(s), next: titleOf(SL[cur + 1]),
+    cue: cueName, secs: +s.dataset.t || 0, budget, t0deck, t0slide, lang: LANG, appTag: APP_TAG, appFail: APP_FAIL });
+}
+if (BC && MODE !== 'presenter') BC.onmessage = e => { const m = e.data || {}; if (m.type !== 'cmd') return;
+  if (m.cmd === 'next') next(); else if (m.cmd === 'prev') prev(); else if (m.cmd === 'replay') replay(); else if (m.cmd === 'reset') { t0deck = Date.now(); post(); } else post(); };
+
+function presenter() {
+  document.body.className = 'presenter'; document.title = 'Fechner · Notes';
+  document.body.innerHTML = `<div class="pr"><header><span id="pc">Fechner</span><b id="pt">--:--</b></header><main id="pm"><p class="nx">${LANG === 'en' ? 'Waiting for the deck window…' : '덱 창을 기다리는 중이에요…'}</p></main>
+  <footer><button id="pp">◀</button><button id="pr2">↻ R</button><button id="pz">⏱ 0</button><button class="p" id="pnx">▶</button></footer></div>`;
+  const send = cmd => BC && BC.postMessage({ type: 'cmd', cmd }); let last = null;
+  const mmss = s => `${s < 0 ? '-' : ''}${String(Math.floor(Math.abs(s) / 60)).padStart(2, '0')}:${String(Math.abs(s) % 60).padStart(2, '0')}`;
+  const tick = () => { if (!last) return; const el = Math.floor((Date.now() - last.t0deck) / 1000), sl = Math.floor((Date.now() - last.t0slide) / 1000);
+    const diff = last.budget ? el - last.budget : 0;
+    $('#pt').innerHTML = `${mmss(el)} / 10:00 · <span class="${diff > 10 ? 'late' : diff < -20 ? 'early' : ''}">${diff > 0 ? '+' : ''}${diff}s</span> · ${last.lang === 'en' ? 'slide' : '이 장'} ${sl}s / ${last.secs}s`; };
+  const draw = () => { const m = last; const E = m.lang === 'en';
+    $('#pc').textContent = m.n ? `${m.n} / ${m.N}` : m.id;
+    $('#pm').innerHTML = `<h1>${m.title || m.id}</h1>${m.cue ? `<p class="cue">→ ${E ? 'Next action' : '다음 동작'}: ${m.cue}</p>` : ''}<p class="notes"></p>
+      <p class="nx">${E ? 'Next' : '다음'} · <b>${m.next || '—'}</b>${m.appFail ? ` · <span class="late">${E ? 'app not loaded, posters shown' : '앱을 못 불러와 포스터로 보여 주는 중'}</span>` : ''}</p>`;
+    $('#pm .notes').textContent = m.notes; tick(); };
+  if (BC) { BC.onmessage = e => { if (e.data && e.data.type === 'state') { last = e.data; draw(); } }; send('hello'); }
+  setInterval(tick, 1000);
+  $('#pp').onclick = () => send('prev'); $('#pnx').onclick = () => send('next'); $('#pr2').onclick = () => send('replay'); $('#pz').onclick = () => send('reset');
+  addEventListener('keydown', e => { if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); send('next'); } else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); send('prev'); } });
+}
+
+/* ── 인쇄(백업) ── */
+function printMode() {
+  document.body.classList.add('print');
+  SL.forEach(s => { const L = LIVE[s.dataset.live]; if (!L) return;
+    L.frames.forEach(([kind, slot]) => { const r = SLOT[slot], img = new Image(); img.className = 'pimg'; img.alt = '';
+      img.src = `pitch/posters/${LANG}/${s.id}${L.frames.length > 1 ? '-' + kind : ''}.png`;
+      Object.assign(img.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: (kind === 'desk' ? r.h : 902) + 'px' });
+      img.onerror = () => img.remove(); s.appendChild(img); }); });
+}
+
+/* ── 자체 점검 ── */
+async function check() {
+  const out = [], rep = $('#report'); rep.classList.add('on');
+  const realBefore = (() => { try { return localStorage.getItem('fechner-v3'); } catch (e) { return null; } })();
+  for (let i = 0; i < SL.length; i++) {
+    const s = SL[i]; go(i); await sleep(400);
+    const row = { i: i + 1, id: s.id, ok: true, notes: [] };
+    // 정지 장: 무대를 넘는 글이 없는지
+    $$('h1,h2,h3,p,td,th', s).forEach(el => { if (!el.offsetParent) return; const r = el.getBoundingClientRect(), S0 = stage.getBoundingClientRect();
+      const b = (r.bottom - S0.top) / k, rt = (r.right - S0.left) / k;
+      if (b > 1080.5 || rt > 1920.5) { row.ok = false; row.notes.push(`넘침 ${el.tagName} "${el.textContent.trim().slice(0, 20)}"`); }
+      if (el.scrollWidth > el.clientWidth + 2) { row.ok = false; row.notes.push(`가로 넘침 "${el.textContent.trim().slice(0, 20)}"`); } });
+    const L = LIVE[s.dataset.live];
+    if (L) {
+      const token = RUN; const t0 = Date.now();
+      while (Date.now() - t0 < 30000) { await sleep(300); if (token !== RUN) break; if (!cueRes && Date.now() - t0 > 2500 && done(s)) break; }
+      await sleep(900);
+      const fr = FR.find(f => f.el.classList.contains('on') && f.w);
+      if (!fr) { row.ok = false; row.notes.push('앱 창 없음'); }
+      else {
+        const errs = (fr.w.__deck?.errors || []).splice(0); if (errs.length) { row.ok = false; row.notes.push('오류: ' + errs.slice(0, 3).join(' | ')); }
+        if (L.needs && !ev(fr, L.needs)) row.notes.push('needs 없음 → alt');
+        if (!ev(fr, L.check || 'true')) { row.ok = false; row.notes.push('check 실패: ' + L.check); }
+        const r = devRect(fr); if (fr.kind === 'phone' && r && (Math.round(r.w) !== 430 || Math.round(r.h) !== 902)) { row.ok = false; row.notes.push(`기기 ${Math.round(r.w)}×${Math.round(r.h)}`); }
+        if (!fr.w.__deck.ls) row.notes.push('메모리 저장소 실패');
+      }
+    }
+    out.push(row); rep.textContent = out.map(r => `${r.ok ? 'PASS' : 'FAIL'} ${String(r.i).padStart(2)} ${r.id} ${r.notes.join(' · ')}`).join('\n');
+  }
+  const realAfter = (() => { try { return localStorage.getItem('fechner-v3'); } catch (e) { return null; } })();
+  const lsOk = realBefore === realAfter; rep.textContent += `\n${lsOk ? 'PASS' : 'FAIL'} 실제 localStorage(fechner-v3) ${lsOk ? '그대로' : '바뀜'}`;
+  const pass = out.every(r => r.ok) && lsOk; document.title = `CHECK ${pass ? 'PASS' : 'FAIL'} ${out.filter(r => r.ok).length}/${out.length}`;
+  rep.dataset.done = '1'; console.table(out);
+}
+function done(s) { return !cueRes && !s.classList.contains('cuewait') && Date.now() - t0slide > 600 && (playDone.get(RUN) ?? true); }
+const playDone = new Map();
+
+/* ── 시작 ── */
+async function boot(re) {
+  if (!re) { if (MODE === 'presenter') return presenter(); fit(); if (MODE === 'print') return printMode(); }
+  if (!APP_HTML && !APP_FAIL) await loadApp();
+  const P1 = makeFrame('phone');
+  const start = Math.max(0, SL.findIndex(s => s.id === location.hash.slice(1)));
+  if (re) go(cur < 0 ? start : cur); else go(start);
+  P1.ready.then(() => { makeFrame('phone'); makeFrame('desk'); });
+  if (MODE === 'check') { await Promise.all(FR.map(f => f.ready)); await sleep(800); await Promise.all(FR.map(f => f.ready)); check(); }
+}
+boot();
+</script>
+</body>
+</html>
