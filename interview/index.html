@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<title>Fechner 인터뷰</title>
+<meta name="description" content="학생 창업팀 Fechner가 평범한 하루 얘기를 듣는 질문지예요.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..900&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* Tokens are the app's own (index.html :root): Duolingo palette, Fetch = Beetle purple. The screen follows the
+   app's onboarding pattern: Fetch glow ground, speech bubble, pill options, dark round go button. */
+:root{
+  color-scheme:light;
+  --sans:"Public Sans","Apple SD Gothic Neo","Pretendard Variable","Pretendard","Malgun Gothic",-apple-system,sans-serif;
+  --display:"Source Serif 4","Apple SD Gothic Neo","Pretendard Variable","Pretendard",ui-serif,Georgia,serif;
+  --snow:#FFFFFF; --polar:#F7F7F7; --swan:#E5E5E5; --hare:#AFAFAF; --wolf:#777777; --eel:#4B4B4B;
+  --feather:#58CC02; --cardinal:#FF4B4B; --beetle:#CE82FF;
+  --beetle-15:#F8ECFF; --cardinal-15:#FFE4E4; --feather-15:#E6F7D9;
+  --bg:var(--snow); --paper:var(--polar); --card:var(--snow); --line:var(--swan); --track:var(--swan);
+  --ink:var(--eel); --ink2:var(--wolf); --ink3:var(--hare); --on:var(--snow);
+  --fetch:var(--beetle); --fetch-tint:var(--beetle-15); --ieum:var(--cardinal);
+  --danger:var(--cardinal); --danger-tint:var(--cardinal-15);
+  --ease-soft:cubic-bezier(.22,.8,.24,1);
+  --spring:cubic-bezier(.2,1.2,.3,1);
+  --soft-shadow:0 1px 2px rgba(17,24,39,.04),0 8px 24px rgba(17,24,39,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;font-size:16px;line-height:1.5}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--fetch) 55%,transparent);outline-offset:2px}
+
+.app{position:relative;max-width:480px;margin:0 auto;min-height:var(--vvh,100dvh);display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 10px) 0 calc(env(safe-area-inset-bottom) + 16px);
+  background:radial-gradient(520px 340px at 50% 190px,color-mix(in srgb,var(--fetch) 12%,transparent),transparent 72%),linear-gradient(180deg,var(--card),color-mix(in srgb,var(--fetch) 4%,var(--card)))}
+@media (min-width:560px){
+  body{padding:28px 0}
+  .app{min-height:min(880px,calc(100dvh - 56px));border-radius:36px;box-shadow:var(--soft-shadow),0 0 0 1px rgba(17,24,39,.05);overflow:hidden}
+}
+
+/* top: back · progress · help */
+.top{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:2px 20px 0;min-height:44px}
+.bk{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--soft-shadow),0 0 0 1px rgba(17,24,39,.04);transition:transform .18s var(--ease-soft)}
+.bk:active{transform:scale(.92)}
+.bk svg{width:18px;height:18px}
+.pg{height:6px;border-radius:6px;background:color-mix(in srgb,var(--fetch) 12%,var(--track));overflow:hidden}
+.pg i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--fetch) 60%,#fff),var(--fetch));transition:width .7s var(--ease-soft)}
+.sos{font-size:13px;font-weight:600;color:var(--ink2);background:var(--card);border-radius:999px;padding:8px 13px;box-shadow:0 2px 12px rgba(0,0,0,.07);white-space:nowrap}
+.app[data-screen="hello"] .bk,.app[data-screen="hello"] .pg,.app[data-screen="done"] .bk,.app[data-screen="done"] .pg{visibility:hidden}
+
+.body{flex:1 1 auto;display:flex;flex-direction:column;padding:16px 22px 0;min-width:0}
+.body.fwd>*{animation:obin .5s var(--ease-soft) both}
+.body.bwd>*{animation:obinb .5s var(--ease-soft) both}
+.body>*:nth-child(2){animation-delay:.06s}.body>*:nth-child(3){animation-delay:.12s}.body>*:nth-child(n+4){animation-delay:.18s}
+@keyframes obin{from{opacity:0;transform:translateX(16px)}}
+@keyframes obinb{from{opacity:0;transform:translateX(-16px)}}
+@keyframes obglow{50%{transform:scale(1.07);opacity:.75}}
+@keyframes up{from{transform:translateY(60px);opacity:.5}}
+@keyframes fade{from{opacity:0}}
+
+/* hero (hello, done) */
+.hero{position:relative;display:grid;place-items:center;margin:26px 0 6px}
+.hero::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--fetch) 22%,transparent),transparent 66%);animation:obglow 5s ease-in-out infinite}
+.hero svg{position:relative;display:block}
+.h{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.26;letter-spacing:-.02em;text-align:center;text-wrap:balance;margin-top:14px}
+.cap{margin-top:14px;font-size:16px;line-height:1.65;color:var(--ink2);text-wrap:pretty}
+.cap+.cap{margin-top:10px}
+.cap b{color:var(--ink);font-weight:700}
+
+/* Fetch says: mascot + bubble with a tail */
+.says{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end;margin:8px 0 2px}
+.says .masc{display:block;margin-bottom:2px}
+.bub{position:relative;background:var(--card);border-radius:20px;padding:14px 17px;margin-bottom:6px;filter:drop-shadow(0 1px 1px rgba(17,24,39,.05)) drop-shadow(0 6px 14px rgba(17,24,39,.07))}
+.bub::before{content:"";position:absolute;left:-5px;bottom:16px;width:12px;height:12px;background:var(--card);transform:rotate(45deg);border-radius:0 0 0 2px}
+.bub .pre{display:block;font-size:14px;color:var(--ink2);margin-bottom:6px;line-height:1.5}
+.bub b{display:block;font-size:17.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+.bub .sub{display:block;font-size:14px;color:var(--ink2);margin-top:6px;line-height:1.5}
+
+/* answers */
+.ans{margin-top:18px}
+.in{display:block;width:100%;min-height:136px;border:0;border-radius:20px;background:var(--card);box-shadow:var(--soft-shadow),0 0 0 1px rgba(17,24,39,.08);padding:16px 18px;font-size:17px;line-height:1.6;resize:none;overflow:hidden;transition:box-shadow .2s}
+input.in{min-height:0;height:60px;padding:0 20px;font-weight:600}
+.in:focus{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--fetch) 28%,transparent),var(--soft-shadow)}
+.in::placeholder{color:var(--ink3);font-weight:500}
+.hints{margin-top:12px;font-size:14px;color:var(--ink2);line-height:1.6}
+.hints p{font-weight:600;color:var(--ink3);font-size:13px;margin-bottom:2px}
+.hints li{list-style:none;position:relative;padding-left:14px}
+.hints li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--fetch)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts.wrap{flex-direction:row;flex-wrap:wrap;gap:8px}
+.opt{min-height:54px;padding:14px 18px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px rgba(17,24,39,.1);font-size:16.5px;font-weight:600;text-align:left;line-height:1.4;transition:transform .18s var(--ease-soft),background .2s,box-shadow .2s}
+.opts.wrap .opt{min-height:48px;padding:12px 16px;border-radius:999px;font-size:15.5px}
+.opt[aria-pressed="true"]{background:color-mix(in srgb,var(--fetch) 14%,var(--card));box-shadow:0 0 0 2px var(--fetch)}
+.opt:active{transform:scale(.97)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick .opt{min-height:44px;padding:10px 15px;border-radius:999px;font-size:14.5px;color:var(--ink2)}
+
+/* consent */
+.terms{margin-top:16px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6;color:var(--ink)}
+.terms li{list-style:none;position:relative;padding-left:16px}
+.terms li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--fetch)}
+.more{margin-top:12px;font-size:13.5px;color:var(--ink2);line-height:1.65}
+.more summary{cursor:pointer;font-weight:600;color:var(--ink2);padding:6px 0}
+.more dl{margin-top:4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.more dt{font-weight:600;white-space:nowrap}
+.cks{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;padding:13px 16px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px rgba(17,24,39,.1);font-size:15.5px;font-weight:600;line-height:1.45;cursor:pointer;transition:background .2s,box-shadow .2s}
+.ck input{position:absolute;opacity:0;pointer-events:none}
+.ck i{width:28px;height:28px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+.ck i svg{width:16px;height:16px;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s var(--spring)}
+.ck:has(input:checked){background:color-mix(in srgb,var(--fetch) 10%,var(--card));box-shadow:0 0 0 2px var(--fetch)}
+.ck:has(input:checked) i{background:var(--fetch);box-shadow:none}
+.ck:has(input:checked) i svg{opacity:1;transform:none}
+.ck:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--fetch) 55%,transparent);outline-offset:2px}
+
+/* foot */
+.foot{flex:0 0 auto;margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 22px 0}
+.go{min-width:176px;height:60px;border-radius:999px;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--on);font-size:16.5px;font-weight:700;box-shadow:0 10px 26px rgba(17,24,39,.18);transition:transform .2s var(--ease-soft),opacity .25s;white-space:nowrap}
+.go svg{width:20px;height:20px;flex:0 0 auto}
+.go:active{transform:scale(.96)}
+.go[disabled]{opacity:.32;pointer-events:none;box-shadow:none}
+.skip{font-size:15px;font-weight:600;color:var(--ink2);padding:12px 18px;margin-top:4px}
+.quit{font-size:13px;color:var(--ink3);padding:8px 12px;text-decoration:underline;text-underline-offset:3px}
+
+/* done */
+.sync{margin-top:14px;align-self:center;font-size:13.5px;font-weight:600;color:var(--ink2);background:var(--card);border-radius:999px;padding:8px 14px;box-shadow:0 0 0 1px rgba(17,24,39,.08);display:inline-flex;align-items:center;gap:8px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--hare)}
+.sync.ok i{background:var(--feather)}
+.sync.bad i{background:var(--danger)}
+.sync button{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cardx{margin-top:18px;border-radius:22px;background:var(--card);box-shadow:var(--soft-shadow),0 0 0 1px rgba(17,24,39,.05);padding:16px 16px 10px}
+.cardx>p{font-size:15px;line-height:1.6}
+.cardx.hot{box-shadow:0 0 0 2px var(--danger),var(--soft-shadow)}
+.tel{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-radius:16px;background:var(--paper);margin-top:8px;text-decoration:none;color:inherit;transition:transform .18s var(--ease-soft)}
+.tel:active{transform:scale(.98)}
+.tel span{font-size:14.5px;color:var(--ink2);line-height:1.4}
+.tel b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+.fine{margin-top:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.fine b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{font-size:14px;font-weight:700;color:var(--ink);background:var(--card);border-radius:999px;padding:10px 15px;box-shadow:0 0 0 1px rgba(17,24,39,.1)}
+
+/* bottom sheet */
+.sheet-bg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s ease-out}
+.sheet{width:100%;max-width:480px;background:var(--card);border-radius:28px 28px 0 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom));animation:up .32s var(--spring);max-height:88dvh;overflow-y:auto}
+.sheet .grab{width:38px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 14px}
+.sheet h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.sheet p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--ink2)}
+.sheet .acts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.sheet .go{width:100%}
+.sheet .ghost{height:52px;border-radius:999px;font-weight:700;color:var(--ink2);box-shadow:inset 0 0 0 2px var(--line)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-screen="hello">
+  <header class="top">
+    <button type="button" class="bk" id="back" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.6 5.4 8.4 11.4c-.3.3-.3.9 0 1.2l6.2 6"/></svg></button>
+    <div class="pg" id="pg" role="progressbar" aria-label="진행 정도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <button type="button" class="sos" id="sos">지금 힘들어요</button>
+  </header>
+  <main class="body" id="body"></main>
+  <footer class="foot" id="foot"></footer>
+</div>
+<div class="sheet-bg" id="sheet-bg" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" tabindex="-1"></div></div>
+<noscript><p style="padding:24px;font-size:16px">이 질문지는 자바스크립트를 켜야 열려요.</p></noscript>
+
+<script src="flow.js"></script>
+<script>
+(() => {
+'use strict';
+const F = window.FLOW, C = F.CONFIG;
+/* Supabase project fechner-site-staging. The publishable key is public by design: the tables are closed and
+   only the three interview_* functions answer (see supabase.sql). */
+const SB = { url: 'https://drprysmycdtfsvrnftka.supabase.co', key: 'sb_publishable_kYbmAgqXB0JEibms6tbexA_4_KLDGQJ' };
+const LS_KEY = 'fechner-interview-v1';
+const TEST = new URLSearchParams(location.search).has('test');
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const app = $('#app'), body = $('#body'), foot = $('#foot'), pg = $('#pg'), sheetBg = $('#sheet-bg'), sheet = $('#sheet');
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* Fetch, the worry stone. Same drawing as the app's 2D mascot. */
+function mascot(state = 'calm', size = 64) {
+  const eyes = '<circle cx="35" cy="47" r="4" fill="var(--ink)"/><circle cx="61" cy="47" r="4" fill="var(--ink)"/><circle cx="36.5" cy="45.5" r="1.3" fill="var(--on)"/><circle cx="62.5" cy="45.5" r="1.3" fill="var(--on)"/>';
+  const mouth = state === 'cheer' ? '<path d="M38 57q10 12 20 0z" fill="var(--ink)"/><path d="M42 61q6 5 12 0z" fill="var(--ieum)"/>' : '<path d="M40 57q8 7 16 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  const arms = state === 'cheer' ? '<path d="M15 46L5 32M81 46l10-14" stroke="var(--fetch)" stroke-width="7" stroke-linecap="round"/>' : '<path d="M14 58L6 66M82 58l8 8" stroke="var(--fetch)" stroke-width="7" stroke-linecap="round"/>';
+  const dent = '<ellipse cx="48" cy="73" rx="9.5" ry="5" fill="var(--fetch-tint)" opacity=".55"/><path d="M39 71.5q9-4.5 18 0" stroke="var(--ink)" stroke-opacity=".15" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  return `<svg class="masc" width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true">${arms}<path d="M47 17C67 16 81 27 85 45C88 59 87 72 80 79C72 86 24 86 16 79C9 72 8 58 11 45C15 27 29 18 47 17Z" fill="var(--fetch)"/><ellipse cx="33" cy="29" rx="9" ry="4.5" fill="var(--on)" opacity=".35" transform="rotate(-22 33 29)"/><circle cx="26" cy="57" r="5" fill="var(--ieum)" opacity=".28"/><circle cx="70" cy="57" r="5" fill="var(--ieum)" opacity=".28"/>${dent}${eyes}${mouth}</svg>`;
+}
+
+/* ── state: kept in this browser so a closed tab can resume, and sent to the team after every answer ── */
+const hex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => b.toString(16).padStart(2, '0')).join('');
+const uuid = () => crypto.randomUUID ? crypto.randomUUID() : `${hex(4)}-${hex(2)}-4${hex(2).slice(1)}-8${hex(2).slice(1)}-${hex(6)}`;
+const fresh = () => ({ id: uuid(), token: hex(24), A: {}, Q: {}, T: {}, D: {}, cur: 'hello', consent: null, status: 'new', started: false, synced: true, test: TEST });
+function load() { try { const s = JSON.parse(localStorage.getItem(LS_KEY)); return s && s.id && s.A ? s : null; } catch { return null; } }
+function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch { /* private mode: the page still works, it just cannot resume */ } }
+let S = load() || fresh();
+let draft;            // the answer being typed or picked on the current screen
+let shownQ = '';      // the question text as shown, stored next to the answer
+const code = () => S.id.slice(0, 6).toUpperCase();
+
+/* ── sending ── */
+async function rpc(name, args, keepalive) {
+  const r = await fetch(`${SB.url}/rest/v1/rpc/${name}`, {
+    method: 'POST', keepalive: !!keepalive,
+    headers: { apikey: SB.key, Authorization: `Bearer ${SB.key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args),
+  });
+  if (!r.ok) throw new Error(`${name} ${r.status}`);
+}
+function payload() {
+  const flow = F.build(S.A), answers = {}, path = [];
+  for (const id of flow) {
+    const n = F.byId[id], v = S.A[id];
+    if (v === undefined || n.kind === 'info' || n.kind === 'contact') continue;
+    const skipped = v === F.SKIP;
+    path.push(id);
+    answers[id] = {
+      no: n.no, stage: n.stage, q: S.Q[id] || F.text(n, 'q', S.A),
+      a: skipped ? null : Array.isArray(v) ? v.map(x => F.label(n, x)) : n.kind === 'choice' ? F.label(n, v) : v,
+      skipped, at: S.T[id] || null,
+    };
+    if (!skipped && n.kind !== 'text') answers[id].v = v;
+    if (n.asked) answers[id].asked = true;
+  }
+  const c = S.A.q6_c;
+  return {
+    answers, path, segment: F.SEG[S.A.seg] || null,
+    status: S.status === 'new' ? 'started' : S.status,
+    contact: typeof c === 'string' && c !== F.SKIP && c.trim() && flow.includes('q6_c') ? { value: c.trim(), beta: S.A.q6_3 === 'yes', panel: S.A.q6_3p === 'yes' } : null,
+  };
+}
+const meta = () => ({ v: C.version, test: !!S.test, consent: S.consent, ua: navigator.userAgent.slice(0, 160), w: innerWidth });
+let busy = false, again = false, tries = 0, timer = 0;
+async function sync(keepalive) {
+  if (!S.consent || S.cleared) return;
+  if (busy) { again = true; return; }
+  busy = true; clearTimeout(timer);
+  try {
+    if (!S.started) { await rpc('interview_start', { p_id: S.id, p_token: S.token, p_meta: meta() }, keepalive); S.started = true; }
+    const snapshot = JSON.stringify(S.A) + S.status;
+    await rpc('interview_save', { p_id: S.id, p_token: S.token, p_data: payload() }, keepalive);
+    S.synced = snapshot === JSON.stringify(S.A) + S.status; tries = 0;
+    /* a finished response that has arrived no longer needs to sit in this browser (shared phones, shared tablets) */
+    if (S.synced && S.cur === 'done') { S.A = { q6_4: S.A.q6_4 }; S.Q = {}; S.T = {}; S.D = {}; S.cleared = true; }
+  } catch {
+    S.synced = false; tries++;
+    timer = setTimeout(sync, Math.min(60000, 4000 * tries));
+  }
+  busy = false; persist(); paintSync();
+  if (again || (!S.synced && !tries)) { again = false; sync(); }
+}
+function touch() { S.synced = false; persist(); sync(); }
+addEventListener('online', () => { if (!S.synced) sync(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && !S.synced) sync(true); });
+
+/* ── screens ── */
+const node = () => F.byId[S.cur];
+const validDraft = n => n.kind === 'info' ? true : n.kind === 'multi' ? Array.isArray(draft) && draft.length > 0 : typeof draft === 'string' && draft.trim() !== '';
+
+function stagePre(n) {
+  const flow = F.build(S.A), first = flow.find(id => F.byId[id].stage === n.stage);
+  const pre = first === n.id ? F.STAGES[n.stage].pre : '';
+  return typeof pre === 'function' ? pre(F.words(S.A.seg)) : pre || '';
+}
+function progress() {
+  if (S.cur === 'hello') return 0;
+  if (S.cur === 'consent') return 2;
+  if (S.cur === 'done') return 100;
+  const n = node(), st = F.STAGES[n.stage], inStage = F.build(S.A).filter(id => F.byId[id].stage === n.stage);
+  const frac = Math.min(.96, inStage.indexOf(n.id) / Math.max(inStage.length, st.min));
+  return st.band[0] + (st.band[1] - st.band[0]) * frac;
+}
+
+function helloHTML() {
+  return `<div class="hero">${mascot('calm', 128)}</div>
+    <h1 class="h">평범한 하루 얘기를<br>듣고 싶어요</h1>
+    <p class="cap">안녕하세요. 학생 창업팀 Fechner예요. 마음이 힘든 시기를 지나고 계신 분들한테 정말 도움이 되는 걸 만들어 보려고 해요.</p>
+    <p class="cap">맞고 틀린 답은 없으니까, 겪으신 그대로 편하신 만큼만 적어 주세요. 답하기 싫은 질문은 <b>패스</b>를 누르면 바로 넘어가요.</p>
+    <p class="cap">${C.minutes}분쯤 걸려요. 중간에 닫아도 같은 기기로 다시 열면 이어서 하실 수 있어요.</p>`;
+}
+function consentHTML() {
+  const ck = (k, t) => `<label class="ck"><input type="checkbox" data-ck="${k}"><i>${CHECK}</i><span>${t}</span></label>`;
+  return `<div class="says">${mascot('calm', 60)}<div class="bub"><b>시작하기 전에 몇 가지만 알려 드릴게요.</b></div></div>
+    <ul class="terms">
+      <li>적어 주신 답은 저희 팀만 봐요. 병원이나 학교, 회사 어디에도 안 보내요.</li>
+      <li>이름은 안 여쭤봐요. 연락처는 끝에 원하실 때만 적으시면 돼요.</li>
+      <li>답은 ${esc(C.keepAnswers)} 동안 두었다가 지워요. 그 전에라도 지워 달라고 하시면 바로 지워요.</li>
+      <li>이 페이지는 위급한 상황을 실시간으로 지켜보지 않아요. 급할 때는 109나 119로 전화해 주세요.</li>
+    </ul>
+    <details class="more"><summary>자세히 보기</summary><dl>
+      <dt>모으는 것</dt><dd>질문에 적거나 고르신 답, 원하실 때만 연락처, 접속한 기기 종류</dd>
+      <dt>쓰는 곳</dt><dd>서비스를 만들기 위한 인터뷰 연구</dd>
+      <dt>두는 기간</dt><dd>답은 ${esc(C.keepAnswers)}, 연락처는 ${esc(C.keepContact)}까지</dd>
+      <dt>거절</dt><dd>동의하지 않으셔도 돼요. 그러면 질문지는 시작되지 않아요.</dd>
+      <dt>문의와 삭제</dt><dd>${esc(C.email)}</dd>
+    </dl></details>
+    <div class="cks">
+      ${ck('age', '만 19세 이상이에요.')}
+      ${ck('use', '제 답을 서비스 만드는 데 참고해도 좋아요.')}
+      ${ck('sensitive', '마음 건강 얘기처럼 민감한 내용이 답에 들어갈 수 있다는 걸 알고 동의해요.')}
+    </div>`;
+}
+function questionHTML(n) {
+  const A = S.A, pre = stagePre(n), help = F.text(n, 'help', A);
+  shownQ = F.text(n, 'q', A);
+  let ans = '';
+  if (n.kind === 'text') {
+    const hints = typeof n.hints === 'function' ? n.hints(F.words(A.seg), A) : n.hints || [];
+    ans = `<textarea class="in" id="in" rows="4" placeholder="편하신 만큼만 적어 주세요" aria-label="${esc(shownQ)}">${esc(typeof draft === 'string' ? draft : '')}</textarea>
+      ${hints.length ? `<div class="hints"><p>이런 것도 같이 적어 주시면 좋아요</p><ul>${hints.map(h => `<li>${esc(h)}</li>`).join('')}</ul></div>` : ''}
+      ${n.quick ? `<div class="quick">${n.quick.map(t => `<button type="button" class="opt" data-quick="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}`;
+  } else if (n.kind === 'contact') {
+    ans = `<input class="in" id="in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="${esc(n.ph)}" value="${esc(typeof draft === 'string' ? draft : '')}" aria-label="${esc(shownQ)}">`;
+  } else if (n.kind === 'choice' || n.kind === 'multi') {
+    const on = v => n.kind === 'multi' ? Array.isArray(draft) && draft.includes(v) : draft === v;
+    ans = `<div class="opts ${n.kind === 'multi' ? 'wrap' : ''}" role="group" aria-label="${esc(shownQ)}">${n.options.map(o => `<button type="button" class="opt" data-v="${esc(o[0])}" aria-pressed="${on(o[0])}">${esc(o[1])}</button>`).join('')}</div>`;
+  }
+  return `<div class="says">${mascot('calm', 60)}<div class="bub" id="bub" tabindex="-1">${pre ? `<span class="pre">${esc(pre)}</span>` : ''}<b>${esc(shownQ)}</b>${help ? `<span class="sub">${esc(help)}</span>` : ''}</div></div>
+    <div class="ans">${ans}</div>`;
+}
+function doneHTML() {
+  const stopped = S.status === 'stopped', hot = S.A.q6_4 === 'hard';
+  const share = location.origin + location.pathname;
+  return `<div class="hero">${mascot('cheer', 116)}</div>
+    <h1 class="h">${stopped ? '여기까지 받았어요' : '여기까지예요'}</h1>
+    <p class="cap" style="text-align:center">${stopped ? '여기까지 적어 주셔서 감사합니다.' : '끝까지 적어 주셔서 정말 감사합니다.'}</p>
+    <div class="sync" id="sync" role="status"></div>
+    <div class="cardx ${hot ? 'hot' : ''}">
+      <p>${hot ? '지금 누구랑 얘기하고 싶으시면 109로 전화하세요. 24시간 받아요.' : '나중에라도 마음이 불편해지시면 여기 번호로 언제든 전화하세요. 109와 1577-0199는 24시간 받아요.'}</p>
+      ${telRows()}
+    </div>
+    <p class="fine">응답 번호는 <b>${esc(code())}</b>예요. 답을 지우고 싶으시면 이 번호를 ${esc(C.email)}로 보내 주세요.</p>
+    <p class="fine">주변에 이런 얘기 같이 해 볼 만한 분이 있으면 이 링크를 전해 주세요.</p>
+    <div class="row"><button type="button" class="pill" id="copy" data-url="${esc(share)}">링크 복사</button><button type="button" class="pill" id="again">다른 분이 새로 쓰기</button></div>`;
+}
+const telRows = () => `
+  <a class="tel" href="tel:109"><span>자살예방 상담전화</span><b>109</b></a>
+  <a class="tel" href="tel:15770199"><span>정신건강 위기상담</span><b>1577-0199</b></a>
+  <a class="tel" href="tel:119"><span>지금 위험할 때</span><b>119</b></a>`;
+
+function render(dir = 'fwd') {
+  const cur = S.cur, n = node();
+  app.dataset.screen = n ? 'q' : cur;
+  if (n) {
+    const prev = S.A[n.id];
+    draft = S.D[n.id] !== undefined ? S.D[n.id] : prev === F.SKIP ? undefined : Array.isArray(prev) ? prev.slice() : prev;
+    if (n.kind === 'multi' && !Array.isArray(draft)) draft = [];
+  }
+  body.innerHTML = cur === 'hello' ? helloHTML() : cur === 'consent' ? consentHTML() : cur === 'done' ? doneHTML() : questionHTML(n);
+  foot.innerHTML = cur === 'hello' ? `<button type="button" class="go" id="next"><span>시작할게요</span>${ARROW}</button>`
+    : cur === 'consent' ? `<button type="button" class="go" id="next" disabled><span>동의하고 시작</span>${ARROW}</button>`
+    : cur === 'done' ? ''
+    : `<button type="button" class="go" id="next"${validDraft(n) ? '' : ' disabled'}><span>${n.kind === 'info' ? '알겠어요' : '다음'}</span>${ARROW}</button>
+       ${n.req && n.id === 'seg' || n.kind === 'info' ? '' : '<button type="button" class="skip" id="pass">패스</button>'}
+       <button type="button" class="quit" id="quit">여기까지만 할게요</button>`;
+  body.classList.remove('fwd', 'bwd'); void body.offsetWidth; body.classList.add(dir);
+  const p = progress(); pg.firstElementChild.style.width = p + '%'; pg.setAttribute('aria-valuenow', Math.round(p));
+  if (n) paintNext();
+  if (cur === 'done') paintSync();
+  scrollTo(0, 0);
+  const input = $('#in');
+  if (input) { autosize(input); if (matchMedia('(hover:hover) and (pointer:fine)').matches) input.focus({ preventScroll: true }); }
+  else if (n) $('#bub')?.focus({ preventScroll: true });
+}
+function paintNext() { const b = $('#next'), n = node(); if (b && n) b.disabled = !validDraft(n); }
+function paintSync() {
+  const el = $('#sync'); if (!el) return;
+  if (!S.consent) { el.hidden = true; return; }
+  el.className = 'sync ' + (S.synced ? 'ok' : tries > 1 ? 'bad' : '');
+  el.innerHTML = S.synced ? '<i></i>잘 받았어요' : tries > 1 ? '<i></i>아직 못 보냈어요. 이 화면을 열어 두세요 <button type="button" id="resend">다시 보내기</button>' : '<i></i>보내는 중이에요';
+}
+function autosize(el) { if (el.tagName !== 'TEXTAREA') return; el.style.height = 'auto'; el.style.height = Math.max(136, el.scrollHeight) + 'px'; }
+
+/* ── moving ── */
+function commit(value) {
+  const n = node(); if (!n) return;
+  S.A[n.id] = n.kind === 'info' ? 'ok' : value;
+  S.Q[n.id] = shownQ; S.T[n.id] = Date.now(); delete S.D[n.id];
+  const flow = F.build(S.A), next = flow[flow.indexOf(n.id) + 1];
+  if (next) S.cur = next; else { S.cur = 'done'; S.status = 'done'; }
+  touch(); render('fwd');
+}
+function back() {
+  if (S.cur === 'consent') S.cur = 'hello';
+  else if (node()) { const flow = F.build(S.A), i = flow.indexOf(S.cur); S.cur = i > 0 ? flow[i - 1] : S.consent ? 'hello' : 'consent'; }
+  else return;
+  persist(); render('bwd');
+}
+function next() {
+  if (S.cur === 'hello') { S.cur = S.consent ? F.build(S.A).find(id => S.A[id] === undefined) || 'seg' : 'consent'; persist(); return render('fwd'); }
+  if (S.cur === 'consent') {
+    S.consent = { at: new Date().toISOString(), age: true, use: true, sensitive: true, keepAnswers: C.keepAnswers, keepContact: C.keepContact };
+    S.status = 'started'; S.cur = 'seg'; touch(); return render('fwd');
+  }
+  const n = node(); if (n && validDraft(n)) commit(n.kind === 'multi' ? draft.slice() : n.kind === 'info' ? 'ok' : draft.trim());
+}
+
+/* ── sheets ── */
+let lastFocus = null;
+function openSheet(html) { lastFocus = document.activeElement; sheet.innerHTML = '<div class="grab"></div>' + html; sheetBg.hidden = false; sheet.focus({ preventScroll: true }); }
+function closeSheet() { sheetBg.hidden = true; lastFocus?.focus?.({ preventScroll: true }); }
+const sosSheet = () => openSheet(`<h2 id="sheet-h">지금 힘드시면 여기로 전화하세요</h2>
+  <p>109와 1577-0199는 24시간 받아요. 이 페이지는 위급한 상황을 실시간으로 지켜보지 않아요.</p>${telRows()}
+  <div class="acts"><button type="button" class="ghost" data-close>닫기</button></div>`);
+const quitSheet = () => openSheet(`<h2 id="sheet-h">여기까지만 할까요?</h2>
+  <p>지금까지 적어 주신 건 그대로 저희한테 와요. 지우고 싶으시면 마친 뒤에 나오는 응답 번호를 ${esc(C.email)}로 보내 주세요.</p>
+  <div class="acts"><button type="button" class="go" data-stop><span>여기서 마칠게요</span></button><button type="button" class="ghost" data-close>계속할게요</button></div>`);
+
+/* ── events ── */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-close]'); if (!t) { if (e.target === sheetBg) closeSheet(); return; }
+  if (t.id === 'back') return back();
+  if (t.id === 'sos') return sosSheet();
+  if (t.id === 'next') return next();
+  if (t.id === 'pass') return commit(F.SKIP);
+  if (t.id === 'quit') return quitSheet();
+  if (t.id === 'resend') { tries = 0; paintSync(); return sync(); }
+  if (t.id === 'copy') { navigator.clipboard?.writeText(t.dataset.url).then(() => { t.textContent = '복사했어요'; }, () => { prompt('이 주소를 복사해 주세요', t.dataset.url); }); return; }
+  if (t.id === 'again') { try { localStorage.removeItem(LS_KEY); } catch {} S = fresh(); tries = 0; return render('fwd'); }
+  if (t.hasAttribute('data-close')) return closeSheet();
+  if (t.hasAttribute('data-stop')) { closeSheet(); S.status = 'stopped'; S.cur = 'done'; touch(); return render('fwd'); }
+  if (t.dataset.quick !== undefined) return commit(t.dataset.quick);
+  if (t.dataset.v !== undefined) {
+    const n = node(), v = t.dataset.v; if (!n) return;
+    if (n.kind === 'choice') {
+      draft = v;
+      body.querySelectorAll('.opt[data-v]').forEach(b => b.setAttribute('aria-pressed', b === t));
+      paintNext();
+      const at = S.cur; setTimeout(() => { if (S.cur === at && draft === v) commit(v); }, 230);
+    } else {
+      const only = o => (n.options.find(x => x[0] === o) || [])[2];
+      if (draft.includes(v)) draft = draft.filter(x => x !== v);
+      else draft = only(v) ? [v] : draft.filter(x => !only(x)).concat(v);
+      S.D[n.id] = draft.slice(); persist();
+      body.querySelectorAll('.opt[data-v]').forEach(b => b.setAttribute('aria-pressed', draft.includes(b.dataset.v)));
+      paintNext();
+    }
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'in') { draft = e.target.value; const n = node(); if (n) { S.D[n.id] = draft; persist(); } autosize(e.target); paintNext(); }
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-ck]')) $('#next').disabled = [...body.querySelectorAll('[data-ck]')].some(c => !c.checked);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !sheetBg.hidden) return closeSheet();
+  if (e.key === 'Enter' && e.target.id === 'in' && (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey)) { e.preventDefault(); next(); }
+});
+/* keep the go button above the phone keyboard */
+const vv = window.visualViewport;
+if (vv) { const fit = () => document.documentElement.style.setProperty('--vvh', vv.height + 'px'); vv.addEventListener('resize', fit); fit(); }
+
+if (!F.byId[S.cur] && !['hello', 'consent', 'done'].includes(S.cur)) S.cur = 'hello';
+render('fwd');
+if (S.consent && !S.synced) sync();
+})();
+</script>
+</body>
+</html>
