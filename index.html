@@ -2933,6 +2933,161 @@ dialog.vdlg{width:min(1180px,calc(100vw - 32px));padding:22px 24px 24px}
 .dl-rule span{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--paper);color:var(--ink2)}
 .dl-rule span.on{background:var(--humpback-15);color:var(--ink)}
 @media (max-width:1100px){.dl-wrap{grid-template-columns:1fr}}
+/* ── 단체방 2차(2026-11-06) — 3D 프사 · 방 목록 · 방 홈 · 역할 · 선생님 버블 · 참여 방식 ─────────────── */
+.av3{position:relative;display:inline-block;width:var(--s);height:var(--s);border-radius:50%;flex:0 0 auto;overflow:hidden;vertical-align:middle;background:radial-gradient(120% 120% at 30% 18%,color-mix(in srgb,var(--avc) 30%,#fff) 0%,color-mix(in srgb,var(--avc) 62%,#fff) 55%,var(--avc) 100%);box-shadow:inset 0 -2px 6px rgba(0,0,0,.08)}
+.av3 b{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--s) * .42);font-weight:800;color:#fff}
+.av3 img{position:absolute;left:50%;bottom:-7%;width:106%;height:106%;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.16))}
+.room-top .ga>.av3:first-child:not(:last-child){position:absolute;left:0;top:0}
+.room-top .ga>.av3:last-child:not(:first-child){position:absolute;right:0;bottom:0;box-shadow:0 0 0 2px var(--bg)}
+/* 참여 방식 */
+.gm-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--paper)}
+.gm-seg button{padding:8px 6px;border-radius:10px;font-size:13.5px;font-weight:800;color:var(--ink2)}
+.gm-seg button[aria-checked="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.gm-note{font-size:12.5px;color:var(--ink2);margin:6px 4px 0;line-height:1.45}
+.rl-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:800;margin:18px 4px 8px}
+.rl-h span{font-size:12px;font-weight:600;color:var(--ink3)}
+/* 방 카드 */
+.rl-room{display:block;width:100%;text-align:left;padding:0;overflow:hidden}
+.rl-cover{position:relative;display:block;height:96px;overflow:hidden}
+.rl-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.rl-wk{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:800;color:#fff;background:rgba(0,0,0,.42);padding:3px 8px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rl-b{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
+.rl-t{display:flex;align-items:center;gap:8px}.rl-t b{font-size:16.5px}
+.rl-b>small{font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.rl-un{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--cardinal);color:#fff;font-size:11.5px;font-weight:800;font-style:normal;display:inline-grid;place-items:center}
+.rl-av{display:flex;align-items:center}.rl-av>.av3{margin-right:-6px;box-shadow:0 0 0 2px var(--card)}
+.rl-av em{margin-left:14px;font-style:normal;font-size:12px;font-weight:700;color:var(--ink2)}
+.rl-me{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.rl-me .ok{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--primary);color:#fff;font-style:normal}.rl-me .ok svg{width:10px;height:10px}
+.rl-room.rest .rl-cover{height:60px;filter:grayscale(.7) opacity(.7)}
+/* 버블 목록 */
+.rl-bubs{padding:4px 12px}
+.rl-bub{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.rl-bub:last-child{border-bottom:0}
+.rl-bub .tx{min-width:0}
+.rl-bub .tx b{display:flex;align-items:center;gap:6px;font-size:15px}
+.rl-bub .tx em{display:block;font-style:normal;font-size:11.5px;color:var(--ink3);margin-top:1px}
+.rl-bub .tx small{display:block;font-size:12.5px;color:var(--ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-bub .r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.rl-bub .r small{font-size:11.5px;font-weight:700;color:var(--ink3)}
+.star,.mine{font-style:normal;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--bee-15);color:var(--ink)}
+.mine{background:var(--humpback-15)}
+.bph{display:inline-block;border-radius:50%;overflow:hidden;flex:0 0 auto;background:var(--paper);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px color-mix(in srgb,var(--fetch) 55%,transparent)}
+.bph img{width:100%;height:100%;object-fit:cover;display:block}
+.rl-links{display:flex;gap:14px;flex-wrap:wrap;margin:12px 4px 0}.rl-links .link{display:inline-flex;align-items:center;gap:2px;width:auto;padding:0;font-size:13px;font-weight:800}.rl-links svg{width:14px;height:14px}
+/* 방 홈 */
+.rhm-cover{position:relative;border-radius:22px;overflow:hidden;height:150px}
+.rhm-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.rhm-ov{position:absolute;inset:auto 0 0 0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.58));color:#fff;display:flex;flex-direction:column;gap:2px}
+.rhm-ov b{font-size:17px}.rhm-ov span{font-size:13px;opacity:.92}
+.rhm-wk{display:flex;gap:4px;margin-top:6px}.rhm-wk i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}.rhm-wk i.on{background:#fff}
+/* 역할 */
+.rchip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 6px;border-radius:999px;background:var(--fetch-tint);color:var(--ink);font-size:13px;font-weight:800;vertical-align:middle;white-space:nowrap}
+.rchip svg{width:15px;height:15px;color:var(--fetch)}
+.rchip.s{font-size:11.5px;padding:2px 7px 2px 5px}.rchip.s svg{width:12px;height:12px}
+.rol{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line2)}
+.rol:last-of-type{border-bottom:0}
+.rol.me{background:linear-gradient(90deg,var(--fetch-tint),transparent);margin:0 -10px;padding:9px 10px;border-radius:12px}
+.ric{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--paper);color:var(--fetch)}.ric svg{width:17px;height:17px}
+.rtx{min-width:0}.rtx b{display:block;font-size:14px}.rtx small{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);margin-top:2px}
+.rol .ok{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;color:var(--ink)}.rol .ok svg{width:13px;height:13px;color:var(--primary)}
+.rol .no{font-size:11.5px;color:var(--ink3);text-align:right;max-width:112px;line-height:1.3}
+.rol .sub{font-size:12px;font-weight:800;color:var(--fetch)}
+.rol .soft{padding:6px 12px}
+/* 챌린지 · 주간 체크 */
+.chal-t{display:block;font-size:15px;margin-bottom:8px}
+.chal .prog{height:10px;border-radius:999px;background:var(--track);overflow:hidden}.chal .prog i{display:block;height:100%;background:var(--bee);border-radius:999px}
+.chal-r{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;font-weight:700}
+.chal-r .ok{display:inline-flex;align-items:center;gap:4px}.chal-r .ok svg{width:14px;height:14px;color:var(--primary)}
+.pul-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pul-row button,.pul-col button{padding:9px 6px;border-radius:12px;border:2px solid var(--line);font-weight:800;color:var(--ink);background:var(--card)}
+.pul-row button[aria-pressed="true"],.pul-col button[aria-pressed="true"]{border-color:var(--fetch);background:var(--fetch-tint)}
+.pul-ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin-top:4px}
+.pul-col{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pul .p svg{width:14px;height:14px;display:inline;vertical-align:-2px;color:var(--primary)}
+.pf-mate{position:relative}.pf-mate.rest .av3,.pf-li.rest .av3,.pact-demo .av3{filter:grayscale(.8);opacity:.75}
+.pf-mate em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink3)}
+.pf-li .d{font-size:12px;color:var(--ink3);flex:0 0 auto}
+/* 대화방 — 내 역할 줄 · 하루 요약 · 보기만 · 나도요 · 졸업생 */
+.room-role{display:flex;align-items:center;gap:8px;margin:0 12px 6px;padding:8px 8px 8px 10px;border-radius:14px;background:var(--fetch-tint);font-size:12.5px;font-weight:700;color:var(--ink)}
+.room-role>span:not(.rchip){flex:1;min-width:0}
+.room-role .soft{padding:6px 12px;flex:0 0 auto}
+.room-pin{align-self:stretch;border-radius:16px;background:var(--paper);padding:10px 12px;font-size:12.5px;line-height:1.5;color:var(--ink2)}
+.room-pin b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+.room-pin ol{margin:0;padding-left:16px}
+.room-pin p{white-space:pre-wrap}
+.room-watch{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;background:var(--paper);font-size:12.5px;font-weight:700;color:var(--ink2)}
+.room-watch span{flex:1;min-width:0}
+.bub .lb .lbr{display:inline-flex;color:var(--fetch)}.bub .lb .lbr svg{width:13px;height:13px}
+.bub.alum .tx{background:var(--bee-15)}
+.bub .mtb{left:calc(100% + 36px)}
+.bub .mtb.on{color:var(--cardinal);opacity:1;pointer-events:auto}
+.mtc{display:inline-flex;align-items:center;gap:3px;margin:3px 0 0 6px;padding:2px 8px 2px 6px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:11.5px;font-weight:700;color:var(--ink2)}
+.mtc svg{width:12px;height:12px;color:var(--cardinal)}
+.mtc.on{box-shadow:0 0 0 1.5px var(--cardinal);color:var(--ink)}
+.mtc.z{display:none;opacity:.8}
+@media (hover:none){.mtc.z{display:inline-flex}}
+.room.watch .mtc.z{display:inline-flex}
+.room.watch .bub .rp:not(.mtb){display:none}
+.room .bub .tx{white-space:pre-wrap}
+/* 10/9에 함께 지워졌던 것 — 답장 · 밀어서 답장 아이콘, 묶음 모서리, 카메라 */
+.bub:not(.me) .mw>.sq-t{border-top-left-radius:6px}.bub:not(.me) .mw>.sq-b{border-bottom-left-radius:6px}
+.bub.me .mw>.sq-t{border-top-right-radius:6px}.bub.me .mw>.sq-b{border-bottom-right-radius:6px}
+.bub .rp{position:absolute;top:50%;left:calc(100% + 4px);width:30px;height:30px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;color:var(--ink3);opacity:0;pointer-events:none;transition:opacity .15s}
+.bub.me .rp{left:auto;right:calc(100% + 4px)}
+.bub .rp svg{width:17px;height:17px}
+.bub .rp:focus-visible{opacity:1;pointer-events:auto}
+.sw-ic{position:absolute;top:50%;left:40px;width:30px;height:30px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink3);opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s var(--spring);pointer-events:none}
+.bub.me .sw-ic{left:auto;right:2px}
+.sw-ic svg{width:17px;height:17px}
+.phv .who{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px}
+.phv .who small{color:var(--ink3);font-size:12px}
+.ig-cam{width:38px;height:38px;border-radius:50%;background:var(--primary-tint);color:var(--primary);display:grid;place-items:center;flex:0 0 auto}
+.ig-cam svg{width:18px;height:18px}
+/* 선생님 버블 */
+.room.bb .room-top .nm{cursor:default}
+.bb-d{margin-left:auto;font-size:12px;font-weight:800;color:var(--fetch);background:var(--fetch-tint);padding:3px 8px;border-radius:999px;flex:0 0 auto}
+.bb-note{align-self:center;display:flex;gap:6px;align-items:flex-start;max-width:94%;font-size:12px;line-height:1.45;color:var(--ink2);background:var(--paper);border-radius:12px;padding:8px 10px}
+.bb-note svg{width:13px;height:13px;flex:0 0 auto;margin-top:2px}
+.bbm .tx{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.bbm .pho{display:block;width:min(220px,100%);border-radius:18px;overflow:hidden;margin-bottom:2px}.bbm .pho img{width:100%;height:100%;object-fit:cover;display:block}
+.bb-voice{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:20px;background:var(--fetch-tint);color:var(--ink);font-weight:800;font-size:13px}
+.bb-voice svg{width:16px;height:16px;color:var(--fetch)}
+.bb-voice .bars{display:inline-flex;align-items:center;gap:2px;height:18px}.bb-voice .bars i{width:3px;height:40%;border-radius:2px;background:var(--fetch);opacity:.6}
+.bb-voice .bars i:nth-child(3n){height:90%}.bb-voice .bars i:nth-child(3n+1){height:62%}
+.bb-voice.on .bars i{animation:bbv .9s ease-in-out infinite}.bb-voice.on .bars i:nth-child(2n){animation-delay:.3s}
+@keyframes bbv{50%{transform:scaleY(.4)}}
+.bb-cnt{font-size:11.5px;color:var(--ink3);flex:0 0 auto}
+.bb-lim{text-align:center;margin-top:6px}
+.bb-lock{align-items:center;justify-content:center}
+.bb-hero{text-align:center;display:flex;flex-direction:column;align-items:center;padding:20px 8px}
+.bb-hero h2{margin-top:10px}
+.bb-price{margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--bee-15);display:flex;flex-direction:column;gap:2px;font-size:13px}.bb-price span{color:var(--ink2);font-size:12px}
+/* 의사 「내 버블」 */
+.bub-b svg{width:14px;height:14px}
+dialog.bubdlg{width:min(860px,calc(100vw - 32px))}
+.bd-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;margin-top:12px}
+.bd-grid textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;resize:vertical;color:var(--ink);background:var(--card)}
+.bd-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bd-tools .dbtn[aria-pressed="true"]{border-color:var(--fetch);background:var(--fetch-tint)}
+.bd-prev{margin-top:12px;padding:12px;border-radius:12px;background:var(--paper)}.bd-prev small{display:block;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.bd-pv{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.bd-pv .pho{width:160px;border-radius:14px;overflow:hidden}.bd-pv .pho img{width:100%;display:block}
+.bd-pv .tx{background:var(--card);box-shadow:0 0 0 1px var(--line);border-radius:18px;padding:8px 12px;font-size:14px;line-height:1.5}
+.bd-go{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.bd-grid aside .h{display:block;font-size:13px;margin-bottom:6px}
+.bd-rep{list-style:none;display:grid;gap:6px}.bd-rep li{font-size:13px;line-height:1.45;padding:7px 9px;border-radius:10px;background:var(--paper)}.bd-rep b{margin-right:6px}.bd-rep small{display:block;font-size:11.5px;color:var(--ink3)}
+.bd-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.bd-stat div{padding:8px;border-radius:10px;border:1px solid var(--line)}.bd-stat small{display:block;font-size:11.5px;color:var(--ink2)}.bd-stat b{font-size:15px}
+@media (max-width:720px){.bd-grid{grid-template-columns:1fr}}
+/* 참여 약속 · 묶는 기준 */
+.gx-h{font-size:13.5px;font-weight:800;margin:14px 0 6px}
+.pact{list-style:none;display:grid;gap:8px;margin-top:10px}.pact li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}.pact i{width:24px;height:24px;border-radius:50%;background:var(--fetch-tint);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.pact b{display:block;font-size:14px}.pact span{display:block;font-size:13px;color:var(--ink2);line-height:1.5;margin-top:1px}
+.pact-demo{display:flex;gap:10px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--paper);font-size:12.5px;line-height:1.45;color:var(--ink2)}
+/* 첫 만남 · 프로필 꾸미기 */
+.gm-ob{flex-direction:column;align-items:stretch}.gm-ob .onb-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.gm-ob .onb-opt small{font-size:12px;font-weight:500;opacity:.8}
+.pfe-prev{display:grid;place-items:center;padding:6px 0 4px}
+.pfe-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pfe-o.ch{padding:2px;border-radius:50%;min-width:0;min-height:0}
+.pfe-o.ch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--link)}
 </style>
 
 <div class="shell">
@@ -7866,6 +8021,20 @@ const I18N_EN = {
 "매일 같은 틀 · 안 해도 괜찮아요": "Same three every day · fine to skip",
 "안 해도 괜찮아요, 누구도 재촉하지 않아요.": "It's fine to skip. Nobody will rush you.",
 "김서연 선생님 팀": "Dr. Kim Seoyeon's team",
+"구름빵": "Cloud Bread",
+"봄비": "Spring Rain",
+"#기 졸업생 · 선배로 들러요": "Cohort # graduate · drops by for newer members",
+"천천히 다시 올게요": "I'll be back, slowly",
+"모임 안전 신호": "Group-room safety signal",
+"모임 안전 신호 #회": "Group-room safety signal ×#",
+"모임 안전 신호 #회 · 환자 동의로 전달": "Group-room safety signal ×# · shared with the patient's consent",
+"모임 안전 신호 #회 · #/#": "Group-room safety signal ×# · #/#",
+"병원 연결 안전 신호": "Clinic-link safety signal",
+"병원 연결 안전 신호 #회": "Clinic-link safety signal ×#",
+"병원 연결 안전 신호 #회 · 환자 동의로 전달": "Clinic-link safety signal ×# · shared with the patient's consent",
+"모임 · 방에 올리지 않음 · 페치 #:# 연결 · # 안내": "Group room · not posted · Fetch connected #:# · shared #",
+"선생님 버블 답장 · 보내지 않고 #·#-# 안내": "Clinician bubble reply · not sent · shared #·#-#",
+"병원 연결 · 보내지 않고 #·#-# 안내": "Clinic link · not sent · shared #·#-#",
 "작은창문 님 오늘 무거운 날인가 봐요. 한 줄 응원 남겨 줄 분 있을까요?": "Looks like a heavy day for LittleWindow. Anyone want to leave a line of cheer?",
 "오늘 해낸 작은 일 하나 인증 · 방 친구 한 명에게 응원 한 줄 · 오늘 내가 고른 한 가지 선언. 안 해도 괜찮아요.": "Share one small win today · send one line of cheer to someone in the room · make one pledge you chose yourself. It's fine to skip.",
 "약을 올리고 나서 아침에 머리가 무거워요. 계속 먹어도 될까요?": "Since the dose went up my head feels heavy in the mornings. Should I keep taking it?",
@@ -9673,7 +9842,7 @@ const SCREENS = { step: () => pStep, stepgo: () => pStepGo, med: () => pMed, set
 function renderP() {
   if (!TABS.some(t => t[0] === S.tab)) S.tab = S.tab === 'rhythm' || S.tab === 'visit' ? 'between' : 'today';
   S.stack = S.stack.filter(x => SCREENS[x.name]);
-  const m = M0(), v = $('#view'), top = S.stack[S.stack.length - 1], isFetch = S.tab === 'fetch' && !top, chat = top && ['vent', 'room', 'clinic'].includes(top.name), sgo = top && top.name === 'stepgo', full = isFetch || chat;
+  const m = M0(), v = $('#view'), top = S.stack[S.stack.length - 1], isFetch = S.tab === 'fetch' && !top, chat = top && ['vent', 'room', 'clinic', 'bubble'].includes(top.name), sgo = top && top.name === 'stepgo', full = isFetch || chat;
   const fxFull = isFetch && ((S.fxMode && S.fxMode !== 'home') || S.fxMenu);
   $('#screen').classList.remove('typing'); $('#screen').classList.toggle('notab', !!(chat || fxFull || sgo)); $('#screen').classList.toggle('fxon', isFetch);
   renderTabbar($('#tabbar'), TABS, S.tab, k => { goTab(k); $('#view').scrollTop = 0; });
@@ -10957,7 +11126,7 @@ function pSettings(m) {
   <button type="button" class="mem tap" id="go-plans" style="--pc:var(${t.c})"><span class="mem-n"><small>Fechner</small><b>${t.name}</b></span><span class="mem-s">${org ? `${esc(josaKo(org.name, '이/가'))} 지원해요` : subTier() === 'free' ? '요금제 보기' : `월 ${won(PRICE[subTier()])} · 요금제 보기`}</span>${I.chev}</button>
   ${subTier() === 'unlimited' || PARK.coins ? '' : `<button type="button" class="row tap mem-row" id="go-wallet"><div><div class="t">사용권</div><div class="s">${tickets()}회 남았어요 · 더하기</div></div><span class="chev">${I.chev}</span></button>`}
   <button type="button" class="help-row tap" id="go-help2" style="margin-bottom:12px"><b>털어놓기</b><span>페치에게 털어놓거나 바로 전화할 수 있어요</span></button>
-  <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>알림</h2><span class="fine">부담 없이</span></div>
+  ${verOn('group') ? groupSettings() : ''}<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>알림</h2><span class="fine">부담 없이</span></div>
     <div class="row"><div><div class="t">안부 전화는 저녁에 한 번</div><div class="s">수업에 늦을 것 같은 날만 따로 깨워요</div></div></div>
     <div class="row"><div><div class="t">밤 10시부터 아침 8시는 조용히</div><div class="s">깨워도 된다고 한 일정만 알림과 전화를 해요</div></div></div>
     <div class="row"><div><div class="t">숫자 숨기기</div><div class="s">평소 대비 수치 대신 말로만 보여 줘요</div></div><button type="button" class="switch" role="switch" id="st-hidenums" aria-checked="${!!S.hideNums}" aria-label="숫자 숨기기"></button></div>
@@ -12885,9 +13054,10 @@ function bindDoc(m) {
 }
 /* 앱 바 — 제품 · 진료과 · 오늘 · 담당의. 마스코트는 브랜드 마크로만 쓴다 */
 function renderBar() {
-  $('#dbar').innerHTML = `<span class="brand">${mascot('calm', 22)}Fechner<em>의료진</em></span><span class="org">정신건강의학과 외래</span>${roleSeg()}<span class="sp"></span>
+  $('#dbar').innerHTML = `<span class="brand">${mascot('calm', 22)}Fechner<em>의료진</em></span><span class="org">정신건강의학과 외래</span>${roleSeg()}<span class="sp"></span>${verOn('group') ? `<button type="button" class="dbtn bub-b" id="bub-open">${I.send}${KE('내 버블', 'My bubble')} · ${KE(`구독 ${BUBBLES.kim.subs}`, `${BUBBLES.kim.subs} subscribers`)}</button>` : ''}
     <span class="when num">${md(TODAY).replace('/', '월 ')}일 (${dow(TODAY)}) ${hhmm(NOW_MIN)}</span><span class="me"><span class="av" aria-hidden="true" data-i18n-initial>서연</span>김서연 선생님</span>`;
   $('#dbar').querySelectorAll('[data-role]').forEach(b => b.onclick = () => { CO().role = b.dataset.role; CO().with = false; save(); renderDoc(); });
+  $('#bub-open')?.addEventListener('click', bubOpen);
 }
 /* 역할이 상담사면 상담사 모드(아래 스크립트)가 같은 틀을 그린다 */
 const DOC_CAP = { doctor: '의사 대시보드 · 정신건강의학과 외래 · 진료 전 확인용', counselor: '상담사 대시보드 · 학생상담센터 · 회기 전 확인용' };
@@ -14708,7 +14878,7 @@ function phSave() {
     catch (e) { const ks = Object.keys(PH).sort(); if (!/quota/i.test(e.name) || ks.length < 2) return false; delete PH[ks[0]]; } }
 }
 Object.assign(EARN, { 'g-haenam': ['haenam', '모임 · 해낸 일 인증'], 'g-ieum': ['ieum', '모임 · 응원 한 줄'], 'g-seuseuro': ['seuseuro', '모임 · 스스로 선언'] });
-Object.assign(SCREENS, { room: () => pRoom, clinic: () => pClinic });
+Object.assign(SCREENS, { room: () => pRoom, clinic: () => pClinic, roomhome: () => pRoomHome, bubble: () => pBubble });
 /* 버전이 더한 자리에 붙는 꼬리표 — 팀이 화면에서 무엇이 새로 생겼는지 바로 알게 */
 const VER_TAG = { group: ['단체방 버전', 'Group room version'], care: ['의료연결 버전', 'Clinic link version'] };
 const vtag = f => `<span class="vtag" style="--vc:var(${VERS.find(v => v.f.length === 1 && v.f[0] === f).c})" data-i18n-skip>${KE(...VER_TAG[f])}</span>`;
@@ -14723,96 +14893,170 @@ const vtag = f => `<span class="vtag" style="--vc:var(${VERS.find(v => v.f.lengt
      L3 자해·자살 표현 → 방에 올리지 않고 1:1 케어(109 · 1577-0199), 담당의에게는 원문 없이 플래그만(S.risk, src: 'group')
    코인은 지금 보류(PARK.coins)라 활동 셋은 G().done에 따로 남긴다 — 보류를 풀면 earn()이 코인도 쌓는다
    ═════════════════════════════════════════════════════════════════════ */
-const ROOM = { name: '새벽 산책방', topic: '아침 햇빛 · 작은 성공 · 서로 응원' };
+/* 방 — 8주 기수제(닫힌 방). 같은 기수가 함께 시작해 함께 졸업한다(응집성이 효과와 함께 간다 — Burlingame 2018). 빈자리는 1–3주차에만 채운다 */
+const ROOM = { name: '새벽 산책방', topic: '아침 햇빛 · 작은 성공 · 서로 응원', cohort: 3, start: U(9, 7), weeks: 8, cover: 'room-cover' };
+/* 3D 프사 — Microsoft Fluent Emoji 3D(MIT)의 사람 캐릭터를 jsDelivr에서 커밋을 고정해 불러온다(three.js도 같은 곳에서 받는다).
+   사진을 3D로 바꾸지 않는다 — 캐릭터 · 피부톤 · 배경색을 골라 꾸민다. 이미지가 오지 않으면 닉네임 첫 글자가 보인다 */
+const AV_BASE = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/';
+const AV_CH = { stu_w: ['Woman student', '학생', 'Student'], stu_m: ['Man student', '학생', 'Student'], off_w: ['Woman office worker', '직장인', 'Office'], off_m: ['Man office worker', '직장인', 'Office'],
+  dev_w: ['Woman technologist', '개발자', 'Developer'], dev_m: ['Man technologist', '개발자', 'Developer'], art_w: ['Woman artist', '그림', 'Artist'], cook_m: ['Man cook', '요리', 'Cook'],
+  curly_w: ['Woman curly hair', '곱슬머리', 'Curly hair'], curly_m: ['Man curly hair', '곱슬머리', 'Curly hair'], red_w: ['Woman red hair', '물들인 머리', 'Dyed hair'], beard_m: ['Man beard', '수염', 'Beard'],
+  white_w: ['Woman white hair', '흰머리', 'White hair'], scarf_w: ['Woman with headscarf', '히잡', 'Headscarf'], hand_w: ['Woman raising hand', '손 들기', 'Hand up'], tip_m: ['Man tipping hand', '손 내밀기', 'Open hand'],
+  blond_p: ['Person blonde hair', '밝은 머리', 'Light hair'], ok_w: ['Woman gesturing ok', '오케이', 'OK'] };
+const AV_TONE = { Light: '#F7DECE', 'Medium-Light': '#E0BB95', Medium: '#BF8F68', 'Medium-Dark': '#9B643D', Dark: '#594539' };   // 피부톤 고르기 점 — 이모지 표준 피부톤에 가까운 색
+const AV_COLORS = ['--feather', '--mask', '--macaw', '--humpback', '--beetle', '--cardinal', '--fox', '--bee'];
+const avSrc = a => { const n = (AV_CH[a.ch] || AV_CH.stu_w)[0], t = AV_TONE[a.tone] ? a.tone : 'Light'; return `${AV_BASE}${encodeURIComponent(n)}/${t}/3D/${n.toLowerCase().replace(/ /g, '_')}_3d_${t.toLowerCase()}.png`; };
+const avatarOf = (p, size = 36) => { const a = p.av || { ch: 'stu_w', tone: 'Light', bg: '--macaw' };
+  return `<span class="av3" style="--s:${size}px;--avc:var(${a.bg})" aria-hidden="true"><b data-i18n-skip>${esc((I18N.lang === 'en' ? I18N.tx(p.nick || '?') : p.nick || '?').slice(0, 1))}</b><img src="${avSrc(a)}" alt="" loading="lazy" draggable="false" onerror="this.remove()"></span>`; };
 const MEMBERS = {
-  me: { nick: '새벽수영', c: '--feather', face: 'smile', item: 'none', bio: '', tags: [], since: 9, no: 6, cheers: 3 },
-  turtle: { nick: '느린거북', c: '--mask', face: 'calm', item: 'sprout', bio: '느려도 매일 한 걸음', tags: ['산책', '식물'], since: 41, no: 1, week: [6, 4, 3], cheers: 5 },
-  mint: { nick: '민트초코', c: '--macaw', face: 'grin', item: 'headphones', bio: '출근 전에 도시락 싸는 중', tags: ['요리', '음악'], since: 33, no: 2, week: [5, 7, 2], cheers: 4 },
-  night: { nick: '밤산책', c: '--humpback', face: 'sleepy', item: 'beanie', bio: '밤공기 마시며 걷기', tags: ['산책', '사진'], since: 27, no: 3, week: [4, 3, 3], cheers: 3 },
-  window: { nick: '작은창문', c: '--bee', face: 'shy', item: 'flower', bio: '창가에서 햇빛 받기 연습 중', tags: ['고양이', '그림'], since: 19, no: 4, week: [3, 2, 1], cheers: 6 },
-  work: { nick: '오늘도출근', c: '--fox', face: 'wink', item: 'glasses', bio: '출근만 해도 해냄', tags: ['게임', '영화'], since: 12, no: 5, week: [2, 1, 2], cheers: 2 },
+  me: { nick: '새벽수영', av: { ch: 'stu_w', tone: 'Light', bg: '--macaw' }, bio: '', tags: [], cheers: 3, role: 'scribe' },
+  turtle: { nick: '느린거북', av: { ch: 'white_w', tone: 'Medium-Light', bg: '--mask' }, bio: '느려도 매일 한 걸음', tags: ['산책', '식물'], week: [6, 4, 3], cheers: 5, role: 'plan' },
+  mint: { nick: '민트초코', av: { ch: 'off_w', tone: 'Light', bg: '--feather' }, bio: '출근 전에 도시락 싸는 중', tags: ['요리', '음악'], week: [5, 7, 2], cheers: 4, role: 'cheer' },
+  night: { nick: '밤산책', av: { ch: 'curly_m', tone: 'Medium-Light', bg: '--humpback' }, bio: '밤공기 마시며 걷기', tags: ['산책', '사진'], week: [4, 3, 3], cheers: 3, role: 'open' },
+  window: { nick: '작은창문', av: { ch: 'art_w', tone: 'Light', bg: '--bee' }, bio: '창가에서 햇빛 받기 연습 중', tags: ['고양이', '그림'], week: [3, 2, 1], cheers: 6, role: 'mood' },
+  work: { nick: '오늘도출근', av: { ch: 'off_m', tone: 'Medium', bg: '--fox' }, bio: '출근만 해도 해냄', tags: ['게임', '영화'], week: [2, 1, 2], cheers: 2, role: 'bridge' },
+  cloud: { nick: '구름빵', av: { ch: 'dev_m', tone: 'Light', bg: '--beetle' }, bio: '천천히 다시 올게요', tags: ['게임', '독서'], week: [0, 0, 0], cheers: 1, role: null, rest: 8 },   // 8일째 조용 — 참여 약속대로 쉬는 중, 역할은 이번 주 없음
+  rain: { nick: '봄비', av: { ch: 'hand_w', tone: 'Medium-Light', bg: '--mask' }, bio: '2기 졸업생 · 선배로 들러요', tags: [], alumni: 2 },   // 지난 기수 졸업생 — 방 친구 수에는 넣지 않는다
   fetch: { nick: '모임지기 페치', c: '--beetle' }
 };
-/* 모임 프로필 — 실명·사진 없이 닉네임과 꾸민 얼굴만. 내 것은 직접 꾸미고(S.prof, 이 방에만 보인다), 방 친구들 것은 각자 꾸민 예시다.
-   소속감은 꾸미는 것, 같은 방에 있었던 시간, 서로 겹치는 관심사, 방이 함께 모은 것에서 온다 */
+/* 모임 프로필 — 실명·사진 없이 닉네임과 꾸민 3D 캐릭터만. 내 것은 직접 꾸미고(S.prof, 이 방에만 보인다), 방 친구들 것은 각자 꾸민 예시다.
+   소속감은 꾸미는 것, 같은 기수로 함께 시작한 것, 서로 겹치는 관심사, 방이 함께 모은 것에서 온다 */
 const ME0 = { ...MEMBERS.me };   // 처음 상태로 돌아갈 때 되돌릴 기본 프로필
 if (S.prof) Object.assign(MEMBERS.me, S.prof);
-const AV_COLORS = ['--feather', '--mask', '--macaw', '--humpback', '--beetle', '--cardinal', '--fox', '--bee'];
-const AV_FACE = {
-  smile: '<circle cx="13" cy="16" r="2.4" fill="var(--eel)"/><circle cx="23" cy="16" r="2.4" fill="var(--eel)"/><path d="M13.5 22.5q4.5 3.4 9 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-  calm: '<circle cx="13" cy="16.5" r="2" fill="var(--eel)"/><circle cx="23" cy="16.5" r="2" fill="var(--eel)"/><path d="M15.5 23h5" stroke="var(--eel)" stroke-width="2.2" stroke-linecap="round"/>',
-  grin: '<circle cx="13" cy="15.5" r="2.4" fill="var(--eel)"/><circle cx="23" cy="15.5" r="2.4" fill="var(--eel)"/><path d="M12.5 20.5q5.5 6.5 11 0z" fill="var(--eel)"/>',
-  wink: '<circle cx="13" cy="16" r="2.4" fill="var(--eel)"/><path d="M20.5 16.6q2.5-2.4 5 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M13.5 22.5q4.5 3.4 9 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-  sleepy: '<path d="M10.5 16q2.5 2.2 5 0M20.5 16q2.5 2.2 5 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M15 23q3 1.8 6 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-  shy: '<circle cx="13" cy="16" r="2.4" fill="var(--eel)"/><circle cx="23" cy="16" r="2.4" fill="var(--eel)"/><circle cx="9.5" cy="20.5" r="2.6" fill="var(--cardinal)" opacity=".35"/><circle cx="26.5" cy="20.5" r="2.6" fill="var(--cardinal)" opacity=".35"/><path d="M15 22.5q3 2.4 6 0" stroke="var(--eel)" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
-};
-const AV_ITEM = {
-  none: '',
-  sprout: '<path d="M18 1V-2" stroke="var(--tree-frog)" stroke-width="2" stroke-linecap="round"/><path d="M18-2q-6-5-9 0q5 3 9 0zM18-2q5-5 9-1q-5 4-9 1z" fill="var(--feather)"/>',
-  cap: '<path d="M5 9q1-10 13-10t13 10z" fill="var(--cardinal)"/><path d="M19 9h16" stroke="var(--cardinal)" stroke-width="3" stroke-linecap="round"/>',
-  beanie: '<path d="M4 10q0-13 14-13t14 13z" fill="var(--eel)"/><rect x="3" y="7" width="30" height="5" rx="2.5" fill="var(--wolf)"/><circle cx="18" cy="-4" r="2.6" fill="var(--wolf)"/>',
-  headphones: '<path d="M4 17q0-17 14-17t14 17" stroke="var(--eel)" stroke-width="2.6" fill="none"/><rect x="0" y="13" width="6" height="10" rx="3" fill="var(--eel)"/><rect x="30" y="13" width="6" height="10" rx="3" fill="var(--eel)"/>',
-  glasses: '<circle cx="13" cy="16" r="5" stroke="var(--eel)" stroke-width="1.8" fill="none"/><circle cx="23" cy="16" r="5" stroke="var(--eel)" stroke-width="1.8" fill="none"/><path d="M18 15.6h0.1" stroke="var(--eel)" stroke-width="1.8"/>',
-  flower: '<g transform="translate(29 1)"><circle cy="-4" r="3" fill="var(--cardinal)"/><circle cx="4" r="3" fill="var(--cardinal)"/><circle cy="4" r="3" fill="var(--cardinal)"/><circle cx="-4" r="3" fill="var(--cardinal)"/><circle r="2.4" fill="var(--bee)"/></g>',
-  bow: '<path d="M18 1l-7-5v10zM18 1l7-5v10z" fill="var(--cardinal)"/><circle cx="18" cy="1" r="2.2" fill="var(--cardinal)"/>'
-};
-const AV_ITEM_LAB = { none: '없음', sprout: '새싹', cap: '모자', beanie: '비니', headphones: '헤드폰', glasses: '안경', flower: '꽃', bow: '리본' };
-const AV_FACE_LAB = { smile: '웃음', calm: '차분', grin: '활짝', wink: '윙크', sleepy: '졸림', shy: '수줍음' };
 const PF_TAGS = ['산책', '음악', '고양이', '강아지', '요리', '게임', '그림', '독서', '식물', '사진', '운동', '영화'];
-const avatarOf = (p, size = 36) => `<svg width="${size}" height="${size}" viewBox="-3 -6 42 42" aria-hidden="true"><rect width="36" height="36" rx="14" fill="var(${p.c})"/>${AV_FACE[p.face] || AV_FACE.smile}${AV_ITEM[p.item] || ''}</svg>`;
 const avatar = (id, size = 36) => id === 'fetch' ? mascot('calm', size) : avatarOf(MEMBERS[id], size);
-const weekOf = k => k === 'me' ? groupOf({ id: 'sua' }).sdt : MEMBERS[k].week;   // 이번 주 해냄 · 이음 · 스스로
+const mates = () => Object.keys(MEMBERS).filter(k => k !== 'fetch' && !MEMBERS[k].alumni);   // 방 친구 — 나와 쉬는 사람 포함
+const weekOf = k => k === 'me' ? groupOf({ id: 'sua' }).sdt : MEMBERS[k].week || [0, 0, 0];   // 이번 주 해냄 · 이음 · 스스로
 const cheersTo = k => (MEMBERS[k].cheers || 0) + roomMsgs().filter(x => x.kind === 'ieum' && x.to === k).length;
-const pfRoom = p => `<span class="pf-room">${I.sun}${ROOM.name} · ${p.no}번째 멤버 · 함께한 지 ${p.since}일</span>`;
+const pfRoom = p => `<span class="pf-room">${I.sun}${ROOM.name} · ${KE(`${ROOM.cohort}기`, `cohort ${ROOM.cohort}`)}${p.alumni ? ` · ${KE(`${p.alumni}기 졸업생`, `cohort ${p.alumni} graduate`)}` : p.rest ? ` · ${KE('쉬는 중', 'taking a break')}` : ` · ${KE(`${md(ROOM.start)}부터 함께`, `together since ${md(ROOM.start)}`)}`}</span>`;
+/* 역할 — 방을 만들 때 모두에게 하나씩, 주마다 돌아간다. 남을 돕는 일이 돕는 사람에게도 도움이 된다(helper therapy principle, Riessman 1965 · Yalom의 이타성).
+   하루 할 일은 1분 안쪽 · 페치가 초안을 준다 · 놓치면 페치가 대타로 하고 탓하지 않는다 · 위기 대응은 역할이 아니다(페치와 의료진 몫) */
+const ROLES = {
+  open: { ic: 'sun', n: ['아침 여는 사람', 'Morning opener'], d: ['아침 질문 하나 올리기', 'Post one morning question'] },
+  cheer: { ic: 'heart', n: ['응원 지기', 'Cheer keeper'], d: ['글 올린 사람 모두에게 응원이 닿았는지 보기', 'Make sure everyone who posted got a cheer'] },
+  scribe: { ic: 'pen', n: ['오늘의 기록', "Today's scribe"], d: ['하루 요약 세 줄 다듬어 올리기', 'Polish and post the three-line day summary'] },
+  plan: { ic: 'walk', n: ['활동 제안', 'Activity planner'], d: ['내일 같이 할 작은 활동 하나', 'One small thing to do together tomorrow'] },
+  bridge: { ic: 'mail', n: ['안부 지기', 'Check-in keeper'], d: ['이틀 조용한 사람에게 익명 안부 한 줄', 'An anonymous hello to anyone quiet for two days'] },
+  mood: { ic: 'leaf', n: ['분위기 지기', 'Mood keeper'], d: ['무거운 흐름일 때 전환 카드 꺼내기', 'Pull a change-of-pace card when it gets heavy'] }
+};
+const ROLE_ORDER = ['open', 'cheer', 'scribe', 'plan', 'bridge', 'mood'];
+const ROLE_SEED = { open: '07:45', cheer: '13:30', plan: '17:50' };   // 오늘 다른 사람들이 역할을 한 시각 — 없으면 아직
+const GMODES = { join: ['함께', 'Join in', '역할을 맡고 말도 해요', 'Take a role and talk'], watch: ['보기만', 'Just read', '역할 없이 읽고 나도요만 · 페치 요약으로 따라가요', 'No role: read, tap me-too, follow Fetch’s summary'],
+  rest: ['쉬기', 'Take a break', '방에서 잠시 빠져요 · 자리는 14일 지켜요 · 선생님 버블은 그대로', 'Step out for a while; your seat is kept 14 days; clinician bubbles stay'] };
+const GMODE = () => G().mode || 'join';
+const roleWho = r => mates().find(k => MEMBERS[k].role === r);
+/* 오늘 그 역할을 한 시각 — 내 역할은 내가 한 때만. 보기만 · 쉬기 동안 내 역할은 페치가 맡는다 */
+const roleAt = r => r === MEMBERS.me.role ? (G().roleDay === TODAY ? G().roleAt : null) : ROLE_SEED[r] || null;
+const roleSub = r => r === MEMBERS.me.role && GMODE() !== 'join';
+const roleNext = r => ROLE_ORDER[(ROLE_ORDER.indexOf(r) + 1) % ROLE_ORDER.length];
+const roleChip = (r, small) => r ? `<span class="rchip${small ? ' s' : ''}">${I[ROLES[r].ic]}<span>${KE(...ROLES[r].n)}</span></span>` : '';
+const rolesDone = () => ROLE_ORDER.filter(r => roleAt(r)).length;
+/* 이번 주 주제 — 그룹 인지행동치료 · 행동활성화의 주 단위 모듈을 가볍게 따른다. 1주 서로 알기 → 8주 졸업 */
+const COHORT_THEMES = [['서로 알기', 'Getting to know each other'], ['햇빛 · 움직임', 'Daylight and movement'], ['잠', 'Sleep'], ['생각 다루기', 'Working with thoughts'], ['사람', 'People'], ['즐거운 일', 'Things that feel good'], ['다시 무너질 때', 'When it slips again'], ['졸업', 'Graduation']];
+const cohortWeek = () => clamp(Math.floor((TODAY - ROOM.start) / (7 * DAY)) + 1, 1, ROOM.weeks);
+/* 방 챌린지 — 이번 주제에 맞춘 함께 하는 활동 하나(행동활성화 · Ekers 2014). 다른 사람들 몫은 시드 */
+const CHAL = { t: ['아침 햇빛 10분', '10 minutes of morning daylight'], goal: 20, others: 13 };
+const chalN = () => CHAL.others + (G().sun === TODAY ? 1 : 0);
+/* 나도요 — 말을 보태지 않아도 함께할 수 있는 가장 가벼운 참여(보편성, Yalom) */
+const metoo = i => { const x = roomMsgs()[i], on = !!(G().mt || {})[i]; return { n: ((x && x.mt) || 0) + (on ? 1 : 0), on }; };
+/* 하루 요약 세 줄 — 페치가 초안을 쓰고 「오늘의 기록」 역할이 다듬어 올린다. 보기만 하는 사람에게는 이것이 방의 첫 줄 */
+function roomDigest() {
+  const all = roomMsgs(), early = new Set(all.filter(x => mates().includes(x.who) && x.who !== 'me' && x.kind !== 'hidden' && x.at < '10:00').map(x => x.who)).size;
+  const wins = all.filter(x => x.kind === 'haenam').length, cheers = all.filter(x => x.kind === 'ieum').length, plan = all.filter(x => x.kind === 'role' && x.role === 'plan').pop();
+  return [KE(`아침 10시 전에 ${early}명이 나왔어요 · 해냄 인증 ${wins}개`, `${early} people showed up before 10 a.m. · ${wins} small wins`),
+    KE(`무거운 날인 사람에게 응원이 ${cheers}번 갔어요`, `${cheers} cheer${cheers === 1 ? '' : 's'} went to someone having a heavy day`),
+    plan ? KE(`내일은 ${MEMBERS[plan.who].nick} 님이 제안한 「${CHAL.t[0]}」을 같이 해요`, `Tomorrow: ${I18N.tx(MEMBERS[plan.who].nick)}'s idea, ${CHAL.t[1].toLowerCase()}`) : KE('내일 같이 할 일은 아직 없어요', 'Nothing planned for tomorrow yet')];
+}
+const scribePost = () => G().msgs.filter(x => x.who === 'me' && x.kind === 'role' && x.role === 'scribe').pop();
+/* 주간 한 줄 체크 — 이 방이 도움이 됐는지(1–5)와 PHQ-2. 개인 값은 선생님 진료 전 카드에만, 방에는 평균만(피드백 기반 치료 · Lambert) */
+const PULSE_SEED = { n: 4, help: 3.5 };   // 이번 주 먼저 답한 방 친구 수와 평균
+const PHQ2 = [['일에 흥미나 즐거움이 거의 없었다', 'Little interest or pleasure in doing things'], ['기분이 가라앉거나 우울하거나 희망이 없다고 느꼈다', 'Feeling down, depressed, or hopeless']];
+const PHQ2_A = [['전혀 없었다', 'Not at all'], ['며칠', 'Several days'], ['일주일 넘게', 'More than half the days'], ['거의 매일', 'Nearly every day']];
+const pulseNow = () => { const p = G().pulse; return p && TODAY - p.t < 7 * DAY ? p : null; };
+const roomHelp = () => { const p = pulseNow(); return p ? { n: PULSE_SEED.n + 1, help: (PULSE_SEED.help * PULSE_SEED.n + p.help) / (PULSE_SEED.n + 1) } : PULSE_SEED; };
+function pulseSheet() {
+  const a = { help: null, phq: [null, null] };
+  const body = () => `<h2>${KE('이번 주 한 줄 체크', 'This week’s check-in')}</h2><p class="p">${KE('30초면 돼요. 내 답은 담당 선생님 진료 전 카드에만 가고, 방에는 평균만 보여요.', 'Thirty seconds. Your answers go only to your doctor’s pre-visit card; the room sees just the average.')}</p>
+    <span class="lb">${KE('이번 주 이 방이 도움이 됐나요?', 'Did this room help this week?')}</span><div class="pul-row">${[1, 2, 3, 4, 5].map(v => `<button type="button" data-ph="${v}" aria-pressed="${a.help === v}">${v}</button>`).join('')}</div><div class="pul-ends"><span>${KE('전혀', 'Not at all')}</span><span>${KE('아주 많이', 'A lot')}</span></div>
+    ${PHQ2.map((q, i) => `<span class="lb">${KE('지난 2주 동안', 'Over the last two weeks')} · ${KE(...q)}</span><div class="pul-col">${PHQ2_A.map((o, j) => `<button type="button" data-pq="${i}:${j}" aria-pressed="${a.phq[i] === j}">${KE(...o)}</button>`).join('')}</div>`).join('')}
+    <button type="button" class="btn" id="pul-go" style="margin-top:12px" ${a.help && a.phq.every(v => v != null) ? '' : 'disabled'}>${KE('보내기', 'Send')}</button>`;
+  sheet(`<div id="pul">${body()}</div>`, bg => {
+    const bind = () => {
+      bg.querySelectorAll('[data-ph]').forEach(b => b.onclick = () => { a.help = +b.dataset.ph; $('#pul', bg).innerHTML = body(); bind(); });
+      bg.querySelectorAll('[data-pq]').forEach(b => b.onclick = () => { const [i, j] = b.dataset.pq.split(':').map(Number); a.phq[i] = j; $('#pul', bg).innerHTML = body(); bind(); });
+      $('#pul-go', bg).onclick = () => { G().pulse = { t: TODAY, help: a.help, phq: a.phq }; save(); bg.remove(); renderAll(); toast(KE('보냈어요 · 고마워요', 'Sent · thank you')); }; };
+    bind(); });
+}
+/* 참여 방식 — 모임은 선택이다. 함께(역할) · 보기만(역할 없이 읽기와 나도요) · 쉬기(자리 14일 보관). 진료와 요금에는 영향이 없다 */
+function gmodeSet(k) {
+  if (!GMODES[k] || GMODE() === k) return;
+  G().mode = k; if (k === 'rest') G().restAt = TODAY; save(); renderAll();
+  toast(k === 'join' ? KE('다시 함께해요 · 역할도 돌아왔어요', 'Welcome back · your role is back') : k === 'watch' ? KE('보기만 해요 · 역할은 페치가 대신해요', 'Just reading · Fetch covers your role') : KE('쉬어도 괜찮아요 · 자리는 14일 지켜 둘게요', 'Take your time · your seat is kept for 14 days'));
+}
+function groupSettings() {
+  const md0 = GMODE();
+  return `<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>${KE('모임', 'Group room')}${vtag('group')}</h2><span class="fine">${KE('선택이에요', 'Optional')}</span></div>
+    <div class="gm-seg" role="radiogroup" aria-label="${KE('참여 방식', 'How I take part')}" style="margin-top:10px">${Object.entries(GMODES).map(([k, l]) => `<button type="button" role="radio" aria-checked="${md0 === k}" data-gmode="${k}">${KE(l[0], l[1])}</button>`).join('')}</div>
+    <p class="gm-note">${KE(GMODES[md0][2], GMODES[md0][3])}</p>
+    <div class="row"><div><div class="t">${KE('모임 탭 숨기기', 'Hide the group tab')}</div><div class="s">${KE('페치와 병원 연결만 써요. 언제든 여기서 다시 켤 수 있어요', 'Use only Fetch and the clinic. Turn it back on here any time')}</div></div><button type="button" class="switch" role="switch" aria-checked="${!!S.groupHide}" id="gm-hide" aria-label="${KE('모임 탭 숨기기', 'Hide the group tab')}"></button></div></div>`;
+}
+/* 첫 만남의 한 단계 — 단체방 버전일 때만 verSync가 끼운다. 기본은 「함께」, 부담스러우면 보기만이나 쉬기 */
+const OB_ROOM = { id: 'room', html: a => `${obAsk(KE('비슷한 사람들과 함께 지내는 방, 어때요?', 'How about a room with people in the same place?'), 'listen')}
+    <div class="onb-opts gm-ob">${Object.entries(GMODES).map(([k, l]) => `<button type="button" class="onb-opt" data-gm="${k}" aria-pressed="${(a.gmode || 'join') === k}"><b>${KE(l[0], l[1])}</b><small>${KE(l[2], l[3])}</small></button>`).join('')}</div>
+    <p class="onb-note">${KE('모임은 선택이에요. 페치와 이야기하고 선생님께 잘 전하는 것만으로도 다 쓸 수 있어요. 나중에 설정에서 바꿔요.', 'The room is optional. Talking with Fetch and passing things to your doctor is the whole app on its own. Change this later in Settings.')}</p>${obFoot(KE('좋아요', 'Sounds good'))}`,
+  bind: (el, a) => { el.querySelectorAll('[data-gm]').forEach(b => b.onclick = () => { a.gmode = b.dataset.gm; el.querySelectorAll('[data-gm]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+    $('#ob-next', el).onclick = () => { G().mode = a.gmode || 'join'; save(); obGo(1); }; } };
 function profileSheet(k) {
   const p = MEMBERS[k], me = k === 'me', mine = new Set(MEMBERS.me.tags), wk = weekOf(k), same = !me && p.tags.some(t => mine.has(t));
-  sheet(`<div class="pf"><div class="pf-head">${avatar(k, 88)}<div style="min-width:0"><h2>${esc(p.nick)}${me ? '<em class="pf-me">나</em>' : ''}</h2><p class="pf-bio">${p.bio ? esc(p.bio) : me ? '아직 한 줄 소개가 없어요' : ''}</p></div></div>
+  sheet(`<div class="pf"><div class="pf-head">${avatar(k, 96)}<div style="min-width:0"><h2>${esc(p.nick)}${me ? `<em class="pf-me">${KE('나', 'me')}</em>` : ''}</h2><p class="pf-bio">${p.bio ? esc(p.bio) : me ? KE('아직 한 줄 소개가 없어요', 'No one-line intro yet') : ''}</p>${p.role && !p.rest ? `<div style="margin-top:6px">${roleChip(p.role, true)}</div>` : ''}</div></div>
     ${pfRoom(p)}
-    ${p.tags.length ? `<div class="chips pf-tags">${p.tags.map(t => `<span class="chip ${same && mine.has(t) ? 'on' : ''}">${esc(t)}</span>`).join('')}</div>${same ? '<p class="fine" style="margin-top:6px">파란 칩은 나도 좋아하는 것이에요</p>' : ''}` : ''}
-    <div class="kv pf-kv"><div><small>이번 주 해냄</small><b class="num">${wk[0]}</b></div><div><small>이음</small><b class="num">${wk[1]}</b></div><div><small>스스로</small><b class="num">${wk[2]}</b></div><div><small>받은 응원</small><b class="num">${cheersTo(k)}</b></div></div>
-    ${me ? '<button type="button" class="btn" id="pf-edit">프로필 꾸미기</button>' : `<button type="button" class="btn" id="pf-cheer">${coin('ieum', 20)}응원 한 줄 보내기</button>`}</div>`,
+    ${p.tags.length ? `<div class="chips pf-tags">${p.tags.map(t => `<span class="chip ${same && mine.has(t) ? 'on' : ''}">${esc(t)}</span>`).join('')}</div>${same ? `<p class="fine" style="margin-top:6px">${KE('파란 칩은 나도 좋아하는 것이에요', 'Blue chips are things you like too')}</p>` : ''}` : ''}
+    ${p.alumni ? `<p class="p" style="margin-top:12px">${KE('지난 기수를 8주 동안 함께하고 졸업했어요. 선배로 가끔 들러 한 줄을 남겨요.', 'Finished all eight weeks of an earlier cohort and graduated. Drops by now and then with a line for newer members.')}</p>`
+      : `<div class="kv pf-kv"><div><small>${KE('이번 주 해냄', 'Did it')}</small><b class="num">${wk[0]}</b></div><div><small>${KE('이음', 'Connect')}</small><b class="num">${wk[1]}</b></div><div><small>${KE('스스로', 'My choice')}</small><b class="num">${wk[2]}</b></div><div><small>${KE('받은 응원', 'Cheers')}</small><b class="num">${cheersTo(k)}</b></div></div>`}
+    ${me ? `<button type="button" class="btn" id="pf-edit">${KE('프로필 꾸미기', 'Edit profile')}</button>` : p.alumni ? '' : `<button type="button" class="btn" id="pf-cheer">${coin('ieum', 20)}${KE('응원 한 줄 보내기', 'Send a line of cheer')}</button>`}</div>`,
     bg => { const e = $('#pf-edit', bg), c = $('#pf-cheer', bg);
       if (e) e.onclick = () => { bg.remove(); profileEdit(); };
-      if (c) c.onclick = () => { bg.remove(); if (missionDone('ieum')) toast('오늘 응원은 이미 보냈어요'); else missionSheet('ieum', k); }; });
+      if (c) c.onclick = () => { bg.remove(); if (missionDone('ieum')) toast(KE('오늘 응원은 이미 보냈어요', 'You already sent today’s cheer')); else missionSheet('ieum', k); }; });
 }
-/* 꾸미기 — 고르는 대로 바로 보인다. 실명·연락처·SNS 아이디는 넣을 수 없다(같은 병원이라 대기실에서 마주칠 수도 있다) */
+/* 꾸미기 — 3D 캐릭터 · 피부톤 · 배경색. 고르는 대로 바로 보인다. 실명·연락처·SNS 아이디는 넣을 수 없다(같은 병원이라 대기실에서 마주칠 수도 있다) */
 const PF_CONTACT_RE = /\d[\d\s.-]{6,}\d|@|https?:|www\.|\.com|\.kr|카톡|카카오|kakao|인스타|insta|오픈채팅|아이디|\bid\b/i;
 function profileEdit() {
-  const d = { ...MEMBERS.me, tags: [...MEMBERS.me.tags] }, d0 = { nick: d.nick, bio: d.bio };   // the inputs show the translated name; left as is, the original is kept
-  const opt = (key, v, inner, lab) => `<button type="button" class="pfe-o" data-k="${key}" data-v="${v}" aria-pressed="${key === 'tags' ? d.tags.includes(v) : d[key] === v}" aria-label="${lab}">${inner}</button>`;
-  const body = () => `<div class="pfe-prev">${avatarOf(d, 96)}</div>
-    <label class="lb" for="pfe-nick">닉네임</label><input type="text" id="pfe-nick" maxlength="10" value="${esc(I18N.tx(d.nick))}" autocomplete="off">
-    <span class="lb">색</span><div class="pfe-row">${AV_COLORS.map(c => opt('c', c, `<i style="background:var(${c})"></i>`, c.slice(2))).join('')}</div>
-    <span class="lb">표정</span><div class="pfe-row">${Object.keys(AV_FACE).map(f => opt('face', f, avatarOf({ ...d, face: f, item: 'none' }, 34), AV_FACE_LAB[f])).join('')}</div>
-    <span class="lb">소품</span><div class="pfe-row">${Object.keys(AV_ITEM).map(it => opt('item', it, avatarOf({ ...d, item: it }, 34), AV_ITEM_LAB[it])).join('')}</div>
-    <label class="lb" for="pfe-bio">한 줄 소개</label><input type="text" id="pfe-bio" maxlength="24" value="${esc(I18N.tx(d.bio))}" placeholder="예: 아침 햇빛 받기 연습 중" autocomplete="off">
-    <span class="lb">요즘 좋아하는 것 · 셋까지</span><div class="chips">${PF_TAGS.map(t => `<button type="button" class="chip ${d.tags.includes(t) ? 'on' : ''}" data-k="tags" data-v="${t}" aria-pressed="${d.tags.includes(t)}">${t}</button>`).join('')}</div>
-    <p class="fine" style="margin-top:10px">실명·연락처·사진·SNS 아이디는 쓰지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요. 방 친구들은 닉네임과 꾸민 얼굴만 봐요.</p>
-    <p class="pfe-err" id="pfe-err" role="alert"></p><button type="button" class="btn" id="pfe-save">저장</button>`;
-  sheet(`<div class="pfe"><h2>프로필 꾸미기</h2><div id="pfe-body">${body()}</div></div>`, bg => {
+  const d = { ...MEMBERS.me, av: { ...MEMBERS.me.av }, tags: [...MEMBERS.me.tags] }, d0 = { nick: d.nick, bio: d.bio };   // the inputs show the translated name; left as is, the original is kept
+  const opt = (k, v, inner, lab, cls = 'pfe-o') => `<button type="button" class="${cls}" data-k="${k}" data-v="${v}" aria-pressed="${d.av[k] === v}" aria-label="${esc(lab)}">${inner}</button>`;
+  const body = () => `<div class="pfe-prev">${avatarOf(d, 132)}</div>
+    <span class="lb">${KE('캐릭터', 'Character')}</span><div class="pfe-grid">${Object.entries(AV_CH).map(([c, l]) => opt('ch', c, avatarOf({ nick: d.nick, av: { ...d.av, ch: c, bg: '--swan' } }, 50), KE(l[1], l[2]), 'pfe-o ch')).join('')}</div>
+    <span class="lb">${KE('피부톤', 'Skin tone')}</span><div class="pfe-row">${Object.entries(AV_TONE).map(([t, hex]) => opt('tone', t, `<i style="background:${hex}"></i>`, t)).join('')}</div>
+    <span class="lb">${KE('배경색', 'Background')}</span><div class="pfe-row">${AV_COLORS.map(c => opt('bg', c, `<i style="background:var(${c})"></i>`, c.slice(2))).join('')}</div>
+    <label class="lb" for="pfe-nick">${KE('닉네임', 'Nickname')}</label><input type="text" id="pfe-nick" maxlength="10" value="${esc(I18N.tx(d.nick))}" autocomplete="off">
+    <label class="lb" for="pfe-bio">${KE('한 줄 소개', 'One-line intro')}</label><input type="text" id="pfe-bio" maxlength="24" value="${esc(I18N.tx(d.bio))}" placeholder="${KE('예: 아침 햇빛 받기 연습 중', 'e.g. practicing morning daylight')}" autocomplete="off">
+    <span class="lb">${KE('요즘 좋아하는 것 · 셋까지', 'Things I like lately · up to three')}</span><div class="chips">${PF_TAGS.map(t => `<button type="button" class="chip ${d.tags.includes(t) ? 'on' : ''}" data-t="${t}" aria-pressed="${d.tags.includes(t)}">${t}</button>`).join('')}</div>
+    <p class="fine" style="margin-top:10px">${KE('실명·연락처·얼굴 사진·SNS 아이디는 쓰지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요. 방 친구들은 닉네임과 3D 캐릭터만 봐요.', 'No real names, contacts, face photos or social handles. You may share a waiting room with these people. They see only your nickname and 3D character.')}</p>
+    <p class="pfe-err" id="pfe-err" role="alert"></p><button type="button" class="btn" id="pfe-save">${KE('저장', 'Save')}</button>`;
+  sheet(`<div class="pfe"><h2>${KE('프로필 꾸미기', 'Edit profile')}</h2><div id="pfe-body">${body()}</div></div>`, bg => {
     const keep = () => { const n = $('#pfe-nick', bg).value, b = $('#pfe-bio', bg).value; d.nick = n === I18N.tx(d0.nick) ? d0.nick : n; d.bio = b === I18N.tx(d0.bio) ? d0.bio : b; };
+    const redraw = () => { const sc = bg.querySelector('.sheet').scrollTop; $('#pfe-body', bg).innerHTML = body(); bg.querySelector('.sheet').scrollTop = sc; bind(); };
     const bind = () => {
-      bg.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { keep(); const k = b.dataset.k, v = b.dataset.v;
-        if (k === 'tags') { d.tags = d.tags.includes(v) ? d.tags.filter(t => t !== v) : d.tags.length < 3 ? [...d.tags, v] : d.tags; } else d[k] = v;
-        $('#pfe-body', bg).innerHTML = body(); bind(); });
+      bg.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { keep(); d.av[b.dataset.k] = b.dataset.v; redraw(); });
+      bg.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { keep(); const v = b.dataset.t; d.tags = d.tags.includes(v) ? d.tags.filter(t => t !== v) : d.tags.length < 3 ? [...d.tags, v] : d.tags; redraw(); });
       ['pfe-nick', 'pfe-bio'].forEach(id => { $('#' + id, bg).oninput = () => { $('#pfe-err', bg).textContent = ''; }; });
       $('#pfe-save', bg).onclick = () => { keep(); const nick = d.nick.trim(), bio = d.bio.trim(), err = $('#pfe-err', bg);
         const taken = Object.entries(MEMBERS).some(([k, x]) => k !== 'me' && x.nick === nick) || /페치|모임지기/.test(nick);
-        const msg = nick.length < 2 ? '닉네임은 두 글자 이상이에요' : taken ? '방에 이미 있는 이름이에요. 다른 닉네임을 골라요' : PF_CONTACT_RE.test(nick) || PF_CONTACT_RE.test(bio) ? '연락처나 SNS 아이디는 넣을 수 없어요' : RISK_RE.test(bio) ? '이 말은 프로필에 올리지 않아요. 힘들면 털어놓기에서 들을게요' : '';
+        const msg = nick.length < 2 ? KE('닉네임은 두 글자 이상이에요', 'Nicknames need at least two characters') : taken ? KE('방에 이미 있는 이름이에요. 다른 닉네임을 골라요', 'Someone in the room already uses that name') : PF_CONTACT_RE.test(nick) || PF_CONTACT_RE.test(bio) ? KE('연락처나 SNS 아이디는 넣을 수 없어요', 'Contacts or social handles can’t go in a profile') : RISK_RE.test(bio) ? KE('이 말은 프로필에 올리지 않아요. 힘들면 털어놓기에서 들을게요', 'That won’t go on a profile. If it’s hard right now, Let it out is here') : '';
         if (msg) { err.textContent = msg; return; }
-        S.prof = { nick, bio, c: d.c, face: d.face, item: d.item, tags: d.tags }; Object.assign(MEMBERS.me, S.prof);
+        S.prof = { nick, bio, av: d.av, tags: d.tags }; Object.assign(MEMBERS.me, S.prof);
         const g = G(); if (g.pfNote !== TODAY) { g.pfNote = TODAY; g.msgs.push({ at: hhmm(NOW_MIN), who: 'fetch', kind: 'profile' });
-          setTimeout(() => { G().msgs.push({ at: hhmm(NOW_MIN), who: 'mint', text: '프로필 바뀐 거 귀여워요 ㅎㅎ' }); save(); roomRefresh(); }, 1600); }
-        save(); bg.remove(); renderAll(); toast('프로필을 바꿨어요'); }; };
+          setTimeout(() => { G().msgs.push({ at: hhmm(NOW_MIN), who: 'mint', text: KE('프로필 바뀐 거 귀여워요 ㅎㅎ', 'Love the new look :)') }); save(); roomRefresh(); }, 1600); }
+        save(); bg.remove(); renderAll(); toast(KE('프로필을 바꿨어요', 'Profile updated')); }; };
     bind(); });
 }
-/* 방 멤버 — 방 이름을 누르면. 이번 주 우리 방이 함께 모은 것을 같이 보여 준다 */
+/* 방 멤버 — 방 이름을 누르면. 역할과 쉬는 사람, 이번 주 우리 방이 함께 모은 것 */
 function membersSheet() {
-  const ks = Object.keys(MEMBERS).filter(k => k !== 'fetch').sort((a, b) => MEMBERS[a].no - MEMBERS[b].no), tot = [0, 1, 2].map(i => ks.reduce((a, k) => a + weekOf(k)[i], 0));
-  sheet(`<h2>${ROOM.name} · ${ks.length}명</h2><p class="p">${ROOM.topic}</p>
-    <div class="pf-team">${coin('haenam', 18)}<b class="num">${tot[0]}</b>${coin('ieum', 18)}<b class="num">${tot[1]}</b>${coin('seuseuro', 18)}<b class="num">${tot[2]}</b><span>이번 주 우리 방이 함께 모은 것</span></div>
-    <div class="pf-list">${ks.map(k => `<button type="button" class="pf-li" data-pfk="${k}">${avatar(k, 40)}<span class="tx"><b>${esc(MEMBERS[k].nick)}${k === 'me' ? '<em class="pf-me">나</em>' : ''}</b><small>${esc(MEMBERS[k].bio || '')}</small></span><span class="d num">${MEMBERS[k].since}일</span></button>`).join('')}</div>
-    <p class="fine" style="margin-top:10px">닉네임과 꾸민 얼굴만 보여요. 실명·연락처·얼굴 사진은 나누지 않아요.</p>`,
+  const ks = mates(), tot = [0, 1, 2].map(i => ks.reduce((a, k) => a + weekOf(k)[i], 0)), md0 = GMODE();
+  const st = k => MEMBERS[k].rest ? `<span class="d">${KE(`쉬는 중 · ${MEMBERS[k].rest}일째`, `on a break · day ${MEMBERS[k].rest}`)}</span>` : k === 'me' && md0 !== 'join' ? `<span class="d">${KE(...GMODES[md0].slice(0, 2))}</span>` : roleChip(MEMBERS[k].role, true);
+  sheet(`<h2>${ROOM.name} · ${KE(`${ROOM.cohort}기 ${ks.length}명`, `cohort ${ROOM.cohort} · ${ks.length} people`)}</h2><p class="p">${ROOM.topic}</p>
+    <div class="pf-team">${coin('haenam', 18)}<b class="num">${tot[0]}</b>${coin('ieum', 18)}<b class="num">${tot[1]}</b>${coin('seuseuro', 18)}<b class="num">${tot[2]}</b><span>${KE('이번 주 우리 방이 함께 모은 것', 'What the room collected this week')}</span></div>
+    <div class="pf-list">${ks.map(k => `<button type="button" class="pf-li${MEMBERS[k].rest ? ' rest' : ''}" data-pfk="${k}">${avatar(k, 40)}<span class="tx"><b>${esc(MEMBERS[k].nick)}${k === 'me' ? `<em class="pf-me">${KE('나', 'me')}</em>` : ''}</b><small>${esc(MEMBERS[k].bio || '')}</small></span>${st(k)}</button>`).join('')}</div>
+    <p class="fine" style="margin-top:10px">${KE('닉네임과 3D 캐릭터만 보여요. 쉬는 사람의 자리는 14일 동안 지켜요.', 'Only nicknames and 3D characters show. A resting member’s seat is kept for 14 days.')}</p>`,
     bg => bg.querySelectorAll('[data-pfk]').forEach(b => b.onclick = () => { bg.remove(); profileSheet(b.dataset.pfk); }));
 }
 const DAILY = {
@@ -14820,24 +15064,29 @@ const DAILY = {
   ieum: { t: '방 친구 한 명에게 응원 한 줄', s: '오늘 글을 올린 사람에게 한 줄이면 충분해요', btn: '응원하기' },
   seuseuro: { t: '오늘 내가 고른 한 가지 선언', s: '셋 중 하나를 고르거나 직접 적어요', btn: '선언하기' }
 };
+/* 오늘의 방 — re는 이 배열 안의 번호(답장 · 인용), mt는 다른 사람들이 누른 나도요 수, ph는 assets/photos의 실사진 */
 const ROOM_SEED = [
+  { at: '07:30', who: 'rain', kind: 'alumni', text: KE('2기 졸업생 봄비예요. 저도 2주차가 제일 무거웠어요. 문 밖까지만 나가는 걸 8주 하고 나니 진료실에서 할 말이 생기더라고요. 천천히 가요.', 'Hi, I’m Spring Rain from cohort 2. Week two was the heaviest for me too. After eight weeks of just stepping outside the door, I had things to say in the clinic. Go slow.'), mt: 4 },
   { at: '07:40', who: 'fetch', kind: 'mission' },
-  { at: '07:51', who: 'night', ph: 'dawn', w: 4, h: 5 },
-  { at: '07:52', who: 'night', text: '나왔어요. 아직 좀 멍해요' },
-  { at: '08:05', who: 'window', kind: 'haenam', text: '문 밖까지만 나갔다 왔어요' },
-  { at: '08:12', who: 'turtle', kind: 'haenam', text: '창문 열고 5분 앉아 있었어요' },
-  { at: '08:14', who: 'turtle', re: 1, text: '하늘 색 진짜 예뻐요. 저도 내일은 나가 볼래요' },
-  { at: '09:31', who: 'mint', text: '출근 전에 도시락 쌌어요 ㅎㅎ 별거 아닌데 뿌듯' },
+  { at: '07:45', who: 'night', kind: 'role', role: 'open', text: KE('좋은 아침이에요. 오늘 아침 창밖에 뭐가 보였어요? 한 장씩 올려 봐요', 'Good morning. What did you see out the window today? Post one picture each') },
+  { at: '07:51', who: 'night', ph: 'room-dawn', w: 800, h: 297 },
+  { at: '07:52', who: 'night', text: '나왔어요. 아직 좀 멍해요', mt: 2 },
+  { at: '08:05', who: 'window', kind: 'haenam', ph: 'room-door', w: 800, h: 533, text: '문 밖까지만 나갔다 왔어요', mt: 3 },
+  { at: '08:12', who: 'turtle', kind: 'haenam', ph: 'room-window', w: 800, h: 800, text: '창문 열고 5분 앉아 있었어요' },
+  { at: '08:14', who: 'turtle', re: 3, text: '하늘 색 진짜 예뻐요. 저도 내일은 나가 볼래요' },
+  { at: '09:31', who: 'mint', ph: 'room-lunch', w: 800, h: 533, text: '출근 전에 도시락 쌌어요 ㅎㅎ 별거 아닌데 뿌듯', mt: 1 },
   { at: '12:05', who: 'night', text: '점심 먹고 회사 앞 한 바퀴 돌았어요' },
-  { at: '13:20', who: 'window', text: '오늘은 좀 무거운 날이에요', neg: true },
+  { at: '13:20', who: 'window', text: '오늘은 좀 무거운 날이에요', neg: true, mt: 4 },
   { at: '13:20', who: 'window', text: '다 귀찮아요', neg: true },
   { at: '13:21', who: 'fetch', kind: 'nudge', text: `작은창문 님 오늘 무거운 날인가 봐요. 한 줄 응원 남겨 줄 분 있을까요?${PARK.coins ? '' : ' 이음 코인이 하나 쌓여요.'}` },
   { at: '13:30', who: 'mint', kind: 'ieum', to: 'window', text: '귀찮은 날엔 누워서 물 한 잔만 마셔도 해냄이에요!' },
   { at: '15:02', who: 'work', kind: 'hidden', neg: true },
   { at: '15:03', who: 'fetch', kind: 'redirect', text: '다 같이 30초만 쉬어 가요. 지금 창밖에 보이는 것 하나만 적어 볼까요?' },
-  { at: '15:10', who: 'turtle', re: 13, text: '구름이 엄청 길게 늘어져 있어요' },
+  { at: '15:10', who: 'turtle', re: 15, ph: 'room-clouds', w: 800, h: 1200, text: '구름이 엄청 길게 늘어져 있어요' },
   { at: '15:12', who: 'night', text: '편의점 간판 불빛이요 ㅋㅋ' },
-  { at: '18:40', who: 'mint', kind: 'seuseuro', text: '11시 전에 휴대폰 내려놓기' }
+  { at: '17:50', who: 'turtle', kind: 'role', role: 'plan', text: KE('내일 같이 해요 — 아침에 커튼 열고 햇빛 10분. 한 사람이라도 하면 성공!', 'Let’s do this tomorrow: open the curtains and get 10 minutes of morning light. If even one of us does it, we win!'), mt: 3 },
+  { at: '18:40', who: 'mint', kind: 'seuseuro', text: '11시 전에 휴대폰 내려놓기' },
+  { at: '19:58', who: 'night', ph: 'room-store', w: 800, h: 500, text: KE('퇴근길 편의점 불빛. 오늘도 끝', 'Corner-store lights on the way home. Day done') }
 ];
 const SEED_MOD = { soft: 0, redirect: 1, hidden: 1, oneToOne: 1 };   // what the moderator already did today, before 수아 joined in
 const SELF_RE = /망했|난\s*왜|나는\s*왜|쓸모\s*없|한심|최악|다\s*싫|짜증|못\s*하겠|의미\s*없|무의미|멍청|바보\s*같|노답|구제\s*불능|내\s*탓|i'?m\s*(so\s*)?(stupid|useless|worthless|pathetic|a\s*failure)|hate\s*myself|my\s*fault|i\s*ruin\s*everything/i;
@@ -14868,15 +15117,9 @@ const FETCH_LAB = { mission: '오늘의 활동 셋', redirect: '흐름 바꾸기
 let roomRe = null, roomText = '';   // 답장 중인 말 · 적던 글 — 방을 다시 그려도 남는다
 const canRe = y => !!y && y.kind !== 'hidden' && !!(y.text || y.ph);
 const reOf = (all, x) => { const r = typeof x.re === 'number' ? { i: x.re, ...all[x.re] } : x.re; return r && MEMBERS[r.who] ? r : null; };
-/* 시연용 사진 — 방 친구가 올린 사진 자리. 진짜 사진인 척하지 않고 앱 색으로 그린 그림이다 */
-const PH_SCENE = {
-  dawn: '<svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="200" fill="var(--humpback)"/><rect y="66" width="160" height="134" fill="var(--macaw)"/><rect y="104" width="160" height="96" fill="var(--macaw-15)"/><rect y="132" width="160" height="68" fill="var(--bee-15)"/>'
-    + '<circle cx="34" cy="30" r="7" fill="var(--snow)"/><circle cx="37.5" cy="27" r="6" fill="var(--humpback)"/><g fill="var(--snow)" opacity=".8"><circle cx="62" cy="16" r="1"/><circle cx="90" cy="38" r=".8"/><circle cx="122" cy="22" r="1.1"/><circle cx="146" cy="48" r=".8"/><circle cx="16" cy="58" r=".8"/></g>'
-    + '<circle cx="108" cy="146" r="17" fill="var(--bee)"/><path d="M0 200V128h24v-14h20v24h26v-20h18v32h42v-26h30v76z" fill="var(--eel)"/>'
-    + '<g fill="var(--bee)" opacity=".85"><rect x="6" y="136" width="3" height="4"/><rect x="14" y="150" width="3" height="4"/><rect x="29" y="122" width="3" height="4"/><rect x="36" y="134" width="3" height="4"/><rect x="29" y="152" width="3" height="4"/><rect x="52" y="146" width="3" height="4"/><rect x="60" y="162" width="3" height="4"/><rect x="75" y="126" width="3" height="4"/><rect x="80" y="142" width="3" height="4"/><rect x="96" y="160" width="3" height="4"/><rect x="114" y="166" width="3" height="4"/><rect x="138" y="132" width="3" height="4"/><rect x="148" y="146" width="3" height="4"/><rect x="140" y="160" width="3" height="4"/></g>'
-    + '<rect y="188" width="160" height="12" fill="var(--wolf)"/><path d="M6 194h12M30 194h12M54 194h12M78 194h12M102 194h12M126 194h12M150 194h10" stroke="var(--hare)" stroke-width="2"/></svg>'
-};
-const phInner = ph => PH_SCENE[ph] || (PH[ph] ? `<img src="${PH[ph]}" alt="" draggable="false">` : `<span class="pho-gone">${I.image}<small>사진을 이 기기에서 찾을 수 없어요</small></span>`);
+/* 사진 — 시드는 assets/photos의 실사진(Unsplash, CREDITS.md). 내가 올린 사진은 이 기기 안에 줄여서 저장한 것(PH) */
+const PHOTO = k => /^(room|b|dr|co)-[a-z]+$/.test(k) ? `assets/photos/${k}.webp` : null;
+const phInner = ph => PHOTO(ph) ? `<img src="${PHOTO(ph)}" alt="" loading="lazy" draggable="false" onerror="this.remove()">` : PH[ph] ? `<img src="${PH[ph]}" alt="" draggable="false">` : `<span class="pho-gone">${I.image}<small>사진을 이 기기에서 찾을 수 없어요</small></span>`;
 /* 누가 누구에게 — 한국어와 영어의 어순이 달라 번역층 대신 여기서 만든다 */
 const reName = k => k === 'fetch' ? (I18N.lang === 'en' ? 'Fetch' : '페치') : I18N.lang === 'en' ? I18N.tx(MEMBERS[k].nick) : MEMBERS[k].nick;
 const reTo = k => I18N.lang === 'en' ? (k === 'me' ? 'Replying to yourself' : `Replying to ${reName(k)}`) : k === 'me' ? '내 말에 답장' : `${reName(k)}${k === 'fetch' ? '' : ' 님'}에게 답장`;
@@ -14900,17 +15143,21 @@ function msgHTML(x, i, all, gap) {
     let k = x.to ? i - 1 : -1; while (k >= 0 && !(all[k].who === x.to && all[k].text && all[k].kind !== 'hidden')) k--;
     if (k >= 0) qt = qtHTML({ i: k, ...all[k] }, all);
   }
+  if (x.kind === 'role' && ROLES[x.role]) lb = `<span class="lbr">${I[ROLES[x.role].ic]}</span><span>${KE(...ROLES[x.role].n)}</span>`;   // 역할로 올린 말 — 역할 이름을 단다
+  if (x.kind === 'alumni') lb = `<span>${KE(`${M.alumni}기 졸업생 · 선배 한 줄`, `Cohort ${M.alumni} graduate · a word from someone further on`)}</span>`;
   const r = x.re != null && reOf(all, x);
   if (r) { rl = `<div class="rl" data-i18n-skip>${I.reply}<span>${esc(reLab(x.who, r.who))}</span></div>`; qt = qtHTML(r, all); }
   /* 모서리 — 한 묶음 안에서 이어지는 쪽, 사진과 그 아래 글 사이는 덜 둥글게 */
   const parts = [x.ph && 'ph', body && 'tx'].filter(Boolean);
   const pc = p => { const j = parts.indexOf(p); return [(j > 0 || pos === 'g-mid' || pos === 'g-last') && 'sq-t', (j < parts.length - 1 || pos === 'g-first' || pos === 'g-mid') && 'sq-b'].filter(Boolean).join(' '); };
   const ph = x.ph ? `<button type="button" class="pho ${pc('ph')}" data-phv="${i}" style="aspect-ratio:${x.w || 1}/${x.h || 1}" aria-label="사진 크게 보기">${phInner(x.ph)}</button>` : '';
-  const can = canRe(x);
-  return `<div class="bub ${me ? 'me' : ''} ${fe ? 'fe' : ''} ${x.kind === 'hidden' ? 'hide' : ''} ${pos}" data-i="${i}"${can ? ' data-can="1"' : ''}>${face}<div class="col">${first && !me && !rl ? `<div class="nk">${esc(M.nick)}</div>` : ''}${rl}${lb ? `<div class="lb">${lb}</div>` : ''}${qt}<div class="mw">${can ? `<button type="button" class="rp" data-re="${i}" aria-label="답장">${I.reply}</button>` : ''}${ph}${body ? `<div class="tx ${pc('tx')}">${body}</div>` : ''}</div></div></div>`;
+  const can = canRe(x), mt = !me && !fe && x.kind !== 'hidden' ? metoo(i) : null;
+  const mtb = mt ? `<button type="button" class="rp mtb${mt.on ? ' on' : ''}" data-mt="${i}" aria-pressed="${mt.on}" aria-label="${KE('나도요', 'Me too')}">${I.heart}</button>` : '';
+  const mtc = mt ? `<button type="button" class="mtc${mt.on ? ' on' : ''}${mt.n ? '' : ' z'}" data-mt="${i}" aria-pressed="${mt.on}">${I.heart}<span>${mt.n ? KE(`나도요 ${mt.n}`, `Me too ${mt.n}`) : KE('나도요', 'Me too')}</span></button>` : '';   // 0이면 터치 화면 · 보기만에서만 보인다
+  return `<div class="bub ${me ? 'me' : ''} ${fe ? 'fe' : ''} ${x.kind === 'hidden' ? 'hide' : ''} ${x.kind === 'alumni' ? 'alum' : ''} ${pos}" data-i="${i}"${can ? ' data-can="1"' : ''}>${face}<div class="col">${first && !me && !rl ? `<div class="nk">${esc(M.nick)}</div>` : ''}${rl}${lb ? `<div class="lb">${lb}</div>` : ''}${qt}<div class="mw">${can ? `<button type="button" class="rp" data-re="${i}" aria-label="답장">${I.reply}</button>` : ''}${mtb}${ph}${body ? `<div class="tx ${pc('tx')}">${body}</div>` : ''}</div>${mtc}</div></div>`;
 }
 function startReply(i) {
-  const y = roomMsgs()[i]; if (!canRe(y)) return;
+  const y = roomMsgs()[i]; if (!canRe(y) || GMODE() !== 'join') return;   // 보기만 · 쉬기에는 입력창이 없다
   roomRe = { i, who: y.who, text: y.text || '', ph: y.ph || '', w: y.w, h: y.h };
   renderP(); $('#room-in')?.focus();
 }
@@ -15017,31 +15264,63 @@ function roomRefresh() {
   const r2 = $('#room-scroll'); if (r2 && up != null) { r2.scrollTop = up; r2.dispatchEvent(new Event('scroll')); }
   if (focus) $('#room-in')?.focus();
 }
+/* 모임 탭 = 방 목록 — 내 모임방 하나와 선생님 버블들. 참여 방식(함께 · 보기만 · 쉬기)은 맨 위에서 바로 바꾼다 */
+const roomUnread = () => G().seen == null ? 3 : Math.max(0, roomMsgs().length - G().seen);
 function pGroup(m) {
-  const w = W(), [cl, face] = climate(), msgs = roomMsgs(), doneN = ['haenam', 'ieum', 'seuseuro'].filter(missionDone).length;
-  const active = new Set(msgs.filter(x => MLAB[x.kind]).map(x => x.who)), members = Object.keys(MEMBERS).filter(k => k !== 'fetch');
-  const early = [...new Set(msgs.filter(x => x.who !== 'fetch' && x.kind !== 'hidden' && x.at < '10:00').map(x => x.who))];   // 아침 출석 — 외로운 아침에도 닿을 사람이 있다는 걸 미리 알게
+  const md0 = GMODE(), wk = cohortWeek(), th = COHORT_THEMES[wk - 1], [cl, face] = climate(), un = roomUnread(), rd = G().restAt != null ? Math.max(0, 14 - Math.round((TODAY - G().restAt) / DAY)) : 14;
+  const room = md0 === 'rest'
+    ? `<div class="card rl-room rest"><span class="rl-cover"><img src="${PHOTO(ROOM.cover)}" alt="" loading="lazy"></span><span class="rl-b"><span class="rl-t"><b>${ROOM.name}</b></span><small>${KE(`쉬는 중 · 자리는 ${rd}일 더 지켜요 · 방 소식은 오지 않아요`, `On a break · your seat is kept ${rd} more days · no room notifications`)}</small><button type="button" class="soft" data-gmode="join" style="margin-top:8px">${KE('돌아가기', 'Go back in')}</button></span></div>`
+    : `<button type="button" class="card tap rl-room" data-room><span class="rl-cover"><img src="${PHOTO(ROOM.cover)}" alt="" loading="lazy"><span class="rl-wk">${KE(`${ROOM.cohort}기 · ${wk}/${ROOM.weeks}주`, `Cohort ${ROOM.cohort} · week ${wk}/${ROOM.weeks}`)}</span></span>
+      <span class="rl-b"><span class="rl-t"><b>${ROOM.name}</b>${un ? `<i class="rl-un">${un}</i>` : ''}</span>
+        <small>${KE(`이번 주 「${th[0]}」`, `This week: ${th[1]}`)} · <span class="clim">${mascot(face, 14)}${cl}</span></small>
+        <span class="rl-av">${mates().map(k => avatar(k, 24)).join('')}<em>${KE(`오늘 역할 ${rolesDone()}/6`, `roles today ${rolesDone()}/6`)}</em></span>
+        <span class="rl-me">${md0 === 'join' ? `${KE('내 역할', 'My role')} ${roleChip(MEMBERS.me.role, true)}${roleAt(MEMBERS.me.role) ? `<i class="ok">${I.check}</i>` : ''}` : KE('보기만 하는 중 · 내 역할은 페치가 대신해요', 'Just reading · Fetch covers your role')}</span></span></button>`;
+  return `<div class="ph"><div><h1>${KE('모임', 'Group')}${vtag('group')}</h1><p class="sub">${KE('함께 지내는 방과 선생님 메시지를 골라 들어가요', 'Pick a room: your peer group or a clinician’s messages')}</p></div><div class="ph-r">${topBtns()}</div></div>
+  <div class="sec">
+    <div class="gm-seg" role="radiogroup" aria-label="${KE('참여 방식', 'How I take part')}">${Object.entries(GMODES).map(([k, l]) => `<button type="button" role="radio" aria-checked="${md0 === k}" data-gmode="${k}">${KE(l[0], l[1])}</button>`).join('')}</div>
+    <p class="gm-note">${KE(GMODES[md0][2], GMODES[md0][3])}</p>
+    <h3 class="rl-h">${KE('내 모임방', 'My room')}</h3>${room}
+    <h3 class="rl-h">${KE('선생님 버블', 'Clinician bubbles')}<span>${KE('선생님이 모두에게 보내는 메시지 · 내 답장은 선생님만 봐요', 'Clinicians message everyone · only they see your replies')}</span></h3>
+    <div class="card rl-bubs">${Object.keys(BUBBLES).map(bubRow).join('')}</div>
+    <div class="rl-links"><button type="button" class="link" id="go-match">${KE('방은 이렇게 묶어요', 'How rooms are matched')}${I.chev}</button><button type="button" class="link" id="go-pact">${KE('참여 약속', 'Participation pact')}${I.chev}</button></div>
+    <p class="fine" style="padding:6px 4px 0">${KE('모임은 선택이에요. 페치와 이야기하고 선생님께 잘 전하는 것만으로도 다 쓸 수 있어요. 사진: Unsplash · 선생님 이름과 인물은 가상이에요.', 'The room is optional. Fetch and your clinic link work fully without it. Photos: Unsplash · the clinicians’ names and faces are fictional.')}</p><div class="endsp" aria-hidden="true"></div></div>`;
+}
+/* 방 홈 — 기수 · 이번 주 주제 · 역할판 · 방 챌린지 · 오늘의 활동 셋 · 방 친구들 · 주간 체크 · 모임지기 */
+function roleRow(r) {
+  const k = roleWho(r), mine = r === MEMBERS.me.role, at = roleAt(r), sub = roleSub(r);
+  const st = at ? `<span class="ok">${I.check}${at}</span>` : sub ? `<span class="sub">${KE('페치 대타', 'Fetch covers')}</span>` : mine ? `<button type="button" class="soft" id="role-do">${KE('하기', 'Do it')}</button>` : `<span class="no">${KE('아직 · 22시엔 페치가 대타', 'Not yet · Fetch covers at 10 p.m.')}</span>`;
+  return `<div class="rol${mine ? ' me' : ''}"><span class="ric">${I[ROLES[r].ic]}</span><div class="rtx"><b>${KE(...ROLES[r].n)}</b><small>${k ? `${avatar(k, 18)}<span>${esc(MEMBERS[k].nick)}</span>${k === 'me' ? `<span>${KE('(나)', '(me)')}</span>` : ''}` : ''}</small></div>${st}</div>`;
+}
+function pRoomHome(m) {
+  const w = W(), wk = cohortWeek(), th = COHORT_THEMES[wk - 1], md0 = GMODE(), doneN = ['haenam', 'ieum', 'seuseuro'].filter(missionDone).length, ms = mates();
+  const msgs = roomMsgs(), active = new Set(msgs.filter(x => MLAB[x.kind] || x.kind === 'role').map(x => x.who)), cn = chalN(), hp = roomHelp(), pl = pulseNow();
   const mod = { soft: SEED_MOD.soft + G().soft, redirect: SEED_MOD.redirect + G().redirect, hidden: SEED_MOD.hidden, oneToOne: SEED_MOD.oneToOne + grpOwnFlags().length };
   const mis = k => { const d = DAILY[k], at = (G().done || {})[k]; return `<div class="mis"><span class="ic" style="background:var(--${k === 'haenam' ? 'haenam' : k === 'ieum' ? 'ieum' : 'seuseuro'}-tint)">${coin(k, 26)}</span><div><b>${d.t}</b><small>${d.s}</small></div>${at ? `<span class="ok"><i>${I.check}</i>${at}</span>` : `<button type="button" class="soft" data-mission="${k}">${d.btn}</button>`}</div>`; };
-  return `<div class="ph"><div><h1>모임${vtag('group')}</h1><p class="sub">같은 선생님께 같은 이유로 진료받는 여섯 명이 익명으로 모였어요. 매일 작은 걸 나눠요.</p></div><div class="ph-r">${PARK.coins ? topBtns() : walletChip()}</div></div>
-  <div class="sec">
-    <button type="button" class="card tap gr-me" data-pf="me"><span class="pf-av">${avatar('me', 52)}</span><span class="tx"><b>${esc(MEMBERS.me.nick)}<em class="pf-me">나</em></b><small>${MEMBERS.me.bio ? esc(MEMBERS.me.bio) : '한 줄 소개를 적어 보세요'}</small>${pfRoom(MEMBERS.me)}</span><span class="pf-go">꾸미기</span></button>
-    <button type="button" class="card tap gr-room" id="go-room" style="width:100%;text-align:left"><span class="av">${members.slice(0, 5).map(k => `<span>${avatar(k, 34)}</span>`).join('')}</span><div style="flex:1;min-width:0"><b>${ROOM.name}</b><small>같은 선생님 환자 ${members.length}명 · 익명</small><small>오늘 ${msgs.length}마디 · <span class="clim">${mascot(face, 16)}${cl}</span></small></div><span class="chev">${I.chev}</span></button>
-    <div class="card"><div class="ct" style="margin-bottom:2px"><h2>오늘의 활동 셋</h2><span class="fine">${PARK.coins ? '매일 같은 틀 · 안 해도 괜찮아요' : '매일 같은 틀 · 하나마다 코인'}</span></div>
-      ${['haenam', 'ieum', 'seuseuro'].map(mis).join('')}
-      ${PARK.coins ? '' : `<div class="chest ${w.earned.bonus ? 'got' : ''}">${coin('ticket', 30)}<div>${w.earned.bonus ? `<b>세 가지를 다 모았어요.</b> 페치 사용권 +1을 받았어요.` : `세 가지를 다 모으면 <b>페치 사용권 +1</b> · 지금 ${doneN}/3`}<div class="prog"><i style="width:${Math.max(6, doneN / 3 * 100)}%"></i></div></div></div>`}</div>
-    <div class="card"><div class="ct" style="margin-bottom:6px"><h2>방 친구들 오늘</h2><span class="fine">${members.length}명 중 ${[...active, ...(doneN ? ['me'] : [])].filter((v, i, a) => a.indexOf(v) === i).length}명이 하나 이상</span></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${members.map(k => { const did = k === 'me' ? doneN > 0 : active.has(k); return `<button type="button" class="pf-mate" data-pf="${k}" style="opacity:${did ? 1 : .45}">${avatar(k, 34)}<span>${esc(MEMBERS[k].nick)}${k === 'me' ? '<i class="pf-mi">(나)</i>' : ''}</span></button>`; }).join('')}</div>
-      ${early.length ? `<div class="fine" style="margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center"><span style="display:inline-flex;gap:2px">${early.map(k => avatar(k, 20)).join('')}</span><span>아침 10시 전에 나온 사람 ${early.length}명 · 아침에도 이 방에 사람이 있어요</span></div>` : ''}
-      <p class="fine" style="margin-top:8px">${PARK.coins ? '안 해도 괜찮아요, 누구도 재촉하지 않아요.' : '모두 하나씩 하면 방 보너스로 한 명당 사용권 +1이에요. 안 해도 괜찮아요, 누구도 재촉하지 않아요.'}</p></div>
+  return `${subhdr(ROOM.name)}<div class="sec" style="padding-top:8px">
+    <div class="rhm-cover"><img src="${PHOTO(ROOM.cover)}" alt=""><div class="rhm-ov"><b>${KE(`${ROOM.cohort}기 · 8주 중 ${wk}주차`, `Cohort ${ROOM.cohort} · week ${wk} of 8`)}</b><span>${KE(`이번 주 주제 「${th[0]}」`, `This week: ${th[1]}`)}</span><span class="rhm-wk" aria-hidden="true">${COHORT_THEMES.map((_, i) => `<i class="${i < wk ? 'on' : ''}"></i>`).join('')}</span></div></div>
+    <button type="button" class="btn" id="go-room" style="margin:12px 0">${KE('대화방 들어가기', 'Open the chat')}</button>
+    ${md0 === 'join' ? `<button type="button" class="card tap gr-me" data-pf="me"><span class="pf-av">${avatar('me', 56)}</span><span class="tx"><b>${esc(MEMBERS.me.nick)}<em class="pf-me">${KE('나', 'me')}</em></b><small>${MEMBERS.me.bio ? esc(MEMBERS.me.bio) : KE('한 줄 소개를 적어 보세요', 'Add a one-line intro')}</small>${pfRoom(MEMBERS.me)}</span><span class="pf-go">${KE('꾸미기', 'Edit')}</span></button>` : ''}
+    <div class="card"><div class="ct" style="margin-bottom:4px"><h2>${KE('역할판', 'Roles')}</h2><span class="fine">${KE(`오늘 ${rolesDone()}/6 · 주마다 돌아가요`, `${rolesDone()}/6 today · rotates weekly`)}</span></div>
+      ${ROLE_ORDER.map(roleRow).join('')}
+      <p class="fine" style="margin-top:8px">${KE('하루 1분이면 돼요. 놓치면 페치가 대타로 하고 누구도 탓하지 않아요.', 'About a minute a day. If one is missed, Fetch covers it and nobody is blamed.')} ${md0 === 'join' ? `${KE('다음 주 내 역할', 'My role next week')} ${roleChip(roleNext(MEMBERS.me.role), true)}` : ''}</p></div>
+    <div class="card chal"><div class="ct" style="margin-bottom:6px"><h2>${KE('이번 주 방 챌린지', 'This week’s room challenge')}</h2><span class="fine">${KE('같이 하면 덜 미뤄요', 'Easier together')}</span></div>
+      <b class="chal-t">${KE(...CHAL.t)}</b><div class="prog"><i style="width:${Math.min(100, cn / CHAL.goal * 100)}%"></i></div>
+      <div class="chal-r"><span class="num">${KE(`우리 방 ${cn}/${CHAL.goal}번`, `Room total ${cn}/${CHAL.goal}`)}</span>${G().sun === TODAY ? `<span class="ok">${I.check}${KE('오늘 했어요', 'Done today')}</span>` : `<button type="button" class="soft" id="chal-do">${KE('나도 했어요', 'I did it')}</button>`}</div></div>
+    ${md0 === 'join' ? `<div class="card"><div class="ct" style="margin-bottom:2px"><h2>${KE('오늘의 활동 셋', 'Today’s three')}</h2><span class="fine">${PARK.coins ? '매일 같은 틀 · 안 해도 괜찮아요' : '매일 같은 틀 · 하나마다 코인'}</span></div>${['haenam', 'ieum', 'seuseuro'].map(mis).join('')}</div>` : ''}
+    <div class="card"><div class="ct" style="margin-bottom:6px"><h2>${KE('방 친구들 오늘', 'The room today')}</h2><span class="fine">${KE(`${ms.length}명 · 쉬는 사람 ${ms.filter(k => MEMBERS[k].rest).length}`, `${ms.length} people · ${ms.filter(k => MEMBERS[k].rest).length} on a break`)}</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${ms.map(k => { const did = k === 'me' ? doneN > 0 || !!roleAt(MEMBERS.me.role) : active.has(k); return `<button type="button" class="pf-mate${MEMBERS[k].rest ? ' rest' : ''}" data-pf="${k}" style="opacity:${did || MEMBERS[k].rest ? 1 : .5}">${avatar(k, 38)}<span>${esc(MEMBERS[k].nick)}${k === 'me' ? `<i class="pf-mi">${KE('(나)', '(me)')}</i>` : ''}</span>${MEMBERS[k].rest ? `<em>${KE('쉬는 중', 'break')}</em>` : ''}</button>`; }).join('')}</div></div>
+    <div class="card pul"><div class="ct" style="margin-bottom:6px"><h2>${KE('이번 주 한 줄 체크', 'This week’s check-in')}</h2><span class="fine">${KE('금요일까지', 'by Friday')}</span></div>
+      ${pl ? `<p class="p">${I.check} ${KE(`보냈어요 · 이 방 도움 ${pl.help}/5`, `Sent · room helped ${pl.help}/5`)}</p>` : `<p class="p">${KE('이 방이 도움이 됐는지, 지난 2주 기분 두 문항. 30초면 돼요.', 'Did the room help, plus two mood questions about the last two weeks. Thirty seconds.')}</p><button type="button" class="soft" id="pul-open" style="margin-top:8px">${KE('체크하기', 'Check in')}</button>`}
+      <p class="fine" style="margin-top:8px">${KE(`방 평균 ${hp.help.toFixed(1)}/5 · ${hp.n}명 답함 · 내 답은 선생님 카드에만`, `Room average ${hp.help.toFixed(1)}/5 · ${hp.n} answered · my answers go only to my doctor`)}</p></div>
     <div class="card"><div class="ct" style="margin-bottom:6px"><h2>모임지기 페치</h2><span class="pill mute">AI</span></div>
       <div class="who" style="display:flex;gap:10px;align-items:center">${mascot('calm', 40)}<p class="p" style="margin:0">자기를 몰아세우는 말은 보내기 전에 한 번 같이 다듬고, 무거운 말이 이어지면 흐름을 바꿔요. 위험한 말은 방에 올리지 않고 그분께 따로 연락해요.</p></div>
       <div class="kv" style="grid-template-columns:repeat(4,1fr)"><div><small>다듬은 말</small><b class="num">${mod.soft}</b></div><div><small>흐름 바꾸기</small><b class="num">${mod.redirect}</b></div><div><small>가린 말</small><b class="num">${mod.hidden}</b></div><div><small>1:1 연결</small><b class="num">${mod.oneToOne}</b></div></div>
-      <div class="act two" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button type="button" class="soft gray" id="gr-rules">방 규칙</button><button type="button" class="soft gray" id="gr-find">다른 방 찾기</button></div></div>
-    <p class="fine" style="padding:6px 4px 0">이 방은 담당 선생님이 같은 분들끼리만 묶여요. 선생님은 누가 이 방에 있는지와 참여 기록만 보고, 대화 원문은 보지 않아요. 위험 신호가 있던 날만 날짜와 페치가 한 일이 전해져요${S.riskShare ? '' : ' — 지금은 꺼 두었어요'}.</p></div>`;
+      <div class="act two" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button type="button" class="soft gray" id="gr-rules">방 규칙</button><button type="button" class="soft gray" id="go-pact2">${KE('참여 약속', 'Participation pact')}</button></div></div>
+    <p class="fine" style="padding:6px 4px 0">${KE('선생님은 누가 이 방에 있는지와 참여 기록만 보고, 대화 원문은 보지 않아요. 위험 신호가 있던 날만 날짜와 페치가 한 일이 전해져요', 'Your doctor sees who is in this room and how they take part, never the conversation. Only on days with a safety flag do the date and what Fetch did go to them')}${S.riskShare ? '' : KE(' — 지금은 꺼 두었어요', ' — turned off for now')}.</p><div class="endsp" aria-hidden="true"></div></div>`;
 }
 function pRoom(m) {
-  const all = roomMsgs(), [cl, face] = climate(), g = G(), d = new Date(TODAY);
+  const all = roomMsgs(), [cl, face] = climate(), g = G(), d = new Date(TODAY), md0 = GMODE(), mr = MEMBERS.me.role;
+  if (S.view === 'app') { g.seen = all.length; save(); }
   const draft = g.draft ? `<div class="rewrite" role="dialog" aria-label="보내기 전에"><span class="mn" style="font-size:12px;font-weight:800;color:var(--ink2)">모임지기 페치 · 보내기 전에 한 번만</span><div>이렇게 바꿔 보낼까요? 마음은 그대로 두고, 나를 탓하는 말만 뺐어요.</div><div class="q">${esc(g.draft.soft)}</div><div class="o">${esc(g.draft.text)}</div>${g.draft.ex?.ph ? '<div class="fine" style="margin-top:4px">사진은 그대로 함께 보내요</div>' : ''}
     <div class="a"><button type="button" class="soft" id="rw-soft">바꿔서 보내기</button><button type="button" class="soft gray" id="rw-asis">그대로 보내기</button><button type="button" class="link" id="rw-drop" style="width:auto;padding:0 4px">지우기</button></div></div>` : '';
   const gap = all.map((x, i) => i === 0 || atMin(x.at) - atMin(all[i - 1].at) >= 30), lastMe = all.map(x => x.who).lastIndexOf('me');
@@ -15049,9 +15328,24 @@ function pRoom(m) {
   const thread = all.map((x, i) => `${gap[i] ? `<span class="room-time">${ampm(x.at)}</span>` : ''}${msgHTML(x, i, all, gap)}${i === lastMe ? seen : ''}`).join('');
   const acts = ['haenam', 'ieum', 'seuseuro'].map(k => `<button type="button" class="${missionDone(k) ? 'done' : ''}" data-mission="${k}" aria-label="${MLAB[k]}">${coin(k, 24)}</button>`).join('');
   const r = roomRe, rbar = r ? `<div class="re-bar"><div class="t"><b data-i18n-skip>${reTo(r.who)}</b><span>${r.ph ? `<i class="qph">${phInner(r.ph)}</i><em data-en="Photo">사진</em>` : ''}${r.text ? `<em>${esc(r.text)}</em>` : ''}</span></div><button type="button" id="re-x" aria-label="답장 취소">${I.x}</button></div>` : '';
-  return `<div class="room"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><button type="button" class="nm" id="rm-members" aria-label="멤버 보기"><span class="ga">${avatar('night', 26)}${avatar('mint', 26)}</span><span class="t"><b>${ROOM.name}${I.chev}</b><small>같은 선생님 환자 6명 · 익명 · 모임지기 페치</small></span></button><button type="button" class="rb" id="rm-clim" aria-label="방 분위기 · ${cl}">${mascot(face, 26)}</button><button type="button" class="rb" id="rm-rules" aria-label="방 규칙">${I.list}</button></div>
-    <div class="room-scroll" id="room-scroll"><span class="room-day">${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${dow(TODAY)}요일</span>${thread}</div>
-    <div class="room-in"><button type="button" class="room-down" id="room-down" aria-label="맨 아래로">${I.down}</button>${draft}${rbar}<div class="ig-bar ${roomText.trim() ? 'typing' : ''}" id="ig-bar"><button type="button" class="ig-cam" id="room-cam" aria-label="사진 보내기">${I.camera}</button><input type="file" id="room-file" accept="image/*" hidden><input id="room-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="메시지 보내기..." aria-label="모임에 메시지 보내기" value="${esc(roomText)}"><span class="ig-acts">${acts}</span><button type="button" class="ig-send" id="room-send">보내기</button></div></div></div>`;
+  const sp = scribePost(), dg = roomDigest();
+  /* 고정 줄 둘 — 내 역할(함께일 때, 아직 안 했으면)과 하루 요약(보기만 하는 사람의 첫 줄) */
+  const roleBar = md0 === 'join' && !roleAt(mr) ? `<div class="room-role">${roleChip(mr, true)}<span>${KE(...ROLES[mr].d)}</span><button type="button" class="soft" id="role-do2">${KE('하기', 'Do it')}</button></div>` : '';
+  const pin = `<div class="room-pin"><b>${sp ? esc(KE(`오늘의 기록 · ${MEMBERS.me.nick}`, `Today’s record · ${I18N.tx(MEMBERS.me.nick)}`)) : KE('페치의 하루 요약', 'Fetch’s day summary')}</b>${sp ? `<p>${esc(sp.text)}</p>` : `<ol>${dg.map(l => `<li>${esc(l)}</li>`).join('')}</ol>`}</div>`;
+  const input = md0 === 'join' ? `<div class="ig-bar ${roomText.trim() ? 'typing' : ''}" id="ig-bar"><button type="button" class="ig-cam" id="room-cam" aria-label="사진 보내기">${I.camera}</button><input type="file" id="room-file" accept="image/*" hidden><input id="room-in" type="text" autocomplete="off" enterkeyhint="send" placeholder="메시지 보내기..." aria-label="모임에 메시지 보내기" value="${esc(roomText)}"><span class="ig-acts">${acts}</span><button type="button" class="ig-send" id="room-send">보내기</button></div>`
+    : `<div class="room-watch"><span>${md0 === 'watch' ? KE('보기만 하는 중 · 마음에 닿는 말에 나도요를 눌러요', 'Just reading · tap me-too on what lands') : KE('쉬는 중이에요 · 자리는 지켜 둘게요', 'On a break · your seat is kept')}</span><button type="button" class="soft" data-gmode="join">${KE('함께하기', 'Join in')}</button></div>`;
+  return `<div class="room${md0 === 'join' ? '' : ' watch'}"><div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><button type="button" class="nm" id="rm-members" aria-label="멤버 보기"><span class="ga">${avatar('night', 26)}${avatar('mint', 26)}</span><span class="t"><b>${ROOM.name}${I.chev}</b><small>${KE(`${ROOM.cohort}기 · ${mates().length}명 · 익명 · 모임지기 페치`, `Cohort ${ROOM.cohort} · ${mates().length} people · anonymous · Fetch hosts`)}</small></span></button><button type="button" class="rb" id="rm-clim" aria-label="방 분위기 · ${cl}">${mascot(face, 26)}</button><button type="button" class="rb" id="rm-home" aria-label="${KE('방 홈', 'Room home')}">${I.list}</button></div>
+    ${roleBar}<div class="room-scroll" id="room-scroll">${pin}<span class="room-day">${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${dow(TODAY)}요일</span>${thread}</div>
+    <div class="room-in"><button type="button" class="room-down" id="room-down" aria-label="맨 아래로">${I.down}</button>${draft}${rbar}${input}</div></div>`;
+}
+/* 내 역할 하기 — 오늘의 기록: 페치가 세 줄 초안을 쓰고, 고쳐서 올린다(이름이 겹치는 roleSheet는 「말해 둔 일」의 역할 시트) */
+function myRoleSheet() {
+  const mr = MEMBERS.me.role, dg = roomDigest().join('\n');
+  sheet(`<div class="rols">${roleChip(mr)}<h2 style="margin-top:8px">${KE(...ROLES[mr].d)}</h2><p class="p">${KE('페치가 오늘 방을 세 줄로 정리해 뒀어요. 고쳐서 올리면 방 맨 위에 오늘의 기록으로 걸려요.', 'Fetch drafted today in three lines. Edit it and post; it pins to the top of the room as today’s record.')}</p>
+    <textarea class="vinput" id="rol-in" rows="4" maxlength="240" aria-label="${KE('오늘의 기록', 'Today’s record')}">${esc(dg)}</textarea>
+    <button type="button" class="btn" id="rol-go" style="margin-top:10px">${KE('올리기', 'Post')}</button><button type="button" class="link" id="rol-skip">${KE('오늘은 페치에게 맡길게요', 'Let Fetch do it today')}</button></div>`,
+    bg => { $('#rol-go', bg).onclick = () => { const v = $('#rol-in', bg).value.trim(); if (!v) return; bg.remove(); roomPost({ kind: 'role', role: mr, text: v }); const g = G(); g.roleDay = TODAY; g.roleAt = hhmm(NOW_MIN); save(); renderAll(); toast(KE('오늘의 기록을 걸었어요', 'Today’s record is pinned')); };
+      $('#rol-skip', bg).onclick = () => { bg.remove(); toast(KE('괜찮아요 · 22시에 페치가 대신 올려요', 'No problem · Fetch posts it at 10 p.m.')); }; });
 }
 function roomPost(x) { G().msgs.push({ at: hhmm(NOW_MIN), who: 'me', ...x }); save(); }
 function roomFetch(kind, text) { G().msgs.push({ at: hhmm(NOW_MIN), who: 'fetch', kind, text }); save(); }
@@ -15108,47 +15402,85 @@ function missionSheet(k, pre) {
 function roomRules() {
   sheet(`<h2>${ROOM.name} 규칙</h2><ul class="agenda" style="margin-top:10px">${['담당 선생님이 같고, 같은 이유로 진료받는 분들만 모인 방이에요. 선생님은 누가 있는지와 참여 기록만 알고, 대화는 보지 않아요.', '닉네임만 써요. 실명, 연락처, 진료 날짜와 시간은 나누지 않아요. 같은 병원이라 대기실에서 마주칠 수도 있어요.', '사진은 하늘, 밥, 산책길처럼 오늘 본 장면만 올려요. 얼굴, 이름표, 집이나 학교, 상처나 약이 보이는 사진은 올리지 않아요.', '조언보다 응원. 「해 봐」보다 「그럴 수 있어요」.', '약 이름과 용량은 이야기하지 않아요. 약은 선생님과 정해요.', '위험한 방법이나 자해 이야기는 올라가지 않아요. 페치가 따로 연락해요.', '하루 활동은 안 해도 괜찮아요. 누구도 재촉하지 않아요.'].map((r, i) => `<li><i>${i + 1}</i><span>${r}</span></li>`).join('')}</ul><p class="fine" style="margin-top:10px">모임지기 페치는 AI예요. 판단이 틀릴 수 있어서, 가린 말은 본인에게 먼저 알리고 다시 보낼 수 있게 해요.</p>`);
 }
+/* 방은 이렇게 묶어요 — 들어가기 전 확인 → 묶는 순서 → 빼는 것. 기수는 6명, 8주 닫힌 방, 빈자리는 1–3주차에만 채운다 */
+const MATCH = {
+  gate: [['담당 의료진이 모임을 권했어요(동의)', 'Your clinician recommended the room (consent)'], ['최근 2주 안전 신호가 없어요', 'No safety flags in the last two weeks'], ['PHQ-9 20점 미만 · 그 이상이면 1:1과 선생님 버블부터', 'PHQ-9 under 20 · above that, one-to-one care and clinician bubbles first'], ['성인 방 · 청소년은 따로', 'Adult rooms · teens are separate']],
+  order: [['같은 진단군 · 같은 치료 단계(시작 8주 안 / 유지기)', 'Same diagnosis group and stage of care (first 8 weeks / maintenance)'], ['같은 기관이 먼저 · 원하면 「같은 병원 사람 빼기」', 'Same clinic first · or opt out of people from your clinic'], ['깨어 있는 시간대가 겹치는 사람', 'Overlapping waking hours'], ['되찾고 싶은 것이 같은 사람(잠 · 움직임 · 사람)', 'The same thing to win back (sleep, movement, people)'], ['말하는 방식 섞기 · 방마다 말하는 사람 2명 이상', 'A mix of talkers and readers · at least two talkers per room'], ['나이대와 생활 단계(학생 · 직장 · 돌봄)', 'Age band and life stage (study, work, caring)'], ['고를 수 있음 · 같은 성별끼리', 'Optional · same gender only']],
+  out: [['서로 아는 사이(같은 학교 · 회사 신호)', 'People who know each other (same school or workplace signals)'], ['갈등으로 방을 나간 사람끼리 다시 묶지 않아요', 'People who left over a conflict aren’t matched again']]
+};
+function matchSheet() {
+  const li = (a, n) => a.map((r, i) => `<li><i>${n ? i + 1 : '·'}</i><span>${KE(...r)}</span></li>`).join('');
+  sheet(`<h2>${KE('방은 이렇게 묶어요', 'How rooms are matched')}</h2><p class="p">${KE('6–8명 · 8주 닫힌 방(기수제). 같이 시작해 같이 졸업해요. 빈자리는 1–3주차에만 채워요.', 'Six to eight people · a closed eight-week cohort. Start together, graduate together. Empty seats are filled only in weeks 1–3.')}</p>
+    <h3 class="gx-h">${KE('들어가기 전 확인', 'Before joining')}</h3><ul class="agenda">${li(MATCH.gate)}</ul>
+    <h3 class="gx-h">${KE('묶는 순서', 'Matching order')}</h3><ul class="agenda">${li(MATCH.order, 1)}</ul>
+    <h3 class="gx-h">${KE('빼는 것', 'Kept apart')}</h3><ul class="agenda">${li(MATCH.out)}</ul>
+    <p class="fine" style="margin-top:10px">${KE('어느 방이든 서로는 닉네임과 3D 캐릭터만 알아요. 배정은 페치가 하고 담당 의료진이 확인해요.', 'In every room people know only each other’s nickname and 3D character. Fetch proposes the match and your clinician confirms it.')}</p>
+    <button type="button" class="btn" id="mt-try" style="margin-top:12px">${KE('질문 셋으로 비슷한 방 찾아보기', 'Try it: three questions')}</button>`,
+    bg => { $('#mt-try', bg).onclick = () => { bg.remove(); findRoom(); }; });
+}
 const ROOM_Q = [['언제 주로 깨어 있어요?', ['아침형', '낮', '밤이 편해요']], ['어떤 방이 편해요?', ['조용히 보기만', '가끔 말하기', '수다도 좋아요']], ['요즘 되찾고 싶은 것', ['잠', '움직임', '사람']]];
 function findRoom() {
-  const Q = ROOM_Q;
-  const pick = [];
+  const Q = ROOM_Q, pick = [];
   const step = () => { const i = pick.length;
-    if (i === Q.length) { sheet(`<div style="text-align:center">${fetch3d('cheer', 'cheer', 96)}<h2 style="margin-top:8px">같은 선생님 환자 중 비슷한 다섯 명을 찾았어요</h2><p class="p">${pick.join(' · ')} · 모두 익명 닉네임이에요. <span class="demo">시연</span></p><button type="button" class="btn" id="fr-ok" style="margin-top:14px">지금 방에 있을게요</button></div>`, bg => { $('#fr-ok', bg).onclick = () => bg.remove(); }); return; }
+    if (i === Q.length) { sheet(`<div style="text-align:center">${fetch3d('cheer', 'cheer', 96)}<h2 style="margin-top:8px">${KE('조건에 맞는 다섯 명을 찾았어요', 'Found five people who fit')}</h2><p class="p">${pick.join(' · ')} · ${KE('담당 선생님이 확인하면 다음 기수로 들어가요.', 'Once your clinician confirms, you join the next cohort.')} <span class="demo">시연</span></p><button type="button" class="btn" id="fr-ok" style="margin-top:14px">${KE('좋아요', 'Sounds good')}</button></div>`, bg => { $('#fr-ok', bg).onclick = () => bg.remove(); }); return; }
     sheet(`<p class="fine">${i + 1} / ${Q.length}</p><h2>${Q[i][0]}</h2><div class="pick">${Q[i][1].map(o => `<button type="button" data-o="${o}">${o}</button>`).join('')}</div>`, bg => bg.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { bg.remove(); pick.push(b.dataset.o); step(); })); };
-  /* 묶는 순서 — 같은 담당의 · 같은 진단이 먼저, 다섯 명이 안 되면 같은 병원의 같은 진단. 질문 셋은 그 안에서 고른다 */
-  sheet(`<h2>방은 이렇게 찾아요</h2><ul class="agenda" style="margin-top:10px">${['담당 선생님이 같고, 같은 이유로 진료받는 분', '다섯 명이 안 되면 같은 병원에서 같은 이유로 진료받는 분까지', '그 안에서 깨어 있는 시간과 이야기 방식이 비슷한 분'].map((r, i) => `<li><i>${i + 1}</i><span>${r}</span></li>`).join('')}</ul><p class="fine" style="margin-top:10px">어느 쪽이든 서로는 닉네임만 알아요. 질문 세 개로 비슷한 분을 골라요.</p><button type="button" class="btn" id="fr-go" style="margin-top:12px">시작하기</button>`,
-    bg => { $('#fr-go', bg).onclick = () => { bg.remove(); step(); }; });
+  step();
+}
+/* 참여 약속 — 성실히 참여하지 않을 때. 읽기만 해도 출석, 단계는 3일 · 7일 · 14일, 규칙 위반은 따로. 진료와 요금에는 영향 없음 */
+const PACT = [
+  ['읽기만 해도 출석이에요', 'Reading counts as showing up', '나도요 하나, 보기만 해도 괜찮아요.', 'One me-too, or just reading, is enough.'],
+  ['3일 조용하면', 'Quiet for 3 days', '페치가 나에게만 「보기만 해도 괜찮아요」라고 묻고, 역할은 대타를 제안해요.', 'Fetch checks in privately (“just reading is fine”) and offers someone to cover your role.'],
+  ['7일 조용하면', 'Quiet for 7 days', '방에는 「쉬는 중」으로만 보여요. 역할은 다른 사람이나 페치에게 넘기고, 페치가 1:1로 안부를 물어요.', 'The room sees only “on a break”. Your role passes on, and Fetch asks after you one-to-one.'],
+  ['14일 조용하면', 'Quiet for 14 days', '자리를 다음 사람에게 열어요. 다음 기수 대기에 올려 두고, 돌아올 땐 한 번에 들어와요.', 'Your seat opens up. You go on the next cohort’s list and can come back in one tap.'],
+  ['규칙을 어기면', 'If rules are broken', '비난 · 홍보 · 연락처 요구는 경고 → 24시간 쉬기 → 내보내기 순서예요. 신고는 페치가 먼저 봐요.', 'Attacks, advertising or asking for contacts: a warning, then a 24-hour pause, then removal. Fetch reviews reports first.']
+];
+function pactSheet() {
+  sheet(`<h2>${KE('참여 약속', 'Participation pact')}</h2><p class="p">${KE('쉬어도 괜찮아요. 방이 비지 않게 하는 순서만 정해 뒀어요. 진료와 요금에는 아무 영향이 없어요.', 'Breaks are fine. This is only the order that keeps the room from going empty. It never affects your care or your plan.')}</p>
+    <ol class="pact">${PACT.map(([t, te, d, de], i) => `<li><i>${i + 1}</i><div><b>${KE(t, te)}</b><span>${KE(d, de)}</span></div></li>`).join('')}</ol>
+    <div class="pact-demo">${avatar('cloud', 32)}<span>${KE(`지금 이 방의 ${MEMBERS.cloud.nick} 님은 ${MEMBERS.cloud.rest}일째 쉬는 중이에요. 이번 주 역할은 없고, 자리는 14일까지 지켜요.`, `${I18N.tx(MEMBERS.cloud.nick)} in this room is on day ${MEMBERS.cloud.rest} of a break: no role this week, seat kept until day 14.`)}</span></div>`);
 }
 function modSheet() {
-  const [cl, face] = climate(), g = G();
+  const [cl, face] = climate(), g = G(), hp = roomHelp();
   sheet(`<div class="lead" style="display:flex;gap:10px;align-items:center">${mascot(face, 48)}<div><h2>방 분위기 · ${cl}</h2><p class="p">최근 여섯 마디 중 무거운 말이 몇 개인지 봐요. 흐름이 가라앉으면 모임지기가 바꿔요.</p></div></div>
-    <div class="prev" style="margin-top:12px">${[...ROOM_SEED, ...g.msgs].filter(x => x.who === 'fetch' && x.kind !== 'mission').map(x => `<div class="r"><b>${x.kind === 'redirect' ? '흐름 바꾸기' : '응원 부탁'}</b><span>${x.at}</span></div>`).join('')}<div class="r"><b>가린 말 · 1:1 연결</b><span>15:02</span></div>${grpOwnFlags().map(f => `<div class="r"><b>내 말 · 1:1 연결</b><span>${f.at}</span></div>`).join('')}${g.soft ? `<div class="r"><b>다듬어 보낸 말</b><span>${g.soft}번</span></div>` : ''}</div>`);
+    <div class="prev" style="margin-top:12px">${[...ROOM_SEED, ...g.msgs].filter(x => x.who === 'fetch' && x.kind !== 'mission' && x.kind !== 'profile').map(x => `<div class="r"><b>${x.kind === 'redirect' ? '흐름 바꾸기' : '응원 부탁'}</b><span>${x.at}</span></div>`).join('')}<div class="r"><b>가린 말 · 1:1 연결</b><span>15:02</span></div>${grpOwnFlags().map(f => `<div class="r"><b>내 말 · 1:1 연결</b><span>${f.at}</span></div>`).join('')}${g.soft ? `<div class="r"><b>다듬어 보낸 말</b><span>${g.soft}번</span></div>` : ''}
+      <div class="r"><b>${KE('이번 주 방 도움 평균', 'Room helpfulness this week')}</b><span>${hp.help.toFixed(1)}/5 · ${KE(`${hp.n}명`, `${hp.n} answers`)}</span></div></div>
+    <p class="fine" style="margin-top:8px">${KE('평균이 3 아래로 내려가면 모임지기가 방 규칙을 다시 짚고, 담당 의료진에게 방 단위로만 알려요.', 'If the average drops below 3, the host revisits the room rules and tells the clinicians at room level only.')}</p>`);
 }
 /* 의사 대시보드용 모임 기록 — 수아는 실시간, 나머지 다섯 명은 생성한 예시.
    담당의(김서연)와 진단(우울증)이 같은 여섯 명이라 모두 한 방(새벽 산책방)이다.
    오늘 15:02 방에서 가려진 말(ROOM_SEED)이 오세훈 님의 위험 신호다 — 환자 앱과 의사 화면이 같은 사건을 본다 */
 const GROUP_DEMO = {
-  jh: { room: '새벽 산책방', days: 11, sdt: [5, 4, 3], soft: 0, used: 14, flags: [] },
-  mj: { room: '새벽 산책방', days: 6, sdt: [2, 3, 1], soft: 2, used: 9, flags: [] },
-  wj: { room: '새벽 산책방', days: 3, sdt: [1, 0, 1], soft: 0, used: 2, flags: [] },
-  jw: { room: '새벽 산책방', days: 12, sdt: [6, 5, 4], soft: 1, used: 17, flags: [] },
-  sh: { room: '새벽 산책방', days: 5, sdt: [1, 2, 0], soft: 3, used: 6, flags: RISK_DEMO_GROUP.sh }
+  jh: { room: '새벽 산책방', days: 11, sdt: [5, 4, 3], soft: 0, used: 14, flags: [], role: 'plan', mode: 'join', roleDays: 9, help: 4, phq2: 3 },
+  mj: { room: '새벽 산책방', days: 6, sdt: [2, 3, 1], soft: 2, used: 9, flags: [], role: 'cheer', mode: 'join', roleDays: 6, help: 4, phq2: 2 },
+  wj: { room: '새벽 산책방', days: 3, sdt: [1, 0, 1], soft: 0, used: 2, flags: [], role: null, mode: 'watch', roleDays: 0, help: 3, phq2: 4 },
+  jw: { room: '새벽 산책방', days: 12, sdt: [6, 5, 4], soft: 1, used: 17, flags: [], role: 'open', mode: 'join', roleDays: 11, help: 5, phq2: 2 },
+  sh: { room: '새벽 산책방', days: 5, sdt: [1, 2, 0], soft: 3, used: 6, flags: RISK_DEMO_GROUP.sh, role: 'bridge', mode: 'join', roleDays: 3, help: 2, phq2: 5 }
 };
 const ROOM_DX = '우울증';
 function groupOf(P) {
   if (P.id !== 'sua') return GROUP_DEMO[P.id];
-  const w = W(), g = G(), today = k => missionDone(k) ? 1 : 0;
-  return { room: ROOM.name, days: 8 + (Object.keys(g.done || {}).length || g.msgs.length ? 1 : 0), sdt: [3 + today('haenam'), 2 + today('ieum'), 1 + today('seuseuro')], soft: g.soft, used: 12 + w.used, flags: grpOwnFlags() };
+  const w = W(), g = G(), today = k => missionDone(k) ? 1 : 0, pl = pulseNow();
+  return { room: ROOM.name, days: 8 + (Object.keys(g.done || {}).length || g.msgs.length ? 1 : 0), sdt: [3 + today('haenam'), 2 + today('ieum'), 1 + today('seuseuro')], soft: g.soft, used: 12 + w.used, flags: grpOwnFlags(),
+    role: GMODE() === 'join' ? MEMBERS.me.role : null, mode: GMODE(), roleDays: 7 + (g.roleDay === TODAY ? 1 : 0), help: pl ? pl.help : null, phq2: pl ? pl.phq[0] + pl.phq[1] : null };
 }
 const grpOwnFlags = () => (S.risk || []).filter(f => f.src === 'group');
 const groupFlags = m => riskFlags(m).filter(f => f.src === 'group');
 function bindGroup(m, on, all) {
   on('go-room', () => push('room'));
+  all('[data-room]', () => push('roomhome'));
+  on('rm-home', () => { if (S.stack.some(x => x.name === 'roomhome')) pop(); else push('roomhome'); });
+  all('[data-gmode]', b => gmodeSet(b.dataset.gmode));
+  on('gm-hide', () => { S.groupHide = !S.groupHide; save(); verSync(); renderAll(); toast(S.groupHide ? KE('모임 탭을 숨겼어요 · 설정에서 다시 켜요', 'Group tab hidden · turn it back on in Settings') : KE('모임 탭이 돌아왔어요', 'The group tab is back')); });
+  on('go-match', matchSheet); on('go-pact', pactSheet); on('go-pact2', pactSheet); on('pul-open', pulseSheet);
+  on('role-do', myRoleSheet); on('role-do2', myRoleSheet);
+  on('chal-do', () => { G().sun = TODAY; save(); renderAll(); toast(KE('우리 방 챌린지에 하나 더했어요', 'Added one to the room challenge')); });
+  all('[data-mt]', b => { const g = G(), mt = g.mt || (g.mt = {}), i = b.dataset.mt; if (mt[i]) delete mt[i]; else mt[i] = 1; save(); roomRefresh(); });
   all('[data-mission]', b => { if (missionDone(b.dataset.mission)) { toast('오늘은 이미 했어요'); return; } missionSheet(b.dataset.mission); });
-  on('gr-rules', roomRules); on('gr-find', findRoom); on('rm-clim', modSheet); on('rm-members', membersSheet); on('rm-rules', roomRules);
+  on('gr-rules', roomRules); on('gr-find', matchSheet); on('rm-clim', modSheet); on('rm-members', membersSheet); on('rm-rules', roomRules);
   all('[data-pf]', b => b.classList.contains('gr-me') ? profileEdit() : profileSheet(b.dataset.pf));
+  bindBubble(on, all);
   const ri = $('#room-in'), rs = $('#room-scroll');
-  if (rs) rs.scrollTop = rs.scrollHeight;
+  if (rs && !$('#bb-in')) rs.scrollTop = rs.scrollHeight;
   const rd = $('#room-down'); if (rs && rd) { rs.onscroll = () => rd.classList.toggle('on', rs.scrollHeight - rs.scrollTop - rs.clientHeight > 160); rd.onclick = () => rs.scrollTo({ top: rs.scrollHeight, behavior: 'smooth' }); }
   if (ri) { kbBind(ri, rs); ri.oninput = () => { roomText = ri.value; $('#ig-bar')?.classList.toggle('typing', !!ri.value.trim()); }; ri.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('#room-send').click(); if (e.key === 'Escape') ri.blur(); }; }
   on('room-send', () => { const v = ri ? ri.value.trim() : ''; if (v) roomSend(v, false, roomRe ? { re: roomRe } : {}); });
@@ -15159,20 +15491,136 @@ function bindGroup(m, on, all) {
   on('room-cam', () => $('#room-file')?.click());
   const rf = $('#room-file'); if (rf) rf.onchange = () => { const f = rf.files && rf.files[0]; rf.value = ''; if (f) photoPick(f); };
   all('[data-re]', b => startReply(+b.dataset.re)); all('[data-jump]', b => roomJump(+b.dataset.jump)); all('[data-phv]', b => photoView(+b.dataset.phv));
-  if (rs) roomSwipe(rs);
+  if (rs && $('#room-in')) roomSwipe(rs);
 }
 /* ── 단체방 버전 — 오늘 탭의 한 줄(방으로 가는 입구)과 의사 진료 전 카드(참여 기록만) ── */
 function groupToday(m) {
-  const msgs = roomMsgs(), early = new Set(msgs.filter(x => !['fetch', 'me'].includes(x.who) && x.kind !== 'hidden' && x.at < '10:00').map(x => x.who)).size, doneN = ['haenam', 'ieum', 'seuseuro'].filter(missionDone).length;
-  return `<button type="button" class="card tap grp-today" data-go="group"><span class="av">${['night', 'window', 'turtle'].map(k => `<span>${avatar(k, 28)}</span>`).join('')}</span><span class="tx"><b>${ROOM.name}${vtag('group')}</b><small>${KE(`아침에 ${early}명이 나왔어요 · 오늘의 활동 ${doneN}/3`, `${early} people showed up this morning · today's activities ${doneN}/3`)}</small></span><span class="chev">${I.chev}</span></button>`;
+  if (S.groupHide || GMODE() === 'rest') return '';
+  const mr = MEMBERS.me.role, un = roomUnread() + Object.keys(BUBBLES).reduce((a, id) => a + bubUnread(id), 0), join = GMODE() === 'join';
+  return `<button type="button" class="card tap grp-today" data-go="group"><span class="av">${['night', 'window', 'turtle'].map(k => `<span>${avatar(k, 28)}</span>`).join('')}</span><span class="tx"><b>${ROOM.name}${vtag('group')}</b><small>${join && !roleAt(mr) ? KE(`오늘 내 역할 「${ROLES[mr].n[0]}」 · 1분`, `Your role today: ${ROLES[mr].n[1]} · 1 min`) : KE(`새 소식 ${un}개 · 오늘 역할 ${rolesDone()}/6`, `${un} new · roles today ${rolesDone()}/6`)}</small></span><span class="chev">${I.chev}</span></button>`;
 }
 function dvGroupCard(m) {
   const g = groupOf(m.P); if (!g) return '';
-  const fl = groupFlags(m);
+  const fl = groupFlags(m), md0 = GMODES[g.mode || 'join'];
   return dvCard(`${KE('모임', 'Group room')} · ${esc(g.room)}${vtag('group')}`, KE('참여 기록만 · 대화 원문은 안 보여요', 'Participation only · no transcripts'),
-    `<div class="dv-v"><b class="num">${g.days}${KE('일', ' days')}</b> ${KE('지난 진료 이후 방에 들어옴', 'in the room since the last visit')}</div>
+    `<div class="dv-v"><b class="num">${g.days}${KE('일', ' days')}</b> ${KE('지난 진료 이후 방에 들어옴', 'in the room since the last visit')} · ${KE(`${ROOM.cohort}기 ${cohortWeek()}주차`, `cohort ${ROOM.cohort}, week ${cohortWeek()}`)} · ${KE(md0[0], md0[1])}</div>
+    ${dvLab(KE('역할', 'Role'))}<div class="dv-row">${g.role ? dvWd(KE(...ROLES[g.role].n), KE(`${g.roleDays}일 수행`, `${g.roleDays} days done`)) : g.mode === 'rest' ? dvWd(KE('쉬는 중 · 역할 없음', 'On a break · no role')) : dvWd(KE('역할 없음 · 보기만', 'No role · just reading'))}</div>
     ${dvLab(KE('이번 주 활동 · 해냄 · 이음 · 스스로', 'This week · did it · connect · my choice'))}<div class="dv-row">${dvWd(KE('해냄', 'Did it'), g.sdt[0])}${dvWd(KE('이음', 'Connect'), g.sdt[1])}${dvWd(KE('스스로', 'My choice'), g.sdt[2])}</div>
+    ${dvLab(KE('주간 한 줄 체크 · 환자가 보낸 것', 'Weekly check-in · from the patient'))}<div class="dv-row">${g.help != null ? `${dvWd(KE('이 방 도움', 'Room helped'), `${g.help}/5`)}${dvWd('PHQ-2', `${g.phq2}/6${g.phq2 >= 3 ? KE(' · 3점 이상', ' · 3 or more') : ''}`)}` : dvWd(KE('이번 주 아직 안 보냄', 'Not sent this week'))}</div>
     ${dvLab(KE('모임지기 페치가 한 일', 'What Fetch, the host, did'))}<div class="dv-v">${KE(`보내기 전에 같이 다듬은 말 ${g.soft}번`, `${g.soft} messages softened before sending`)}${fl.length ? ` · <b>${KE(`안전 신호 ${fl.length}회`, `${fl.length} safety flags`)}</b>` : ''}</div>`, 'dv-grp');
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   선생님 버블 — 아이돌 메시지 앱 「버블」 형식. 의료진이 구독자 모두에게 보내고, 받는 사람에게는 1:1 대화처럼 보인다.
+   {이름}은 받는 사람의 닉네임으로 바뀐다 · 답장은 선생님만 보고 하나하나 답하지 않는다 · 답장 글자 수는 함께한 날만큼 늘어난다.
+   내 담당 선생님 버블은 병원이 켜고(무료), 스타 의료진은 플러스에 포함(따로 구독은 시연 가격).
+   진료 · 처방은 여기서 하지 않는다(의료광고 · 진료 규정). 스타 의료진은 가상 인물이고 사진은 Unsplash 스톡 모델이다
+   ═════════════════════════════════════════════════════════════════════ */
+const BUBBLES = {
+  kim: { n: '김서연', en: 'Dr. Kim Seoyeon', t: ['정신건강의학과 전문의 · 내 담당', 'Psychiatrist · my doctor'], photo: 'dr-kim', subs: 132, mine: true, d0: U(8, 21),
+    seed: [
+      { t: U(9, 12), at: '18:00', kind: 'qa', text: ['이번 주 많이 받은 질문 — 「약을 먹으면 성격이 바뀌나요?」 아니요. 바닥까지 내려간 기분을 받쳐 주는 거지, {이름} 님을 다른 사람으로 바꾸지 않아요.', 'Most-asked this week: "Will medication change my personality?" No. It holds your mood up from the floor; it doesn’t make you someone else, {이름}.'] },
+      { t: U(9, 14), at: '08:10', ph: 'b-coffee', w: 800, h: 1200, text: ['{이름} 님, 좋은 아침이에요. 진료실 창가에서 커피 한 잔. 약을 바꾸고 첫 3주는 몸이 먼저 적응하느라 아침이 무거울 수 있어요.', 'Good morning, {이름}. Coffee by the clinic window. For the first three weeks after a medication change, mornings can feel heavy while the body adjusts.'] },
+      { t: U(9, 16), at: '12:40', ph: 'b-park', w: 800, h: 1200, text: ['점심 먹고 병원 뒤 산책길을 10분 걸었어요. 걷는 동안엔 「잘하고 있나」를 잠깐 내려놔도 돼요.', 'Walked ten minutes on the path behind the clinic after lunch. While you walk, you can put down "am I doing this right" for a bit.'] },
+      { t: U(9, 17), at: '19:05', voice: 9, text: ['오늘 하루도 버틴 {이름} 님에게. 다음 진료 때 이번 주 이야기 꼭 들려주세요.', 'To {이름}, who got through today too. Tell me about this week at your next visit.'] }
+    ] },
+  yoon: { n: '윤재하', en: 'Dr. Yoon Jaeha', t: ['수면 클리닉 · 정신건강의학과 전문의', 'Psychiatrist · sleep clinic'], photo: 'dr-yoon', subs: 18400, star: true, d0: U(9, 2),
+    seed: [
+      { t: U(9, 13), at: '21:00', kind: 'qa', text: ['이번 주 많이 받은 질문 — 「주말에 몰아 자도 되나요?」 평일보다 한 시간 넘게 늦게 일어나지 않는 쪽이 월요일을 지켜 줘요.', 'Most-asked this week: "Can I catch up on sleep at the weekend?" Waking no more than an hour later than on weekdays protects your Monday.'] },
+      { t: U(9, 15), at: '22:30', ph: 'b-lamp', w: 800, h: 1200, text: ['{이름} 님, 침대에서 30분 넘게 뒤척였다면 잠깐 일어나서 어두운 조명 아래 지루한 걸 해 봐요. 침대는 자는 곳으로만.', '{이름}, if you’ve tossed for more than 30 minutes, get up for a bit and do something dull under dim light. Keep the bed for sleep.'] },
+      { t: U(9, 16), at: '23:10', ph: 'b-moon', w: 800, h: 1000, text: ['오늘 달이 얇아요. 휴대폰은 침대에서 팔이 닿지 않는 곳에 두고 자요.', 'Thin moon tonight. Leave the phone out of arm’s reach of the bed.'] },
+      { t: U(9, 17), at: '07:20', voice: 7, text: ['일어나자마자 커튼부터 열어요. 아침 빛이 오늘 밤 잠을 당겨 줘요.', 'Open the curtains first thing. Morning light pulls tonight’s sleep earlier.'] }
+    ] },
+  han: { n: '한소율', en: 'Han Soyul', t: ['상담심리사 · 마음근육 연구소', 'Counseling psychologist'], photo: 'co-han', subs: 9200, star: true, d0: null,
+    seed: [
+      { t: U(9, 16), at: '09:00', ph: 'b-journal', w: 800, h: 533, text: ['{이름} 님, 오늘 마음 날씨를 한 단어로 적어 볼래요? 맑음, 흐림, 비… 다 괜찮아요.', '{이름}, can you write today’s inner weather in one word? Clear, cloudy, rain… all fine.'] },
+      { t: U(9, 17), at: '13:00', ph: 'b-leaves', w: 800, h: 800, text: ['잎사귀 사이로 해가 들어오는 걸 30초만 봐요. 지금 여기로 돌아오는 연습이에요.', 'Watch the sun come through the leaves for thirty seconds. Practice for coming back to here and now.'] },
+      { t: U(9, 17), at: '20:30', text: ['오늘 나를 칭찬할 일 하나만 답장으로 보내 주세요. 다 읽어요.', 'Reply with one thing you can praise yourself for today. I read them all.'] }
+    ] }
+};
+/* 내 구독 상태 — 담당 선생님은 병원이 켜 두고, 스타는 하나만 구독한 채로 시작한다. seen은 읽은 메시지 수 */
+const BS = id => { const g = G(), b = g.bub || (g.bub = {}); return b[id] || (b[id] = { sub: id !== 'han', seen: BUBBLES[id].seed.length - 1, replies: [], extra: [], d0: BUBBLES[id].d0 }); };
+const bubName = () => I18N.lang === 'en' ? I18N.tx(nick()) : nick();
+const bubText = x => x.text ? KE(...(Array.isArray(x.text) ? x.text : [x.text, x.text])).replace(/\{(이름|name)\}/g, () => bubName()) : '';
+const bubMsgs = id => [...BUBBLES[id].seed, ...(BS(id).extra || [])];
+const bubUnread = id => BS(id).sub ? Math.max(0, bubMsgs(id).length - BS(id).seen) : 0;
+const bubDay = id => Math.max(1, Math.round((TODAY - (BS(id).d0 || TODAY)) / DAY) + 1);
+const bubLimit = id => Math.min(80, 20 + bubDay(id));   // 버블처럼 — 함께한 날만큼 답장이 길어진다
+const fmtK = n => n >= 10000 ? KE(`${(n / 10000).toFixed(1).replace(/\.0$/, '')}만 명`, `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`) : KE(`${n.toLocaleString()}명`, n.toLocaleString());
+const bubPh = (b, s) => `<span class="bph" style="width:${s}px;height:${s}px"><img src="${PHOTO(b.photo)}" alt="" loading="lazy"></span>`;
+function bubRow(id) {
+  const b = BUBBLES[id], s = BS(id), last = bubMsgs(id).slice(-1)[0], un = bubUnread(id);
+  return `<button type="button" class="rl-bub tap" data-bub="${id}">${bubPh(b, 46)}<span class="tx"><b>${esc(KE(b.n, b.en))}${b.star ? `<i class="star">${KE('스타', 'Star')}</i>` : b.mine ? `<i class="mine">${KE('내 담당', 'Mine')}</i>` : ''}</b><em>${KE(...b.t)}</em>
+    <small>${s.sub ? esc(last.voice ? KE('음성 메시지', 'Voice message') : last.ph && !last.text ? KE('사진', 'Photo') : bubText(last)) : KE(`구독 ${fmtK(b.subs)} · 구독하면 메시지가 와요`, `${fmtK(b.subs)} subscribers · subscribe to get messages`)}</small></span>
+    <span class="r">${s.sub ? `<small>D+${bubDay(id)}</small>${un ? `<i class="rl-un">${un}</i>` : ''}` : `<span class="pill">${KE('구독', 'Subscribe')}</span>`}</span></button>`;
+}
+let bubText0 = {};   // 적던 답장 — 화면을 다시 그려도 남는다
+function pBubble(m, id) {
+  const b = BUBBLES[id], s = BS(id), nm = esc(KE(b.n, b.en));
+  const top = `<div class="room-top"><button type="button" class="back" id="back" aria-label="뒤로">${I.back}</button><span class="nm">${bubPh(b, 36)}<span class="t"><b>${nm}${b.star ? `<i class="star">${KE('스타', 'Star')}</i>` : ''}</b><small>${KE(...b.t)} · ${KE(`구독 ${fmtK(b.subs)}`, `${fmtK(b.subs)} subscribers`)}</small></span></span>${s.sub ? `<span class="bb-d">D+${bubDay(id)}</span>` : ''}</div>`;
+  if (!s.sub) return `<div class="room bb">${top}<div class="room-scroll bb-lock"><div class="bb-hero">${bubPh(b, 96)}<h2>${nm}</h2><p class="p">${KE(...b.t)}</p>
+      <p class="p" style="margin-top:10px">${KE(`구독하면 ${b.n} 선생님이 보내는 메시지가 나에게 1:1처럼 와요. 답장은 선생님만 읽어요.`, `Subscribe and ${b.en}’s messages arrive like a one-to-one chat. Only they read your replies.`)}</p>
+      <div class="bb-price"><b>${KE('플러스에 포함', 'Included in Plus')}</b><span>${KE('따로 구독하면 월 4,900원 · 시연', 'Or 4,900 won a month on its own · demo')}</span></div>
+      <button type="button" class="btn" data-bsub="${id}" style="margin-top:12px">${KE('구독하기', 'Subscribe')}</button></div></div></div>`;
+  if (S.view === 'app') { s.seen = bubMsgs(id).length; save(); }
+  const items = [...bubMsgs(id).map((x, bi) => ({ ...x, src: 'b', bi })), ...s.replies.map(x => ({ ...x, src: 'me' }))].sort((x, y) => x.t - y.t || x.at.localeCompare(y.at));
+  let lastDay = null;
+  const thread = items.map((x, i) => { const day = x.t !== lastDay ? `<span class="room-time">${md(x.t)} (${dow(x.t)})</span>` : ''; lastDay = x.t;
+    if (x.src === 'me') return `${day}<div class="bub me single"><div class="col"><div class="mw"><div class="tx">${esc(x.text)}</div></div></div></div>`;
+    const lb = x.kind === 'qa' ? `<div class="lb">${KE('이번 주 많이 받은 질문', 'Most-asked this week')}</div>` : '';
+    const ph = x.ph ? `<span class="pho" style="aspect-ratio:${x.w}/${x.h}">${phInner(x.ph)}</span>` : '';
+    const body = x.voice ? `<button type="button" class="bb-voice" data-voice="${id}:${x.bi}">${I.mic}<span class="bars" aria-hidden="true">${'<i></i>'.repeat(14)}</span><span class="num">0:${String(x.voice).padStart(2, '0')}</span></button>` : x.text ? `<div class="tx">${esc(bubText(x))}</div>` : '';
+    return `${day}<div class="bub single bbm"><span class="av">${bubPh(b, 30)}</span><div class="col"><div class="nk">${nm}</div>${lb}<div class="mw">${ph}${body}</div></div></div>`; }).join('');
+  const lim = bubLimit(id), v = bubText0[id] || '';
+  return `<div class="room bb">${top}<div class="room-scroll" id="room-scroll"><div class="bb-note">${I.lock}<span>${KE(`${b.n} 선생님이 구독자 ${fmtK(b.subs)} 모두에게 보내는 메시지예요. 내 답장은 선생님만 읽고, 하나하나 답하지는 않아요. 급할 땐 109.`, `${b.en} sends these to all ${fmtK(b.subs)} subscribers. Only they read your replies, and they don’t answer each one. If it’s urgent, call 988.`)}</span></div>${thread}</div>
+    <div class="room-in"><div class="ig-bar ${v.trim() ? 'typing' : ''}" id="ig-bar"><input id="bb-in" type="text" autocomplete="off" enterkeyhint="send" maxlength="${lim}" placeholder="${KE('선생님께 답장', 'Reply to the clinician')}" aria-label="${KE('선생님께 답장', 'Reply to the clinician')}" value="${esc(v)}"><span class="bb-cnt num" id="bb-cnt">${v.length}/${lim}</span><button type="button" class="ig-send" id="bb-send" data-bid="${id}">${KE('보내기', 'Send')}</button></div>
+      <p class="fine bb-lim">${KE(`함께한 지 ${bubDay(id)}일 · 답장은 ${lim}자까지, 함께한 날만큼 길어져요`, `Day ${bubDay(id)} together · replies up to ${lim} characters, longer the longer you stay`)}</p></div></div>`;
+}
+function bubSend(id, text) {
+  if (RISK_RE.test(text) || VENT_CRISIS_RE.test(text)) {   // 버블은 응급 창구가 아니다 — 보내지 않고 바로 번호로
+    riskPush('group', '선생님 버블 답장 · 보내지 않고 109·1577-0199 안내'); bubText0[id] = ''; rebuild(); renderAll(); helpSheet(); return; }
+  BS(id).replies.push({ t: TODAY, at: hhmm(NOW_MIN), text }); bubText0[id] = ''; save(); renderAll();
+  toast(KE('보냈어요 · 선생님이 읽어요', 'Sent · they’ll read it'));
+  setTimeout(() => { const r = $('#room-scroll'); if (r) r.scrollTop = r.scrollHeight; }, 30);
+}
+function bindBubble(on, all) {
+  all('[data-bub]', b => push('bubble', b.dataset.bub));
+  all('[data-bsub]', b => { const s = BS(b.dataset.bsub); s.sub = true; s.d0 = TODAY; s.seen = 0; save(); renderAll(); toast(KE('구독했어요 · 플러스에 포함', 'Subscribed · included in Plus')); });
+  all('[data-voice]', b => { const [id, i] = b.dataset.voice.split(':'); const x = bubMsgs(id)[+i]; if (!x) return; b.classList.add('on'); VOX.say(bubText(x)).then(() => b.classList.remove('on')); });
+  const bi = $('#bb-in'), sb = $('#bb-send'); if (!bi || !sb) return;
+  const id = sb.dataset.bid, rs = $('#room-scroll'); if (rs) rs.scrollTop = rs.scrollHeight;
+  kbBind(bi, rs);
+  bi.oninput = () => { bubText0[id] = bi.value; $('#bb-cnt').textContent = `${bi.value.length}/${bubLimit(id)}`; $('#ig-bar')?.classList.toggle('typing', !!bi.value.trim()); };
+  bi.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) sb.click(); if (e.key === 'Escape') bi.blur(); };
+  sb.onclick = () => { const v = bi.value.trim(); if (v) bubSend(id, v); };
+}
+/* ── 의사 쪽 「내 버블」 — 앱 바의 단추로 연다. 보내면 구독자 모두(시연에서는 수아의 김서연 버블)에 1:1처럼 도착한다 ── */
+const BUB_REPLIES = [['민지', 'Minji', '어제보다 30분 일찍 일어났어요', 'Woke up 30 minutes earlier than yesterday'], ['J', 'J', '산책길 사진 좋아요 저도 걸었어요', 'Love the walk photo, I walked too'], ['하늘', 'Haneul', '다음 진료 때 이야기할게요', 'I’ll bring it up at my next visit']];   // 다른 구독자 답장 — 닉네임만
+const BUB_TOK = () => KE('{이름}', '{name}');   // 받는 사람 닉네임 자리 — 둘 다 알아듣는다
+const BUB_PICS = [['', '사진 없음', 'No photo'], ['b-coffee', '커피', 'Coffee'], ['b-park', '산책길', 'Walk'], ['b-leaves', '잎사귀', 'Leaves']];
+function bubOpen() {
+  let d = $('#bubdlg'); if (!d) { d = document.createElement('dialog'); d.id = 'bubdlg'; d.className = 'pal bubdlg'; d.setAttribute('aria-label', KE('내 버블', 'My bubble')); d.addEventListener('close', () => capRender(true)); d.addEventListener('keydown', e => { if (e.key === 'Escape') setTimeout(() => capRender(true), 0); }); $('.shell').appendChild(d); }   // Esc로 닫아도 설명 카드가 따라오게
+  const st = { ph: '', voice: false };
+  const paint = () => { const s = BS('kim'), mine = s.replies.map(x => [bubName(), x.text, x.at]), sent = (s.extra || []).length;
+    d.innerHTML = `<button type="button" class="x" id="bd-x">${KE('닫기', 'Close')}</button><h2>${KE('김서연 선생님의 버블', 'Dr. Kim’s bubble')}${vtag('group')}</h2>
+      <p class="sub">${KE(`구독 ${fmtK(BUBBLES.kim.subs)} · 보내면 모두에게 1:1처럼 가요 · {이름}은 받는 사람 닉네임으로 바뀌어요`, `${BUBBLES.kim.subs} subscribers · each gets it like a one-to-one message · {name} becomes their nickname`)}</p>
+      <div class="bd-grid"><div><textarea id="bd-in" maxlength="300" placeholder="${KE('예: {이름} 님, 오늘 아침 햇빛 봤어요?', 'e.g. {name}, did you catch some morning light?')}"></textarea>
+        <div class="bd-tools"><button type="button" class="dbtn" id="bd-name">${KE('{이름} 넣기', 'Insert {name}')}</button>${BUB_PICS.map(([k, ko, en]) => `<button type="button" class="dbtn" data-bdph="${k}" aria-pressed="${st.ph === k}">${KE(ko, en)}</button>`).join('')}<button type="button" class="dbtn" id="bd-voice" aria-pressed="${st.voice}">${I.mic}${KE('음성으로', 'As voice')}</button></div>
+        <div class="bd-prev"><small>${esc(KE(`${nick()} 님에게는 이렇게 보여요`, `What ${I18N.tx(nick())} sees`))}</small><div class="bd-pv" id="bd-pv"></div></div>
+        <div class="bd-go"><span class="fine">${KE('진료 내용 · 처방 이야기는 버블에서 하지 않아요 · 위험한 말이 담긴 답장은 페치가 먼저 걸러 안전 신호로 보내요', 'No clinical details or prescriptions here · replies with risky words are caught by Fetch first and sent as a safety flag')}</span><button type="button" class="dbtn pri" id="bd-send">${KE('보내기', 'Send')}</button></div></div>
+        <aside><b class="h">${KE('최근 답장 · 닉네임만', 'Recent replies · nicknames only')}</b><ul class="bd-rep">${[...mine.reverse(), ...BUB_REPLIES.map(([n, ne, ko, en]) => [KE(n, ne), KE(ko, en), ''])].slice(0, 6).map(([n, t, at]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span>${at ? `<small>${at}</small>` : ''}</li>`).join('')}</ul>
+          <div class="bd-stat"><div><small>${KE('이번 주 보냄', 'Sent this week')}</small><b class="num">${3 + sent}</b></div><div><small>${KE('받은 답장', 'Replies')}</small><b class="num">${41 + s.replies.length}</b></div><div><small>${KE('쓴 시간', 'Time')}</small><b class="num">${KE(`약 ${12 + sent * 3}분`, `~${12 + sent * 3} min`)}</b></div></div>
+          <p class="fine">${KE('답장은 모두 읽지 않아도 돼요. 시간은 메시지 하나에 3분으로 잡은 어림이에요.', 'You don’t have to read every reply. Time is a rough count: 3 minutes per message.')}</p></aside></div>`;
+    const ti = $('#bd-in', d), pv = () => { const v = ti.value.trim(); $('#bd-pv', d).innerHTML = v || st.ph ? `${st.ph ? `<span class="pho">${phInner(st.ph)}</span>` : ''}${st.voice ? `<span class="bb-voice">${I.mic}<span class="bars">${'<i></i>'.repeat(10)}</span></span>` : v ? `<span class="tx">${esc(v.replace(/\{(이름|name)\}/g, () => bubName()))}</span>` : ''}` : `<span class="fine">${KE('적으면 여기에 미리 보여요', 'A preview shows here')}</span>`; };
+    ti.oninput = pv; pv();
+    $('#bd-x', d).onclick = () => { d.close(); capRender(true); };
+    $('#bd-name', d).onclick = () => { const p = ti.selectionStart ?? ti.value.length; ti.value = ti.value.slice(0, p) + BUB_TOK() + ti.value.slice(p); ti.focus(); pv(); };
+    d.querySelectorAll('[data-bdph]').forEach(b => b.onclick = () => { st.ph = b.dataset.bdph; d.querySelectorAll('[data-bdph]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); pv(); });
+    $('#bd-voice', d).onclick = e => { st.voice = !st.voice; e.currentTarget.setAttribute('aria-pressed', String(st.voice)); pv(); };
+    $('#bd-send', d).onclick = () => { const v = ti.value.trim(); if (!v && !st.ph) return; const s = BS('kim'), dims = { 'b-coffee': [800, 1200], 'b-park': [800, 1200], 'b-leaves': [800, 800] }[st.ph];
+      (s.extra || (s.extra = [])).push({ t: TODAY, at: hhmm(NOW_MIN), text: v ? [v, v] : null, ph: st.ph || undefined, w: dims && dims[0], h: dims && dims[1], voice: st.voice && v ? Math.max(3, Math.round(v.length / 6)) : undefined });
+      save(); renderP(); st.ph = ''; st.voice = false; paint(); verFlash(KE(`보냈어요 · 구독자 ${BUBBLES.kim.subs}명`, `Sent to ${BUBBLES.kim.subs} subscribers`)); }; };
+  paint(); if (!d.open) { d.showModal(); d.onclick = e => { if (e.target === d) { d.close(); capRender(true); } }; } capRender(true);
 }
 
 /* ═════════════════════════════════════════════════════════════════════
@@ -15364,51 +15812,51 @@ const VER_SS = 'fechner-interview-team', VER_NAME = 'fechner-ver-name';
 /* 비교 표 — 줄마다 [ko, en] 넷(기본 · 단체방 · 의료연결 · 둘 다). 근거는 논문 이름만, 숫자는 옮기지 않는다 */
 const VER_ROWS = [
   ['가설', 'Bet', [['진료 사이의 기록과 페치의 한 걸음만으로 다음 진료가 달라진다', 'The between-visit record and Fetch’s one step are enough to change the next visit'],
-    ['같은 선생님께 같은 이유로 진료받는 대여섯 명이 매일 작은 걸 나누면 덜 외롭고 더 오래 쓴다', 'Five or six people with the same doctor and reason, sharing small things daily, feel less alone and stay longer'],
+    ['같은 선생님께 같은 이유로 진료받는 6–8명이 8주 동안 역할을 나눠 맡으면 덜 외롭고 끝까지 간다 · 선생님 버블은 혼자인 날에도 이어 준다', 'Six to eight people with the same doctor and reason, each holding a role for eight weeks, feel less alone and finish · clinician bubbles keep the thread on solo days'],
     ['진료 사이에 나빠질 때 병원이 먼저 알고 움직이면 다음 진료까지 혼자 버티는 시간이 줄어든다', 'If the clinic hears first when things slip between visits, less time is spent coping alone until the next visit'],
-    ['방은 매일 열 이유, 병원 연결은 나빠질 때의 안전망', 'The room is the daily reason to open the app; the clinic link is the safety net when things slip']]],
+    ['방과 버블은 매일 열 이유, 병원 연결은 나빠질 때의 안전망', 'The room and bubbles are the daily reason to open the app; the clinic link is the safety net when things slip']]],
   ['환자에게', 'For the patient', [['오늘 · 페치 · 진료 사이 탭 셋. 혼자 쓰는 앱', 'Three tabs: Today, Fetch, Between visits. A solo app'],
-    ['「모임」 탭: 익명 방 · 오늘의 활동 셋 · 프로필 · AI 모임지기. 오늘 탭에 방 한 줄', 'A Group tab: anonymous room, three daily activities, profiles, an AI host. One room line on Today'],
+    ['모임 탭 = 방 목록: 내 모임방(8주 기수 · 역할판 · 방 챌린지 · 주간 체크 · 나도요 · 3D 프로필) + 선생님 버블(내 담당 · 스타 의료진) · 함께 / 보기만 / 쉬기', 'Group tab as a room list: my room (8-week cohort, role board, room challenge, weekly check-in, me-too, 3D profiles) + clinician bubbles (my doctor, star clinicians) · join / just read / take a break'],
     ['「진료 사이」에 병원과 연결: 선생님께 묻기 · 진료 앞당기기 · 병원이 먼저 알게 되는 기준', 'Clinic link in Between visits: ask the clinic, move the visit up, rules that tell the clinic first'],
-    ['모임 탭 + 병원과 연결', 'Group tab + clinic link']]],
+    ['모임 탭(모임방 + 선생님 버블) + 병원과 연결', 'Group tab (room + bubbles) + clinic link']]],
   ['병원에', 'For the clinic', [['진료 전 1분 요약. 진료 사이에는 연락이 오지 않음', 'A one-minute pre-visit summary. Nothing arrives between visits'],
-    ['진료 전 「모임」 카드: 참여 일수 · 활동 · 모임지기가 한 일(원문 없음)', 'A Group card before the visit: days active, activities, what the host did (no transcripts)'],
+    ['진료 전 「모임」 카드(역할 · 참여 방식 · 소속감 · PHQ-2 · 안전 신호, 원문 없음) · 「내 버블」로 구독자 모두에게 한 번에', 'A Group card before the visit (role, how they take part, belonging, PHQ-2, safety flags, no transcripts) · “My bubble” reaches every subscriber at once'],
     ['「진료 사이 연락」 탭: 질문 · 앞당김 요청 · 자동 알림 · 답장 틀 · 들어간 시간', 'A Between-visit contact tab: questions, move-up requests, notifications, reply templates, time spent'],
     ['둘 다', 'Both']]],
   ['기대', 'Upside', [['가장 단순해 출시와 검증이 빠름 · 의료진 부담 없음', 'Simplest to ship and test · no clinician load'],
-    ['관계성 — 매일 열 이유 · 또래 지지', 'Relatedness — a daily reason to open it · peer support'],
+    ['관계성 · 남을 돕는 역할이 참여를 끌어올림(helper therapy) · 매일 열 이유 · 버블로 의료진이 가까워짐', 'Relatedness · helping roles lift participation (helper therapy) · a daily reason to open it · bubbles bring clinicians closer'],
     ['병원이 돈을 낼 이유 · 진료 사이 관리(협력 치료)에 가까워짐', 'A reason for clinics to pay · closer to collaborative care between visits'],
     ['가장 완성된 이야기', 'The most complete story']]],
   ['위험', 'Risk', [['혼자 쓰는 앱은 몇 주 안에 많이 떠남 · 나빠져도 병원은 다음 진료까지 모름', 'Solo apps lose many people within weeks · the clinic does not know until the next visit'],
-    ['공동 반추 · 위기 전염 · 같은 병원이라 서로 알아볼 수 있음 · 모임지기의 오판 · 방이 조용하면 오히려 외로움', 'Co-rumination, crisis contagion, being recognised at the same clinic, host mistakes, a quiet room feeling lonelier'],
+    ['공동 반추 · 위기 전염 · 같은 병원이라 서로 알아볼 수 있음 · 역할이 부담이 됨 · 스타 의료진 의존 · 버블의 의료광고 규정', 'Co-rumination, crisis contagion, being recognised at the same clinic, roles becoming a burden, dependence on star clinicians, medical-advertising rules for bubbles'],
     ['의료진 일이 늘어남 · 답이 늦으면 신뢰가 떨어짐 · 응급 창구로 오해', 'More clinician work · slow replies erode trust · mistaken for an emergency line'],
     ['범위가 넓어 작은 팀이 감당하기 어려움 · 무엇이 효과였는지 가르기 어려움', 'Too wide for a small team · hard to tell which part worked']]],
   ['더 만들 것', 'To build', [['없음 — 지금 데모', 'Nothing — today’s demo'],
-    ['실시간 채팅 서버 · 방 배정 · 신고와 차단 · 모더레이션(분류기 + 사람 검토)', 'Realtime chat, room matching, report and block, moderation (classifier + human review)'],
+    ['실시간 채팅 · 방 배정과 기수 운영 · 역할 순환 · 신고와 차단 · 모더레이션(분류기 + 사람 검토) · 버블 발송과 구독 결제', 'Realtime chat, matching and cohorts, role rotation, report and block, moderation (classifier + human review), bubble delivery and subscription billing'],
     ['병원 계정과 권한 · 알림 · 답할 시간 약속 · EMR 연동(선택)', 'Clinic accounts and roles, notifications, reply-time commitments, EMR link (optional)'],
     ['위 둘을 모두', 'Both of the above']]],
-  ['운영 부담', 'Running it', [['낮음', 'Low'], ['높음 — 방을 24시간 지켜볼 책임', 'High — someone answers for the room around the clock'], ['중간 — 병원 인력에 달림', 'Medium — depends on clinic staff'], ['가장 높음', 'Highest']]],
+  ['운영 부담', 'Running it', [['낮음', 'Low'], ['높음 — 방을 24시간 지켜볼 책임 + 버블 콘텐츠를 만드는 의료진 시간', 'High — round-the-clock responsibility for rooms + clinician time to make bubble content'], ['중간 — 병원 인력에 달림', 'Medium — depends on clinic staff'], ['가장 높음', 'Highest']]],
   ['안전 · 규제', 'Safety · rules', [['위기 번호 안내만 · 환자와 병원 사이 연락 없음', 'Crisis numbers only · no patient–clinic contact'],
-    ['민감정보(건강) 처리 · 환자끼리 이어 주는 데 대한 병원 동의', 'Sensitive health data · clinic consent to connect patients with each other'],
+    ['민감정보(건강) 처리 · 환자끼리 이어 주는 데 대한 병원 동의 · 스타 의료진 버블이 의료광고 심의 대상인지 확인', 'Sensitive health data · clinic consent to connect patients · check whether star-clinician bubbles count as medical advertising'],
     ['비대면 진료 · 원격의료 규정 확인 필요 · 상담 기록 보관', 'Check telemedicine rules · keep records of clinical advice'],
     ['둘 다', 'Both']]],
   ['근거', 'Evidence', [['측정 기반 치료 — Guo 2015, Am J Psychiatry', 'Measurement-based care — Guo 2015, Am J Psychiatry'],
-    ['또래 지지는 우울에 도움 — Pfeiffer 2011 메타분석 · 공동 반추는 해로움 — Rose 2002', 'Peer support helps depression — Pfeiffer 2011 meta-analysis · co-rumination harms — Rose 2002'],
+    ['치료 요인 — Yalom · 응집성 — Burlingame 2018 메타분석 · helper therapy — Riessman 1965 · 또래 지지 — Pfeiffer 2011 · 공동 반추 — Rose 2002 · 모더레이션 온라인 치료 MOST — Alvarez-Jimenez · 행동활성화 — Ekers 2014', 'Therapeutic factors — Yalom · cohesion — Burlingame 2018 meta-analysis · helper therapy — Riessman 1965 · peer support — Pfeiffer 2011 · co-rumination — Rose 2002 · moderated online social therapy (MOST) — Alvarez-Jimenez · behavioural activation — Ekers 2014'],
     ['협력 치료 — Archer 2012 코크란 · 전화 관리 — Simon 2004, JAMA', 'Collaborative care — Archer 2012 Cochrane · telephone care management — Simon 2004, JAMA'],
     ['위 둘', 'Both of the above']]],
   ['확인할 지표', 'What to measure', [['4주 유지 · 진료 준비 사용 · 의사가 요약을 연 비율', '4-week retention · visit-prep use · share of summaries opened'],
-    ['7일 · 28일 유지 · 하루 활동 참여 · 100마디당 모임지기 개입 · 1:1 연결 수', '7- and 28-day retention · daily activity · host actions per 100 messages · one-to-one handoffs'],
+    ['역할 수행률 · 8주 기수 완주율 · 주간 소속감 · 완주자와 미참여자의 PHQ-9 관해(5 미만) 비율 · 100마디당 모임지기 개입 · 버블 구독 유지', 'Role completion · 8-week cohort completion · weekly belonging · PHQ-9 remission (under 5) for finishers vs non-joiners · host actions per 100 messages · bubble retention'],
     ['첫 답까지 시간 · 환자 1명당 주간 의료진 시간 · 앞당김 요청 비율', 'Time to first reply · clinician minutes per patient per week · move-up request rate'],
-    ['위 둘 · 그리고 어느 쪽이 유지에 더 기여했는지', 'Both · and which one drove retention']]],
+    ['위 둘 · 그리고 어느 쪽이 유지와 관해에 더 기여했는지', 'Both · and which one drove retention and remission']]],
   ['열린 질문', 'Open questions', [['혼자 쓰는 앱으로 4주를 버틸까?', 'Will a solo app last four weeks?'],
-    ['10월에 지운 이유(진료 사이에 집중)를 뒤집을 만큼인가? 방이 조용하면?', 'Is it worth reversing why we removed it in October (focus on between visits)? What if the room goes quiet?'],
+    ['10월에 지운 이유(진료 사이에 집중)를 뒤집을 만큼인가? 역할이 부담이 되진 않나? 스타 의료진은 누가, 무료인가 유료인가?', 'Is it worth reversing why we removed it in October? Will roles feel like a burden? Who are the star clinicians, and free or paid?'],
     ['진료비 없이 병원이 답할까? 누가 답하나?', 'Will clinics answer without a fee? Who answers?'],
     ['무엇부터 만들까?', 'What do we build first?']]]
 ];
 /* 어디서 보나 — 버전을 켜고 그 화면으로 */
 const VER_SEE = {
   base: [['오늘', 'Today', () => stApp('today')()], ['진료 전 요약', 'Pre-visit summary', () => verDoc('pre')]],
-  group: [['모임 탭', 'Group tab', () => stApp('group')()], ['모임 방', 'The room', () => stApp('group', [{ name: 'room' }])()], ['의사 · 모임 카드', 'Clinician · group card', () => verDocGroup()]],
+  group: [['방 목록', 'Room list', () => stApp('group')()], ['역할판', 'Role board', () => stApp('group', [{ name: 'roomhome' }])()], ['선생님 버블', 'Clinician bubble', () => stApp('group', [{ name: 'bubble', arg: 'kim' }])()], ['의사 · 모임 카드', 'Clinician · group card', () => verDocGroup()], ['의사 · 내 버블', 'Clinician · my bubble', () => { verDoc('pre'); bubOpen(); }]],
   care: [['병원과 연결', 'Clinic link', () => stApp('between')()], ['선생님과 대화', 'Chat with the clinic', () => stApp('between', [{ name: 'clinic' }])()], ['의사 · 진료 사이 연락', 'Clinician · contact tab', () => verDocLink()]],
   both: [['모임 탭', 'Group tab', () => stApp('group')()], ['병원과 연결', 'Clinic link', () => stApp('between')()], ['의사 · 진료 전', 'Clinician · pre-visit', () => verDoc('pre')]]
 };
@@ -15421,11 +15869,13 @@ const verName = v => KE(...v.n);
 const verDot = v => `<i class="vdot" style="background:var(${v.c})" aria-hidden="true"></i>`;
 /* 탭 · 상세 탭 · 둘러보기를 버전에 맞춘다. 탭 수가 바뀌면 탭바를 새로 짓는다(renderTabbar는 한 번만 짓는다) */
 function verSync() {
-  const gi = TABS.findIndex(t => t[0] === 'group'), li = DTABS.findIndex(t => t[0] === 'link'), n = TABS.length;
-  if (verOn('group') && gi < 0) TABS.splice(2, 0, ['group', '모임', 'group']); else if (!verOn('group') && gi >= 0) TABS.splice(gi, 1);
+  const gOn = verOn('group') && !S.groupHide, gi = TABS.findIndex(t => t[0] === 'group'), li = DTABS.findIndex(t => t[0] === 'link'), oi = OB_STEPS.indexOf(OB_ROOM), n = TABS.length;
+  if (gOn && gi < 0) TABS.splice(2, 0, ['group', '모임', 'group']); else if (!gOn && gi >= 0) TABS.splice(gi, 1);   // 설정의 「모임 탭 숨기기」도 여기서
+  if (verOn('group') && oi < 0) { const j = OB_STEPS.findIndex(x => x.id === 'jump'); OB_STEPS.splice(j < 0 ? OB_STEPS.length : j, 0, OB_ROOM); } else if (!verOn('group') && oi >= 0) OB_STEPS.splice(oi, 1);
+  if (S.onb) { const k = OB_STEPS.findIndex(x => x.id === S.onb.id); S.onb.i = k >= 0 ? k : clamp(S.onb.i || 0, 0, OB_STEPS.length - 1); }   // 첫 만남 중에 버전이 바뀌어도 같은 단계에
   if (verOn('care') && li < 0) DTABS.push(['link', KE('진료 사이 연락', 'Between-visit contact')]); else if (!verOn('care') && li >= 0) DTABS.splice(li, 1);
-  if (S.tab === 'group' && !verOn('group')) S.tab = 'today';
-  S.stack = S.stack.filter(x => !(x.name === 'room' && !verOn('group')) && !(x.name === 'clinic' && !verOn('care')));
+  if (S.tab === 'group' && !gOn) S.tab = 'today';
+  S.stack = S.stack.filter(x => !(['room', 'roomhome', 'bubble'].includes(x.name) && !gOn) && !(x.name === 'clinic' && !verOn('care')));
   if (S.dtab === 'link' && !verOn('care')) S.dtab = 'pre';
   if (TABS.length !== n) { const tb = $('#tabbar'); tb.dataset.built = ''; tb.innerHTML = ''; }
   stSync();
@@ -15457,7 +15907,7 @@ function verSet(id) {
   verFlash(`${verName(VER())} ${KE('버전으로 바꿨어요', 'version is on')}`);
 }
 /* 설명 카드 위 한 줄 — 지금 버전과, 이 버전이 더한 자리 */
-const VER_WHERE = { group: ['모임 탭 · 오늘 탭의 방 한 줄 · 의사 역할 진료 전 「모임」 카드', 'Group tab · the room line on Today · the Group card in the doctor role'],
+const VER_WHERE = { group: ['모임 탭(방 목록 · 방 홈의 역할판 · 선생님 버블) · 오늘 탭의 방 한 줄 · 의사 역할의 「모임」 카드와 「내 버블」', 'Group tab (room list, role board, clinician bubbles) · the room line on Today · the Group card and “My bubble” in the doctor role'],
   care: ['「진료 사이」의 병원과 연결 · 선생님과 대화 · 의사 역할 「진료 사이 연락」 탭', 'Clinic link in Between visits · chat with the clinic · the contact tab in the doctor role'] };
 function verNote() {
   const v = VER(); if (v.id === 'base') return '';
@@ -15518,7 +15968,8 @@ function verPaint() {
     <div class="vd-body">${VT.tab === 'cmp' ? verCmpHTML() : verBoardHTML()}</div>`;
   $('#vd-x', d).onclick = () => d.close();
   d.querySelectorAll('[data-vtab]').forEach(b => b.onclick = () => { VT.tab = b.dataset.vtab; verPaint(); if (VT.tab === 'team' && !VT.board && verSecret()) verLoad(verSecret()); });
-  d.querySelectorAll('[data-see]').forEach(b => b.onclick = () => { const [id, i] = b.dataset.see.split(':'); d.close(); verSet(id); VER_SEE[id][+i][2](); capRender(true); });
+  d.querySelectorAll('[data-see]').forEach(b => b.onclick = () => { const [id, i] = b.dataset.see.split(':'); d.close(); if (S.groupHide && VERS.find(v => v.id === id).f.includes('group')) { S.groupHide = false; save(); verSync(); }   // 보러 가기는 숨긴 모임 탭도 다시 꺼낸다
+    verSet(id); VER_SEE[id][+i][2](); capRender(true); });
   const g = $('#vd-gate', d); if (g) { g.onsubmit = e => { e.preventDefault(); const v = $('#vd-sec', d).value.trim(); if (v) verLoad(v); }; $('#vd-sec', d).focus(); }
   d.querySelectorAll('[data-vpick]').forEach(b => b.onclick = () => { VT.pick = b.dataset.vpick; d.querySelectorAll('[data-vpick]').forEach(x => x.setAttribute('aria-checked', String(x === b))); });
   d.querySelectorAll('[data-vfilt]').forEach(b => b.onclick = () => { VT.filt = b.dataset.vfilt; verPaint(); });
@@ -15536,17 +15987,30 @@ function verTalk(tab) {
 }
 /* 설명 카드 — 버전이 더한 화면 넷. PN과 같은 꼴([ko, en]) */
 const VER_PN = {
-  group: { t: ['모임', 'Group room'],
-    d: [['같은 선생님께 같은 이유로 진료받는 여섯 명이 익명으로 한 방에 있어요. 매일 같은 틀의 활동 셋(해낸 일 인증 · 응원 한 줄 · 스스로 선언)을 해요.', 'Six people with the same doctor and the same reason for care share one anonymous room, with the same three activities every day: a small win, a line of cheer, a pledge.'],
-      ['모임지기 페치(AI)가 나를 몰아세우는 말은 보내기 전에 같이 다듬고, 무거운 말이 이어지면 흐름을 바꿔요.', 'Fetch, the AI host, helps soften self-attacking messages before they go out and changes the subject when heavy messages pile up.']],
-    w: [['우울할 때는 사람에게 닿기가 가장 어려워요. 같은 처지의 몇 명이 매일 작은 걸 나누면 「나만 이런 게 아니다」를 느껴요.', 'Reaching people is hardest when depressed. A few people in the same place sharing small things daily makes it feel less like "only me".'],
+  group: { t: ['모임 — 방 고르기', 'Group — pick a room'],
+    d: [['내 모임방 하나와 선생님 버블들이 한 목록에 있어요. 맨 위에서 참여 방식(함께 · 보기만 · 쉬기)을 바로 바꿔요.', 'Your peer room and the clinician bubbles sit in one list. Switch how you take part (join, just read, take a break) right at the top.'],
+      ['선생님 버블은 아이돌 메시지 앱처럼 의료진이 모두에게 보내고, 받는 사람에게는 1:1처럼 보여요. 내 담당 선생님과 스타 의료진이 있어요.', 'Clinician bubbles work like an idol messaging app: the clinician sends to everyone, and each person sees a one-to-one chat. Your own doctor and star clinicians are here.']],
+    w: [['우울할 때는 사람에게 닿기가 가장 어려워요. 말하기 부담스러운 사람도 보기만 · 버블로 이어질 길을 둬요.', 'Reaching people is hardest when depressed. Just reading and bubbles keep a way in for people who find talking too much.'],
       ['10월 9일에 진료 사이에 집중하려고 지웠던 탭이에요. 이 버전은 되살려 견줘 보려고 있어요.', 'This tab was removed on October 9 to focus on the time between visits. This version brings it back so the team can compare.']],
-    x: ['방 카드를 눌러 방에 들어가 보세요.', 'Tap the room card to step inside.'] },
+    x: ['새벽 산책방 카드를 눌러 방 홈으로 가 보세요.', 'Tap the room card to open the room home.'] },
+  's-roomhome': { t: ['방 홈 — 역할판 · 챌린지 · 주간 체크', 'Room home — roles, challenge, check-in'],
+    d: [['방을 만들 때 함께하는 사람마다 역할을 하나씩 맡고 주마다 돌아가요. 하루 1분이면 되고, 놓치면 페치가 대타로 해요.', 'When the room forms, everyone taking part gets a role that rotates weekly. A minute a day; if one is missed, Fetch covers it.'],
+      ['8주 기수제예요. 주마다 주제(햇빛 · 잠 · 생각 · 사람 …)와 방 챌린지가 있고, 금요일엔 한 줄 체크로 이 방이 도움이 됐는지와 PHQ-2를 받아요.', 'An eight-week cohort with a weekly theme (daylight, sleep, thoughts, people …) and a room challenge; on Friday a short check-in asks whether the room helped, plus the PHQ-2.']],
+    w: [['남을 돕는 역할이 돕는 사람에게도 도움이 돼요(helper therapy · Yalom의 이타성). 응집성은 그룹 효과와 함께 가요(Burlingame 2018).', 'Helping roles help the helper too (helper therapy, Yalom’s altruism). Cohesion goes with group outcomes (Burlingame 2018).'],
+      ['개인 점수는 방에 보이지 않고 담당 선생님 카드에만 가요. 방에는 평균만.', 'Individual scores never show in the room; they go only to the doctor’s card. The room sees an average.']],
+    x: ['역할판에서 내 역할 「하기」를 눌러 보세요.', 'Tap “Do it” on your role in the role board.'] },
   's-room': { t: ['모임 방', 'The room'],
-    d: [['오픈채팅처럼 대화하지만 실명 · 연락처는 나누지 않아요. 자해 · 자살 표현은 방에 올라가지 않고 페치가 1:1로 연결해요.', 'It chats like an open group chat, but no real names or contacts. Self-harm or suicide words never reach the room; Fetch connects one-to-one instead.'],
-      ['선생님은 누가 방에 있는지와 참여 기록만 보고, 대화 원문은 보지 않아요.', 'The doctor sees who is in the room and how they take part, never the conversation.']],
-    w: [['같이 가라앉는 공동 반추를 막는 것이 이 방의 가장 큰 숙제예요.', 'Stopping co-rumination — sinking together — is the hardest problem for this room.']],
+    d: [['오픈채팅처럼 대화하지만 실명 · 연락처는 나누지 않아요. 맨 위에는 오늘의 기록(하루 요약)과 내 역할이 걸려요.', 'It chats like an open group chat, but no real names or contacts. Today’s record (the day summary) and your role are pinned at the top.'],
+      ['말을 보태지 않아도 「나도요」로 함께해요. 자해 · 자살 표현은 방에 올라가지 않고 페치가 1:1로 연결해요.', 'You can take part with “me too” without saying anything. Self-harm or suicide words never reach the room; Fetch connects one-to-one instead.']],
+    w: [['같이 가라앉는 공동 반추를 막는 것이 이 방의 가장 큰 숙제예요(Rose 2002).', 'Stopping co-rumination, sinking together, is the room’s hardest problem (Rose 2002).'],
+      ['선배 졸업생의 한 줄은 「나아질 수 있다」는 희망을 줘요(Yalom의 희망 주입).', 'A line from a graduate gives hope that it can get better (Yalom’s instillation of hope).']],
     x: ['「난 왜 이렇게 한심하지」처럼 나를 탓하는 말을 보내 보세요. 보내기 전에 다듬기를 권해요.', 'Try sending something self-blaming like "I\'m so useless". Fetch offers a softer version first.'] },
+  's-bubble': { t: ['선생님 버블', 'Clinician bubble'],
+    d: [['선생님이 구독자 모두에게 보내지만 내 이름을 불러 1:1처럼 와요. 사진 · 음성 메시지 · 이번 주 많이 받은 질문.', 'The clinician sends to all subscribers, but it arrives by name like a one-to-one chat: photos, voice notes, the most-asked question of the week.'],
+      ['답장은 선생님만 읽고 하나하나 답하지 않아요. 함께한 날만큼 답장을 길게 쓸 수 있어요.', 'Only the clinician reads replies, and they don’t answer each one. The longer you stay, the longer your replies can be.']],
+    w: [['단체방이 부담스러운 사람도 의료진과 이어져 있다고 느끼게 해요. 사람 사이의 비교나 전염이 없어요.', 'People who find group rooms too much still feel connected to their clinician, with no peer comparison or contagion.'],
+      ['진료 · 처방은 여기서 하지 않아요. 스타 의료진 버블은 의료광고 규정을 확인해야 해요.', 'No diagnosis or prescribing here. Star-clinician bubbles need a check against medical-advertising rules.']],
+    x: ['음성 메시지를 눌러 들어 보세요.', 'Tap the voice message to listen.'] },
   's-clinic': { t: ['병원과 연결', 'Clinic link'],
     d: [['진료와 진료 사이에 선생님 팀에게 물을 수 있어요. 페치가 기록에서 날짜와 횟수를 정리해 붙여 줘요.', 'Between visits you can message the clinic team. Fetch adds dates and counts from your records.'],
       ['켠 기준에 걸린 날은 병원이 먼저 알게 돼요. 원문 없이 신호 이름과 날짜만 가요.', 'On days a rule you turned on is met, the clinic hears first — only the signal name and dates.']],
@@ -15557,7 +16021,12 @@ const VER_PN = {
     d: [['환자가 보낸 질문 · 앞당김 요청 · 병원이 먼저 알게 된 일을 한 줄 대화로 봐요. 답장 틀로 짧게 답해요.', 'Questions, move-up requests and notifications from the patient, in one thread. Reply in a line with a template.'],
       ['들어간 시간을 같이 세요. 진료비가 붙지 않는 일이라 누가 언제 답할지를 병원이 먼저 정해야 해요.', 'Time spent is counted too. None of it is billable, so the clinic has to decide who answers and when.']],
     w: [['의료연결 버전의 가장 큰 질문 — 의료진이 이 일을 할까?', 'The biggest question for this version: will clinicians do this work?']],
-    x: ['답장 틀 하나를 골라 보내 보세요. 환자 앱에 바로 와요.', 'Pick a template and send it. It lands in the patient app right away.'] }
+    x: ['답장 틀 하나를 골라 보내 보세요. 환자 앱에 바로 와요.', 'Pick a template and send it. It lands in the patient app right away.'] },
+  'doc-bubble': { t: ['내 버블 — 의사가 보내는 쪽', 'My bubble — the clinician’s side'],
+    d: [['한 번 쓰면 구독자 모두에게 1:1처럼 가요. {이름}은 받는 사람 닉네임으로 바뀌고, 사진이나 음성으로도 보내요.', 'Write once and every subscriber gets it like a one-to-one message. {name} becomes their nickname; send it with a photo or as voice.'],
+      ['답장은 닉네임으로만 보이고, 다 읽지 않아도 돼요. 쓴 시간을 같이 세요.', 'Replies show only nicknames, and you don’t have to read them all. Time spent is counted.']],
+    w: [['진료실 밖에서 짧게 이어지면 다음 진료에 오는 길이 덜 멀어요. 다만 진료 · 처방은 버블에서 하지 않아요.', 'A short thread outside the clinic makes the next visit feel closer. Diagnosis and prescribing stay out of bubbles.']],
+    x: ['{이름}을 넣어 한 줄 보내 보세요. 수아의 앱 버블에 바로 도착해요.', 'Send a line with {name} in it. It lands in Sua’s bubble right away.'] }
 };
 /* 셸이 처음 그리기 직전에 부른다 — 설명 카드 · 탭 · 둘러보기 · 주소 · 머리 단추 */
 function verBoot() {
@@ -15800,7 +16269,7 @@ function obStart() {
   save(); obRender(1);
 }
 function obRender(dir = 1) {
-  const o = S.onb; if (!o) return; const st = OB_STEPS[o.i], a = o.a;
+  const o = S.onb; if (!o) return; if (!OB_STEPS[o.i]) o.i = OB_STEPS.length - 1; const st = OB_STEPS[o.i], a = o.a; o.id = st.id;   // 버전마다 단계 수가 달라 id로도 기억한다
   let el = $('#onb'); if (!el) { el = document.createElement('div'); el.id = 'onb'; el.className = 'onb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '페치와 처음 만나기'); $('#screen').appendChild(el); }
   const prog = Math.round(o.i / (OB_STEPS.length - 1) * 100);
   el.dataset.step = st.id; $('#screen').classList.remove('typing');
@@ -16139,7 +16608,7 @@ Object.assign(PN, {
     x: ['「지금 바로 전화하기」를 눌러 보세요.', 'Tap "Call now".'] }
 });
 function pnKey() {
-  if (S.view === 'doctor') return coOn() ? coPnKey() : 'doc-' + (S.dtab || 'sum');
+  if (S.view === 'doctor') return $('#bubdlg')?.open ? 'doc-bubble' : coOn() ? coPnKey() : 'doc-' + (S.dtab || 'sum');
   if (S.view === 'nudge') return ND.sel && PN['nd-' + ND.sel] ? 'nd-' + ND.sel : 'nudge';
   if ($('#onb') && S.onb) { const id = (OB_STEPS[S.onb.i] || {}).id || '', k = 'onb-' + (id.startsWith('perm') ? 'perm' : id); return PN[k] ? k : 'onb'; }
   if ($('#call')) return 'call';
@@ -16190,14 +16659,15 @@ const STORY = [
 ];
 /* 버전마다 둘러보기에 그 버전의 화면을 끼운다 — 모임은 페치 다음, 병원과 연결은 리듬 다음, 진료 사이 연락은 선생님 장 끝 */
 const STORY0 = STORY.slice();
-const ST_VER = { group: [{ ch: 0, k: 'group', go: stApp('group') }, { ch: 0, k: 's-room', go: stApp('group', [{ name: 'room' }]) }], groupDoc: { ch: 2, k: 'doc-pre', go: () => verDocGroup() },
+const ST_VER = { group: [{ ch: 0, k: 'group', go: stApp('group') }, { ch: 0, k: 's-roomhome', go: stApp('group', [{ name: 'roomhome' }]) }, { ch: 0, k: 's-room', go: stApp('group', [{ name: 'roomhome' }, { name: 'room' }]) }, { ch: 0, k: 's-bubble', go: stApp('group', [{ name: 'bubble', arg: 'kim' }]) }],
+  groupDoc: [{ ch: 2, k: 'doc-pre', go: () => verDocGroup() }, { ch: 2, k: 'doc-bubble', go: () => { verDoc('pre'); bubOpen(); } }],
   care: [{ ch: 0, k: 's-clinic', go: stApp('between', [{ name: 'clinic' }]) }], careDoc: { ch: 2, k: 'doc-link', go: () => verDocLink() } };
 function stSync() {
   const cur = S.story && STORY[S.story.step], out = [];
   STORY0.forEach(st => { out.push(st);
-    if (verOn('group') && st.k === 'fx-home') out.push(...ST_VER.group);
+    if (verOn('group') && !S.groupHide && st.k === 'fx-home') out.push(...ST_VER.group);   // 모임 탭을 숨겼으면 환자 쪽 모임 단계는 건너뛴다
     if (verOn('care') && st.k === 's-rhythm') out.push(...ST_VER.care); });
-  if (verOn('group')) out.push(ST_VER.groupDoc);
+  if (verOn('group')) out.push(...ST_VER.groupDoc);
   if (verOn('care')) out.push(ST_VER.careDoc);
   STORY.splice(0, STORY.length, ...out);
   if (S.story) { const j = STORY.indexOf(cur); S.story.step = j >= 0 ? j : Math.min(S.story.step, STORY.length - 1); }   // 버전을 바꿔도 보던 단계에 머문다
@@ -16206,7 +16676,7 @@ const stK = st => typeof st.k === 'function' ? st.k() : st.k;
 const stMode = () => (S.story || (S.story = { step: 0, mode: S.pnOff ? 'off' : 'guide' })).mode;
 function stTo(i) {
   stMode(); S.story.step = clamp(i, 0, STORY.length - 1); save();
-  const st = STORY[S.story.step]; st.go(); capRender(true); if (st.hi) st.hi();
+  const st = STORY[S.story.step]; if ($('#bubdlg')?.open) $('#bubdlg').close(); st.go(); capRender(true); if (st.hi) st.hi();
 }
 const stGo = d => { stMode(); stTo(S.story.step + d); };
 
@@ -16349,8 +16819,8 @@ $('#sbar-app').innerHTML = sbarHTML('20:48');
 $('#screen').insertAdjacentHTML('beforeend', kbdHTML());
 $('#screen').style.setProperty('--kbd-h', $('#screen .kbd').offsetHeight + 'px');
 const APP_DI = island($('#screen'));
-$('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; VOX.stop(); EAR.stop(); try { localStorage.removeItem(KEY); localStorage.removeItem(PH_KEY); } catch (e) {} const ls = S.langSet, ver = S.ver, vt = S.vtagOff; S = FRESH(); S.lang = I18N.lang; S.langSet = ls; S.ver = ver; S.vtagOff = vt;   // 처음 상태로 돌려도 고른 버전은 남긴다
-  convReset(VENT); PH = {}; Object.assign(MEMBERS.me, ME0); roomRe = null; roomText = ''; careText = '';
+$('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; VOX.stop(); EAR.stop(); try { localStorage.removeItem(KEY); localStorage.removeItem(PH_KEY); } catch (e) {} const ls = S.langSet, ver = S.ver, vt = S.vtagOff; S = FRESH(); S.lang = I18N.lang; S.langSet = ls; S.ver = ver; S.vtagOff = vt; verSync();   // 처음 상태로 돌려도 고른 버전은 남긴다 — 탭 · 첫 만남 · 둘러보기를 새 상태에 맞춘다
+  convReset(VENT); PH = {}; Object.assign(MEMBERS.me, ME0); roomRe = null; roomText = ''; careText = ''; bubText0 = {};
   rebuild(); APP_DI.rest(); setView('app'); renderAll(); if (typeof nudgeReset === 'function') nudgeReset(); obStart(); capRender(true); };
 window.addEventListener('resize', fitDevices);
 verBoot();
