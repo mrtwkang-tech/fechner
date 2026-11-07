@@ -1141,7 +1141,7 @@ async function runPlay(fr, steps, token, s) {
       else if (op === 'type') { const el = q(a); if (el) { el.focus(); const text = tx(b); el.value = '';
           for (const ch of text) { if (token !== RUN) return; el.value += ch; el.dispatchEvent(new fr.w.Event('input', { bubbles: true })); await sleep(MODE === 'check' ? 5 : c || 60); } } }
       else if (op === 'range') { const el = q(a); if (el) { const from = +el.value, n = 8; for (let j = 1; j <= n; j++) { el.value = Math.round(from + (b - from) * j / n); el.dispatchEvent(new fr.w.Event('input', { bubbles: true })); await sleep((c || 800) / n); } el.dispatchEvent(new fr.w.Event('change', { bubbles: true })); } }
-      else if (op === 'scroll') { if (a === 'doc') fr.w.scrollTo({ top: b, behavior: 'smooth' }); else q(a)?.scrollTo({ top: b, behavior: 'smooth' }); }
+      else if (op === 'scroll') { if (a === 'doc') (q('#pdetail .dbody') || fr.w).scrollTo({ top: b, behavior: 'smooth' }); else q(a)?.scrollTo({ top: b, behavior: 'smooth' }); }   // 대시보드는 틀이 고정이라 본문을 스크롤한다
       else if (op === 'blur') { try { d().activeElement?.blur(); } catch (e) {} window.focus(); }
     } catch (e) { console.warn('[deck step]', st, e); fr.w?.__deck?.errors.push('step ' + op + ': ' + e.message); }
     align(fr);
