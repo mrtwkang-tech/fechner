@@ -2226,6 +2226,13 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .ds-set{margin:8px 2px 0}
 .meet .mrow>div>span.rh{font-size:13.5px;color:var(--ink3);margin-top:2px}
 .meet .then.stop{color:var(--ink2)}.meet .then.stop b{margin-right:4px}
+.meet .miss{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:var(--track)}
+.meet .miss b{display:block;font-size:15px;font-weight:650;color:var(--ink)}
+.meet .miss span{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.meet .miss .soft{flex:none}
+.rb-opt{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.rb-opt input{margin-top:3px;accent-color:var(--ink)}
+.sev .ev-ch .sev-mx{stroke:var(--ink2);stroke-width:1.6;stroke-linecap:round;fill:none}
 .att{display:flex;flex-direction:column;gap:8px;padding:10px 0 12px;border-bottom:1px solid var(--line2)}
 .att>b{font-size:14.5px;font-weight:650}.att .seg2{align-self:flex-start;flex-wrap:wrap}
 .onb-wr{display:flex;flex-direction:column;gap:8px;margin-top:16px}.onb-wr>.onb-opt{align-self:flex-start}
@@ -4149,7 +4156,7 @@ const ANC_SEED = { from: U(9, 1), term: '2학기', why: '2학기 시작',
 /* 환자 여섯 — 같은 달력 위에서 서로 다른 상태. who: 통화 낱말 중 사람(사회 과정 영역) */
 const PATIENTS = [
   { id: 'sua', name: '이수아', age: 27, sex: '여', med: '설트랄린', dose: '100mg', seed: 7031, last: U(8, 20), next: U(9, 24), start: U(5, 20),
-    drift: { at: U(9, 3), kind: 'worse', mag: 1 }, watch: .92, phone: .97, call: .8, medP: [.96, .6], phq: [[U(7, 23), 17], [U(8, 20), 15]],
+    drift: { at: U(9, 3), kind: 'worse', mag: 1 }, watch: .92, phone: .97, call: .8, medP: [.96, .6], phq: [[U(7, 23), 17], [U(8, 20), 15]], missed: [[U(8, 13), '늦게 일어남', U(8, 20)]],   // 8/13 예약은 못 가서 8/20으로 다시 잡았다
     visits: [[U(6, 25), '초진. 설트랄린 50mg 시작', true], [U(7, 23), '50mg 유지. 수면 어려움 호소', false], [U(8, 20), '50mg → 100mg 증량', true]],
     lex: { issue: ['논문', '지도교수', '실험', '룸메이트'], emo: ['지친다', '막막하다', '불안하다', '후련하다'], like: ['수영', '식물', '드라마'] }, who: ['지도교수', '룸메이트'],
     android: true, anc: ANC_SEED },
@@ -4340,6 +4347,7 @@ const FRESH = () => ({ view: 'app', story: { step: 0, mode: 'guide' }, tab: 'tod
   prep: { step: 1, ok: [], hide: [], topics: [], note: '', fx: [], skipWhy: null, approvedAt: null }, visitHide: [], visitFx: [], visitSkipWhy: null,
   attend: { clinic: { st: 'on', every: 28 }, center: { st: 'on', every: 7, of: 12 }, linked: false }, prepCo: null, scaleLog: [],   // 다니는 곳 · 상담 준비 · 보낸 체크(척도)
   measure: { ans: ['mood', 'worry', 'sleep'], age: '20' },   // 「요즘 가장 힘든 것」과 연령대 — 체크 묶음을 정한다
+  meetLog: {},   // 만남 기록 — 'center:<날짜>' → { st: kept · late · missed, min, why, share, rebook }
   callAsk: [],
   wallet: { coins: { haenam: 3, ieum: 2, seuseuro: 1 }, bonus: 0, freeUsed: 0, paid: 0, used: 0, earned: {}, log: [] },
   sub: { tier: 'free', org: 'maum' },   // 요금제 — 직접 고른 것과 기관 지원 중 높은 쪽을 쓴다
@@ -7865,6 +7873,24 @@ const I18N_EN = {
 "얼마나 자주 가요?": "How often do you go?",
 "둘 다 다니면 둘 다 골라요. 상담을 마치거나 쉬게 되면 설정에서 바꾸면 돼요.": "If you go to both, pick both. If counseling ends or you take a break, change it in settings.",
 "다시 이어 가기": "Pick it back up",
+"만남 날 · 나갈 시간": "Appointment day · time to leave",
+"다음 진료나 상담 날 아침, 나갈 시각을 알려 주고 그때도 집이면 짧게 전화해요. 늦을 것 같은 날, 못 가는 날의 길도 있어요.": "On the morning of a visit or session, Fetch tells you when to leave and calls briefly if you're still home. There's a path for running late and for not making it, too.",
+"지금 나가요": "Heading out now",
+"늦을 것 같아요": "I'll be late",
+"오늘은 못 가겠어요": "I can't make it today",
+"10분쯤": "About 10 min",
+"20분쯤": "About 20 min",
+"30분 넘게": "More than 30 min",
+"써 줘요": "Yes, draft it",
+"그냥 갈게요": "I'll just go",
+"늦어서 포기했어요": "I was late, so I gave up",
+"나가기가 너무 힘들었어요": "Getting out was too hard",
+"잊고 있었어요": "I forgot",
+"다른 일이 생겼어요": "Something else came up",
+"써 둬요": "Leave a draft",
+"늦게 가는 중": "Going late",
+"오늘은 못 감": "Not going today",
+"늦게 일어남": "Overslept",
 "기준 아래": "Below the screening line",
 "선별 기준 이상": "At or above the screening line",
 "이야기해 볼 만함": "Worth talking about",
@@ -11022,16 +11048,27 @@ function meets(m) {
   /* 다닌 적이 있으면 지난 만남은 남고, 지금 다니는 곳만 다음 만남이 생긴다(쉬는 중 · 마침이면 없음) */
   if (wentTo('clinic')) {
     (P.visits || []).forEach(v => { out.push({ t: v[0], kind: 'clinic', org: corg, who: DOC_WHO, past: true }); if (a.linked && wentTo('center')) out.push({ t: v[0], kind: 'center', org: LINK_CO.org, who: LINK_CO.who, past: true }); });
-    if (goesTo('clinic')) { out.push({ t: P.next, h: nAt, kind: 'clinic', org: corg, who: DOC_WHO, past: false, every: a.clinic.every });
-      if (a.linked && goesTo('center')) out.push({ t: P.next, h: plus(nAt, LINK_CO.gap), kind: 'center', org: LINK_CO.org, who: LINK_CO.who, past: false, every: a.clinic.every, link: true }); }
+    (P.missed || []).forEach(([t, why, to]) => out.push({ t, kind: 'clinic', org: corg, who: DOC_WHO, past: true, st: 'missed', why, moved: to }));
+    if (goesTo('clinic')) { const r = (S.meetLog || {})[`clinic:${P.next}`], lk = a.linked && goesTo('center');
+      /* 기록이 생긴 진료는 지난 만남 — 갔으면 주기만큼 뒤에 다음 진료, 못 갔으면 다시 잡을 때까지 다음 진료는 없다. 연계 상담은 진료를 따라간다 */
+      if (r && r.st) { out.push({ t: P.next, h: nAt, kind: 'clinic', org: corg, who: DOC_WHO, past: true, ...r }); if (lk) out.push({ t: P.next, h: plus(nAt, LINK_CO.gap), kind: 'center', org: LINK_CO.org, who: LINK_CO.who, past: true, link: true, ...r }); }
+      const nt = r && r.st ? (r.st === 'missed' ? null : P.next + a.clinic.every * DAY) : P.next;
+      if (nt) { out.push({ t: nt, h: nAt, kind: 'clinic', org: corg, who: DOC_WHO, past: false, every: a.clinic.every });
+        if (lk) out.push({ t: nt, h: plus(nAt, LINK_CO.gap), kind: 'center', org: LINK_CO.org, who: LINK_CO.who, past: false, every: a.clinic.every, link: true }); } }
   }
   if (wentTo('center') && !a.linked) { const s = CO_STU.sua, done = coDone('sua');
     [s.intake, ...s.sess, ...(done ? [CO_DAY] : [])].forEach((t, i) => out.push({ t, kind: 'center', org: CO_ORG, who: CO_WHO, n: i, past: true }));
-    if (goesTo('center')) out.push({ t: centerNext(), h: s.at, kind: 'center', org: CO_ORG, who: CO_WHO, n: coSessNo('sua'), past: false, every: a.center.every }); }
+    if (goesTo('center')) { const e = (a.center.every || 7) * DAY; let t = centerNext(), n = coSessNo('sua');
+      for (let r = (S.meetLog || {})[`center:${t}`]; r && r.st; r = (S.meetLog || {})[`center:${t}`]) { out.push({ t, h: s.at, kind: 'center', org: CO_ORG, who: CO_WHO, n, past: true, ...r }); if (r.st !== 'missed') n++; t += e; }
+      out.push({ t, h: s.at, kind: 'center', org: CO_ORG, who: CO_WHO, n, past: false, every: a.center.every }); } }
   return out.sort((x, y) => x.t - y.t || (x.kind === 'clinic' ? -1 : 1));
 }
 /* 다음 회기 — 지난 회기(오늘 회기를 마쳤으면 오늘)에 주기를 더한다. 매주면 상담사 화면의 다음 회기와 같다. 진료는 잡힌 예약(P.next)을 쓴다 */
 const centerNext = () => { const s = CO_STU.sua; return (coDone('sua') ? CO_DAY : s.sess[s.sess.length - 1]) + (attendOf().center.every || 7) * DAY; };
+/* 만남 기록 — 잠금 화면 장면(만남 날 아침)에서 늦음 · 못 감이 생긴다. 기록이 생긴 만남은 지난 만남이 되고, 상담은 주기만큼 뒤에 다음 회기가 온다 */
+const meetKey = x => `${x.kind}:${x.t}`;
+const meetRec = x => (S.meetLog || {})[meetKey(x)] || null;
+const centerAhead = () => { let t = centerNext(); const e = (attendOf().center.every || 7) * DAY; while (((S.meetLog || {})[`center:${t}`] || {}).st) t += e; return t; };
 /* 앞으로의 만남을 날짜별로 묶는다 — [0]이 가장 가까운 날(연계면 진료와 상담 둘), [1]이 그다음 */
 const aheadOf = m => meets(m).filter(x => !x.past).reduce((g, x) => { const d = g.find(y => y.t === x.t); if (d) d.items.push(x); else g.push({ t: x.t, items: [x] }); return g; }, []);
 const lastMeet = m => meets(m).filter(x => x.past && x.t <= TODAY).pop() || null;
@@ -11533,25 +11570,57 @@ function stopLines(m) {
 }
 /* 다음 만남 — 가장 가까운 날을 크게(연계면 같은 날 진료와 상담 두 줄, 준비는 선생님별로 따로), 그다음 만남은 한 줄, 멈춘 곳도 한 줄 */
 function meetCard(m) {
-  const A = aheadOf(m), stop = stopLines(m); if (!A.length && !stop) return '';
-  if (!A.length) return `<div class="card meet"><div class="ct" style="margin-bottom:2px"><h2>다음 만남</h2></div><p class="p" style="margin:4px 0 2px">${KE('지금 잡힌 만남이 없어요. 기록과 체크는 그대로 이어져요.', 'No appointments are set right now. Your records and checks carry on.')}</p>${stop}</div>`;
+  const A = aheadOf(m), stop = stopLines(m); if (!A.length && !stop && !missLines(m)) return '';
+  if (!A.length) return `<div class="card meet"><div class="ct" style="margin-bottom:2px"><h2>다음 만남</h2></div>${missLines(m)}<p class="p" style="margin:4px 0 2px">${KE('지금 잡힌 만남이 없어요. 기록과 체크는 그대로 이어져요.', 'No appointments are set right now. Your records and checks carry on.')}</p>${stop}</div>`;
   const g = A[0], d = dIn(g.t), day = d <= 0 ? '오늘' : d === 1 ? '내일' : KE(`${d}일 뒤`, `in ${d} days`);
-  const rows = g.items.map(x => `<div class="mrow"><span class="mk ${x.kind}">${KIND_W[x.kind]}</span><div><b>${x.kind === 'center' && x.n ? KE(`${x.n}회기 · `, `Session ${x.n} · `) : ''}${meetWhen(x)}</b><span>${esc(x.org)} · ${esc(x.who)}</span><span class="rh" data-i18n-skip>${rhythmW(x)}</span>${prepBtn(x.kind, true)}</div></div>`).join('');
+  const rows = g.items.map(x => `<div class="mrow"><span class="mk ${x.kind}">${KIND_W[x.kind]}</span><div><b>${x.kind === 'center' && x.n ? KE(`${x.n}회기 · `, `Session ${x.n} · `) : ''}${meetWhen(x)}</b><span>${esc(x.org)} · ${esc(x.who)}</span><span class="rh" data-i18n-skip>${rhythmW(x)}${x.h && !x.link ? ` · ${KE(`${hhmm(meetLeave(x))}에 나가면 제시간이에요`, `leave by ${hhmm(meetLeave(x))} to be on time`)}` : ''}</span>${prepBtn(x.kind, true)}</div></div>`).join('');
   const then = A[1] ? A[1].items.map(x => `<div class="then"><span><b>${KE(`그다음 · ${KIND_W[x.kind]}`, `Then · ${x.kind === 'clinic' ? 'visit' : 'session'}`)}</b> ${meetWhen(x)}</span>${prepBtn(x.kind, false)}</div>`).join('') : '';
   const plan = coStu() ? `<button type="button" class="link plan" data-cop="plan">${I.heart}내 안전 계획</button>` : '';
-  return `<div class="card meet"><div class="ct" style="margin-bottom:2px"><h2>다음 만남</h2><span class="fine">${day}</span></div>${alliBlock()}${rows}${then}${stop}${plan}</div>`;
+  return `<div class="card meet"><div class="ct" style="margin-bottom:2px"><h2>다음 만남</h2><span class="fine">${day}</span></div>${missLines(m)}${alliBlock()}${rows}${then}${stop}${plan}</div>`;
 }
-/* 다시 잡기 — 보내는 건 늘 본인. 상담은 센터에 보낼 문장, 진료는 똑닥 예약이나 전화할 때 말할 문장 */
-function rebookSheet(k) {
-  const org = k === 'clinic' ? ((ORGS.maum || {}).name || '병원') : attendOf().linked ? LINK_CO.org : CO_ORG, who = k === 'clinic' ? DOC_WHO : attendOf().linked ? LINK_CO.who : CO_WHO, me = nick();
-  const msg = k === 'clinic' ? KE(`안녕하세요, ${me}입니다. ${who} 진료를 다시 예약하고 싶어요. 가장 빠른 날이 언제인가요?`, `Hello, this is ${me}. I'd like to book a visit with ${I18N.tx(who)} again. When is the earliest opening?`)
+/* 나갈 시각 — 시작 시각에서 가는 시간과 5분 여유를 뺀다. 가는 시간은 고정 일정의 장소(clinic · center)에서, 없으면 진료 35분 · 상담 15분 */
+const meetGo = k => (ancPl(k) || {}).go || (k === 'clinic' ? 35 : 15);
+const meetLeave = x => mn(x.h || '10:00') - meetGo(x.kind) - 5;
+/* 못 간 만남 — 탓하지 않고 한 줄, 그리고 다시 잡기. 다시 잡기를 보냈으면 답을 기다린다고만 */
+function missLines(m) {
+  return meets(m).filter(x => x.st === 'missed' && !x.moved && x.t >= TODAY - 14 * DAY).map(x => `<div class="miss"><div><b>${KE(`${md(x.t)} ${KIND_W[x.kind]}에 못 갔어요`, `Missed the ${md(x.t)} ${x.kind === 'clinic' ? 'visit' : 'session'}`)}</b>
+    <span>${x.rebook ? KE('다시 잡자고 보냈어요 · 답을 기다려요', 'You asked to rebook · waiting for a reply') : KE('괜찮아요. 다시 잡으면 돼요. 준비한 한 장은 다음 만남으로 넘어가요.', "That's okay. You can rebook. Your prep page moves to the next meeting.")}</span></div>
+    ${x.rebook ? '' : `<button type="button" class="soft sm" data-rebook="${x.kind}" data-rbk="${meetKey(x)}">${KE('다시 잡기', 'Rebook')}</button>`}</div>`).join('');
+}
+const MISS_WHY = [['late', '늦어서 포기했어요'], ['out', '나가기가 너무 힘들었어요'], ['forgot', '잊고 있었어요'], ['other', '다른 일이 생겼어요'], ['quiet', '말하고 싶지 않아요']];
+/* 다시 잡기 — 보내는 건 늘 본인. 상담은 센터에 보낼 문장, 진료는 똑닥 예약이나 전화할 때 말할 문장.
+   못 간 만남(key)이면: 이유는 켤 때만 같이 가고, 같은 이유로 두 번 넘게 빠졌으면 전화 · 비대면으로 할 수 있는지 묻는 문장을 하나 더 권한다 */
+function rebookSheet(k, key = null) {
+  const org = k === 'clinic' ? ((ORGS.maum || {}).name || '병원') : attendOf().linked ? LINK_CO.org : CO_ORG, who = k === 'clinic' ? DOC_WHO : attendOf().linked ? LINK_CO.who : CO_WHO, me = I18N.lang === 'en' ? I18N.tx(nick()) : nick();
+  const rec = key ? (S.meetLog || {})[key] : null, t = key ? +key.split(':')[1] : null, whyL = rec && rec.why ? (MISS_WHY.find(w => w[0] === rec.why) || [])[1] : null;
+  const same = rec && rec.why && rec.why !== 'quiet' ? Object.values(S.meetLog || {}).filter(r => r.st === 'missed' && r.why === rec.why).length : 0, again = same >= 2;
+  const body = (why, far) => key ? (k === 'clinic' ? KE(`안녕하세요, ${me}입니다. ${md(t)} ${who} 진료에 못 갔어요.${why ? ` ${why}.` : ''} 다시 예약하고 싶어요. 가장 빠른 날이 언제인가요?${far ? ' 직접 가기 어려우면 전화로 진료를 받을 수 있는지도 알고 싶어요.' : ''}`, `Hello, this is ${me}. I missed my ${md(t)} visit with ${I18N.tx(who)}.${why ? ` ${I18N.tx(why)}.` : ''} I'd like to book again. When is the earliest opening?${far ? ' If coming in is hard, could the visit be done by phone?' : ''}`)
+      : KE(`선생님, ${me}예요. ${md(t)} 상담에 못 갔어요.${why ? ` ${why}.` : ''} 다음 회기를 다시 잡고 싶어요.${far ? ' 나가기 어려운 날에는 전화나 비대면으로 할 수 있는지도 여쭤봐도 될까요?' : ''}`, `Hi, it's ${me}. I missed our ${md(t)} session.${why ? ` ${I18N.tx(why)}.` : ''} I'd like to set up the next one.${far ? ' On days when getting out is hard, could we meet by phone or video?' : ''}`))
+    : k === 'clinic' ? KE(`안녕하세요, ${me}입니다. ${who} 진료를 다시 예약하고 싶어요. 가장 빠른 날이 언제인가요?`, `Hello, this is ${me}. I'd like to book a visit with ${I18N.tx(who)} again. When is the earliest opening?`)
     : KE(`선생님, ${me}예요. 쉬었던 상담을 다시 이어 가고 싶어요. 가능한 시간을 알려 주실 수 있을까요?`, `Hi, it's ${me}. I'd like to pick counseling back up. Could you let me know when you have time?`);
-  sheet(`<h2>${KE(`${KIND_W[k]} 다시 잡기`, k === 'clinic' ? 'Book a visit again' : 'Pick counseling back up')}</h2><p class="p">${KE(`${org}에 보낼 문장이에요. 고쳐서 보내도 돼요. 보내는 건 직접 해요.`, `A message for ${I18N.tx(org)}. Edit it if you like. You send it yourself.`)}</p>
-    <textarea class="vinput rb-msg" id="rb-msg" rows="4" style="margin-top:12px;height:auto" data-i18n-skip>${esc(msg)}</textarea>
-    ${k === 'clinic' ? `<p class="fine" style="margin-top:8px">${KE('전화가 부담이면 이 문장을 그대로 읽어도 돼요.', 'If calling feels like a lot, you can read this out as is.')}</p>` : ''}
+  const st = { why: false, far: again };
+  sheet(`<h2>${key ? KE(`${KIND_W[k]} 다시 잡기`, k === 'clinic' ? 'Rebook the visit' : 'Rebook the session') : KE(`${KIND_W[k]} 다시 잡기`, k === 'clinic' ? 'Book a visit again' : 'Pick counseling back up')}</h2><p class="p">${KE(`${org}에 보낼 문장이에요. 고쳐서 보내도 돼요. 보내는 건 직접 해요.`, `A message for ${I18N.tx(org)}. Edit it if you like. You send it yourself.`)}</p>
+    <textarea class="vinput rb-msg" id="rb-msg" rows="5" style="margin-top:12px;height:auto" data-i18n-skip>${esc(body(null, st.far))}</textarea>
+    ${whyL ? `<label class="rb-opt"><input type="checkbox" id="rb-why"> ${KE(`이유도 같이 보내기 · 「${whyL}」`, `Include the reason · “${I18N.tx(whyL)}”`)}</label>` : ''}
+    ${again ? `<label class="rb-opt"><input type="checkbox" id="rb-far" checked> ${KE(`같은 이유로 ${same}번 빠졌어요 · 전화나 비대면으로 할 수 있는지 같이 묻기`, `Missed ${same} times for the same reason · also ask about phone or video`)}</label>` : ''}
+    ${k === 'clinic' ? `<p class="fine" style="margin-top:8px">${KE('전화가 부담이면 이 문장을 그대로 읽어도 돼요. 약이 일주일 안에 떨어지면 그 말을 맨 먼저 해요.', 'If calling feels like a lot, you can read this out as is. If your medication runs out within a week, say that first.')}</p>` : ''}
     <div class="vnav" style="margin-top:14px"><button type="button" class="btn ghost" id="rb-copy">${KE('복사하기', 'Copy')}</button><button type="button" class="btn" id="rb-go">${k === 'clinic' ? KE(`${APPS.clinic[2]}로 예약 · 시연`, `Book in ${I18N.tx(APPS.clinic[2])} · demo`) : KE('문자로 보내기 · 시연', 'Send as a text · demo')}</button></div>`,
-    bg => { $('#rb-copy', bg).onclick = () => { try { navigator.clipboard?.writeText($('#rb-msg', bg).value); } catch (e) {} toast(KE('복사했어요', 'Copied')); };
-      $('#rb-go', bg).onclick = () => { bg.remove(); rcptBar(KE('보낼 준비가 됐어요', 'Ready to send'), KE('보내는 건 직접 해요 · 시연', 'You send it yourself · demo')); }; });
+    bg => { const ta = $('#rb-msg', bg), redo = () => { ta.value = body(st.why ? whyL : null, st.far); };
+      const w = $('#rb-why', bg); if (w) w.onchange = () => { st.why = w.checked; redo(); };
+      const f = $('#rb-far', bg); if (f) f.onchange = () => { st.far = f.checked; redo(); };
+      $('#rb-copy', bg).onclick = () => { try { navigator.clipboard?.writeText(ta.value); } catch (e) {} toast(KE('복사했어요', 'Copied')); };
+      $('#rb-go', bg).onclick = () => { bg.remove(); if (rec) { rec.rebook = 'sent'; rec.share = st.why; save(); renderAll(); }
+        rcptBar(KE('보낼 준비가 됐어요', 'Ready to send'), KE('보내는 건 직접 해요 · 시연', 'You send it yourself · demo')); }; });
+}
+/* 늦을 때 — 선생님께 먼저 알리는 문장(보내는 건 본인) */
+function lateSheet(k, min, h) {
+  const who = k === 'clinic' ? DOC_WHO : attendOf().linked ? LINK_CO.who : CO_WHO, me = I18N.lang === 'en' ? I18N.tx(nick()) : nick(), m2 = min >= 40 ? KE('30분 넘게', 'more than 30 minutes') : KE(`${min}분쯤`, `about ${min} minutes`);
+  const msg = KE(`${who}, ${me}예요. ${h} ${KIND_W[k]}에 ${m2} 늦을 것 같아요. 가고 있어요.`, `Hi ${I18N.tx(who)}, it's ${me}. I'll be ${m2} late for the ${h} ${k === 'clinic' ? 'visit' : 'session'}. I'm on my way.`);
+  sheet(`<h2>${KE('늦는다고 먼저 알리기', 'Let them know you’re late')}</h2><p class="p">${KE('보내는 건 직접 해요. 늦어도 가는 게 맞아요.', 'You send it yourself. Going late is still the right call.')}</p>
+    <textarea class="vinput rb-msg" id="lt-msg" rows="3" style="margin-top:12px;height:auto" data-i18n-skip>${esc(msg)}</textarea>
+    <div class="vnav" style="margin-top:14px"><button type="button" class="btn ghost" id="lt-copy">${KE('복사하기', 'Copy')}</button><button type="button" class="btn" id="lt-go">${KE('문자로 보내기 · 시연', 'Send as a text · demo')}</button></div>`,
+    bg => { $('#lt-copy', bg).onclick = () => { try { navigator.clipboard?.writeText($('#lt-msg', bg).value); } catch (e) {} toast(KE('복사했어요', 'Copied')); };
+      $('#lt-go', bg).onclick = () => { bg.remove(); rcptBar(KE('보낼 준비가 됐어요', 'Ready to send'), KE('보내는 건 직접 해요 · 시연', 'You send it yourself · demo')); }; });
 }
 /* 상태 흐름 — 척도 점수를 언제 · 어디서 적었는지와 함께, 척도마다 한 줄. 진료(P.phq) · 상담(회기 전 척도) · 체크(S.scaleLog).
    세로 축은 척도의 전체 범위로 고정한다 — 확대하면 작은 움직임이 크게 보인다. 색으로 좋고 나쁨을 칠하지 않는다 */
@@ -11579,7 +11648,8 @@ function sevChart(m, pts, k, sel) {
   g += `<rect x="${f(X(TODAY))}" y="${T}" width="${f(W - R - X(TODAY))}" height="${f(B - T)}" class="sev-fut" opacity=".6"/>`;
   g += `<line x1="${f(X(TODAY))}" x2="${f(X(TODAY))}" y1="${T - 12}" y2="${B}" class="ev-vl"/><text x="${f(X(TODAY) - 4)}" y="${T - 4}" text-anchor="end" class="ev-vt">오늘</text>`;
   const mc = wentTo('clinic') && medChange(m); if (mc && mc.t > d0) g += `<line x1="${f(X(mc.t))}" x2="${f(X(mc.t))}" y1="${T - 12}" y2="${B}" class="ev-mk"/><text x="${f(X(mc.t) + 4)}" y="${T - 4}" class="ev-tk">${KE('약', 'Dose')} ${esc(mc.label.replace(/mg\s*→\s*/, '→'))}</text>`;
-  const seen = {}; ms.filter(x => x.t >= d0 && x.t <= d1).forEach(x => { const o = seen[x.t] = (seen[x.t] || 0) + 1; g += `<circle cx="${f(X(x.t) + (o - 1) * 9)}" cy="${B + 12}" r="4" class="sev-mt ${x.kind}${x.past ? '' : ' fut'}"/>`; });
+  const seen = {}; ms.filter(x => x.t >= d0 && x.t <= d1).forEach(x => { const o = seen[x.t] = (seen[x.t] || 0) + 1, cx = X(x.t) + (o - 1) * 9, cy = B + 12;
+    g += x.st === 'missed' ? `<path d="M${f(cx - 3.5)} ${f(cy - 3.5)}L${f(cx + 3.5)} ${f(cy + 3.5)}M${f(cx + 3.5)} ${f(cy - 3.5)}L${f(cx - 3.5)} ${f(cy + 3.5)}" class="sev-mx"><title>${md(x.t)} ${KE('못 감', 'missed')}</title></path>` : `<circle cx="${f(cx)}" cy="${f(cy)}" r="4" class="sev-mt ${x.kind}${x.past ? '' : ' fut'}"/>`; });
   g += `<text x="${f(X(pts[0].t))}" y="${B + 32}" class="ev-tk">${md(pts[0].t)}</text>`;
   if (A[0]) g += `<text x="${f(X(A[A.length - 1].t))}" y="${B + 32}" text-anchor="end" class="ev-tk">${md(A[A.length - 1].t)}</text>`;
   g += `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${f(X(p.t))} ${f(Y(p.v))}`).join('')}" class="sev-ln"/>`;
@@ -12273,7 +12343,7 @@ const VISIT_WHY = ['잊었어요', '속이 불편해서', '늦게 잠들어서',
    인자 없는 prepOf()는 진료 준비 — 의사 화면(bringOf · docFacts)이 그대로 읽는다 */
 const prepNew = () => ({ step: 1, ok: [], hide: [], topics: [], note: '', fx: [], skipWhy: null, approvedAt: null });
 const prepKind = k => k === 'center' || k === 'clinic' ? k : goesTo('clinic') ? 'clinic' : 'center';
-const prepFor = k => k === 'center' && !attendOf().linked ? centerNext() : PATIENTS[0].next;
+const prepFor = k => k === 'center' && !attendOf().linked ? centerAhead() : PATIENTS[0].next;
 function prepOf(k = 'clinic') {
   const key = k === 'center' ? 'prepCo' : 'prep', f = prepFor(k);
   let P = S[key]; if (!P || (k === 'center' && P.for != null && P.for !== f)) P = S[key] = prepNew();
@@ -13535,7 +13605,7 @@ function bindP(m) {
   all('[data-att]', b => { const [k, st] = b.dataset.att.split(':'); attendOf()[k].st = st; attDone(); });
   all('[data-aev]', b => { const [k, e] = b.dataset.aev.split(':'); attendOf()[k].every = +e; attDone(); });
   on('att-link', () => { const a = attendOf(); a.linked = !a.linked; attDone(); });
-  all('[data-rebook]', b => rebookSheet(b.dataset.rebook));
+  all('[data-rebook]', b => rebookSheet(b.dataset.rebook, b.dataset.rbk || null));
   all('[data-sevk]', b => { SEVK = b.dataset.sevk; SEVI = null; renderP(); });
   document.querySelectorAll('#view [data-sev]').forEach(b => b.onclick = () => { SEVI = +b.dataset.sev; const x = sevLog(m)[SEVK][SEVI], pk = $('#sev-pick'); if (x && pk) pk.textContent = sevPick(x, SEVK); document.querySelectorAll('#view .sev-pt').forEach(c => c.classList.toggle('on', +c.dataset.i === SEVI)); });
   on('md-early', () => { S.medEarly = true; save(); renderP(); });
@@ -13883,7 +13953,8 @@ const bucketOf = m => openFlags(m).length ? 'risk' : m.status;
 /* 목록 한 줄의 상태 라벨 — 낱말 하나. 작은 그래프는 두지 않는다 */
 const LIST_ST = { changed: ['평소와 다름', 'dv-c-attn', 'Off usual'], usual: ['평소 범위', 'dv-c-mute', 'Within usual'], gated: ['기록 부족', 'dv-c-mute', 'Not enough records'], baseline: ['기준선 수집 중', 'dv-c-mute', 'Building baseline'] };
 function listChip(m) {
-  const f = openFlags(m), st = LIST_ST[m.status] || LIST_ST.usual;
+  const f = openFlags(m), st = LIST_ST[m.status] || LIST_ST.usual, r = m.P.id === 'sua' ? (S.meetLog || {})[`clinic:${m.P.next}`] : null;
+  if (r && r.st === 'missed' && !f.length) return `<span class="dv-chip dv-c-attn">${r.rebook ? KE('지난 예약 못 옴 · 다시 잡기 요청', 'Missed last booking · rebook asked') : KE('지난 예약 못 옴', 'Missed last booking')}</span>`;
   if (f.length) return `<span class="dv-chip dv-c-risk">${KE('안전 확인', 'Safety check')} · ${md(f[f.length - 1].t)}</span>${m.status === 'changed' ? `<span class="dv-chip dv-c-attn">${KE('평소와 다름', 'Off usual')}</span>` : ''}`;
   return `<span class="dv-chip ${st[1]}">${KE(st[0], st[2])}</span>`;
 }
@@ -14139,7 +14210,9 @@ function dFlow(m) {
   const agenda = [B && B.qs.length ? `${dvLab(KE('환자가 담은 질문', 'Questions the patient added'))}${B.qs.map(dvSay).join('')}` : '', B && B.topics.length ? `${dvLab(KE('이야기하고 싶은 것', 'Wants to talk about'))}<div class="dv-row">${B.topics.map(t => dvWd(t)).join('')}</div>` : '',
     rem.length ? `${dvLab(KE('확인할 것', 'To check'))}${rem.map(r => `<div class="dv-cbx"><i></i><span>${esc(r.t)}</span></div>`).join('')}` : ''].filter(Boolean);
   const nextRow = `<tr class="fut">${when(KE('다음 진료', 'Next visit'), `${md(P.next)} (${dow(P.next)})`, `D-${m.dNext}`)}<td colspan="4">${agenda.length ? `<div class="cv-agenda">${agenda.map(x => `<div>${x}</div>`).join('')}</div>` : `<span class="fine">${KE('담긴 것 없음', 'Nothing added yet')}</span>`}</td></tr>`;
-  const rows = last2.length === 2 ? visitRow(last2[0]) + betweenRow(last2[0][0], last2[1][0]) + visitRow(last2[1], true) : visitRow(last2[0], true);
+  /* 못 온 예약 — 두 진료 사이에 한 줄. 이유는 기록에 남은 말 그대로, 다시 잡은 날과 함께 */
+  const missRow = (a, b) => (P.missed || []).filter(([t]) => t > a && t < b).map(([t, why, to]) => `<tr class="btw">${when(KE('못 온 예약', 'Missed booking'), `${md(t)} (${dow(t)})`)}<td colspan="4"><div class="cv-b">${KE(`못 옴${why ? ` · ${why}` : ''}${to ? ` · ${md(to)}로 다시 잡음` : ''}`, `Did not come${why ? ` · ${I18N.tx(why)}` : ''}${to ? ` · rebooked to ${md(to)}` : ''}`)}</div></td></tr>`).join('');
+  const rows = last2.length === 2 ? visitRow(last2[0]) + betweenRow(last2[0][0], last2[1][0]) + missRow(last2[0][0], last2[1][0]) + visitRow(last2[1], true) : visitRow(last2[0], true);
   return `${older.length ? `<p class="fine dv-older">${KE(`이전 진료 ${older.length}개`, `${older.length} earlier visits`)} · ${older.map(v => `<span class="num">${md(v[0])}</span> <span>${esc(v[1])}</span>`).join(' · ')}</p>` : ''}
     <section class="cv-panel flush"><div class="scroll-x"><table class="dv-tb cv-flow"><thead><tr><th>${KE('시점', 'When')}</th><th>${KE('처방 · 척도', 'Prescription · scale')}</th><th>${KE('진료에서', 'In the visit')}</th><th>${KE('생활 · 약 · 불편', 'Daily life · meds · side effects')}</th><th>${KE('환자가 한 말', 'What the patient said')}</th></tr></thead><tbody>${rows}${nowRow}${nextRow}</tbody></table></div></section>`;
 }
@@ -14529,6 +14602,10 @@ function coWhy(id) {
   if (fl.length) out.push({ c: 'risk', t: `${KE('안전 확인', 'Safety check')} · ${md(fl[fl.length - 1].t)}`, r: 0 });
   if (st.k === 'not') out.push({ c: 'warm', t: KE('기대만큼 안 나아짐', 'Not improving as expected'), r: 1 });
   if (st.k === 'worse') out.push({ c: 'warm', t: KE('유의한 악화', 'Reliably worse'), r: 1 });
+  if (id === 'sua') { const C = meets(M0()).filter(x => x.kind === 'center' && x.past), r = (S.meetLog || {})[`center:${CO_DAY}`]; let miss = 0; for (let i = C.length - 1; i >= 0 && C[i].st === 'missed'; i--) miss++;
+    if (miss >= 2) out.push({ c: 'warm', t: KE(`연속으로 못 옴 ${miss}번`, `Missed ${miss} in a row`), r: 1 });
+    else if (r && r.st === 'missed') out.push({ c: 'warm', t: r.rebook ? KE('오늘 못 옴 · 다시 잡기 요청', 'Missed today · asked to rebook') : KE('오늘 못 옴', 'Missed today'), r: 2 });
+    else if (r && r.st === 'late') out.push({ c: '', t: KE(`${r.min >= 40 ? '30분 넘게' : `${r.min}분`} 늦음 · 연락 받음`, `${r.min >= 40 ? '30+ min' : `${r.min} min`} late · told you`), r: 3 }); }
   if (s.quiet >= 7) out.push({ c: '', t: KE(`앱 응답 없음 ${s.quiet}일`, `No app response ${s.quiet} days`), r: 2 });
   if (a && Math.min(...a.v) < 7) out.push({ c: '', t: KE(`동맹 ${a.v[0]} · ${a.v[1]}`, `Alliance ${a.v[0]} · ${a.v[1]}`), r: 3 });
   if (st.k === 'better') out.push({ c: 'ok', t: KE('유의한 호전', 'Reliably better'), r: 9 });
@@ -14666,7 +14743,7 @@ function coToday() {
     <section class="cv-panel ct-q"><header class="cv-ph"><h3>${KE('확인 필요', 'Needs attention')} <span class="num">${q.length}</span></h3></header><div class="ct-ql">${q.length ? q.map(x => `<button type="button" class="ct-qi" data-co-q="${x.k}:${x.id}${x.n ? `:${x.n}` : ''}"><span class="tag ${x.tone}">${x.lab}</span><b>${coName(x.id)}</b><small>${x.sub}</small></button>`).join('') : `<p class="dvc-in">${KE('없음', 'Nothing to check')}</p>`}</div></section>
     ${soft ? '' : `<section class="cv-panel"><header class="cv-ph"><h3>${KE('이번 주', 'This week')}</h3><span class="num">${md(CO_DAY - 4 * DAY)}–${md(CO_DAY)}</span></header><div class="ct-kv"><div><small>${KE('회기', 'Sessions')}</small><b class="num">${wk.sess}</b></div><div><small>${KE('상담일지 확정', 'Notes confirmed')}</small><b class="num">${wk.fin}</b></div><div><small>${KE('미확정', 'Not confirmed')}</small><b class="num">${wk.draft}</b></div></div></section>
     <section class="cv-panel"><header class="cv-ph"><h3>${KE('대기 명단', 'Waitlist')} <span class="num">${CO_WAIT.length}</span></h3><button type="button" class="lnk" data-co-tab="wait">${KE('대기 · 현황 보기', 'Open waitlist · stats')}</button></header><p class="dvc-in">${KE(`최장 ${w.max}일 · 평균 ${w.avg}일 · 척도 악화 ${w.worse}`, `longest ${w.max} days · average ${w.avg} · worse scores ${w.worse}`)}</p></section>`}
-    <p class="fine">${KE('순서 기준: 안전 신호 → 기대 대비 호전 없음 · 유의한 악화 → 앱 응답 없음 7일 이상 → 동맹 7 미만. 일상 신호는 순서에 미사용 · 최종 판단은 상담사.', 'Order: safety flags → not improving or reliably worse → no app response for 7+ days → alliance under 7. Daily signals never set the order; the counselor decides.')}</p>
+    <p class="fine">${KE('순서 기준: 안전 신호 → 기대 대비 호전 없음 · 유의한 악화 · 연속으로 못 옴 → 앱 응답 없음 7일 이상 · 오늘 못 옴 → 동맹 7 미만 · 늦음. 일상 신호는 순서에 미사용 · 최종 판단은 상담사.', 'Order: safety flags → not improving, reliably worse or missed twice in a row → no app response for 7+ days or missed today → alliance under 7 or late. Daily signals never set the order; the counselor decides.')}</p>
     <p class="fine">${KE('근무 시간 외(평일 18:00–09:00 · 주말) 안전 신호는 다음 근무일 09:00 표시 · 학생에게는 그 자리에서 109 · 1577-0199 안내 · 센터 설정에서 변경', 'Safety flags outside office hours (weekdays 18:00–09:00, weekends) appear at 09:00 on the next working day · the student is shown 109 and 1577-0199 at once · the center can change this')}</p></aside>`;
   return `<div class="dbody dv">${alerts}${soft ? coKpi(ids, q, wk) : ''}<div class="dv-wrap"><div class="dv-main"><section class="cv-panel ct-day"><header class="cv-ph"><h3>${KE(`오늘 회기 ${ids.length}`, `Today’s sessions · ${ids.length}`)}</h3><span>${coD(CO_DAY)}</span></header>${rows}</section></div>${rail}</div></div>`;
 }
@@ -14674,6 +14751,8 @@ function coToday() {
 function coQueue() {
   const today = CO_IDS.filter(id => CO_STU[id].next === CO_DAY), out = [];
   CO_IDS.forEach(id => coNotes(id).filter(x => x[4] === 'draft').forEach(x => out.push({ k: 'note', id, n: x[1], tone: 'warm', lab: KE('상담일지 미확정', 'Note not confirmed'), sub: `${KE(`${x[1]}회기 · ${md(x[0])}`, `Session ${x[1]} · ${md(x[0])}`)} · ${srcW(x[3])}` })));
+  { const r = (S.meetLog || {})[`center:${CO_DAY}`]; if (coStu() && r && r.st === 'missed') out.push({ k: 'miss', id: 'sua', tone: 'warm', lab: r.rebook ? KE('못 온 회기 · 다시 잡기 요청', 'Missed session · rebook asked') : KE('못 온 회기', 'Missed session'),
+    sub: r.share && r.why ? KE(`학생이 고른 이유 · ${(MISS_WHY.find(w => w[0] === r.why) || [])[1]}`, `Reason the student chose · ${I18N.tx((MISS_WHY.find(w => w[0] === r.why) || [])[1] || '')}`) : KE('이유는 학생이 보내기로 고른 것만 보여요', 'A reason shows only if the student sends it') }); }
   today.filter(coDue).forEach(id => out.push({ k: 'scale', id, tone: 'warm', lab: KE('체크 지남', 'Check overdue'), sub: KE(`오늘 ${CO_STU[id].at} 회기 전`, `before today’s ${CO_STU[id].at} session`) }));
   CO_IDS.filter(id => !today.includes(id) && !coOpen(id).length && ['not', 'worse'].includes(coState(id).k)).forEach(id => out.push({ k: 'course', id, tone: 'warm', lab: coState(id).k === 'not' ? KE('기대만큼 안 나아짐', 'Not improving') : KE('유의한 악화', 'Reliably worse'), sub: KE(`다음 회기 ${md(coNextT(id))}`, `next session ${md(coNextT(id))}`) }));
   CO_IDS.filter(id => CO_STU[id].quiet >= 7).forEach(id => out.push({ k: 'quiet', id, tone: '', lab: KE(`앱 응답 없음 ${CO_STU[id].quiet}일`, `No app response ${CO_STU[id].quiet} d`), sub: KE(`다음 회기 ${md(coNextT(id))} ${CO_STU[id].at}`, `next session ${md(coNextT(id))} ${CO_STU[id].at}`) }));
@@ -15613,6 +15692,7 @@ const mascotMono = (st, z) => mascot(st, z).replace(/var\(--fetch-tint\)/g, 'rgb
 /* ── the day's path, in time order. Times come from the app settings (S.medTime, S.callTime) ── */
 const ND_SC = [
   { id: 'anchor', u: 'morn', at: () => { const a = ancPick() || ANC_SEED.items.find(x => x.id === 'stat'); return mn(a.h) - (a.lead || 60) - 10; }, ic: ND_IC.run, t: '고정 일정 · 늦을 것 같을 때', s: '등록한 수업에 늦을 것 같으면 알림을 먼저, 10분 뒤에 전화해요. 말투는 등록할 때 고른 대로예요. 작은 단계로 나가게 돕고, 못 가는 날은 이유만 남겨요.' },
+  { id: 'meet', u: 'morn', at: () => { const x = meetNext(); return x ? meetLeave(x) - 10 : 9 * 60; }, ic: ND_IC.run, t: '만남 날 · 나갈 시간', s: '다음 진료나 상담 날 아침, 나갈 시각을 알려 주고 그때도 집이면 짧게 전화해요. 늦을 것 같은 날, 못 가는 날의 길도 있어요.' },
   { id: 'stack', u: 'day', at: () => 11 * 60 + 48, ic: ND_IC.sunrise, t: '아침 안부 · 점심 한 걸음', s: '아침엔 페치가 안부를 남기고, 점심 전엔 한 걸음을 권해요. 길게 누르면 전체 문장과 버튼이 펼쳐지고, 왼쪽으로 밀면 지워져요.' },
   { id: 'walk', u: 'day', at: () => 11 * 60 + 50, ic: ND_IC.sneaker, t: '점심 전 10분 걷기', s: '걷는 동안 남은 시간이 아일랜드에 남아요. 옆 버튼을 누르면 잠금 화면에서도 보여요.' },
   { id: 'two', u: 'day', at: () => 11 * 60 + 56, ic: ND_IC.incoming, t: '걷는 중에 전화가 오면', s: '걷기는 작은 원(minimal)으로 비켜서고, 통화가 끝나면 다시 돌아와요.' },
@@ -15822,7 +15902,8 @@ const ND_POL = {
   insight: { dp: ['저녁 · 하루를 정리하는 시간', 'Evening · winding down'], rc: .8, opts: ['insight', 'none'], out: ['봉투를 열어 보는지', 'Opens the envelope'], ev: ['bond', 'rot'], kind: 'insight' },
   said: { dp: ['오후 · 수업과 수업 사이, 막 휴대폰을 열었을 때', 'Afternoon · between classes, right after she unlocks'], rc: .9, opts: ['first', 'none'], out: ['1시간 안에 준비물을 여는지 · 이틀 안에 시작하는지', 'Opens the prepared step within an hour · starts within two days'], ev: ['ba', 'eff', 'gol'], kind: 'afternoon' },
   quiet: { dp: ['밤 10시 이후', 'After 10 p.m.'], rc: 0, opts: ['hold', 'none'], out: ['다음 날 아침 요약을 읽는지', 'Reads the morning summary'], ev: ['fat', 'care'], kind: 'night' } };
-const ND_COMMIT = { anchor: ['수아 님이 등록한 수업 시각이에요. 약속한 시각은 무작위로 바꾸지 않아요.', 'A class time she registered. Agreed times are never randomized.'],
+const ND_COMMIT = { meet: ['잡힌 진료 · 상담 시각이에요. 약속한 시각은 무작위로 바꾸지 않아요.', 'A booked visit or session time. Agreed times are never randomized.'],
+  anchor: ['수아 님이 등록한 수업 시각이에요. 약속한 시각은 무작위로 바꾸지 않아요.', 'A class time she registered. Agreed times are never randomized.'],
   lockcall: ['매일 정한 안부 전화 시각이에요. 약속한 시각은 무작위로 바꾸지 않아요.', 'The check-in time she chose. Agreed times are never randomized.'],
   callisland: ['매일 정한 안부 전화 시각이에요. 약속한 시각은 무작위로 바꾸지 않아요.', 'The check-in time she chose. Agreed times are never randomized.'],
   med: ['수아 님이 정한 복약 시각이에요. 시각은 그대로 두고 말투만 골라요.', 'The medication time she set. The time stays fixed; only the wording changes.'],
@@ -15846,6 +15927,7 @@ function ndDecide(id) {
 }
 
 function ndState(id) {
+  if (id === 'meet') { const x = meets(M0()).filter(y => y.st && !y.moved).pop(); return !x ? '' : x.st === 'missed' ? 'rest' : 'done'; }
   if (id === 'anchor') { const a = ancPick(), st = a && (ancRes(a) || {}).st; return st === 'kept' || st === 'late' ? 'done' : st === 'skip' || st === 'exc' ? 'rest' : ''; }
   if (id === 'walk') return S.step === 'done' ? 'done' : S.step === 'rest' ? 'rest' : '';
   if (id === 'med') return S.med === true ? 'done' : '';
@@ -15867,6 +15949,16 @@ function ndChecks(id) {
     add(!risk, risk ? '오늘 위험 신호가 있었어요 → 재촉하지 않아요' : '오늘 위험 신호 없음 · 위기 연결은 언제나 먼저');
     add(true, a && a.tone === 'firm' ? '말투 · 단호하게(등록할 때 고름) · 탓하는 말은 하지 않아요' : '말투 · 부드럽게(등록할 때 고름) · 탓하는 말은 하지 않아요');
     if ((q && !wake) || risk) go = false;
+    return { L, go };
+  }
+  if (id === 'meet') {   // 만남 날 — 잡힌 시각에서 가는 시간과 여유를 빼고 알린다. 재촉하지 않고, 못 가는 날의 길을 먼저 둔다
+    const x = meetNext(), risk = noUpsell();
+    if (!x) { add(false, KE('잡힌 진료 · 상담이 없어요', 'No visit or session booked')); return { L, go: false }; }
+    add(true, KE(`${md(x.t)} ${x.h} ${KIND_W[x.kind]} · ${x.org}까지 ${meetGo(x.kind)}분`, `${md(x.t)} ${x.h} ${x.kind === 'clinic' ? 'visit' : 'session'} · ${meetGo(x.kind)} min to ${I18N.tx(x.org)}`));
+    add(true, KE(`${hhmm(at)} 알림 · ${hhmm(at + 10)}에도 집이고 움직임이 없으면 짧은 전화`, `Notification at ${hhmm(at)} · a short call at ${hhmm(at + 10)} if still home and not moving`));
+    add(true, KE('「늦을 것 같아요」 · 「오늘은 못 가겠어요」를 언제나 고를 수 있어요', '"Running late" and "Can’t make it today" are always options'));
+    add(!risk, risk ? KE('오늘 위험 신호가 있었어요 → 재촉하지 않고 위기 연결을 먼저', 'Safety signal today → no nudging, crisis links first') : KE('오늘 위험 신호 없음', 'No safety signal today'));
+    if (risk) go = false;
     return { L, go };
   }
   if (id === 'quiet') {
@@ -16635,7 +16727,94 @@ async function ndSaid(run) {
   ND.lastSay.said = [s]; ndWhyUpd('said'); if (x.st === 'wait' && !x.nAt) { x.nAt = TODAY; save(); }
   ndNotify(KE('페치', 'Fetch'), s.lock, { full: s.full, face: 'calm', src: s.src, acts: [[KE('열어 보기', 'Open it'), () => { ndStop(); setView('app'); openSaid(x.id); }], [KE('이번 주는 미룰래요', 'Not this week'), () => { saidLater(x.id); ndSync(); }]] });
 }
-const ND_RUN = { said: ndSaid, anchor: ndAnchor, insight: ndInsight, stack: ndStack, friend: ndFriend, letter: ndLetterRun, walk: ndWalk, two: ndTwo, habit: ndHabit, med: ndMed, lockcall: ndLockCall, callisland: ndCallIsland, quiet: ndQuiet };
+/* ⑬ 만남 날 아침(2026-11-08) — 가장 가까운 진료 · 상담. 나갈 시각 10분 전 알림, 그때도 집이면 짧은 전화.
+   지금 나가요 → 가는 길 · 도착 / 늦을 것 같아요 → 몇 분 · 먼저 알리는 문장 · 남은 시간 / 오늘은 못 가겠어요 → 이유(고르고 싶을 때만) · 다시 잡기.
+   장면은 그날 아침을 보여 준다 — 남긴 기록(S.meetLog)은 치료 사이 탭과 선생님 화면에 그대로 간다 */
+const meetNext = () => { const A = aheadOf(M0()); return A[0] ? A[0].items[0] : null; };
+function meetSave(x, r) { const k = meetKey(x), was = S.kind; (S.meetLog || (S.meetLog = {}))[k] = { ...(S.meetLog[k] || {}), ...r, at: TODAY };
+  if (r.st === 'missed' && x.kind === 'center' && S.prepCo) S.prepCo.for = centerAhead();   // 준비한 한 장은 다음 회기로
+  save(); ndSync(); }
+function meetScript(x) {
+  const nm = () => I18N.lang === 'en' ? I18N.tx(nick()) : nick(), what = KIND_W[x.kind], en = x.kind === 'clinic' ? 'visit' : 'session', arr = hhmm(mn(x.h || '10:00') - 5), firm =(ancA().items[0] || {}).tone === 'firm';
+  return { id: 'meet', title: KE('만남 전화', 'Appointment call'), sub: KE(`${x.h} ${what}`, `${x.h} ${en}`), hi: '',
+    qs: () => [
+      { k: 'm:open', ask: () => firm ? KE(`${nm()} 님, ${x.h} ${what}이에요. 지금 나가야 제시간이에요. 늦을 것 같거나 다른 사정이 있으면 말해 줘요.`, `${nm()}, your ${en} is at ${x.h}. You need to head out now to be on time. If you'll be late or something's up, tell me.`)
+          : KE(`${nm()} 님, ${x.h} ${what} 가는 날이에요. 지금 나가면 ${arr}쯤 도착해요. 늦을 것 같아도, 오늘 어려워도 말해 줘도 괜찮아요.`, `${nm()}, it's your ${x.h} ${en} today. If you leave now, you'll get there around ${arr}. If you'll be late or today is hard, it's okay to say so.`),
+        opts: [['지금 나가요', c => { c.go = 'go'; }], ['늦을 것 같아요', c => { c.go = 'late'; }], ['오늘은 못 가겠어요', c => { c.go = 'no'; }]] },
+      { k: 'm:min', when: c => c.go === 'late', ask: () => KE('얼마나 늦을 것 같아요?', 'How late do you think you’ll be?'), opts: [['10분쯤', c => { c.min = 10; }], ['20분쯤', c => { c.min = 20; }], ['30분 넘게', c => { c.min = 40; }]] },
+      { k: 'm:tell', when: c => c.go === 'late', ask: c => c.min >= 40 ? KE('30분 넘게 늦어도 가면 다음을 같이 정할 수 있어요. 선생님께 먼저 알릴 문장을 써 둘까요?', 'Even 30+ minutes late, going means you can plan the next step together. Shall I draft a note to let them know?')
+          : KE('늦어도 가는 게 맞아요. 남은 시간도 회기예요. 선생님께 먼저 알릴 문장을 써 둘까요?', 'Going late is still the right call. The time left still counts. Shall I draft a note to let them know?'),
+        opts: [['써 줘요', c => { c.msg = true; }], ['그냥 갈게요', c => { c.msg = false; }]] },
+      { k: 'm:why', when: c => c.go === 'no', ask: () => KE('괜찮아요. 무슨 일이 있었는지 하나만 골라 줄래요? 고르지 않아도 돼요.', 'That’s okay. Want to pick what happened? You don’t have to.'), opts: MISS_WHY.map(([k2, l]) => [l, c => { c.why = k2; }]) },
+      { k: 'm:rebook', when: c => c.go === 'no', ask: () => KE('다시 잡는 건 같이 해요. 보낼 문장을 앱에 써 둘까요?', 'Let’s rebook together. Shall I leave a draft in the app?'), opts: [['써 둬요', c => { c.rebook = true; }], ['나중에 할게요', c => { c.rebook = false; }]] }],
+    ack: k => k === 'm:why' ? KE('알려 줘서 고마워요.', 'Thanks for telling me.') : null,
+    bye: c => c.go === 'go' ? KE('문 밖으로 나온 것, 오늘 제일 어려운 걸 했어요.', 'Getting out the door was the hardest part of today.')
+      : c.go === 'late' ? KE('천천히 와도 돼요. 가는 동안 남은 시간을 위에 띄워 둘게요.', 'No rush. I’ll keep the time left up top while you go.')
+      : KE('오늘은 쉬어요. 다시 잡는 건 앱에 준비해 둘게요.', 'Rest today. I’ll have the rebooking ready in the app.'),
+    left: c => [c.go === 'go' ? '나가는 중' : c.go === 'late' ? '늦게 가는 중' : c.go === 'no' ? '오늘은 못 감' : ''].filter(Boolean),
+    pend: () => [],
+    save: c => { if (!c.go) return false; c.saved = true; if (c.go === 'no') meetSave(x, { st: 'missed', why: c.why || null }); return true; },
+    hang: KE('그래요, 여기까지 해요. 생각나면 앱에서 불러 줘요.', 'Okay, let’s stop here. Call me from the app any time.'),
+    done: (run, c) => meetAfter(run, x, c) };
+}
+async function meetAfter(run, x, c) {
+  const a = { n: KIND_W[x.kind], h: x.h || '10:00' }, start = mn(a.h);
+  if (c.go === 'go') { const dep = meetLeave(x), arr = start - 5;   // 나갈 시각에 나가면 5분 여유
+    ndSet(dep - 3); ndHome(); await nw(500); if (run !== ND.run) return;
+    ndNotify(APPS.naver[2], KE(`${x.org}까지 ${meetGo(x.kind)}분 · ${hhmm(arr)} 도착 예정`, `${meetGo(x.kind)} min to ${I18N.tx(x.org)} · arriving ${hhmm(arr)}`), { app: 'naver' });
+    await nw(1500); if (run !== ND.run) return;
+    ndSet(dep); ndNotify(KE('페치', 'Fetch'), KE(`집을 나섰어요 · ${hhmm(dep)}. 오늘 제일 어려운 걸 했어요.`, `You left home at ${hhmm(dep)}. That was the hardest part of today.`));
+    ND.island.show('compact', `<span class="lead">${glyph(I.map, '--macaw')}</span><span class="trail tnum" style="color:var(--macaw)">${hhmm(arr)}</span>`);
+    await nw(1500); if (run !== ND.run) return;
+    const t0 = performance.now();
+    await new Promise(res => { const f = now => { if (run !== ND.run) return res(); const u = Math.min(1, (now - t0) / 1600), e = 1 - (1 - u) ** 3; ndSet(dep + (arr - dep) * e); if (u < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+    if (run !== ND.run) return;
+    meetSave(x, { st: 'kept' });
+    await ND.island.show('expanded', diX({ cls: 'cheer', art: f3('nd-anc', 'cheer', 104), glow: 'rgba(140,230,120,.5)', kick: KE(`${a.n} · ${a.h}`, `${x.kind === 'clinic' ? 'Visit' : 'Session'} · ${a.h}`),
+      title: esc(KE(`도착 · ${hhmm(arr)}`, `Arrived · ${hhmm(arr)}`)), sub: esc(KE('준비한 한 장은 앱에 있어요', 'Your prep page is in the app')) }), { h: 116 });
+    await nw(2600); if (run !== ND.run) return; ND.island.rest(); return; }
+  if (c.go === 'late') { const arr = start + (c.min || 15);
+    ndSet(meetLeave(x) + (c.min || 15)); ndHome(); await nw(500); if (run !== ND.run) return;
+    if (c.msg) ndNotify(KE('페치', 'Fetch'), KE('선생님께 보낼 문장을 써 뒀어요 · 눌러서 확인해요', 'A note for your clinician is ready · tap to check'), { face: 'calm', open: () => { ndStop(); setView('app'); lateSheet(x.kind, c.min || 15, a.h); } });
+    ND.island.show('compact', `<span class="lead">${glyph(I.map, '--macaw')}</span><span class="trail tnum" style="color:var(--macaw)">${hhmm(arr)}</span>`);
+    await nw(1800); if (run !== ND.run) return;
+    const leftMin = Math.max(0, 50 - (c.min || 15));
+    await ND.island.show('expanded', diX({ cls: 'cheer', art: f3('nd-anc', 'calm', 104), glow: 'rgba(120,200,255,.45)', kick: KE(`${a.n} · ${a.h}`, `${x.kind === 'clinic' ? 'Visit' : 'Session'} · ${a.h}`),
+      title: esc(c.min >= 40 ? KE('늦어도 가면 다음을 같이 정할 수 있어요', 'Going late still lets you plan what’s next') : KE('늦어도 가는 게 맞아요', 'Going late is still the right call')),
+      sub: esc(x.kind === 'clinic' ? KE(`${hhmm(arr)}쯤 도착 · 접수에 늦는다고 말하면 돼요`, `Arriving around ${hhmm(arr)} · just tell the front desk`) : KE(`${hhmm(arr)}쯤 도착 · 남은 회기 ${leftMin}분`, `Arriving around ${hhmm(arr)} · ${leftMin} min of the session left`)) }), { h: 116 });
+    await nw(2800); if (run !== ND.run) return; ND.island.rest();
+    meetSave(x, { st: 'late', min: c.min || 15 }); return; }
+  if (c.go === 'no') { ndLock(); await nw(500); if (run !== ND.run) return;
+    ndNotify(KE('페치', 'Fetch'), c.rebook ? KE('오늘은 쉬어요. 다시 잡을 문장을 앱에 써 뒀어요.', 'Rest today. A rebooking note is waiting in the app.') : KE('오늘은 쉬어요. 다시 잡고 싶을 때 앱에서 같이 해요.', 'Rest today. When you want to rebook, we’ll do it in the app.'),
+      { face: 'calm', open: () => { ndStop(); setView('app'); goTab('between'); if (c.rebook) rebookSheet(x.kind, meetKey(x)); } }); }
+}
+/* 전화를 못 받았으면 — 시작 30분 뒤 한 번만, 탓하지 않는 확인 */
+function meetMissedCall(run) {
+  const x = meetNext(); ndCallGone(); ndLock(); ndNotify('부재중 전화', '페치 · Fechner 오디오', { sys: true }); if (!x) return;
+  ND.timers.push(setTimeout(() => { if (run !== ND.run) return; ndSet(mn(x.h || '10:00') + 30);
+    ndNotify(KE('페치', 'Fetch'), KE(`오늘 ${KIND_W[x.kind]}에 못 갔다면 괜찮아요. 갔나요?`, `If you couldn’t make today’s ${x.kind === 'clinic' ? 'visit' : 'session'}, that’s okay. Did you go?`),
+      { face: 'calm', acts: [[KE('갔어요', 'I went'), () => { meetSave(x, { st: 'kept' }); ndNotify(KE('페치', 'Fetch'), KE('잘했어요. 알려 줘서 고마워요.', 'Nice. Thanks for letting me know.')); }],
+        [KE('못 갔어요', 'I didn’t'), () => { meetSave(x, { st: 'missed', why: null }); ndStop(); setView('app'); goTab('between'); rebookSheet(x.kind, meetKey(x)); }]] }); }, 1400));
+}
+function meetReplySheet(run, x) {
+  const opts = [[KE('나가는 중이에요', 'On my way'), () => { ndCallGone(); meetAfter(run, x, { go: 'go' }); }],
+    [KE('늦어요 · 15분쯤', 'Running ~15 min late'), () => { ndCallGone(); meetAfter(run, x, { go: 'late', min: 15, msg: true }); }],
+    [KE('오늘은 못 가요', 'Can’t make it today'), () => { ndCallGone(); meetSave(x, { st: 'missed', why: null }); meetAfter(run, x, { go: 'no', rebook: true }); }]];
+  const s = document.createElement('div'); s.className = 'ios-sheet'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', '메시지로 응답');
+  s.innerHTML = `<div class="grp"><small>${KE('페치에게 메시지로 응답', 'Reply to Fetch with a message')}</small>${opts.map(([l], i) => `<button type="button" data-i="${i}">${esc(l)}</button>`).join('')}</div><div class="grp c"><button type="button" data-x="1">${KE('취소', 'Cancel')}</button></div>`;
+  ND.screen.appendChild(s);
+  s.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { s.remove(); opts[+b.dataset.i][1](); });
+  s.querySelector('[data-x]').onclick = () => s.remove();
+}
+async function ndMeet(run) {
+  const x = meetNext(); if (!x) { ndLock(); ndNotify(KE('페치', 'Fetch'), KE('지금 잡힌 진료 · 상담이 없어요.', 'No visit or session is booked right now.')); return; }
+  const lv = meetLeave(x), at = lv - 10;
+  ND.day = Math.max(0, dIn(x.t)); ndSet(at); ndLock();   // 잠금 화면 날짜도 만남 날로 await nw(900); if (run !== ND.run) return;
+  ndNotify(KE('페치', 'Fetch'), KE(`${x.h} ${KIND_W[x.kind]} · ${x.org} · ${hhmm(lv)}에 나가면 제시간이에요`, `${x.kind === 'clinic' ? 'Visit' : 'Session'} at ${x.h} · ${I18N.tx(x.org)} · leave by ${hhmm(lv)}`), { face: 'call' });
+  await nw(2600); if (run !== ND.run) return;
+  ndLockCall(run, { at: lv, sub: KE('Fechner 오디오 · 만남 전화', 'Fechner audio · appointment call'), sc: meetScript(x), rem: KE(`네, 그럼 ${sayT(lv + 10)}쯤 다시 부를게요.`, `Okay, I'll call again around ${hhmm(lv + 10)}.`), msg: r => meetReplySheet(r, x), missed: meetMissedCall });
+}
+const ND_RUN = { said: ndSaid, anchor: ndAnchor, meet: ndMeet, insight: ndInsight, stack: ndStack, friend: ndFriend, letter: ndLetterRun, walk: ndWalk, two: ndTwo, habit: ndHabit, med: ndMed, lockcall: ndLockCall, callisland: ndCallIsland, quiet: ndQuiet };
 function playNudge(id) {
   if (!ND_RUN[id]) return;
   ndMount(); ndStop(); const run = ++ND.run; NC = null;
@@ -18339,6 +18518,11 @@ const PN = {
       ['데일리콜은 하루 한 번, 일정 전화는 따로 하루 한 번까지. 밤 10시부터 아침 8시는 조용히.', 'One daily call a day, at most one schedule call on top. Quiet from 10 p.m. to 8 a.m.'],
       ['장면을 고르면 옆 카드의 「어떻게 골랐나」에서 페치가 무엇을 비교해 골랐는지 보여요. 수치는 시연용 가정이에요.', 'Pick a scene and "How it chose" in the card beside it shows what Fetch compared and picked. The numbers are assumptions for the demo.']],
     w: [['기록과 회복 행동은 앱 안에서만 일어나지 않아요. 앱을 열지 않는 날이 가장 중요한 날일 수 있어요.', 'Recording and recovery do not only happen inside the app. The days the app stays closed may matter most.']] },
+  'nd-meet': { t: ['만남 날 · 나갈 시간', 'Appointment day · time to leave'],
+    d: [['다음 진료나 상담 날 아침, 가는 시간을 빼서 나갈 시각 10분 전에 알려요. 그때도 집이고 움직임이 없으면 짧게 전화해요.', 'On the morning of a visit or session, a note comes 10 minutes before the time to leave. If they are still home and not moving, a short call follows.'],
+      ['「지금 나가요」는 가는 길과 도착으로, 「늦을 것 같아요」는 몇 분인지 · 먼저 알리는 문장 · 남은 시간으로, 「오늘은 못 가겠어요」는 이유(고르고 싶을 때만)와 다시 잡기로 이어져요.', '"Heading out" leads to the route and arrival; "Running late" to how late, a note to send and the time left; "Can’t make it" to an optional reason and rebooking.']],
+    w: [['ADHD로 늦거나, 늦게 나와 가는 길에 좌절하거나, 우울해서 집 밖으로 못 나오거나, 바빠서 잊는 날이 있어요. 빠지는 건 탓할 일이 아니라 다시 잡을 일이에요.', 'People run late with ADHD, lose heart on the way when they leave late, can’t get out of the house when depressed, or simply forget. Missing a meeting is something to rebook, not to blame.'],
+      ['늦거나 못 간 기록은 상담사와 의사 화면에 가지만, 이유는 본인이 같이 보내기로 고른 것만 가요.', 'Late or missed meetings reach the counselor and doctor screens, but a reason goes only if they choose to send it.']] },
   'nd-anchor': { t: ['수업에 늦을 것 같을 때', 'Running late for class'],
     d: [['등록한 수업 전에 집에서 움직임이 없으면 알림을 보내고, 10분 뒤 전화해요.', 'No movement at home before a registered class sends a notification, then a call 10 minutes later.'],
       ['「지금 갈게」 · 「가기 싫어」 · 「다른 이유」 세 갈래로 이어져요.', 'The call branches into "Going now", "I don\'t want to" and "Something else".']],
@@ -18575,7 +18759,7 @@ function capNote(k, en, vi, st, onStep) {
     ${x ? `<div class="cap-try"><b>${KE('눌러 보기', 'Try')}</b><span>${esc(x[en])}</span></div>` : ''}${capMore(n, en, true)}${capEnd(onStep)}</div>`;
 }
 /* 개입 — 설명 카드가 곧 판단 카드: 무슨 일이 일어나는지, 왜 지금인지, 보내기 전에 확인한 것(접힘), 어떻게 골랐나(접힘) */
-const ND_SHORT = { anchor: ['수업 늦을 때', 'Late for class'], stack: ['아침 안부', 'Morning hello'], walk: ['10분 걷기', '10-min walk'], two: ['걷는 중 전화', 'Call mid-walk'],
+const ND_SHORT = { meet: ['만남 날 아침', 'Appointment morning'], anchor: ['수업 늦을 때', 'Late for class'], stack: ['아침 안부', 'Morning hello'], walk: ['10분 걷기', '10-min walk'], two: ['걷는 중 전화', 'Call mid-walk'],
   habit: ['인스타 열 때', 'Opening Instagram'], friend: ['툭 한마디', 'A passing note'], letter: ['페치의 편지', "Fetch's letter"], insight: ['알아낸 것', 'Something learned'],
   med: ['저녁 약', 'Evening dose'], lockcall: ['데일리콜', 'Daily call'], callisland: ['다른 앱 중 전화', 'Call over an app'], quiet: ['조용한 시간', 'Quiet hours'], said: ['말해 둔 일', 'Something you said'] };
 const ND_UNIT_EN = { morn: 'Morning', day: 'Daytime', eve: 'Evening', night: 'Night' };
