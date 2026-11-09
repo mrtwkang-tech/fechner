@@ -106,6 +106,49 @@ svg{display:block}
 .app-col{flex:0 0 auto;flex-direction:column;align-items:center;gap:10px}
 .doc-col{flex:1 1 0;min-width:0;flex-direction:column}
 .caption{font-size:12px;color:var(--sh-sub)}
+/* Phone-only (2026-11-08) — on a phone the page is the app itself: no presenter bar, captions, other views or device frame.
+   The fake status bar, island, home indicator and keyboard give way to the real ones. The app covers the visible viewport,
+   so a real keyboard shrinks it instead of covering the composer (--vvh and --vvt come from phoneFit) */
+html.phone-only,html.phone-only body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+html.phone-only body{padding:0}
+html.phone-only :is(.top,.capw,.nudge-col,.doc-col,.app-col>.caption,#c-preview){display:none!important}
+html.phone-only .stage{display:block;position:fixed;left:0;right:0;top:0;height:var(--vvh,100%);transform:translateY(var(--vvt,0px))}
+html.phone-only .stage .app-col{display:flex;align-items:stretch;height:100%}
+html.phone-only .app-col .dev-fit{width:100%;max-width:520px;height:100%;margin:0 auto}
+html.phone-only .app-col .device{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;transform:none}
+html.phone-only .app-col .device>i{display:none}
+html.phone-only #screen{--kbd-h:0px!important;width:100%;height:100%;border-radius:0}
+html.phone-only #view{padding-top:8px}
+html.phone-only #view>:is(.fxh,.sgo):first-child{margin-top:-8px}   /* full-bleed scenes run to the top edge */
+html.phone-only #screen :is(.sbar,.di,.di-dot,.home-ind,.kbd){display:none}
+/* top space that cleared the fake status bar */
+html.phone-only #screen .nc-top{padding-top:16px}
+html.phone-only #screen .cdone{padding-top:32px}
+html.phone-only #screen :is(.sgo,.dw,.fxh-top,.fxch-top,.fxv-top){padding-top:12px}
+html.phone-only #screen .fxm{padding-top:16px}
+html.phone-only #screen .gw.tchat{padding-top:8px}
+/* the daily call was laid out for an 874px screen: its controls join the flow, and the whole call scrolls when a short screen needs it */
+html.phone-only #screen .app-call{overflow-y:auto;overscroll-behavior:contain}
+html.phone-only #screen .app-call :is(.nc-bar,.nc-lk){position:relative;left:auto;right:auto;bottom:auto}
+html.phone-only #screen .app-call .nc-bar{margin-top:auto;padding:18px 0 10px}
+html.phone-only #screen .app-call .nc-lk{padding:4px 16px 16px}
+@media (max-height:740px){html.phone-only #screen .app-call .nc-stage{zoom:.72}}
+@media (max-height:600px){html.phone-only #screen .app-call .nc-stage{zoom:.55}}
+/* iOS zooms into inputs set under 16px, which would stall the keyboard fit */
+html.phone-only #screen :is(input,textarea,select):not([type=range],[type=checkbox],[type=radio],[type=file],.onb-in){font-size:16px}
+html.phone-only #screen .toast{white-space:normal;width:max-content;max-width:calc(100% - 40px);text-align:center}
+@media (max-width:370px){html.phone-only #screen .tabbar button span{font-size:10px;letter-spacing:0}}
+/* a phone on its side: the app is portrait-only, so it waits under a hint and comes back as it was */
+html.phone-only.phone-land .stage{visibility:hidden}
+.rot-hint{display:none}
+html.phone-only.phone-land .rot-hint{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:8px;padding:24px;text-align:center;background:var(--bg);color:var(--ink)}
+.rot-hint b{font-size:17px;font-weight:800}
+.rot-hint span{font-size:13px;color:var(--ink2)}
+.rot-hint button{margin-top:6px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--link)}
+html.phone-only #screen .tabbar{bottom:14px}
+html.phone-only #screen .ios-banner{top:8px}
+html.phone-only #screen .coin-pop{top:16px}
+html.phone-only #screen .phv-top{top:12px}
 /* 무채색 보기 — 1단계(색을 모두 뺀 상태)를 그대로 다시 본다 */
 
 /* ── iPhone 17 Pro · 화면 402×874pt, 모서리 62, 상태바 54, safe area 위 62 · 아래 34 ───────
@@ -3612,6 +3655,20 @@ dialog.bubdlg .bd-tools .dbtn[aria-pressed="true"]{border-color:var(--cl-accent)
 .dvc-in b{font-weight:600;color:var(--ink)}
 </style>
 
+<script>
+// Phone-only: on a phone the site is Sua's app alone. Set before the shell renders so the presenter layout never flashes.
+// A phone is a window up to 600px wide, or a touch screen whose short side is under 600px, so turning it on its side keeps it a phone.
+// The pitch deck's frames (data-deck) are phone-sized too and keep the device frame
+const PHONE_MQ = matchMedia('(max-width: 600px)');
+const phoneDevice = () => matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+const phoneOnly = () => !document.documentElement.hasAttribute('data-deck') && (PHONE_MQ.matches || phoneDevice());
+// On its side only when the device says so and the page is wider than tall: a keyboard can flatten the page on some browsers,
+// and some in-app browsers misreport the device, so neither alone may cover the app
+const phoneLand = () => phoneDevice() && innerWidth > innerHeight
+  && /^landscape/.test(screen.orientation?.type || (typeof window.orientation === 'number' ? (Math.abs(window.orientation) === 90 ? 'landscape' : '') : 'landscape'));
+document.documentElement.classList.toggle('phone-only', phoneOnly());
+document.documentElement.classList.toggle('phone-land', phoneOnly() && phoneLand());
+</script>
 <div class="shell">
   <header class="top">
     <span class="logo" id="logo">Fechner</span>
@@ -8571,8 +8628,9 @@ DOW.forEach((d, i) => { const e = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sa
    ═════════════════════════════════════════════════════════════════════ */
 const I18N = (() => {
   const q = new URLSearchParams(location.search).get('lang');
-  // English unless Korean was picked (button or ?lang=ko); an auto-saved 'ko' from before English became the default doesn't count
-  const lang = q === 'en' || q === 'ko' ? q : (S.langSet && S.lang === 'ko' ? 'ko' : 'en');
+  // English unless Korean was picked (button or ?lang=ko); an auto-saved 'ko' from before English became the default doesn't count.
+  // A phone with no pick follows the phone's own language
+  const lang = q === 'en' || q === 'ko' ? q : S.langSet ? (S.lang === 'ko' ? 'ko' : 'en') : phoneOnly() && /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
   if (lang === q) S.langSet = true;
   if (S.lang !== lang || lang === q) { S.lang = lang; save(); }
   document.documentElement.lang = lang;
@@ -8631,8 +8689,9 @@ const I18N = (() => {
   }
   /* 셸의 언어 버튼 — 다른 언어 이름을 보여 주고, 누르면 그 언어로 새로 그린다 */
   const btn = document.getElementById('lang');
-  if (btn) { btn.textContent = lang === 'en' ? '한국어' : 'English'; btn.onclick = () => { S.lang = lang === 'en' ? 'ko' : 'en'; S.langSet = true; save(); const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); }; }
-  return { lang, tx, walk, miss, dict, dump: () => [...miss].map(([k, v]) => ({ k, ...v })) };
+  const flip = () => { S.lang = lang === 'en' ? 'ko' : 'en'; S.langSet = true; save(); const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); };
+  if (btn) { btn.textContent = lang === 'en' ? '한국어' : 'English'; btn.onclick = flip; }
+  return { lang, tx, walk, miss, dict, flip, dump: () => [...miss].map(([k, v]) => ({ k, ...v })) };
 })();
 </script>
 <script>
@@ -11682,6 +11741,7 @@ function pSettings(m) {
   <button type="button" class="mem tap" id="go-plans" style="--pc:var(${t.c})"><span class="mem-n"><small>Fechner</small><b>${t.name}</b></span><span class="mem-s">${org ? `${esc(josaKo(org.name, '이/가'))} 지원해요` : subTier() === 'free' ? '요금제 보기' : `월 ${won(PRICE[subTier()])} · 요금제 보기`}</span>${I.chev}</button>
   ${subTier() === 'unlimited' || PARK.coins ? '' : `<button type="button" class="row tap mem-row" id="go-wallet"><div><div class="t">사용권</div><div class="s">${tickets()}회 남았어요 · 더하기</div></div><span class="chev">${I.chev}</span></button>`}
   <button type="button" class="help-row tap" id="go-help2" style="margin-bottom:12px"><b>털어놓기</b><span>페치에게 털어놓거나 바로 전화할 수 있어요</span></button>
+  ${phoneOnly() ? `<div class="card" style="padding:4px 16px"><button type="button" class="row tap" id="go-lang" style="width:100%;text-align:left"><div><div class="t">${KE('언어', 'Language')}</div><div class="s">${KE('한국어', 'English')}</div></div><span class="pill mute" data-i18n-skip>${I18N.lang === 'en' ? '한국어로 보기' : 'View in English'}</span></button></div>` : ''}
   ${verOn('group') ? groupSettings() : ''}<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>알림</h2><span class="fine">부담 없이</span></div>
     <div class="row"><div><div class="t">안부 전화는 저녁에 한 번</div><div class="s">수업에 늦을 것 같은 날만 따로 깨워요</div></div></div>
     <div class="row"><div><div class="t">밤 10시부터 아침 8시는 조용히</div><div class="s">깨워도 된다고 한 일정만 알림과 전화를 해요</div></div></div>
@@ -12990,7 +13050,7 @@ function bindP(m) {
   on('st-wipe', () => sheet(`<h2>모든 기록을 지울까요?</h2><p class="p">기기와 서버의 기록이 모두 지워지고 되돌릴 수 없어요. 선생님 화면에서도 사라져요.</p><button type="button" class="btn" id="wipe-go" style="margin-top:14px;background:var(--danger)">지우기</button><button type="button" class="link" id="wipe-no">취소</button>`, bg => { $('#wipe-no', bg).onclick = () => bg.remove(); $('#wipe-go', bg).onclick = () => { bg.remove(); $('#reset').click(); toast('기록을 지웠어요'); }; }));
   on('c-voice', () => openCall(callMode())); on('c-chat', () => openCall('chat')); on('c-again', () => { S.call = null; S.med = null; save(); rebuild(); renderAll(); openCall(callMode()); }); on('c-snooze', () => toast('30분 뒤에 다시 걸게요')); on('c-rest', () => { S.skipToday = [...new Set([...(S.skipToday || []), 'call'])]; save(); rebuild(); renderAll(); toast('오늘은 쉬어 가요. 내일 다시 전화할게요'); earn('rest'); });
   on('c-unrest', () => { S.skipToday = (S.skipToday || []).filter(k => k !== 'call'); save(); rebuild(); renderAll(); });
-  on('c-hist', () => callHistSheet(m)); on('go-hist', () => openDrawer(m));
+  on('c-hist', () => callHistSheet(m)); on('go-hist', () => openDrawer(m)); on('go-lang', () => I18N.flip());
   on('c-preview', () => { setView('nudge'); playNudge('lockcall'); });
   on('go-wallet', walletSheet); on('gw-tk', walletSheet);
   on('go-plans', openPlans); on('pl-code', codeSheet); on('pl-unlink', () => { S.sub = { ...(S.sub || {}), org: null }; save(); renderAll(); toast('연결을 끊었어요 · 시연'); });
@@ -17176,6 +17236,7 @@ function kbBind(input, scroller) {
 
 /* 기기를 창에 맞춘다 — 폭과 높이 중 좁은 쪽 기준, 최대 1배 */
 function fitDevices() {
+  if (phoneOnly()) { document.documentElement.style.setProperty('--fit', '1'); return; }   // a phone shows the app unscaled
   const top = ($('.top') || { getBoundingClientRect: () => ({ height: 60 }) }).getBoundingClientRect().height;
   const rb = S.view === 'nudge' ? ($('#nd-list')?.offsetHeight || 0) + 10 : 0;   // the day ribbon sits above the iPhone
   const s = Math.max(.5, Math.min(1, (window.innerHeight - top - 62 - rb) / 902, (window.innerWidth - 36) / 430));   // 62 = bar margin + device caption
@@ -17887,6 +17948,7 @@ if (NB) NB.onmessage = e => { const m = e.data || {}; if (m.type !== 'cmd') retu
 const VIEWS = ['app', 'nudge', 'doctor'];
 function setView(v) {
   if (!VIEWS.includes(v)) v = v === 'doctor' ? 'doctor' : 'app';
+  if (phoneOnly()) v = 'app';   // a phone shows the app alone
   if (v !== 'nudge' && S.view === 'nudge' && typeof ndStop === 'function') ndStop();   // leaving the interventions view stops its scene
   S.view = v; save(); $('#stage').dataset.view = v;
   if (v === 'nudge' && typeof renderNudge === 'function') renderNudge();
@@ -17910,7 +17972,7 @@ $('#more').onclick = e => { e.stopPropagation(); const open = $('#more-menu').hi
 $('#more-menu').addEventListener('click', () => mnClose());
 document.addEventListener('click', e => { if (!e.target.closest?.('.sh-mn')) mnClose(); });
 document.addEventListener('keydown', e => {
-  if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented) return;
+  if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented || phoneOnly()) return;
   if (e.key === 'Escape') return mnClose();
   if (e.target.closest?.('input, textarea, select, [contenteditable="true"], [role="slider"], dialog')) return;
   const d = e.key === 'ArrowRight' || e.key === 'PageDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'PageUp' ? -1 : 0;
@@ -17921,12 +17983,39 @@ $('#fetch-open').onclick = openFetchSheet;
 $('#logo').insertAdjacentHTML('afterbegin', mascot('calm', 24));
 $('#sbar-app').innerHTML = sbarHTML('20:48');
 $('#screen').insertAdjacentHTML('beforeend', kbdHTML());
-$('#screen').style.setProperty('--kbd-h', $('#screen .kbd').offsetHeight + 'px');
+// The fake keyboard's height, for the input rows that ride above it. It is hidden on a phone, so it is measured only while shown
+const kbdFit = () => { const h = $('#screen .kbd').offsetHeight; if (h) $('#screen').style.setProperty('--kbd-h', h + 'px'); };
+kbdFit();
 const APP_DI = island($('#screen'));
 $('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; VOX.stop(); EAR.stop(); try { localStorage.removeItem(KEY); localStorage.removeItem(PH_KEY); localStorage.removeItem('fechner-v3-ink'); } catch (e) {} try { Object.assign(CWI, { pages: {}, undo: [], base: null, loaded: true }); cwClockStop(); } catch (e) {} const ls = S.langSet, ver = S.ver, vt = S.vtagOff; S = FRESH(); S.lang = I18N.lang; S.langSet = ls; S.ver = ver; S.vtagOff = vt; S.verDec = VER_DEC; verSync();   // 처음 상태로 돌려도 고른 버전은 남긴다 — 탭 · 첫 만남 · 둘러보기를 새 상태에 맞춘다
   convReset(VENT); PH = {}; Object.assign(MEMBERS.me, ME0); roomRe = null; roomText = ''; careText = ''; bubText0 = {};
   rebuild(); APP_DI.rest(); setView('app'); renderAll(); if (typeof nudgeReset === 'function') nudgeReset(); obStart(); capRender(true); };
 window.addEventListener('resize', fitDevices);
+/* Phone-only — follow rotation and resizing, and size the app to the visible viewport (a real keyboard shrinks it). Pinch zoom keeps the last size */
+function phoneFit() {
+  const on = phoneOnly(), vv = window.visualViewport, st = document.documentElement.style;
+  document.documentElement.classList.toggle('phone-only', on);
+  const land = on && phoneLand() && !landOk; document.documentElement.classList.toggle('phone-land', land);
+  if (land && !$('#rot-hint')) {
+    document.body.insertAdjacentHTML('beforeend', `<div class="rot-hint" id="rot-hint" role="status">${mascot('calm', 64)}<b>${KE('폰을 세로로 돌려 주세요', 'Turn your phone upright')}</b><span>${KE('Fechner는 세로 화면에 맞춰져 있어요', 'Fechner is made for a portrait screen')}</span><button type="button" id="rot-go">${KE('그대로 볼게요', 'Use it sideways')}</button></div>`);
+    $('#rot-go').onclick = () => { landOk = true; phoneFit(); };   // for the rest of this visit
+  }
+  if (!on) kbdFit();
+  if (!on || !vv) { st.removeProperty('--vvh'); st.removeProperty('--vvt'); return; }
+  if (vv.scale > 1.01) return;
+  st.setProperty('--vvh', vv.height + 'px'); st.setProperty('--vvt', vv.offsetTop + 'px');
+}
+let phoneWas = phoneOnly(), viewBeforePhone = null, landOk = false;
+PHONE_MQ.addEventListener?.('change', () => {
+  const now = phoneOnly(); phoneFit(); fitDevices();
+  if (now === phoneWas) return;   // a phone turning on its side stays a phone: no redraw, so nothing typed is lost
+  phoneWas = now;
+  if (now) { viewBeforePhone = S.view; setView('app'); } else { setView(viewBeforePhone || S.view); viewBeforePhone = null; }   // widening brings back the view seen before
+  renderAll();
+});
+window.visualViewport?.addEventListener('resize', phoneFit); window.visualViewport?.addEventListener('scroll', phoneFit);
+screen.orientation?.addEventListener?.('change', phoneFit); window.addEventListener('orientationchange', phoneFit); window.addEventListener('resize', phoneFit);
+phoneFit();
 verBoot();
 setView(S.view); renderAll();
 if (S.onb) obRender(0);
