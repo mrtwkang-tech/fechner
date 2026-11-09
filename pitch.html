@@ -732,10 +732,10 @@ body.print .s .pimg{position:absolute;object-fit:contain}
 
 <section class="s lr" id="d-prep" data-bg="light" data-sec="demo" data-live="d-prep">
   <p class="eb"><ko>데모 · 준비</ko><en>Demo · prep</en></p>
-  <h2><ko>선생님별 준비, 그 안의 2분 체크</ko><en>Prep for each clinician, with a two-minute check inside</en></h2>
-  <p><ko>말하고 싶은 것 → 체크(PHQ-9·GAD-7) → 보여 줄 것 → 불편했던 것(진료만) → 한 장. 7일 안의 체크는 다음 준비에 다시 쓴다.</ko><en>What to say → check (PHQ-9, GAD-7) → what to show → side effects (visits only) → one page. A check from the last seven days carries over to the next prep.</en></p>
-  <p class="cue"><i></i><ko>→ 상담 준비의 체크</ko><en>→ the check in session prep</en></p>
-  <aside class="notes"><ko>진료 준비 화면입니다. 말하고 싶은 것을 먼저 고르고, 그다음 체크입니다. (→) 상담 준비의 체크 단계로 넘어갑니다. 9번 문항에 답이 있으면 바로 위기 안내가 뜹니다.</ko><en>The visit prep. She picks what she wants to say first, then the check. (→) Now the check step of session prep. Any answer on item 9 brings up crisis support right away.</en></aside>
+  <h2><ko>만남마다 준비, 2주마다 체크</ko><en>Prep at every meeting, a check every two weeks</en></h2>
+  <p><ko>준비: 말하고 싶은 것 → 지난 만남 뒤 → 보여 줄 것 → 불편했던 것(진료만) → 한 장. 체크(PHQ-9·GAD-7, 답에 따라 더함)는 만남과 따로 2주마다, 한 번이면 선생님 모두에게.</ko><en>Prep: what to say → since the last meeting → what to show → side effects (visits only) → one page. The check (PHQ-9, GAD-7, plus what her answers add) runs every two weeks on its own and goes to all her clinicians at once.</en></p>
+  <p class="cue"><i></i><ko>→ 2주 체크</ko><en>→ the two-weekly check</en></p>
+  <aside class="notes"><ko>진료 준비 화면입니다. 만남마다 묻는 것만 있고, 척도는 여기서 묻지 않습니다. (→) 척도는 2주마다 도는 체크에서 한 번 묻고, 진료와 상담 선생님께 같이 갑니다. 9번 문항에 답이 있으면 바로 위기 안내가 뜹니다.</ko><en>The visit prep. It only asks what belongs to each meeting; scales are not asked here. (→) Scales come from the check that runs every two weeks, once, and go to both her doctor and counselor. Any answer on item 9 brings up crisis support right away.</en></aside>
 </section>
 
 <section class="s lr" id="c2-letter" data-bg="dusk" data-sec="demo" data-live="c2-letter">
@@ -953,7 +953,7 @@ const LIVE = {
   'd-crisis': { frames: [['phone', 'R']], state: "__deck.app('fetch')",
     play: [['wait', 900], ['js', 'hardSheet()'], ['cue', T('위기 번호', 'crisis lines')], ['js', "document.querySelectorAll('#screen .sheet-bg').forEach(x=>x.remove()); helpSheet()"]], check: 'true' },
   'd-prep': { frames: [['phone', 'R']], state: "__deck.app('between',[{name:'prep'}])",
-    play: [['wait', 900], ['cue', T('상담 준비의 체크', 'the check in session prep')], ['js', "push('scales')"]], check: 'true' },
+    play: [['wait', 900], ['cue', T('2주 체크', 'the two-weekly check')], ['js', "push('check','all')"]], check: 'true' },
   'd-walk': { frames: [['phone', 'R']], state: '__deck.nudge()',
     play: [['wait', 400], ['js', "playNudge('walk')"], ['cue', T('엄마 전화', 'Mom calls')], ['js', "playNudge('two')"]], check: "ND.sel==='two'||ND.sel==='walk'" },
   'd-night': { frames: [['phone', 'R']], state: '__deck.nudge()',
