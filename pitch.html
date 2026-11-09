@@ -971,6 +971,7 @@ const FRAME = { phone: { w: 520, h: 960 }, desk: { w: 1440, h: 1100 } };
 
 /* ═════════════ 앱 창 안에 심는 코드 ═════════════
    메모리 저장소(발표자 본인의 데모 상태 보호) · 빈 BroadcastChannel(fechner-pn과 분리) · 오류 수집 · 키 넘기기 · 장면 도우미 */
+// Every scene resets to the base version, which the deck's script and posters were made for. The demo itself opens on the decided version
 const SHIM = (kind, lang) => {
   const seed = { 'fechner-v3': JSON.stringify({ lang, langSet: true, story: { step: 0, mode: 'off' }, view: kind === 'desk' ? 'doctor' : 'app' }),
     'fechner-nd': JSON.stringify({ snd: false, vox: false, rn: false }) };
@@ -1000,7 +1001,7 @@ __deck.soft=function(view){
  try{ndStop()}catch(e){} try{clearInterval(ctimer);CS=null}catch(e){} try{NC=null}catch(e){} try{SG=null}catch(e){} try{SCK=null}catch(e){}
  try{VOX.stop();EAR.stop()}catch(e){} try{cwClockStop();CWI.pages={};CWI.undo=[];CWI.base=null}catch(e){}
  document.querySelectorAll('#call,#onb,.sheet-bg,.toast,.co-mbg,.dtoast,.dw-bg').forEach(function(x){x.remove()});
- var lang=S.lang;S=Object.assign(FRESH(),{lang:lang,langSet:true,story:{step:0,mode:'off'}});
+ var lang=S.lang;S=Object.assign(FRESH(),{lang:lang,langSet:true,story:{step:0,mode:'off'},ver:'base'});try{verSync();verHead()}catch(e){}
  try{convReset(VENT)}catch(e){} try{rebuild()}catch(e){} try{APP_DI.rest()}catch(e){}
  setView(view||'app');renderAll();try{nudgeReset()}catch(e){} save();
  try{document.activeElement&&document.activeElement.blur()}catch(e){} scrollTo(0,0);
