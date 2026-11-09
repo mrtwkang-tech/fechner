@@ -106,6 +106,49 @@ svg{display:block}
 .app-col{flex:0 0 auto;flex-direction:column;align-items:center;gap:10px}
 .doc-col{flex:1 1 0;min-width:0;flex-direction:column}
 .caption{font-size:12px;color:var(--sh-sub)}
+/* Phone-only (2026-11-08) — on a phone the page is the app itself: no presenter bar, captions, other views or device frame.
+   The fake status bar, island, home indicator and keyboard give way to the real ones. The app covers the visible viewport,
+   so a real keyboard shrinks it instead of covering the composer (--vvh and --vvt come from phoneFit) */
+html.phone-only,html.phone-only body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+html.phone-only body{padding:0}
+html.phone-only :is(.top,.capw,.nudge-col,.doc-col,.app-col>.caption,#c-preview){display:none!important}
+html.phone-only .stage{display:block;position:fixed;left:0;right:0;top:0;height:var(--vvh,100%);transform:translateY(var(--vvt,0px))}
+html.phone-only .stage .app-col{display:flex;align-items:stretch;height:100%}
+html.phone-only .app-col .dev-fit{width:100%;max-width:520px;height:100%;margin:0 auto}
+html.phone-only .app-col .device{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;transform:none}
+html.phone-only .app-col .device>i{display:none}
+html.phone-only #screen{--kbd-h:0px!important;width:100%;height:100%;border-radius:0}
+html.phone-only #view{padding-top:8px}
+html.phone-only #view>:is(.fxh,.sgo):first-child{margin-top:-8px}   /* full-bleed scenes run to the top edge */
+html.phone-only #screen :is(.sbar,.di,.di-dot,.home-ind,.kbd){display:none}
+/* top space that cleared the fake status bar */
+html.phone-only #screen .nc-top{padding-top:16px}
+html.phone-only #screen .cdone{padding-top:32px}
+html.phone-only #screen :is(.sgo,.dw,.fxh-top,.fxch-top,.fxv-top){padding-top:12px}
+html.phone-only #screen .fxm{padding-top:16px}
+html.phone-only #screen .gw.tchat{padding-top:8px}
+/* the daily call was laid out for an 874px screen: its controls join the flow, and the whole call scrolls when a short screen needs it */
+html.phone-only #screen .app-call{overflow-y:auto;overscroll-behavior:contain}
+html.phone-only #screen .app-call :is(.nc-bar,.nc-lk){position:relative;left:auto;right:auto;bottom:auto}
+html.phone-only #screen .app-call .nc-bar{margin-top:auto;padding:18px 0 10px}
+html.phone-only #screen .app-call .nc-lk{padding:4px 16px 16px}
+@media (max-height:740px){html.phone-only #screen .app-call .nc-stage{zoom:.72}}
+@media (max-height:600px){html.phone-only #screen .app-call .nc-stage{zoom:.55}}
+/* iOS zooms into inputs set under 16px, which would stall the keyboard fit */
+html.phone-only #screen :is(input,textarea,select):not([type=range],[type=checkbox],[type=radio],[type=file],.onb-in){font-size:16px}
+html.phone-only #screen .toast{white-space:normal;width:max-content;max-width:calc(100% - 40px);text-align:center}
+@media (max-width:370px){html.phone-only #screen .tabbar button span{font-size:10px;letter-spacing:0}}
+/* a phone on its side: the app is portrait-only, so it waits under a hint and comes back as it was */
+html.phone-only.phone-land .stage{visibility:hidden}
+.rot-hint{display:none}
+html.phone-only.phone-land .rot-hint{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:8px;padding:24px;text-align:center;background:var(--bg);color:var(--ink)}
+.rot-hint b{font-size:17px;font-weight:800}
+.rot-hint span{font-size:13px;color:var(--ink2)}
+.rot-hint button{margin-top:6px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--link)}
+html.phone-only #screen .tabbar{bottom:14px}
+html.phone-only #screen .ios-banner{top:8px}
+html.phone-only #screen .coin-pop{top:16px}
+html.phone-only #screen .phv-top{top:12px}
 /* 무채색 보기 — 1단계(색을 모두 뺀 상태)를 그대로 다시 본다 */
 
 /* ── iPhone 17 Pro · 화면 402×874pt, 모서리 62, 상태바 54, safe area 위 62 · 아래 34 ───────
@@ -2768,12 +2811,13 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
 .ver-b span{color:var(--sh-sub)}
 .ver-b b{font-weight:800}
 .ver-b svg{width:12px;height:12px;color:var(--sh-sub)}
-body:not([data-ver="base"]) .ver-b{border-color:var(--vc);background:color-mix(in srgb,var(--vc) 14%,var(--sh-card))}
+body.ver-ref .ver-b{border-color:var(--vc);background:color-mix(in srgb,var(--vc) 14%,var(--sh-card))}
 .vdot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 auto}
 .ver-m{left:0;right:auto;min-width:300px}
 .ver-m b{display:flex;align-items:center;gap:8px}
 .ver-m small{padding-left:18px}
 .ver-m hr{border:0;border-top:2px solid var(--sh-line);margin:4px 2px}
+.vdec{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;color:var(--ink);background:color-mix(in srgb,var(--vc) 22%,var(--sh-card))}
 .vtag{display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.4;color:var(--ink);background:color-mix(in srgb,var(--vc) 16%,var(--card));border:1.5px dashed color-mix(in srgb,var(--vc) 75%,transparent);white-space:nowrap;font-family:var(--sans)}
 h1 .vtag{position:relative;top:-4px;font-size:11px}
 body.vtag-off .vtag{display:none}
@@ -2790,23 +2834,26 @@ dialog.vdlg{width:min(1180px,calc(100vw - 32px));padding:22px 24px 24px}
 .vd-tabs button{padding:8px 14px;font-weight:800;font-size:14px;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-2px}
 .vd-tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--primary)}
 .vd-tabs b{font-size:12px;background:var(--paper);border-radius:999px;padding:1px 7px;margin-left:4px}
-.vd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vd-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .vd-card{border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
 .vd-card.cur{border-color:var(--vc);background:color-mix(in srgb,var(--vc) 8%,var(--card))}
 .vd-ch{display:flex;align-items:center;gap:8px}.vd-ch b{font-size:16px}
 .vd-ch em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;color:var(--ink2);background:var(--paper);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.vd-ch em+em{margin-left:0}
+.vd-ch em.dec{color:var(--ink);background:color-mix(in srgb,var(--vc) 22%,var(--card))}
 .vd-card p{font-size:13px;line-height:1.5;color:var(--ink2);flex:1}
 .vd-see{display:flex;flex-wrap:wrap;gap:6px}
 .vd-see button{font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:10px;border:2px solid var(--line);border-bottom-width:3px;color:var(--ink);background:var(--card)}
 .vd-see button::after{content:" →"}
 .vd-tw{margin-top:14px;overflow-x:auto;border:2px solid var(--line);border-radius:16px}
-.vd-t{width:100%;min-width:760px;border-collapse:collapse;font-size:13px;line-height:1.5}
+.vd-t{width:100%;min-width:760px;table-layout:fixed;border-collapse:collapse;font-size:13px;line-height:1.5}
 .vd-t th,.vd-t td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 .vd-t tbody tr:last-child th,.vd-t tbody tr:last-child td{border-bottom:0}
 .vd-t thead th{font-size:13.5px;font-weight:800;background:var(--paper);white-space:nowrap}
 .vd-t thead th .vdot{margin-right:6px;vertical-align:-1px}
+.vd-t thead th:first-child{width:104px}
 .vd-t tbody th{width:104px;font-weight:800;color:var(--ink2);font-size:12.5px;background:var(--paper)}
-.vd-t td{color:var(--ink);width:22%}
+.vd-t td{color:var(--ink)}
 .vd-t td.cur{background:color-mix(in srgb,var(--primary) 7%,var(--card))}
 .vd-fine{font-size:12.5px;color:var(--ink2);margin-top:10px;line-height:1.5}
 .vd-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px}
@@ -3841,6 +3888,20 @@ dialog.bubdlg .bd-tools .dbtn[aria-pressed="true"]{border-color:var(--cl-accent)
 .lk-soft .dtoast{border-radius:999px;background:#232428;padding:10px 18px}
 </style>
 
+<script>
+// Phone-only: on a phone the site is Sua's app alone. Set before the shell renders so the presenter layout never flashes.
+// A phone is a window up to 600px wide, or a touch screen whose short side is under 600px, so turning it on its side keeps it a phone.
+// The pitch deck's frames (data-deck) are phone-sized too and keep the device frame
+const PHONE_MQ = matchMedia('(max-width: 600px)');
+const phoneDevice = () => matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+const phoneOnly = () => !document.documentElement.hasAttribute('data-deck') && (PHONE_MQ.matches || phoneDevice());
+// On its side only when the device says so and the page is wider than tall: a keyboard can flatten the page on some browsers,
+// and some in-app browsers misreport the device, so neither alone may cover the app
+const phoneLand = () => phoneDevice() && innerWidth > innerHeight
+  && /^landscape/.test(screen.orientation?.type || (typeof window.orientation === 'number' ? (Math.abs(window.orientation) === 90 ? 'landscape' : '') : 'landscape'));
+document.documentElement.classList.toggle('phone-only', phoneOnly());
+document.documentElement.classList.toggle('phone-land', phoneOnly() && phoneLand());
+</script>
 <div class="shell">
   <header class="top">
     <span class="logo" id="logo">Fechner</span>
@@ -4357,7 +4418,7 @@ const FRESH = () => ({ view: 'app', story: { step: 0, mode: 'guide' }, tab: 'tod
   risk: [], riskShare: true,
   notes: {}, reminders: { sua: [{ t: '증량 뒤 아침 두통·속 불편이 이어지는지', done: false, ask: true }] }, toPatient: { sua: '설트랄린을 100mg으로 올렸어요. 아침에 머리가 무겁거나 속이 불편하면 통화에서 말해 주세요. 2주쯤 지나면 보통 줄어들어요.' }, ack: {}, rel: [], lang: 'en', seedV2: true,
   anc: JSON.parse(JSON.stringify(ANC_SEED)), appsNamed: ['insta', 'youtube'],   // 고정 일정 · 이름으로 볼 앱
-  ver: 'base', group: null, prof: null, care: null });   // 버전 · 모임 방(단체방 버전) · 병원 연결(의료연결 버전)
+  ver: 'group', group: null, prof: null, care: null });   // 버전 · 모임 방(단체방 버전) · 병원 연결(의료연결 버전)
 let S = FRESH();
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(FRESH(), s); } catch (e) {}
 /* 예전 저장값 — 지갑의 「오늘 남은 무료」를 「오늘 쓴 무료」로 옮긴다(요금제마다 하루 무료 수가 달라서) */
@@ -4370,16 +4431,19 @@ if (S.ins) { const C = { 'crowd-move': 'crowd-pv', 'crowd-sleep': 'crowd-ar', 'c
   ['opened', 'nope', 'visit'].forEach(k => { if (Array.isArray(S.ins[k])) S.ins[k] = [...new Set(S.ins[k].map(x => C[x] || x))]; }); }
 if (S.wallet) { const w = S.wallet; if (w.freeUsed == null) w.freeUsed = Math.max(0, 3 - (w.free ?? 3)); if (w.paid == null) w.paid = 0; delete w.free; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-/* 버전 — 팀이 같은 데모 위에서 갈래를 견줘 보는 스위치(2026-11-06). 기본은 지금 그대로, 나머지는 기능 묶음을 켠다.
-   주소의 ?v=로 열면 그 버전이라 링크 하나로 같은 화면을 본다. 기능 코드는 「버전」 스크립트(셸 바로 앞)에 있다 */
+/* Versions — a switch for the team to compare branches on the same demo (2026-11-06). Base has no feature bundle; each other version turns one on.
+   Opening with ?v= shows that version, so one link shows everyone the same screens. The feature code is in the version script, just before the shell */
 const VERS = [
-  { id: 'base', c: '--hare', n: ['기본', 'Base'], s: ['지금 데모 그대로', 'The demo as it is'], f: [] },
-  { id: 'group', c: '--fox', n: ['단체방 강화', 'Group room'], s: ['10월에 지운 모임 방을 되살려요', 'Brings back the group room removed in October'], f: ['group'] },
-  { id: 'care', c: '--humpback', n: ['의료연결 강화', 'Clinic link'], s: ['진료 사이에 병원과 주고받아요', 'A two-way line to the clinic between visits'], f: ['care'] },
-  { id: 'both', c: '--beetle', n: ['둘 다', 'Both'], s: ['모임 방과 병원 연결을 함께', 'The group room and the clinic link together'], f: ['group', 'care'] }
+  { id: 'base', c: '--hare', n: ['기본', 'Base'], s: ['모임 방 없이', 'Without the group room'], f: [] },
+  { id: 'group', c: '--fox', n: ['단체방 강화', 'Group room'], s: ['10월에 지운 모임 방을 되살려요', 'Brings back the group room removed in October'], f: ['group'] }
 ];
+// Decided on 2026-11-08: the demo opens on Group room, and Base stays to compare.
+// The clinic link (care) was dropped the same day. Its code stays in the version script, but no version turns it on
+const VER_DEC = 'group';
+if (S.verDec !== VER_DEC) { S.ver = VER_DEC; S.verDec = VER_DEC; if (S.vtagOff === false) delete S.vtagOff; }   // a state saved before the decision opens on it once; a version picked after it stays. An old "show tags" was the old default, so it gives way
+if (!VERS.some(x => x.id === S.ver)) S.ver = VER_DEC;   // Clinic link and Both no longer exist
 { const v = new URLSearchParams(location.search).get('v'); if (VERS.some(x => x.id === v)) S.ver = v; }
-const VER = () => VERS.find(x => x.id === S.ver) || VERS[0];
+const VER = () => VERS.find(x => x.id === S.ver) || VERS.find(x => x.id === VER_DEC);
 const verOn = f => VER().f.includes(f);
 /* 다니는 곳 — 진료(정신과)와 상담(센터) 각각 st: on(다니는 중) · paused(쉬는 중 · 그만둠) · ended(마침) · none(안 다님), every: 며칠마다.
    linked는 같은 의원에서 진료 바로 뒤 상담(연계). 시연은 설정이나 주소의 ?attend=(프리셋)로 바꾼다(2026-11-08).
@@ -5047,6 +5111,7 @@ const I18N_EN = {
 "#:# · 복약 알림을 #:#으로 옮겼어요": "#:# · moved the medicine reminder to #:#",
 "#:# · 조용한 시간(#:#–#:#) 밖": "#:# · outside quiet hours (#:#–#:#)",
 "#:# · 조용한 시간(#:#–#:#)이에요": "#:# · it's quiet hours (#:#–#:#)",
+"조용한 시간(#:#–#:#) 밖": "Outside quiet hours (#:#–#:#)",
 "#:# · 질문 #개를 담았어요": "#:# · added # questions",
 "#:# · 카페 라운드 길찾기를 열었어요": "#:# · opened directions to Café Round",
 "#:# 걷는 중에 전화가 오면": "#:# A call while you're walking",
@@ -9018,8 +9083,9 @@ DOW.forEach((d, i) => { const e = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sa
    ═════════════════════════════════════════════════════════════════════ */
 const I18N = (() => {
   const q = new URLSearchParams(location.search).get('lang');
-  // English unless Korean was picked (button or ?lang=ko); an auto-saved 'ko' from before English became the default doesn't count
-  const lang = q === 'en' || q === 'ko' ? q : (S.langSet && S.lang === 'ko' ? 'ko' : 'en');
+  // English unless Korean was picked (button or ?lang=ko); an auto-saved 'ko' from before English became the default doesn't count.
+  // A phone with no pick follows the phone's own language
+  const lang = q === 'en' || q === 'ko' ? q : S.langSet ? (S.lang === 'ko' ? 'ko' : 'en') : phoneOnly() && /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
   if (lang === q) S.langSet = true;
   if (S.lang !== lang || lang === q) { S.lang = lang; save(); }
   document.documentElement.lang = lang;
@@ -9078,8 +9144,9 @@ const I18N = (() => {
   }
   /* 셸의 언어 버튼 — 다른 언어 이름을 보여 주고, 누르면 그 언어로 새로 그린다 */
   const btn = document.getElementById('lang');
-  if (btn) { btn.textContent = lang === 'en' ? '한국어' : 'English'; btn.onclick = () => { S.lang = lang === 'en' ? 'ko' : 'en'; S.langSet = true; save(); const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); }; }
-  return { lang, tx, walk, miss, dict, dump: () => [...miss].map(([k, v]) => ({ k, ...v })) };
+  const flip = () => { S.lang = lang === 'en' ? 'ko' : 'en'; S.langSet = true; save(); const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); };
+  if (btn) { btn.textContent = lang === 'en' ? '한국어' : 'English'; btn.onclick = flip; }
+  return { lang, tx, walk, miss, dict, flip, dump: () => [...miss].map(([k, v]) => ({ k, ...v })) };
 })();
 </script>
 <script>
@@ -12299,6 +12366,7 @@ function pSettings(m) {
   <button type="button" class="mem tap" id="go-plans" style="--pc:var(${t.c})"><span class="mem-n"><small>Fechner</small><b>${t.name}</b></span><span class="mem-s">${org ? `${esc(josaKo(org.name, '이/가'))} 지원해요` : subTier() === 'free' ? '요금제 보기' : `월 ${won(PRICE[subTier()])} · 요금제 보기`}</span>${I.chev}</button>
   ${subTier() === 'unlimited' || PARK.coins ? '' : `<button type="button" class="row tap mem-row" id="go-wallet"><div><div class="t">사용권</div><div class="s">${tickets()}회 남았어요 · 더하기</div></div><span class="chev">${I.chev}</span></button>`}
   <button type="button" class="help-row tap" id="go-help2" style="margin-bottom:12px"><b>털어놓기</b><span>페치에게 털어놓거나 바로 전화할 수 있어요</span></button>
+  ${phoneOnly() ? `<div class="card" style="padding:4px 16px"><button type="button" class="row tap" id="go-lang" style="width:100%;text-align:left"><div><div class="t">${KE('언어', 'Language')}</div><div class="s">${KE('한국어', 'English')}</div></div><span class="pill mute" data-i18n-skip>${I18N.lang === 'en' ? '한국어로 보기' : 'View in English'}</span></button></div>` : ''}
   <div class="card" style="padding:4px 16px 14px"><div class="ct" style="margin:10px 0 6px"><h2>다니는 곳</h2><span class="fine">시연</span></div>
     ${['clinic', 'center'].map(k => { const x = attendOf()[k], fol = k === 'center' && attendOf().linked; return `<div class="att"><b>${k === 'clinic' ? '정신건강의학과 진료' : '상담'}</b>
       ${fol ? `<p class="fine">${KE('연계 상담은 진료를 따라가요', 'Linked counseling follows your visits')}</p>` : `<div class="seg2" role="radiogroup" aria-label="${KIND_W[k]}">${[['on', '다니는 중'], ['paused', '쉬는 중'], ['ended', '마침'], ['none', '안 다님']].map(([st, l]) => `<button type="button" role="radio" data-att="${k}:${st}" aria-pressed="${x.st === st}" aria-checked="${x.st === st}">${l}</button>`).join('')}</div>`}
@@ -13665,7 +13733,7 @@ function bindP(m) {
   on('st-wipe', () => sheet(`<h2>모든 기록을 지울까요?</h2><p class="p">기기와 서버의 기록이 모두 지워지고 되돌릴 수 없어요. 선생님 화면에서도 사라져요.</p><button type="button" class="btn" id="wipe-go" style="margin-top:14px;background:var(--danger)">지우기</button><button type="button" class="link" id="wipe-no">취소</button>`, bg => { $('#wipe-no', bg).onclick = () => bg.remove(); $('#wipe-go', bg).onclick = () => { bg.remove(); $('#reset').click(); toast('기록을 지웠어요'); }; }));
   on('c-voice', () => openCall(callMode())); on('c-chat', () => openCall('chat')); on('c-again', () => { S.call = null; S.med = null; save(); rebuild(); renderAll(); openCall(callMode()); }); on('c-snooze', () => toast('30분 뒤에 다시 걸게요')); on('c-rest', () => { S.skipToday = [...new Set([...(S.skipToday || []), 'call'])]; save(); rebuild(); renderAll(); toast('오늘은 쉬어 가요. 내일 다시 전화할게요'); earn('rest'); });
   on('c-unrest', () => { S.skipToday = (S.skipToday || []).filter(k => k !== 'call'); save(); rebuild(); renderAll(); });
-  on('c-hist', () => callHistSheet(m)); on('go-hist', () => openDrawer(m));
+  on('c-hist', () => callHistSheet(m)); on('go-hist', () => openDrawer(m)); on('go-lang', () => I18N.flip());
   on('c-preview', () => { setView('nudge'); playNudge('lockcall'); });
   on('go-wallet', walletSheet); on('gw-tk', walletSheet);
   on('go-plans', openPlans); on('pl-code', codeSheet); on('pl-unlink', () => { S.sub = { ...(S.sub || {}), org: null }; save(); renderAll(); toast('연결을 끊었어요 · 시연'); });
@@ -16898,10 +16966,10 @@ function nudgeReset() { ndStop(); ND.id = null; ND.sel = null; ND.run++; NC = nu
 <script>
 /* ═════════════════════════════════════════════════════════════════════
    버전 — 팀 토론용(2026-11-06). 같은 데모 위에 기능 묶음을 켜고 끈다. VERS · verOn()은 데이터 엔진 옆(상태 바로 아래)에 있다.
-     기본         지금 데모 그대로
+     기본         모임 방 없이
      단체방 강화   10/9에 지운 모임 탭을 되살린다(아래 코드는 그때의 것을 지금 구조에 맞게 옮긴 것)
-     의료연결 강화  진료 사이에 병원과 주고받는 길 — 선생님께 묻기 · 진료 앞당기기 · 병원이 먼저 알게 되는 기준
-     둘 다         위 둘을 함께
+   Decided on 2026-11-08: Group room (VER_DEC). The demo opens on it, and Base stays to compare.
+   The clinic link (care) was dropped the same day. Its code below stays parked: no version turns it on.
    이 스크립트가 붙이는 자리: 환자 탭(TABS) · 화면(SCREENS) · 의사 상세 탭(DTABS) · 둘러보기(STORY) · 설명 카드(PN) · 머리의 버전 고르기와 비교 창
    ═════════════════════════════════════════════════════════════════════ */
 /* 모임 방 사진 — 커서 S와 따로 둔다. 이 기기에만 있고, 저장 공간이 차면 오래된 사진부터 지운다 */
@@ -16918,7 +16986,7 @@ Object.assign(EARN, { 'g-haenam': ['haenam', '모임 · 해낸 일 인증'], 'g-
 Object.assign(SCREENS, { room: () => pRoom, clinic: () => pClinic, roomhome: () => pRoomHome, bubble: () => pBubble });
 /* 버전이 더한 자리에 붙는 꼬리표 — 팀이 화면에서 무엇이 새로 생겼는지 바로 알게 */
 const VER_TAG = { group: ['단체방 버전', 'Group room version'], care: ['의료연결 버전', 'Clinic link version'] };
-const vtag = f => `<span class="vtag" style="--vc:var(${VERS.find(v => v.f.length === 1 && v.f[0] === f).c})" data-i18n-skip>${KE(...VER_TAG[f])}</span>`;
+const vtag = f => `<span class="vtag" style="--vc:var(${(VERS.find(v => v.f.length === 1 && v.f[0] === f) || VERS[0]).c})" data-i18n-skip>${KE(...VER_TAG[f])}</span>`;
 /* ═════════════════════════════════════════════════════════════════════
    모임 — 단체방 강화 버전(2026-11-06 되살림, 10/9 「Refocus the app on the time between visits」에서 지웠던 코드).
    카카오톡 오픈채팅의 우울증 방에서 얻은 영감. 담당의가 같고 같은 진단으로 진료받는 5–6명을 익명으로 한 방에 묶는다
@@ -17035,7 +17103,7 @@ function groupSettings() {
   return `<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>${KE('모임', 'Group room')}${vtag('group')}</h2><span class="fine">${KE('선택이에요', 'Optional')}</span></div>
     <div class="gm-seg" role="radiogroup" aria-label="${KE('참여 방식', 'How I take part')}" style="margin-top:10px">${Object.entries(GMODES).map(([k, l]) => `<button type="button" role="radio" aria-checked="${md0 === k}" data-gmode="${k}">${KE(l[0], l[1])}</button>`).join('')}</div>
     <p class="gm-note">${KE(GMODES[md0][2], GMODES[md0][3])}</p>
-    <div class="row"><div><div class="t">${KE('모임 탭 숨기기', 'Hide the group tab')}</div><div class="s">${KE('페치와 병원 연결만 써요. 언제든 여기서 다시 켤 수 있어요', 'Use only Fetch and the clinic. Turn it back on here any time')}</div></div><button type="button" class="switch" role="switch" aria-checked="${!!S.groupHide}" id="gm-hide" aria-label="${KE('모임 탭 숨기기', 'Hide the group tab')}"></button></div></div>`;
+    <div class="row"><div><div class="t">${KE('모임 탭 숨기기', 'Hide the group tab')}</div><div class="s">${KE('모임 없이 혼자 써요. 언제든 여기서 다시 켤 수 있어요', 'Use the app on your own, without the group. Turn it back on here any time')}</div></div><button type="button" class="switch" role="switch" aria-checked="${!!S.groupHide}" id="gm-hide" aria-label="${KE('모임 탭 숨기기', 'Hide the group tab')}"></button></div></div>`;
 }
 /* 첫 만남의 한 단계 — 단체방 버전일 때만 verSync가 끼운다. 기본은 「함께」, 부담스러우면 보기만이나 쉬기 */
 const OB_ROOM = { id: 'room', html: a => `${obAsk(KE('비슷한 사람들과 함께 지내는 방, 어때요?', 'How about a room with people in the same place?'), 'listen')}
@@ -17855,53 +17923,31 @@ const VER_SS = 'fechner-interview-team', VER_NAME = 'fechner-ver-name';
 /* 비교 표 — 줄마다 [ko, en] 넷(기본 · 단체방 · 의료연결 · 둘 다). 근거는 논문 이름만, 숫자는 옮기지 않는다 */
 const VER_ROWS = [
   ['가설', 'Bet', [['진료 사이의 기록과 페치의 한 걸음만으로 다음 진료가 달라진다', 'The between-visit record and Fetch’s one step are enough to change the next visit'],
-    ['같은 선생님께 같은 이유로 진료받는 6–8명이 8주 동안 역할을 나눠 맡으면 덜 외롭고 끝까지 간다 · 선생님 버블은 혼자인 날에도 이어 준다', 'Six to eight people with the same doctor and reason, each holding a role for eight weeks, feel less alone and finish · clinician bubbles keep the thread on solo days'],
-    ['진료 사이에 나빠질 때 병원이 먼저 알고 움직이면 다음 진료까지 혼자 버티는 시간이 줄어든다', 'If the clinic hears first when things slip between visits, less time is spent coping alone until the next visit'],
-    ['방과 버블은 매일 열 이유, 병원 연결은 나빠질 때의 안전망', 'The room and bubbles are the daily reason to open the app; the clinic link is the safety net when things slip']]],
+    ['같은 선생님께 같은 이유로 진료받는 6–8명이 8주 동안 역할을 나눠 맡으면 덜 외롭고 끝까지 간다 · 선생님 버블은 혼자인 날에도 이어 준다', 'Six to eight people with the same doctor and reason, each holding a role for eight weeks, feel less alone and finish · clinician bubbles keep the thread on solo days']]],
   ['환자에게', 'For the patient', [['오늘 · 페치 · 진료 사이 탭 셋. 혼자 쓰는 앱', 'Three tabs: Today, Fetch, Between visits. A solo app'],
-    ['모임 탭 = 방 목록: 내 모임방(8주 기수 · 역할판 · 방 챌린지 · 주간 체크 · 나도요 · 3D 프로필) + 선생님 버블(내 담당 · 스타 의료진) · 함께 / 보기만 / 쉬기', 'Group tab as a room list: my room (8-week cohort, role board, room challenge, weekly check-in, me-too, 3D profiles) + clinician bubbles (my doctor, star clinicians) · join / just read / take a break'],
-    ['「진료 사이」에 병원과 연결: 선생님께 묻기 · 진료 앞당기기 · 병원이 먼저 알게 되는 기준', 'Clinic link in Between visits: ask the clinic, move the visit up, rules that tell the clinic first'],
-    ['모임 탭(모임방 + 선생님 버블) + 병원과 연결', 'Group tab (room + bubbles) + clinic link']]],
+    ['모임 탭 = 방 목록: 내 모임방(8주 기수 · 역할판 · 방 챌린지 · 주간 체크 · 나도요 · 3D 프로필) + 선생님 버블(내 담당 · 스타 의료진) · 함께 / 보기만 / 쉬기', 'Group tab as a room list: my room (8-week cohort, role board, room challenge, weekly check-in, me-too, 3D profiles) + clinician bubbles (my doctor, star clinicians) · join / just read / take a break']]],
   ['병원에', 'For the clinic', [['진료 전 1분 요약. 진료 사이에는 연락이 오지 않음', 'A one-minute pre-visit summary. Nothing arrives between visits'],
-    ['진료 전 「모임」 카드(역할 · 참여 방식 · 소속감 · PHQ-2 · 안전 신호, 원문 없음) · 「내 버블」로 구독자 모두에게 한 번에', 'A Group card before the visit (role, how they take part, belonging, PHQ-2, safety flags, no transcripts) · “My bubble” reaches every subscriber at once'],
-    ['「진료 사이 연락」 탭: 질문 · 앞당김 요청 · 자동 알림 · 답장 틀 · 들어간 시간', 'A Between-visit contact tab: questions, move-up requests, notifications, reply templates, time spent'],
-    ['둘 다', 'Both']]],
+    ['진료 전 「모임」 카드(역할 · 참여 방식 · 소속감 · PHQ-2 · 안전 신호, 원문 없음) · 「내 버블」로 구독자 모두에게 한 번에', 'A Group card before the visit (role, how they take part, belonging, PHQ-2, safety flags, no transcripts) · “My bubble” reaches every subscriber at once']]],
   ['기대', 'Upside', [['가장 단순해 출시와 검증이 빠름 · 의료진 부담 없음', 'Simplest to ship and test · no clinician load'],
-    ['관계성 · 남을 돕는 역할이 참여를 끌어올림(helper therapy) · 매일 열 이유 · 버블로 의료진이 가까워짐', 'Relatedness · helping roles lift participation (helper therapy) · a daily reason to open it · bubbles bring clinicians closer'],
-    ['병원이 돈을 낼 이유 · 진료 사이 관리(협력 치료)에 가까워짐', 'A reason for clinics to pay · closer to collaborative care between visits'],
-    ['가장 완성된 이야기', 'The most complete story']]],
+    ['관계성 · 남을 돕는 역할이 참여를 끌어올림(helper therapy) · 매일 열 이유 · 버블로 의료진이 가까워짐', 'Relatedness · helping roles lift participation (helper therapy) · a daily reason to open it · bubbles bring clinicians closer']]],
   ['위험', 'Risk', [['혼자 쓰는 앱은 몇 주 안에 많이 떠남 · 나빠져도 병원은 다음 진료까지 모름', 'Solo apps lose many people within weeks · the clinic does not know until the next visit'],
-    ['공동 반추 · 위기 전염 · 같은 병원이라 서로 알아볼 수 있음 · 역할이 부담이 됨 · 스타 의료진 의존 · 버블의 의료광고 규정', 'Co-rumination, crisis contagion, being recognised at the same clinic, roles becoming a burden, dependence on star clinicians, medical-advertising rules for bubbles'],
-    ['의료진 일이 늘어남 · 답이 늦으면 신뢰가 떨어짐 · 응급 창구로 오해', 'More clinician work · slow replies erode trust · mistaken for an emergency line'],
-    ['범위가 넓어 작은 팀이 감당하기 어려움 · 무엇이 효과였는지 가르기 어려움', 'Too wide for a small team · hard to tell which part worked']]],
-  ['더 만들 것', 'To build', [['없음 — 지금 데모', 'Nothing — today’s demo'],
-    ['실시간 채팅 · 방 배정과 기수 운영 · 역할 순환 · 신고와 차단 · 모더레이션(분류기 + 사람 검토) · 버블 발송과 구독 결제', 'Realtime chat, matching and cohorts, role rotation, report and block, moderation (classifier + human review), bubble delivery and subscription billing'],
-    ['병원 계정과 권한 · 알림 · 답할 시간 약속 · EMR 연동(선택)', 'Clinic accounts and roles, notifications, reply-time commitments, EMR link (optional)'],
-    ['위 둘을 모두', 'Both of the above']]],
-  ['운영 부담', 'Running it', [['낮음', 'Low'], ['높음 — 방을 24시간 지켜볼 책임 + 버블 콘텐츠를 만드는 의료진 시간', 'High — round-the-clock responsibility for rooms + clinician time to make bubble content'], ['중간 — 병원 인력에 달림', 'Medium — depends on clinic staff'], ['가장 높음', 'Highest']]],
+    ['공동 반추 · 위기 전염 · 같은 병원이라 서로 알아볼 수 있음 · 역할이 부담이 됨 · 스타 의료진 의존 · 버블의 의료광고 규정', 'Co-rumination, crisis contagion, being recognised at the same clinic, roles becoming a burden, dependence on star clinicians, medical-advertising rules for bubbles']]],
+  ['더 만들 것', 'To build', [['없음 — 원래 데모 그대로', 'Nothing — the original demo'],
+    ['실시간 채팅 · 방 배정과 기수 운영 · 역할 순환 · 신고와 차단 · 모더레이션(분류기 + 사람 검토) · 버블 발송과 구독 결제', 'Realtime chat, matching and cohorts, role rotation, report and block, moderation (classifier + human review), bubble delivery and subscription billing']]],
+  ['운영 부담', 'Running it', [['낮음', 'Low'], ['높음 — 방을 24시간 지켜볼 책임 + 버블 콘텐츠를 만드는 의료진 시간', 'High — round-the-clock responsibility for rooms + clinician time to make bubble content']]],
   ['안전 · 규제', 'Safety · rules', [['위기 번호 안내만 · 환자와 병원 사이 연락 없음', 'Crisis numbers only · no patient–clinic contact'],
-    ['민감정보(건강) 처리 · 환자끼리 이어 주는 데 대한 병원 동의 · 스타 의료진 버블이 의료광고 심의 대상인지 확인', 'Sensitive health data · clinic consent to connect patients · check whether star-clinician bubbles count as medical advertising'],
-    ['비대면 진료 · 원격의료 규정 확인 필요 · 상담 기록 보관', 'Check telemedicine rules · keep records of clinical advice'],
-    ['둘 다', 'Both']]],
+    ['민감정보(건강) 처리 · 환자끼리 이어 주는 데 대한 병원 동의 · 스타 의료진 버블이 의료광고 심의 대상인지 확인', 'Sensitive health data · clinic consent to connect patients · check whether star-clinician bubbles count as medical advertising']]],
   ['근거', 'Evidence', [['측정 기반 치료 — Guo 2015, Am J Psychiatry', 'Measurement-based care — Guo 2015, Am J Psychiatry'],
-    ['치료 요인 — Yalom · 응집성 — Burlingame 2018 메타분석 · helper therapy — Riessman 1965 · 또래 지지 — Pfeiffer 2011 · 공동 반추 — Rose 2002 · 모더레이션 온라인 치료 MOST — Alvarez-Jimenez · 행동활성화 — Ekers 2014', 'Therapeutic factors — Yalom · cohesion — Burlingame 2018 meta-analysis · helper therapy — Riessman 1965 · peer support — Pfeiffer 2011 · co-rumination — Rose 2002 · moderated online social therapy (MOST) — Alvarez-Jimenez · behavioural activation — Ekers 2014'],
-    ['협력 치료 — Archer 2012 코크란 · 전화 관리 — Simon 2004, JAMA', 'Collaborative care — Archer 2012 Cochrane · telephone care management — Simon 2004, JAMA'],
-    ['위 둘', 'Both of the above']]],
+    ['치료 요인 — Yalom · 응집성 — Burlingame 2018 메타분석 · helper therapy — Riessman 1965 · 또래 지지 — Pfeiffer 2011 · 공동 반추 — Rose 2002 · 모더레이션 온라인 치료 MOST — Alvarez-Jimenez · 행동활성화 — Ekers 2014', 'Therapeutic factors — Yalom · cohesion — Burlingame 2018 meta-analysis · helper therapy — Riessman 1965 · peer support — Pfeiffer 2011 · co-rumination — Rose 2002 · moderated online social therapy (MOST) — Alvarez-Jimenez · behavioural activation — Ekers 2014']]],
   ['확인할 지표', 'What to measure', [['4주 유지 · 진료 준비 사용 · 의사가 요약을 연 비율', '4-week retention · visit-prep use · share of summaries opened'],
-    ['역할 수행률 · 8주 기수 완주율 · 주간 소속감 · 완주자와 미참여자의 PHQ-9 관해(5 미만) 비율 · 100마디당 모임지기 개입 · 버블 구독 유지', 'Role completion · 8-week cohort completion · weekly belonging · PHQ-9 remission (under 5) for finishers vs non-joiners · host actions per 100 messages · bubble retention'],
-    ['첫 답까지 시간 · 환자 1명당 주간 의료진 시간 · 앞당김 요청 비율', 'Time to first reply · clinician minutes per patient per week · move-up request rate'],
-    ['위 둘 · 그리고 어느 쪽이 유지와 관해에 더 기여했는지', 'Both · and which one drove retention and remission']]],
+    ['역할 수행률 · 8주 기수 완주율 · 주간 소속감 · 완주자와 미참여자의 PHQ-9 관해(5 미만) 비율 · 100마디당 모임지기 개입 · 버블 구독 유지', 'Role completion · 8-week cohort completion · weekly belonging · PHQ-9 remission (under 5) for finishers vs non-joiners · host actions per 100 messages · bubble retention']]],
   ['열린 질문', 'Open questions', [['혼자 쓰는 앱으로 4주를 버틸까?', 'Will a solo app last four weeks?'],
-    ['10월에 지운 이유(진료 사이에 집중)를 뒤집을 만큼인가? 역할이 부담이 되진 않나? 스타 의료진은 누가, 무료인가 유료인가?', 'Is it worth reversing why we removed it in October? Will roles feel like a burden? Who are the star clinicians, and free or paid?'],
-    ['진료비 없이 병원이 답할까? 누가 답하나?', 'Will clinics answer without a fee? Who answers?'],
-    ['무엇부터 만들까?', 'What do we build first?']]]
+    ['10월에 지운 이유(진료 사이에 집중)를 뒤집을 만큼인가? 역할이 부담이 되진 않나? 스타 의료진은 누가, 무료인가 유료인가?', 'Is it worth reversing why we removed it in October? Will roles feel like a burden? Who are the star clinicians, and free or paid?']]]
 ];
 /* 어디서 보나 — 버전을 켜고 그 화면으로 */
 const VER_SEE = {
   base: [['오늘', 'Today', () => stApp('today')()], ['진료 전 요약', 'Pre-visit summary', () => verDoc('pre')]],
-  group: [['방 목록', 'Room list', () => stApp('group')()], ['역할판', 'Role board', () => stApp('group', [{ name: 'roomhome' }])()], ['선생님 버블', 'Clinician bubble', () => stApp('group', [{ name: 'bubble', arg: 'kim' }])()], ['의사 · 모임 카드', 'Clinician · group card', () => verDocGroup()], ['의사 · 내 버블', 'Clinician · my bubble', () => { verDoc('pre'); bubOpen(); }]],
-  care: [['병원과 연결', 'Clinic link', () => stApp('between')()], ['선생님과 대화', 'Chat with the clinic', () => stApp('between', [{ name: 'clinic' }])()], ['의사 · 진료 사이 연락', 'Clinician · contact tab', () => verDocLink()]],
-  both: [['모임 탭', 'Group tab', () => stApp('group')()], ['병원과 연결', 'Clinic link', () => stApp('between')()], ['의사 · 진료 전', 'Clinician · pre-visit', () => verDoc('pre')]]
+  group: [['방 목록', 'Room list', () => stApp('group')()], ['역할판', 'Role board', () => stApp('group', [{ name: 'roomhome' }])()], ['선생님 버블', 'Clinician bubble', () => stApp('group', [{ name: 'bubble', arg: 'kim' }])()], ['의사 · 모임 카드', 'Clinician · group card', () => verDocGroup()], ['의사 · 내 버블', 'Clinician · my bubble', () => { verDoc('pre'); bubOpen(); }]]
 };
 /* 이 버전들이 더한 의사 화면은 의사 역할에 있다(둘러보기는 상담사 역할로 연다) — 역할을 바꾸고, 꼬리표 붙은 카드가 있으면 거기로 */
 const verDoc = (tab, sel) => { if (coOn()) { CO().role = 'doctor'; CO().with = false; } S.dpat = 'sua'; S.dtab = tab; save(); setView('doctor'); renderAll();
@@ -17923,24 +17969,27 @@ function verSync() {
   if (TABS.length !== n) { const tb = $('#tabbar'); tb.dataset.built = ''; tb.innerHTML = ''; }
   stSync();
 }
-function verUrl() { try { const u = new URL(location.href); if (S.ver === 'base') u.searchParams.delete('v'); else u.searchParams.set('v', S.ver); history.replaceState(history.state, '', u); } catch (e) {} }   // 샌드박스 iframe 같은 곳에서는 주소만 못 바꾼다
+function verUrl() { try { const u = new URL(location.href); if (S.ver === VER_DEC) u.searchParams.delete('v'); else u.searchParams.set('v', S.ver); history.replaceState(history.state, '', u); } catch (e) {} }   // 샌드박스 iframe 같은 곳에서는 주소만 못 바꾼다
+// Version tags mark what a version adds; on the decided version they stay off until someone turns them on
+const vtagOff = () => S.vtagOff ?? (VER().id === VER_DEC);
 function verHead() {
   const v = VER();
   $('#ver').innerHTML = `${verDot(v)}<span>${KE('버전', 'Version')}</span><b>${esc(verName(v))}</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>`;
   $('#ver').setAttribute('aria-label', `${KE('버전 고르기', 'Choose a version')} · ${verName(v)}`);
   $('#ver').style.setProperty('--vc', `var(${v.c})`);
   $('#ver-talk').textContent = KE('비교 · 팀 의견', 'Compare · team views');
-  $('#ver-menu').innerHTML = VERS.map(x => `<button type="button" role="menuitemradio" aria-checked="${x.id === v.id}" data-ver="${x.id}"><b>${verDot(x)}${esc(verName(x))}</b><small>${esc(KE(...x.s))}</small></button>`).join('')
+  $('#ver-menu').innerHTML = VERS.map(x => `<button type="button" role="menuitemradio" aria-checked="${x.id === v.id}" data-ver="${x.id}"><b>${verDot(x)}${esc(verName(x))}${x.id === VER_DEC ? `<em class="vdec" style="--vc:var(${x.c})">${KE('결정', 'Decided')}</em>` : ''}</b><small>${esc(KE(...x.s))}</small></button>`).join('')
     + `<hr><button type="button" data-ver="talk"><b>${KE('버전 비교 · 팀 의견', 'Compare versions · team views')}</b><small>${KE('표로 견주고 고른 버전과 이유를 남겨요', 'Side by side, then leave your pick and why')}</small></button>
     <button type="button" data-ver="link"><b>${KE('이 버전 링크 복사', 'Copy a link to this version')}</b><small>${KE('팀 채팅에 붙이면 같은 버전으로 열려요', 'Paste it in the team chat and it opens on this version')}</small></button>
-    <button type="button" role="menuitemcheckbox" aria-checked="${!S.vtagOff}" data-ver="tags"><b>${KE('버전 꼬리표 보이기', 'Show version tags')}</b><small>${KE('버전이 더한 자리에 붙는 점선 꼬리표', 'Dashed tags on what a version added')}</small></button>`;
+    <button type="button" role="menuitemcheckbox" aria-checked="${!vtagOff()}" data-ver="tags"><b>${KE('버전 꼬리표 보이기', 'Show version tags')}</b><small>${KE('버전이 더한 자리에 붙는 점선 꼬리표', 'Dashed tags on what a version added')}</small></button>`;
   $('#ver-menu').querySelectorAll('[data-ver]').forEach(b => b.onclick = () => { const k = b.dataset.ver; mnClose();
-    if (k === 'talk') return verTalk(); if (k === 'link') return verCopy(); if (k === 'tags') { S.vtagOff = !S.vtagOff; save(); document.body.classList.toggle('vtag-off', S.vtagOff); return verHead(); } verSet(k); });
-  document.body.dataset.ver = v.id;
+    if (k === 'talk') return verTalk(); if (k === 'link') return verCopy(); if (k === 'tags') { S.vtagOff = !vtagOff(); save(); return verHead(); } verSet(k); });
+  document.body.dataset.ver = v.id; document.body.classList.toggle('ver-ref', v.id !== VER_DEC); document.body.classList.toggle('vtag-off', vtagOff());
 }
 async function verCopy() {
   verUrl();
-  try { await navigator.clipboard.writeText(location.href); verFlash(KE('링크를 복사했어요', 'Link copied')); } catch (e) { prompt(KE('이 링크를 복사해 주세요', 'Copy this link'), location.href); }
+  let href = location.href; try { const u = new URL(href); u.searchParams.set('v', S.ver); href = u.href; } catch (e) {}   // the address leaves out the decided version, but a link for the team chat always names one
+  try { await navigator.clipboard.writeText(href); verFlash(KE('링크를 복사했어요', 'Link copied')); } catch (e) { prompt(KE('이 링크를 복사해 주세요', 'Copy this link'), href); }
 }
 let verFlashT = 0;
 function verFlash(t) { let f = $('#ver-flash'); if (!f) { f = document.createElement('div'); f.id = 'ver-flash'; f.className = 'ver-flash'; f.setAttribute('role', 'status'); document.body.appendChild(f); } f.textContent = t; f.classList.add('on'); clearTimeout(verFlashT); verFlashT = setTimeout(() => f.classList.remove('on'), 1800); }
@@ -17953,8 +18002,8 @@ function verSet(id) {
 const VER_WHERE = { group: ['모임 탭(방 목록 · 방 홈의 역할판 · 선생님 버블) · 오늘 탭의 방 한 줄 · 의사 역할의 「모임」 카드와 「내 버블」', 'Group tab (room list, role board, clinician bubbles) · the room line on Today · the Group card and “My bubble” in the doctor role'],
   care: ['「진료 사이」의 병원과 연결 · 선생님과 대화 · 의사 역할 「진료 사이 연락」 탭', 'Clinic link in Between visits · chat with the clinic · the contact tab in the doctor role'] };
 function verNote() {
-  const v = VER(); if (v.id === 'base') return '';
-  return `<div class="cap-ver" style="--vc:var(${v.c})">${verDot(v)}<div><b>${esc(verName(v))} ${KE('버전', 'version')}</b><span>${v.f.map(f => KE(...VER_WHERE[f])).join(' · ')}</span></div><button type="button" data-vtalk>${KE('비교 · 의견', 'Compare')}</button></div>`;
+  const v = VER(); if (v.id === VER_DEC) return '';   // the decided version is the demo itself; only a version kept to compare gets this strip
+  return `<div class="cap-ver" style="--vc:var(${v.c})">${verDot(v)}<div><b>${esc(verName(v))} ${KE('버전 · 비교용', 'version · for comparison')}</b><span>${v.f.length ? v.f.map(f => KE(...VER_WHERE[f])).join(' · ') : esc(KE(...v.s))}</span></div><button type="button" data-vtalk>${KE('비교 · 의견', 'Compare')}</button></div>`;
 }
 
 /* ── 비교 · 팀 의견 창 ── */
@@ -17973,10 +18022,12 @@ async function verLoad(secret) {
   VT.busy = false; verPaint();
 }
 const verAgo = s => { const d = (Date.now() - new Date(s).getTime()) / 6e4; return d < 1 ? KE('방금', 'just now') : d < 60 ? KE(`${Math.round(d)}분 전`, `${Math.round(d)} min ago`) : d < 1440 ? KE(`${Math.round(d / 60)}시간 전`, `${Math.round(d / 60)} h ago`) : new Date(s).toLocaleDateString(I18N.lang === 'en' ? 'en-US' : 'ko-KR', { month: 'numeric', day: 'numeric' }); };
-const verChip = id => { const v = VERS.find(x => x.id === id); return v ? `<span class="vchip" style="--vc:var(${v.c})">${verDot(v)}${esc(verName(v))}</span>` : ''; };
+// Versions the team could pick before 2026-11-08; old picks and comments on the board still name them
+const VER_GONE = { care: ['의료연결 강화', 'Clinic link'], both: ['둘 다', 'Both'] };
+const verChip = id => { const v = VERS.find(x => x.id === id); return v ? `<span class="vchip" style="--vc:var(${v.c})">${verDot(v)}${esc(verName(v))}</span>` : VER_GONE[id] ? `<span class="vchip" style="--vc:var(--hare)">${esc(KE(...VER_GONE[id]))}</span>` : ''; };
 function verCmpHTML() {
   const en = I18N.lang === 'en' ? 1 : 0, cur = VER().id;
-  return `<div class="vd-cards">${VERS.map(v => `<div class="vd-card${v.id === cur ? ' cur' : ''}" style="--vc:var(${v.c})"><div class="vd-ch">${verDot(v)}<b>${esc(verName(v))}</b>${v.id === cur ? `<em>${KE('지금 보는 중', 'Viewing')}</em>` : ''}</div><p>${esc(VER_ROWS[0][2][VERS.indexOf(v)][en])}</p>
+  return `<div class="vd-cards">${VERS.map(v => `<div class="vd-card${v.id === cur ? ' cur' : ''}" style="--vc:var(${v.c})"><div class="vd-ch">${verDot(v)}<b>${esc(verName(v))}</b>${v.id === VER_DEC ? `<em class="dec">${KE('결정', 'Decided')}</em>` : ''}${v.id === cur ? `<em>${KE('지금 보는 중', 'Viewing')}</em>` : ''}</div><p>${esc(VER_ROWS[0][2][VERS.indexOf(v)][en])}</p>
       <div class="vd-see">${VER_SEE[v.id].map(([ko, e], i) => `<button type="button" data-see="${v.id}:${i}">${esc(en ? e : ko)}</button>`).join('')}</div></div>`).join('')}</div>
     <div class="vd-tw"><table class="vd-t"><thead><tr><th></th>${VERS.map(v => `<th style="--vc:var(${v.c})">${verDot(v)}${esc(verName(v))}</th>`).join('')}</tr></thead>
       <tbody>${VER_ROWS.slice(1).map(([ko, e, cells]) => `<tr><th>${esc(en ? e : ko)}</th>${cells.map((c, i) => `<td class="${VERS[i].id === cur ? 'cur' : ''}">${esc(c[en])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
@@ -17987,7 +18038,7 @@ function verBoardHTML() {
   if (!VT.board) return `<form class="vd-gate" id="vd-gate"><b>${KE('팀 암호', 'Team passphrase')}</b><p>${KE('인터뷰 응답 페이지(interview/team.html)와 같은 암호예요. 이 창을 닫아도 이 탭에서는 기억해요.', 'Same passphrase as the interview team page (interview/team.html). Remembered in this tab.')}</p>
       <div class="vd-row"><input type="password" id="vd-sec" autocomplete="current-password" aria-label="${KE('팀 암호', 'Team passphrase')}"><button type="submit" class="vd-btn pri">${KE('열기', 'Open')}</button></div><p class="vd-err" role="alert">${esc(VT.err)}</p></form>`;
   const P = VT.board.picks || [], C = VT.board.comments || [], me = (() => { try { return localStorage.getItem(VER_NAME) || ''; } catch (e) { return ''; } })(), mine = P.find(p => p.name === me);
-  const pick = VT.pick || (mine && mine.pick) || VER().id, cs = C.filter(c => VT.filt === 'all' || c.ver === VT.filt), max = Math.max(1, ...VERS.map(v => P.filter(p => p.pick === v.id).length));
+  const old = P.filter(p => !VERS.some(v => v.id === p.pick)), pick = VT.pick || (mine && !old.includes(mine) && mine.pick) || VER().id, cs = C.filter(c => VT.filt === 'all' || c.ver === VT.filt), max = Math.max(1, ...VERS.map(v => P.filter(p => p.pick === v.id).length));
   return `<div class="vd-board"><div class="vd-col">
       <h3>${KE('내 선택', 'My pick')}</h3>
       <label class="vd-lb" for="vd-name">${KE('이름', 'Name')}</label><input type="text" id="vd-name" maxlength="24" value="${esc(me)}" placeholder="${KE('예: 태우', 'e.g. Taewoo')}" autocomplete="nickname">
@@ -17995,7 +18046,7 @@ function verBoardHTML() {
       <label class="vd-lb" for="vd-why">${KE('이유 한두 줄', 'Why, in a line or two')}</label><textarea id="vd-why" maxlength="400" placeholder="${KE('예: 방이 매일 열 이유가 된다. 다만 모더레이션은 사람이 같이 봐야 한다.', 'e.g. The room gives a daily reason to open it, but people must review moderation too.')}">${esc(mine ? mine.reason : '')}</textarea>
       <button type="button" class="vd-btn pri" id="vd-save">${mine ? KE('선택 바꾸기', 'Update my pick') : KE('선택 남기기', 'Save my pick')}</button>
       <h3 style="margin-top:20px">${KE('팀이 고른 것', 'Team picks')} · <span class="num">${P.length}</span>${KE('명', '')}</h3>
-      <div class="vd-tally">${VERS.map(v => { const ps = P.filter(p => p.pick === v.id); return `<div class="vd-tr" style="--vc:var(${v.c})"><div class="vd-tl">${verDot(v)}<b>${esc(verName(v))}</b><span class="num">${ps.length}</span></div><div class="vd-bar"><i style="width:${ps.length / max * 100}%"></i></div>${ps.length ? `<ul>${ps.map(p => `<li><b>${esc(p.name)}</b>${p.reason ? ` — ${esc(p.reason)}` : ''}</li>`).join('')}</ul>` : ''}</div>`; }).join('')}</div></div>
+      <div class="vd-tally">${VERS.map(v => { const ps = P.filter(p => p.pick === v.id); return `<div class="vd-tr" style="--vc:var(${v.c})"><div class="vd-tl">${verDot(v)}<b>${esc(verName(v))}</b><span class="num">${ps.length}</span></div><div class="vd-bar"><i style="width:${ps.length / max * 100}%"></i></div>${ps.length ? `<ul>${ps.map(p => `<li><b>${esc(p.name)}</b>${p.reason ? ` — ${esc(p.reason)}` : ''}</li>`).join('')}</ul>` : ''}</div>`; }).join('')}${old.length ? `<div class="vd-tr"><div class="vd-tl"><b>${KE('지금은 없는 버전', 'Versions no longer offered')}</b><span class="num">${old.length}</span></div><ul>${old.map(p => `<li><b>${esc(p.name)}</b> · ${esc(VER_GONE[p.pick] ? KE(...VER_GONE[p.pick]) : p.pick)}${p.reason ? ` — ${esc(p.reason)}` : ''}</li>`).join('')}</ul></div>` : ''}</div></div>
     <div class="vd-col"><h3>${KE('이야기', 'Discussion')} · <span class="num">${C.length}</span></h3>
       <div class="vd-filt">${['all', ...VERS.map(v => v.id)].map(k => `<button type="button" aria-pressed="${VT.filt === k}" data-vfilt="${k}">${k === 'all' ? KE('전체', 'All') : esc(verName(VERS.find(v => v.id === k)))}</button>`).join('')}</div>
       <div class="vd-new"><select id="vd-cver" aria-label="${KE('어느 버전에 대해', 'About which version')}"><option value="">${KE('버전 전체', 'General')}</option>${VERS.map(v => `<option value="${v.id}" ${VT.filt === v.id ? 'selected' : ''}>${esc(verName(v))}</option>`).join('')}</select><textarea id="vd-cbody" maxlength="1000" placeholder="${KE('질문 · 반론 · 화면에서 본 것', 'A question, an objection, something you saw on screen')}"></textarea><button type="button" class="vd-btn" id="vd-csend">${KE('남기기', 'Post')}</button></div>
@@ -18004,9 +18055,9 @@ function verBoardHTML() {
 }
 function verPaint() {
   const d = $('#vdlg'); if (!d.open) return;
-  const n = VT.board ? (VT.board.picks || []).length : null;
-  d.innerHTML = `<button type="button" class="x" id="vd-x">${KE('닫기', 'Close')}</button><h2>${KE('어떤 버전으로 갈까요?', 'Which version should we build?')}</h2>
-    <p class="sub">${KE('직접 눌러 보고, 표로 견주고, 고른 버전과 이유를 남겨 주세요. 지금 보는 버전은', 'Try them, compare side by side, then leave your pick and why. Now viewing')} ${verChip(VER().id)}</p>
+  const n = VT.board ? (VT.board.picks || []).length : null, dec = VERS.find(v => v.id === VER_DEC);
+  d.innerHTML = `<button type="button" class="x" id="vd-x">${KE('닫기', 'Close')}</button><h2>${KE(`「${verName(dec)}」 버전으로 정했어요`, `We’re going with ${verName(dec)}`)}</h2>
+    <p class="sub">${KE('11월 8일에 정했어요. 의료연결은 빼고, 기본 버전은 견줘 보도록 남겨 두었어요. 의견은 계속 남길 수 있어요. 지금 보는 버전은', 'Decided on 8 November. The clinic link is out, and Base stays so you can compare. Views are still open. Now viewing')} ${verChip(VER().id)}</p>
     <div class="vd-tabs" role="tablist"><button type="button" role="tab" aria-selected="${VT.tab === 'cmp'}" data-vtab="cmp">${KE('비교', 'Compare')}</button><button type="button" role="tab" aria-selected="${VT.tab === 'team'}" data-vtab="team">${KE('팀 의견', 'Team views')}${n != null ? ` <b class="num">${n}</b>` : ''}</button></div>
     <div class="vd-body">${VT.tab === 'cmp' ? verCmpHTML() : verBoardHTML()}</div>`;
   $('#vd-x', d).onclick = () => d.close();
@@ -18034,7 +18085,7 @@ const VER_PN = {
     d: [['내 모임방 하나와 선생님 버블들이 한 목록에 있어요. 맨 위에서 참여 방식(함께 · 보기만 · 쉬기)을 바로 바꿔요.', 'Your peer room and the clinician bubbles sit in one list. Switch how you take part (join, just read, take a break) right at the top.'],
       ['선생님 버블은 아이돌 메시지 앱처럼 의료진이 모두에게 보내고, 받는 사람에게는 1:1처럼 보여요. 내 담당 선생님과 스타 의료진이 있어요.', 'Clinician bubbles work like an idol messaging app: the clinician sends to everyone, and each person sees a one-to-one chat. Your own doctor and star clinicians are here.']],
     w: [['우울할 때는 사람에게 닿기가 가장 어려워요. 말하기 부담스러운 사람도 보기만 · 버블로 이어질 길을 둬요.', 'Reaching people is hardest when depressed. Just reading and bubbles keep a way in for people who find talking too much.'],
-      ['10월 9일에 진료 사이에 집중하려고 지웠던 탭이에요. 이 버전은 되살려 견줘 보려고 있어요.', 'This tab was removed on October 9 to focus on the time between visits. This version brings it back so the team can compare.']],
+      ['10월 9일에 진료 사이에 집중하려고 지웠다가, 11월 8일에 다시 넣기로 했어요.', 'This tab was removed on October 9 to focus on the time between visits, and the team brought it back for good on November 8.']],
     x: ['새벽 산책방 카드를 눌러 방 홈으로 가 보세요.', 'Tap the room card to open the room home.'] },
   's-roomhome': { t: ['방 홈 — 역할판 · 챌린지 · 주간 체크', 'Room home — roles, challenge, check-in'],
     d: [['방을 만들 때 함께하는 사람마다 역할을 하나씩 맡고 주마다 돌아가요. 하루 1분이면 되고, 놓치면 페치가 대타로 해요.', 'When the room forms, everyone taking part gets a role that rotates weekly. A minute a day; if one is missed, Fetch covers it.'],
@@ -18074,7 +18125,6 @@ const VER_PN = {
 /* 셸이 처음 그리기 직전에 부른다 — 설명 카드 · 탭 · 둘러보기 · 주소 · 머리 단추 */
 function verBoot() {
   Object.assign(PN, VER_PN); verSync(); verUrl(); verHead();
-  document.body.classList.toggle('vtag-off', !!S.vtagOff);
   $('#ver').onclick = e => { e.stopPropagation(); const open = $('#ver-menu').hidden; mnClose(); if (open) mnSet($('#ver'), $('#ver-menu'), true); };
   $('#ver-talk').onclick = () => verTalk('cmp');
 }
@@ -18142,6 +18192,7 @@ function kbBind(input, scroller) {
 
 /* 기기를 창에 맞춘다 — 폭과 높이 중 좁은 쪽 기준, 최대 1배 */
 function fitDevices() {
+  if (phoneOnly()) { document.documentElement.style.setProperty('--fit', '1'); return; }   // a phone shows the app unscaled
   const top = ($('.top') || { getBoundingClientRect: () => ({ height: 60 }) }).getBoundingClientRect().height;
   const rb = S.view === 'nudge' ? ($('#nd-list')?.offsetHeight || 0) + 10 : 0;   // the day ribbon sits above the iPhone
   const s = Math.max(.5, Math.min(1, (window.innerHeight - top - 62 - rb) / 902, (window.innerWidth - 36) / 430));   // 62 = bar margin + device caption
@@ -18753,15 +18804,17 @@ const STORY0 = STORY.slice();
 const ST_VER = { group: [{ ch: 0, k: 'group', go: stApp('group') }, { ch: 0, k: 's-roomhome', go: stApp('group', [{ name: 'roomhome' }]) }, { ch: 0, k: 's-room', go: stApp('group', [{ name: 'roomhome' }, { name: 'room' }]) }, { ch: 0, k: 's-bubble', go: stApp('group', [{ name: 'bubble', arg: 'kim' }]) }],
   groupDoc: [{ ch: 2, k: 'doc-pre', go: () => verDocGroup() }, { ch: 2, k: 'doc-bubble', go: () => { verDoc('pre'); bubOpen(); } }],
   care: [{ ch: 0, k: 's-clinic', go: stApp('between', [{ name: 'clinic' }]) }], careDoc: { ch: 2, k: 'doc-link', go: () => verDocLink() } };
+let stSynced = false;   // until the first sync, STORY is the base list while a saved step counts in its own version's list
 function stSync() {
-  const cur = S.story && STORY[S.story.step], out = [];
+  const cur = stSynced && S.story ? STORY[S.story.step] : null, out = [];
   STORY0.forEach(st => { out.push(st);
     if (verOn('group') && !S.groupHide && st.k === 'fx-home') out.push(...ST_VER.group);   // 모임 탭을 숨겼으면 환자 쪽 모임 단계는 건너뛴다
     if (verOn('care') && st.k === 's-rhythm') out.push(...ST_VER.care); });
   if (verOn('group')) out.push(...ST_VER.groupDoc);
   if (verOn('care')) out.push(ST_VER.careDoc);
   STORY.splice(0, STORY.length, ...out);
-  if (S.story) { const j = STORY.indexOf(cur); S.story.step = j >= 0 ? j : Math.min(S.story.step, STORY.length - 1); }   // 버전을 바꿔도 보던 단계에 머문다
+  if (S.story) { const j = cur ? STORY.indexOf(cur) : -1; S.story.step = j >= 0 ? j : Math.min(S.story.step, STORY.length - 1); }   // 버전을 바꿔도 보던 단계에 머문다
+  stSynced = true;
 }
 const stK = st => typeof st.k === 'function' ? st.k() : st.k;
 const stMode = () => (S.story || (S.story = { step: 0, mode: S.pnOff ? 'off' : 'guide' })).mode;
@@ -18874,6 +18927,7 @@ if (NB) NB.onmessage = e => { const m = e.data || {}; if (m.type !== 'cmd') retu
 const VIEWS = ['app', 'nudge', 'doctor'];
 function setView(v) {
   if (!VIEWS.includes(v)) v = v === 'doctor' ? 'doctor' : 'app';
+  if (phoneOnly()) v = 'app';   // a phone shows the app alone
   if (v !== 'nudge' && S.view === 'nudge' && typeof ndStop === 'function') ndStop();   // leaving the interventions view stops its scene
   S.view = v; save(); $('#stage').dataset.view = v;
   if (v === 'nudge' && typeof renderNudge === 'function') renderNudge();
@@ -18897,7 +18951,7 @@ $('#more').onclick = e => { e.stopPropagation(); const open = $('#more-menu').hi
 $('#more-menu').addEventListener('click', () => mnClose());
 document.addEventListener('click', e => { if (!e.target.closest?.('.sh-mn')) mnClose(); });
 document.addEventListener('keydown', e => {
-  if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented) return;
+  if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented || phoneOnly()) return;
   if (e.key === 'Escape') return mnClose();
   if (e.target.closest?.('input, textarea, select, [contenteditable="true"], [role="slider"], dialog')) return;
   const d = e.key === 'ArrowRight' || e.key === 'PageDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'PageUp' ? -1 : 0;
@@ -18908,12 +18962,39 @@ $('#fetch-open').onclick = openFetchSheet;
 $('#logo').insertAdjacentHTML('afterbegin', mascot('calm', 24));
 $('#sbar-app').innerHTML = sbarHTML('20:48');
 $('#screen').insertAdjacentHTML('beforeend', kbdHTML());
-$('#screen').style.setProperty('--kbd-h', $('#screen .kbd').offsetHeight + 'px');
+// The fake keyboard's height, for the input rows that ride above it. It is hidden on a phone, so it is measured only while shown
+const kbdFit = () => { const h = $('#screen .kbd').offsetHeight; if (h) $('#screen').style.setProperty('--kbd-h', h + 'px'); };
+kbdFit();
 const APP_DI = island($('#screen'));
-$('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; VOX.stop(); EAR.stop(); try { localStorage.removeItem(KEY); localStorage.removeItem(PH_KEY); localStorage.removeItem('fechner-v3-ink'); } catch (e) {} try { Object.assign(CWI, { pages: {}, undo: [], base: null, loaded: true }); cwClockStop(); } catch (e) {} const ls = S.langSet, ver = S.ver, vt = S.vtagOff; S = FRESH(); S.lang = I18N.lang; S.langSet = ls; S.ver = ver; S.vtagOff = vt; verSync();   // 처음 상태로 돌려도 고른 버전은 남긴다 — 탭 · 첫 만남 · 둘러보기를 새 상태에 맞춘다
+$('#reset').onclick = () => { clearInterval(ctimer); $('#call')?.remove(); CS = null; VOX.stop(); EAR.stop(); try { localStorage.removeItem(KEY); localStorage.removeItem(PH_KEY); localStorage.removeItem('fechner-v3-ink'); } catch (e) {} try { Object.assign(CWI, { pages: {}, undo: [], base: null, loaded: true }); cwClockStop(); } catch (e) {} const ls = S.langSet, ver = S.ver, vt = S.vtagOff; S = FRESH(); S.lang = I18N.lang; S.langSet = ls; S.ver = ver; S.vtagOff = vt; S.verDec = VER_DEC; verSync();   // 처음 상태로 돌려도 고른 버전은 남긴다 — 탭 · 첫 만남 · 둘러보기를 새 상태에 맞춘다
   convReset(VENT); PH = {}; Object.assign(MEMBERS.me, ME0); roomRe = null; roomText = ''; careText = ''; bubText0 = {};
   rebuild(); APP_DI.rest(); setView('app'); renderAll(); if (typeof nudgeReset === 'function') nudgeReset(); obStart(); capRender(true); };
 window.addEventListener('resize', fitDevices);
+/* Phone-only — follow rotation and resizing, and size the app to the visible viewport (a real keyboard shrinks it). Pinch zoom keeps the last size */
+function phoneFit() {
+  const on = phoneOnly(), vv = window.visualViewport, st = document.documentElement.style;
+  document.documentElement.classList.toggle('phone-only', on);
+  const land = on && phoneLand() && !landOk; document.documentElement.classList.toggle('phone-land', land);
+  if (land && !$('#rot-hint')) {
+    document.body.insertAdjacentHTML('beforeend', `<div class="rot-hint" id="rot-hint" role="status">${mascot('calm', 64)}<b>${KE('폰을 세로로 돌려 주세요', 'Turn your phone upright')}</b><span>${KE('Fechner는 세로 화면에 맞춰져 있어요', 'Fechner is made for a portrait screen')}</span><button type="button" id="rot-go">${KE('그대로 볼게요', 'Use it sideways')}</button></div>`);
+    $('#rot-go').onclick = () => { landOk = true; phoneFit(); };   // for the rest of this visit
+  }
+  if (!on) kbdFit();
+  if (!on || !vv) { st.removeProperty('--vvh'); st.removeProperty('--vvt'); return; }
+  if (vv.scale > 1.01) return;
+  st.setProperty('--vvh', vv.height + 'px'); st.setProperty('--vvt', vv.offsetTop + 'px');
+}
+let phoneWas = phoneOnly(), viewBeforePhone = null, landOk = false;
+PHONE_MQ.addEventListener?.('change', () => {
+  const now = phoneOnly(); phoneFit(); fitDevices();
+  if (now === phoneWas) return;   // a phone turning on its side stays a phone: no redraw, so nothing typed is lost
+  phoneWas = now;
+  if (now) { viewBeforePhone = S.view; setView('app'); } else { setView(viewBeforePhone || S.view); viewBeforePhone = null; }   // widening brings back the view seen before
+  renderAll();
+});
+window.visualViewport?.addEventListener('resize', phoneFit); window.visualViewport?.addEventListener('scroll', phoneFit);
+screen.orientation?.addEventListener?.('change', phoneFit); window.addEventListener('orientationchange', phoneFit); window.addEventListener('resize', phoneFit);
+phoneFit();
 verBoot();
 setView(S.view); renderAll();
 if (S.onb) obRender(0);
