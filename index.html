@@ -2224,6 +2224,12 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .ckdue b{display:block;font-size:14.5px}.ckdue span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}.ckdue .soft{flex:0 0 auto}
 .row .s .mrw{display:block;margin-top:3px}.row .s .mrw.off{color:var(--ink3)}
 .ds-set{margin:8px 2px 0}
+.meet .mrow>div>span.rh{font-size:13.5px;color:var(--ink3);margin-top:2px}
+.meet .then.stop{color:var(--ink2)}.meet .then.stop b{margin-right:4px}
+.att{display:flex;flex-direction:column;gap:8px;padding:10px 0 12px;border-bottom:1px solid var(--line2)}
+.att>b{font-size:14.5px;font-weight:650}.att .seg2{align-self:flex-start;flex-wrap:wrap}
+.onb-wr{display:flex;flex-direction:column;gap:8px;margin-top:16px}.onb-wr>.onb-opt{align-self:flex-start}
+.onb-opts.sm{margin-top:0}.onb-opts.sm .onb-opt{padding:8px 14px;font-size:14px}
 .card.handoff .p{font-size:15px;line-height:1.55;color:var(--ink)}
 .hgrp .src{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:4px}
 .hgrp+.hgrp{margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
@@ -4332,7 +4338,7 @@ const FRESH = () => ({ view: 'app', story: { step: 0, mode: 'guide' }, tab: 'tod
   works: {}, said: null, saidLog: [], appPref: {}, chat: [], fetchMode: 'work', fetchView: 'home', askId: null, threads: null, emo: null, ema: null, recDay: null, planDay: 'today', aligned: null, task: null, habits: ['baemin', 'insta', 'youtube'], links: {}, routines: [], saved: [], alarm: null, phoneRem: false, workPick: null,
   skipToday: [], restDay: null, nextPick: 0, dayOpen: false, hideNums: false,
   prep: { step: 1, ok: [], hide: [], topics: [], note: '', fx: [], skipWhy: null, approvedAt: null }, visitHide: [], visitFx: [], visitSkipWhy: null,
-  attend: { clinic: true, center: true, linked: false }, prepCo: null, scaleLog: [],   // 다니는 곳 · 상담 준비 · 보낸 체크(척도)
+  attend: { clinic: { st: 'on', every: 28 }, center: { st: 'on', every: 7, of: 12 }, linked: false }, prepCo: null, scaleLog: [],   // 다니는 곳 · 상담 준비 · 보낸 체크(척도)
   measure: { ans: ['mood', 'worry', 'sleep'], age: '20' },   // 「요즘 가장 힘든 것」과 연령대 — 체크 묶음을 정한다
   callAsk: [],
   wallet: { coins: { haenam: 3, ieum: 2, seuseuro: 1 }, bonus: 0, freeUsed: 0, paid: 0, used: 0, earned: {}, log: [] },
@@ -4367,13 +4373,19 @@ const VERS = [
 { const v = new URLSearchParams(location.search).get('v'); if (VERS.some(x => x.id === v)) S.ver = v; }
 const VER = () => VERS.find(x => x.id === S.ver) || VERS[0];
 const verOn = f => VER().f.includes(f);
-/* 다니는 곳 — 진료만 · 상담만 · 둘 다 · 연계(같은 기관에서 진료 바로 뒤 상담)(2026-11-08). 시연은 설정이나 주소의 ?attend=로 바꾼다.
+/* 다니는 곳 — 진료(정신과)와 상담(센터) 각각 st: on(다니는 중) · paused(쉬는 중 · 그만둠) · ended(마침) · none(안 다님), every: 며칠마다.
+   linked는 같은 의원에서 진료 바로 뒤 상담(연계). 시연은 설정이나 주소의 ?attend=(프리셋)로 바꾼다(2026-11-08).
    환자 앱의 상담 표시는 이것을 따르고, 대시보드의 coOn()(역할 스위치)과는 따로 간다 */
-const ATTEND = { clinic: { clinic: true, center: false, linked: false }, center: { clinic: false, center: true, linked: false }, both: { clinic: true, center: true, linked: false }, linked: { clinic: true, center: true, linked: true } };
-{ const u = new URL(location.href), a = u.searchParams.get('attend'); if (a != null) { if (Object.hasOwn(ATTEND, a)) S.attend = { ...ATTEND[a] }; u.searchParams.delete('attend'); history.replaceState(null, '', u); } }
-const attendOf = () => S.attend || (S.attend = { ...ATTEND.both });
-const attendKey = () => { const a = attendOf(); return a.linked ? 'linked' : a.clinic && a.center ? 'both' : a.center ? 'center' : 'clinic'; };
-const goesTo = k => !!attendOf()[k];
+const ATT = (c, s, linked = false) => ({ clinic: { st: c, every: 28 }, center: { st: s, every: 7, of: 12 }, linked });
+const ATTEND = { clinic: ATT('on', 'none'), center: ATT('none', 'on'), both: ATT('on', 'on'), linked: ATT('on', 'on', true) };
+const attCopy = k => JSON.parse(JSON.stringify(ATTEND[k]));
+{ const u = new URL(location.href), a = u.searchParams.get('attend'); if (a != null) { if (Object.hasOwn(ATTEND, a)) S.attend = attCopy(a); u.searchParams.delete('attend'); history.replaceState(null, '', u); } }
+/* 예전 저장값(불리언)은 읽을 때 새 꼴로 */
+const attendOf = () => { const a = S.attend || (S.attend = attCopy('both'));
+  ['clinic', 'center'].forEach(k => { if (!a[k] || typeof a[k] !== 'object') a[k] = { ...ATTEND.both[k], st: a[k] ? 'on' : 'none' }; }); return a; };
+const goesTo = k => attendOf()[k].st === 'on';     // 지금 다니는 곳 — 다음 만남 · 준비 · 체크 받는 곳
+const wentTo = k => attendOf()[k].st !== 'none';   // 다닌 적이 있는 곳 — 지난 만남과 기록은 남는다
+const attendKey = () => { const c = goesTo('clinic'), o = goesTo('center'); return c && o ? (attendOf().linked ? 'linked' : 'both') : o ? 'center' : c ? 'clinic' : 'none'; };
 const coStu = () => goesTo('center') && !attendOf().linked;   // 대학 상담센터에 다닐 때 — 상담사 대시보드(CO_STU)와 이어지는 경우
 const betweenName = () => ({ clinic: '진료 사이', center: '상담 사이' })[attendKey()] || '치료 사이';
 /* 보낸 체크 한 건 — 새 형식 { at, s: { phq9, gad7, … }, i9, to: [...] }. 준비 안에서 보내던 옛 형식 { phq, gad, to: 'clinic' }도 같이 읽는다 */
@@ -7838,6 +7850,21 @@ const I18N_EN = {
 "진료 사이": "Between visits",
 "상담 사이": "Between sessions",
 "치료 사이": "Between care",
+"다니는 중": "Attending",
+"쉬는 중": "On a break",
+"마침": "Finished",
+"안 다님": "Not going",
+"격주": "Every 2 weeks",
+"4주": "Every 4 weeks",
+"정신건강의학과 진료": "Psychiatry visits",
+"상담 (학교·센터)": "Counseling (school or center)",
+"연계": "Linked",
+"같은 의원에서 진료 바로 뒤에 상담을 이어서 받아요": "Counseling at the same clinic right after each visit",
+"주기": "Rhythm",
+"지금 어디에 다니고 있어요?": "Where are you going right now?",
+"얼마나 자주 가요?": "How often do you go?",
+"둘 다 다니면 둘 다 골라요. 상담을 마치거나 쉬게 되면 설정에서 바꾸면 돼요.": "If you go to both, pick both. If counseling ends or you take a break, change it in settings.",
+"다시 이어 가기": "Pick it back up",
 "기준 아래": "Below the screening line",
 "선별 기준 이상": "At or above the screening line",
 "이야기해 볼 만함": "Worth talking about",
@@ -10992,16 +11019,19 @@ const KIND_W = { clinic: '진료', center: '상담' };
 function meets(m) {
   const a = attendOf(), P = m.P, out = [], corg = (ORGS.maum || {}).name || '정신건강의학과', nAt = P.nextAt || null;
   const plus = (h, n) => { if (!h) return null; const x = mn(h) + n; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
-  if (a.clinic) {
-    (P.visits || []).forEach(v => { out.push({ t: v[0], kind: 'clinic', org: corg, who: DOC_WHO, past: true }); if (a.linked) out.push({ t: v[0], kind: 'center', org: LINK_CO.org, who: LINK_CO.who, past: true }); });
-    out.push({ t: P.next, h: nAt, kind: 'clinic', org: corg, who: DOC_WHO, past: false });
-    if (a.linked) out.push({ t: P.next, h: plus(nAt, LINK_CO.gap), kind: 'center', org: LINK_CO.org, who: LINK_CO.who, past: false });
+  /* 다닌 적이 있으면 지난 만남은 남고, 지금 다니는 곳만 다음 만남이 생긴다(쉬는 중 · 마침이면 없음) */
+  if (wentTo('clinic')) {
+    (P.visits || []).forEach(v => { out.push({ t: v[0], kind: 'clinic', org: corg, who: DOC_WHO, past: true }); if (a.linked && wentTo('center')) out.push({ t: v[0], kind: 'center', org: LINK_CO.org, who: LINK_CO.who, past: true }); });
+    if (goesTo('clinic')) { out.push({ t: P.next, h: nAt, kind: 'clinic', org: corg, who: DOC_WHO, past: false, every: a.clinic.every });
+      if (a.linked && goesTo('center')) out.push({ t: P.next, h: plus(nAt, LINK_CO.gap), kind: 'center', org: LINK_CO.org, who: LINK_CO.who, past: false, every: a.clinic.every, link: true }); }
   }
-  if (a.center && !a.linked) { const s = CO_STU.sua, done = coDone('sua');
+  if (wentTo('center') && !a.linked) { const s = CO_STU.sua, done = coDone('sua');
     [s.intake, ...s.sess, ...(done ? [CO_DAY] : [])].forEach((t, i) => out.push({ t, kind: 'center', org: CO_ORG, who: CO_WHO, n: i, past: true }));
-    out.push({ t: coNextT('sua'), h: s.at, kind: 'center', org: CO_ORG, who: CO_WHO, n: coSessNo('sua'), past: false }); }
+    if (goesTo('center')) out.push({ t: centerNext(), h: s.at, kind: 'center', org: CO_ORG, who: CO_WHO, n: coSessNo('sua'), past: false, every: a.center.every }); }
   return out.sort((x, y) => x.t - y.t || (x.kind === 'clinic' ? -1 : 1));
 }
+/* 다음 회기 — 지난 회기(오늘 회기를 마쳤으면 오늘)에 주기를 더한다. 매주면 상담사 화면의 다음 회기와 같다. 진료는 잡힌 예약(P.next)을 쓴다 */
+const centerNext = () => { const s = CO_STU.sua; return (coDone('sua') ? CO_DAY : s.sess[s.sess.length - 1]) + (attendOf().center.every || 7) * DAY; };
 /* 앞으로의 만남을 날짜별로 묶는다 — [0]이 가장 가까운 날(연계면 진료와 상담 둘), [1]이 그다음 */
 const aheadOf = m => meets(m).filter(x => !x.past).reduce((g, x) => { const d = g.find(y => y.t === x.t); if (d) d.items.push(x); else g.push({ t: x.t, items: [x] }); return g; }, []);
 const lastMeet = m => meets(m).filter(x => x.past && x.t <= TODAY).pop() || null;
@@ -11084,7 +11114,7 @@ function todayLines(m) {
 }
 function pToday(m) {
   const d = new Date(TODAY);
-  return `<div class="ph"><div><h1>오늘</h1><p class="sub">${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${DOWS(TODAY)}) · ${dLabel(m)}</p></div><div class="ph-r">${topBtns()}</div></div>
+  return `<div class="ph"><div><h1>오늘</h1><p class="sub">${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${DOWS(TODAY)})${dLabel(m) ? ` · ${dLabel(m)}` : ''}</p></div><div class="ph-r">${topBtns()}</div></div>
   <div class="sec" style="padding-top:8px">${nowCard(m)}${todayLines(m)}${verOn('care') ? careToday(m) : ''}${verOn('group') ? groupToday(m) : ''}
   <p class="fine" style="padding:12px 6px 0">잠 · 걸음 · 집 밖 시간은 자동으로 쌓여요. 평소와 견준 것은 「내 리듬」에서 봐요.</p><div class="endsp" aria-hidden="true"></div></div>`;
 }
@@ -11490,23 +11520,47 @@ function alliBlock() {
   return `<div class="alli"><b>${KE(`오늘 ${k}회기 상담은 어땠어요?`, `How was today's session ${k}?`)}</b><span class="fine">선생님만 봐요 · 0은 전혀 아니에요, 10은 아주 그래요</span>
     ${q(0, '오늘 이야기가 도움이 됐나요?')}${q(1, '목표에 대해 선생님과 같은 생각인가요?')}<button type="button" class="btn" data-cop="alli" ${CO_AL[0] == null || CO_AL[1] == null ? 'disabled' : ''}>선생님께 보내기</button></div>`;
 }
-/* 다음 만남 — 가장 가까운 날을 크게(연계면 같은 날 진료와 상담 두 줄, 준비는 선생님별로 따로), 그다음 만남은 한 줄 */
+/* 주기 한 줄 — 상담은 「매주 금요일 10:00」, 진료는 「4주마다 진료」, 연계 상담은 「진료 바로 뒤」 */
+const rhythmW = x => x.link ? KE('진료 바로 뒤', 'right after the visit') : x.kind === 'center' ? KE(`${everyW(x.every)} ${dow(x.t)}요일 ${x.h || ''}`.trim(), `${I18N.tx(everyW(x.every))} · ${I18N.tx(dow(x.t))} ${x.h || ''}`.trim()) : KE(`${everyW(x.every)} 진료`, `Visits ${I18N.tx(everyW(x.every)).toLowerCase()}`);
+/* 멈춘 곳 — 쉬는 중이면 「다시 이어 가기」, 마쳤으면 몇 회기(언제)로 마쳤는지만 */
+function stopLines(m) {
+  const a = attendOf();
+  return ['clinic', 'center'].filter(k => a[k].st === 'paused' || a[k].st === 'ended').map(k => {
+    const last = meets(m).filter(x => x.kind === k && x.past && x.t <= TODAY).pop(), n = k === 'center' && !a.linked ? coNDone('sua') : 0, d = last ? md(last.t) : '';
+    const txt = a[k].st === 'ended' ? (n ? KE(`${d} ${n}회기로 마쳤어요`, `finished after ${n} sessions on ${d}`) : KE(`${d} 진료로 마쳤어요`, `finished with the ${d} visit`)) : KE(`${d} 뒤로 쉬는 중이에요`, `on a break since ${d}`);
+    return `<div class="then stop"><span><b>${KIND_W[k]}</b> ${txt}</span>${a[k].st === 'paused' ? `<button type="button" class="link" data-rebook="${k}">${KE('다시 이어 가기', 'Pick it back up')}</button>` : ''}</div>`;
+  }).join('');
+}
+/* 다음 만남 — 가장 가까운 날을 크게(연계면 같은 날 진료와 상담 두 줄, 준비는 선생님별로 따로), 그다음 만남은 한 줄, 멈춘 곳도 한 줄 */
 function meetCard(m) {
-  const A = aheadOf(m); if (!A.length) return '';
+  const A = aheadOf(m), stop = stopLines(m); if (!A.length && !stop) return '';
+  if (!A.length) return `<div class="card meet"><div class="ct" style="margin-bottom:2px"><h2>다음 만남</h2></div><p class="p" style="margin:4px 0 2px">${KE('지금 잡힌 만남이 없어요. 기록과 체크는 그대로 이어져요.', 'No appointments are set right now. Your records and checks carry on.')}</p>${stop}</div>`;
   const g = A[0], d = dIn(g.t), day = d <= 0 ? '오늘' : d === 1 ? '내일' : KE(`${d}일 뒤`, `in ${d} days`);
-  const rows = g.items.map(x => `<div class="mrow"><span class="mk ${x.kind}">${KIND_W[x.kind]}</span><div><b>${x.kind === 'center' && x.n ? KE(`${x.n}회기 · `, `Session ${x.n} · `) : ''}${meetWhen(x)}</b><span>${esc(x.org)} · ${esc(x.who)}</span>${prepBtn(x.kind, true)}</div></div>`).join('');
+  const rows = g.items.map(x => `<div class="mrow"><span class="mk ${x.kind}">${KIND_W[x.kind]}</span><div><b>${x.kind === 'center' && x.n ? KE(`${x.n}회기 · `, `Session ${x.n} · `) : ''}${meetWhen(x)}</b><span>${esc(x.org)} · ${esc(x.who)}</span><span class="rh" data-i18n-skip>${rhythmW(x)}</span>${prepBtn(x.kind, true)}</div></div>`).join('');
   const then = A[1] ? A[1].items.map(x => `<div class="then"><span><b>${KE(`그다음 · ${KIND_W[x.kind]}`, `Then · ${x.kind === 'clinic' ? 'visit' : 'session'}`)}</b> ${meetWhen(x)}</span>${prepBtn(x.kind, false)}</div>`).join('') : '';
   const plan = coStu() ? `<button type="button" class="link plan" data-cop="plan">${I.heart}내 안전 계획</button>` : '';
-  return `<div class="card meet"><div class="ct" style="margin-bottom:2px"><h2>다음 만남</h2><span class="fine">${day}</span></div>${alliBlock()}${rows}${then}${plan}</div>`;
+  return `<div class="card meet"><div class="ct" style="margin-bottom:2px"><h2>다음 만남</h2><span class="fine">${day}</span></div>${alliBlock()}${rows}${then}${stop}${plan}</div>`;
+}
+/* 다시 잡기 — 보내는 건 늘 본인. 상담은 센터에 보낼 문장, 진료는 똑닥 예약이나 전화할 때 말할 문장 */
+function rebookSheet(k) {
+  const org = k === 'clinic' ? ((ORGS.maum || {}).name || '병원') : attendOf().linked ? LINK_CO.org : CO_ORG, who = k === 'clinic' ? DOC_WHO : attendOf().linked ? LINK_CO.who : CO_WHO, me = nick();
+  const msg = k === 'clinic' ? KE(`안녕하세요, ${me}입니다. ${who} 진료를 다시 예약하고 싶어요. 가장 빠른 날이 언제인가요?`, `Hello, this is ${me}. I'd like to book a visit with ${I18N.tx(who)} again. When is the earliest opening?`)
+    : KE(`선생님, ${me}예요. 쉬었던 상담을 다시 이어 가고 싶어요. 가능한 시간을 알려 주실 수 있을까요?`, `Hi, it's ${me}. I'd like to pick counseling back up. Could you let me know when you have time?`);
+  sheet(`<h2>${KE(`${KIND_W[k]} 다시 잡기`, k === 'clinic' ? 'Book a visit again' : 'Pick counseling back up')}</h2><p class="p">${KE(`${org}에 보낼 문장이에요. 고쳐서 보내도 돼요. 보내는 건 직접 해요.`, `A message for ${I18N.tx(org)}. Edit it if you like. You send it yourself.`)}</p>
+    <textarea class="vinput rb-msg" id="rb-msg" rows="4" style="margin-top:12px;height:auto" data-i18n-skip>${esc(msg)}</textarea>
+    ${k === 'clinic' ? `<p class="fine" style="margin-top:8px">${KE('전화가 부담이면 이 문장을 그대로 읽어도 돼요.', 'If calling feels like a lot, you can read this out as is.')}</p>` : ''}
+    <div class="vnav" style="margin-top:14px"><button type="button" class="btn ghost" id="rb-copy">${KE('복사하기', 'Copy')}</button><button type="button" class="btn" id="rb-go">${k === 'clinic' ? KE(`${APPS.clinic[2]}로 예약 · 시연`, `Book in ${I18N.tx(APPS.clinic[2])} · demo`) : KE('문자로 보내기 · 시연', 'Send as a text · demo')}</button></div>`,
+    bg => { $('#rb-copy', bg).onclick = () => { try { navigator.clipboard?.writeText($('#rb-msg', bg).value); } catch (e) {} toast(KE('복사했어요', 'Copied')); };
+      $('#rb-go', bg).onclick = () => { bg.remove(); rcptBar(KE('보낼 준비가 됐어요', 'Ready to send'), KE('보내는 건 직접 해요 · 시연', 'You send it yourself · demo')); }; });
 }
 /* 상태 흐름 — 척도 점수를 언제 · 어디서 적었는지와 함께, 척도마다 한 줄. 진료(P.phq) · 상담(회기 전 척도) · 체크(S.scaleLog).
    세로 축은 척도의 전체 범위로 고정한다 — 확대하면 작은 움직임이 크게 보인다. 색으로 좋고 나쁨을 칠하지 않는다 */
 let SEVK = 'phq9', SEVI = null;
 function sevLog(m) {
   const a = attendOf(), out = {}, add = (k, t, v, src, kind, to) => { if (v == null) return; const L = out[k] || (out[k] = []); if (!L.some(p => p.t === t && p.v === v)) L.push({ t, v, src, kind, to: to || [kind] }); };
-  const log = (S.scaleLog || []).filter(x => scaleTo(x).some(goesTo));
-  if (a.clinic) (m.P.phq || []).forEach(([t, v]) => add('phq9', t, v, '진료', 'clinic'));
-  if (a.center && !a.linked) { const s = CO_STU.sua;
+  const log = (S.scaleLog || []).filter(x => scaleTo(x).some(wentTo));
+  if (wentTo('clinic')) (m.P.phq || []).forEach(([t, v]) => add('phq9', t, v, '진료', 'clinic'));
+  if (wentTo('center') && !a.linked) { const s = CO_STU.sua;
     [s.intake, ...s.sess].forEach((t, i) => { const w = i ? KE(`상담 ${i}회기 전`, `before session ${i}`) : '상담 접수'; add('phq9', t, s.phq[i], w, 'center'); add('gad7', t, s.gad[i], w, 'center'); });
     const live = CO().scale.sua; if (live && !log.some(x => x.at === live.at)) { add('phq9', live.at, live.phq, '상담 준비', 'center'); add('gad7', live.at, live.gad, '상담 준비', 'center'); } }
   /* 체크 한 건은 점 하나 — 몇 분께 보냈든. 옛 형식(준비 안에서 보낸 것)은 「진료 준비」 · 「상담 준비」로 */
@@ -11524,7 +11578,7 @@ function sevChart(m, pts, k, sel) {
     g += `<text x="${W - R - 5}" y="${f(Y(hi) + 12)}" text-anchor="end" class="ev-tk">${names[i]}</text><text x="${L - 6}" y="${f(Y(lo) + 4)}" text-anchor="end" class="ev-tk">${lo}</text>`; });
   g += `<rect x="${f(X(TODAY))}" y="${T}" width="${f(W - R - X(TODAY))}" height="${f(B - T)}" class="sev-fut" opacity=".6"/>`;
   g += `<line x1="${f(X(TODAY))}" x2="${f(X(TODAY))}" y1="${T - 12}" y2="${B}" class="ev-vl"/><text x="${f(X(TODAY) - 4)}" y="${T - 4}" text-anchor="end" class="ev-vt">오늘</text>`;
-  const mc = goesTo('clinic') && medChange(m); if (mc && mc.t > d0) g += `<line x1="${f(X(mc.t))}" x2="${f(X(mc.t))}" y1="${T - 12}" y2="${B}" class="ev-mk"/><text x="${f(X(mc.t) + 4)}" y="${T - 4}" class="ev-tk">${KE('약', 'Dose')} ${esc(mc.label.replace(/mg\s*→\s*/, '→'))}</text>`;
+  const mc = wentTo('clinic') && medChange(m); if (mc && mc.t > d0) g += `<line x1="${f(X(mc.t))}" x2="${f(X(mc.t))}" y1="${T - 12}" y2="${B}" class="ev-mk"/><text x="${f(X(mc.t) + 4)}" y="${T - 4}" class="ev-tk">${KE('약', 'Dose')} ${esc(mc.label.replace(/mg\s*→\s*/, '→'))}</text>`;
   const seen = {}; ms.filter(x => x.t >= d0 && x.t <= d1).forEach(x => { const o = seen[x.t] = (seen[x.t] || 0) + 1; g += `<circle cx="${f(X(x.t) + (o - 1) * 9)}" cy="${B + 12}" r="4" class="sev-mt ${x.kind}${x.past ? '' : ' fut'}"/>`; });
   g += `<text x="${f(X(pts[0].t))}" y="${B + 32}" class="ev-tk">${md(pts[0].t)}</text>`;
   if (A[0]) g += `<text x="${f(X(A[A.length - 1].t))}" y="${B + 32}" text-anchor="end" class="ev-tk">${md(A[A.length - 1].t)}</text>`;
@@ -11561,10 +11615,10 @@ function sevCard(m) {
 /* 선생님이 남긴 것 — 진료(전할 말 · 다음 진료까지 볼 것)와 상담(정한 실천 · 목표). 출처를 줄마다 달고, 다음에 만날 선생님 것이 위 */
 function handoffCard(m) {
   const tp = S.toPatient.sua, rem = (S.reminders.sua || []).filter(r => !r.done), order = aheadOf(m).flatMap(g => g.items.map(x => x.kind)), out = [];
-  if (goesTo('clinic') && (tp || rem.length)) out.push({ k: 'clinic', html: `<span class="src">${md(m.P.last)} 진료 · ${DOC_WHO}</span>${tp ? `<p class="p">${esc(tp)}</p>` : ''}
+  if (wentTo('clinic') && (tp || rem.length)) out.push({ k: 'clinic', html: `<span class="src">${md(m.P.last)} 진료 · ${DOC_WHO}${goesTo('clinic') ? '' : attendOf().clinic.st === 'ended' ? KE(' · 마친 진료', ' · finished') : KE(' · 지금은 쉬는 중', ' · on a break')}</span>${tp ? `<p class="p">${esc(tp)}</p>` : ''}
     ${rem.map(r => `<div class="hrow"><span class="ic">${I.check}</span><div><b>다음 진료까지 볼 것 · ${esc(r.t)}</b><small>${r.ask ? '데일리콜에서 한 번씩 물어봐요' : '선생님이 진료에서 확인해요'}${r.ans ? ` · 지난 답 「${esc(r.ans.a)}」 ${md(r.ans.t)}` : ''}</small></div></div>`).join('')}` });
-  if (coStu()) { const s = CO_STU.sua, p = coPrac('sua').cur, last = meets(m).filter(x => x.kind === 'center' && x.past).pop();
-    out.push({ k: 'center', html: `<span class="src">${last ? `${md(last.t)} ` : ''}상담 · ${CO_WHO}</span>
+  if (wentTo('center') && !attendOf().linked) { const s = CO_STU.sua, p = coPrac('sua').cur, last = meets(m).filter(x => x.kind === 'center' && x.past).pop();
+    out.push({ k: 'center', html: `<span class="src">${last ? `${md(last.t)} ` : ''}상담 · ${CO_WHO}${goesTo('center') ? '' : attendOf().center.st === 'ended' ? KE(' · 마친 상담', ' · finished') : KE(' · 지금은 쉬는 중', ' · on a break')}</span>
       <div class="hrow"><span class="ic">${I.walk}</span><div><b>${esc(KE(`함께 정한 실천 · ${p.t}`, `Practice we agreed on · ${I18N.tx(p.t)}`))}</b><small>${KE(`이번 주 ${pDone(p)} / ${p.per} · ${md(p.until)}까지`, `This week ${pDone(p)} / ${p.per} · until ${md(p.until)}`)}</small></div></div>
       <div class="hrow"><span class="ic">${I.check}</span><div><b>함께 정한 목표</b><small>${s.goals.map(esc).join(' · ')}</small></div></div>` }); }
   if (!out.length) return '';
@@ -12157,9 +12211,11 @@ function pSettings(m) {
   ${subTier() === 'unlimited' || PARK.coins ? '' : `<button type="button" class="row tap mem-row" id="go-wallet"><div><div class="t">사용권</div><div class="s">${tickets()}회 남았어요 · 더하기</div></div><span class="chev">${I.chev}</span></button>`}
   <button type="button" class="help-row tap" id="go-help2" style="margin-bottom:12px"><b>털어놓기</b><span>페치에게 털어놓거나 바로 전화할 수 있어요</span></button>
   <div class="card" style="padding:4px 16px 14px"><div class="ct" style="margin:10px 0 6px"><h2>다니는 곳</h2><span class="fine">시연</span></div>
-    <div class="seg2" role="radiogroup" aria-label="다니는 곳">${[['clinic', '진료만'], ['center', '상담만'], ['both', '둘 다'], ['linked', '연계']].map(([k, l]) => `<button type="button" role="radio" data-attend="${k}" aria-pressed="${attendKey() === k}" aria-checked="${attendKey() === k}">${l}</button>`).join('')}</div>
-    <p class="fine" style="margin-top:8px">${KE(`${{ clinic: '정신건강의학과 진료만 다녀요.', center: '학생상담센터 상담만 다녀요.', both: '진료와 학생상담센터 상담을 따로 다녀요.', linked: '같은 의원에서 진료 바로 뒤에 상담을 이어서 받아요.' }[attendKey()]} 「${betweenName()}」 탭과 준비가 여기에 맞춰져요.`,
-      `${{ clinic: 'Sees a psychiatrist only.', center: 'Sees a campus counselor only.', both: 'Sees a psychiatrist and a campus counselor separately.', linked: 'Sees a counselor at the same clinic right after each visit.' }[attendKey()]} The "${I18N.tx(betweenName())}" tab and prep follow this.`)}</p></div>
+    ${['clinic', 'center'].map(k => { const x = attendOf()[k]; return `<div class="att"><b>${k === 'clinic' ? '정신건강의학과 진료' : '상담'}</b>
+      <div class="seg2" role="radiogroup" aria-label="${KIND_W[k]}">${[['on', '다니는 중'], ['paused', '쉬는 중'], ['ended', '마침'], ['none', '안 다님']].map(([st, l]) => `<button type="button" role="radio" data-att="${k}:${st}" aria-pressed="${x.st === st}" aria-checked="${x.st === st}">${l}</button>`).join('')}</div>
+      ${x.st === 'on' ? `<div class="seg2" role="radiogroup" aria-label="주기">${[[7, '매주'], [14, '격주'], [28, '4주']].map(([e, l]) => `<button type="button" role="radio" data-aev="${k}:${e}" aria-pressed="${x.every === e}" aria-checked="${x.every === e}">${l}</button>`).join('')}</div>` : ''}</div>`; }).join('')}
+    <div class="row" style="padding:10px 0 4px"><div><div class="t">연계</div><div class="s">같은 의원에서 진료 바로 뒤에 상담을 이어서 받아요</div></div><button type="button" class="switch" role="switch" id="att-link" aria-checked="${!!attendOf().linked}" aria-label="연계"></button></div>
+    <p class="fine" style="margin-top:6px">${KE(`「${betweenName()}」 탭, 다음 만남, 준비와 체크 받는 곳이 여기에 맞춰져요. 쉬는 중이거나 마친 곳의 기록은 남아요.`, `The "${I18N.tx(betweenName())}" tab, next appointments, prep and who gets your checks follow this. Records from a place you paused or finished stay.`)}</p></div>
   ${measureCard()}
   ${verOn('group') ? groupSettings() : ''}<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>알림</h2><span class="fine">부담 없이</span></div>
     <div class="row"><div><div class="t">안부 전화는 저녁에 한 번</div><div class="s">수업에 늦을 것 같은 날만 따로 깨워요</div></div></div>
@@ -12217,7 +12273,7 @@ const VISIT_WHY = ['잊었어요', '속이 불편해서', '늦게 잠들어서',
    인자 없는 prepOf()는 진료 준비 — 의사 화면(bringOf · docFacts)이 그대로 읽는다 */
 const prepNew = () => ({ step: 1, ok: [], hide: [], topics: [], note: '', fx: [], skipWhy: null, approvedAt: null });
 const prepKind = k => k === 'center' || k === 'clinic' ? k : goesTo('clinic') ? 'clinic' : 'center';
-const prepFor = k => k === 'center' && !attendOf().linked ? coNextT('sua') : PATIENTS[0].next;
+const prepFor = k => k === 'center' && !attendOf().linked ? centerNext() : PATIENTS[0].next;
 function prepOf(k = 'clinic') {
   const key = k === 'center' ? 'prepCo' : 'prep', f = prepFor(k);
   let P = S[key]; if (!P || (k === 'center' && P.for != null && P.for !== f)) P = S[key] = prepNew();
@@ -13474,7 +13530,12 @@ function bindP(m) {
   on('go-fetch', fetchOpen); on('go-hard', hardSheet); on('go-prep', () => push('prep'));
   /* 치료 사이 — 선생님별 준비 · 리듬 입구 · 상태 흐름(우울/불안 전환, 점을 누르면 그날의 한 줄) */
   all('[data-prep]', b => push('prep', b.dataset.prep)); on('go-rhythm', () => push('rhythm'));
-  all('[data-attend]', b => { S.attend = { ...ATTEND[b.dataset.attend] }; SEVI = null; save(); rebuild(); renderAll(); toast(KE(`${betweenName()}로 바꿨어요 · 시연`, `Switched to ${I18N.tx(betweenName())} · demo`)); });
+  /* 다니는 곳 — 곳마다 상태와 주기, 연계 스위치 */
+  const attDone = () => { SEVI = null; CHK = null; save(); rebuild(); renderAll(); toast(KE(`「${betweenName()}」에 맞췄어요 · 시연`, `Updated "${I18N.tx(betweenName())}" · demo`)); };
+  all('[data-att]', b => { const [k, st] = b.dataset.att.split(':'); attendOf()[k].st = st; attDone(); });
+  all('[data-aev]', b => { const [k, e] = b.dataset.aev.split(':'); attendOf()[k].every = +e; attDone(); });
+  on('att-link', () => { const a = attendOf(); a.linked = !a.linked; attDone(); });
+  all('[data-rebook]', b => rebookSheet(b.dataset.rebook));
   all('[data-sevk]', b => { SEVK = b.dataset.sevk; SEVI = null; renderP(); });
   document.querySelectorAll('#view [data-sev]').forEach(b => b.onclick = () => { SEVI = +b.dataset.sev; const x = sevLog(m)[SEVK][SEVI], pk = $('#sev-pick'); if (x && pk) pk.textContent = sevPick(x, SEVK); document.querySelectorAll('#view .sev-pt').forEach(c => c.classList.toggle('on', +c.dataset.i === SEVI)); });
   on('md-early', () => { S.medEarly = true; save(); renderP(); });
@@ -17965,6 +18026,14 @@ const OB_STEPS = [
       go.onclick = () => { const id = Object.keys(ORGS).find(k => ORGS[k].code === i.value.trim()); if (!id) { err.textContent = '코드를 다시 확인해 주세요'; return; } a.code = i.value.trim(); a.org = id; obGo(1); };
       $('#ob-skip', el).onclick = () => { a.code = ''; a.org = null; obGo(1); }; } },
   /* 요즘 가장 힘든 것 — 2주마다(또는 더 드물게) 물을 체크 묶음을 정한다. 여러 개 골라도 되고 설정에서 바꾼다 */
+  /* 다니는 곳 — 진료 · 상담 각각 다니는지와 주기. 둘 다면 둘 다 고른다 */
+  { id: 'where', html: a => `${obAsk('지금 어디에 다니고 있어요?', 'listen')}
+      ${[['clinic', '정신건강의학과 진료'], ['center', '상담 (학교·센터)']].map(([k, l]) => `<div class="onb-wr"><button type="button" class="onb-opt" data-wh="${k}" aria-pressed="${!!(a.go || {})[k]}">${l}</button>
+        <div class="onb-opts sm">${[[7, '매주'], [14, '격주'], [28, '4주']].map(([e, t]) => `<button type="button" class="onb-opt" data-we="${k}:${e}" aria-pressed="${(a.go || {})[k] === e}">${t}</button>`).join('')}</div></div>`).join('')}
+      <p class="onb-note">둘 다 다니면 둘 다 골라요. 상담을 마치거나 쉬게 되면 설정에서 바꾸면 돼요.</p>${obFoot('')}`,
+    bind: (el, a) => { const paint = () => { el.querySelectorAll('[data-wh]').forEach(x => x.setAttribute('aria-pressed', String(!!a.go[x.dataset.wh]))); el.querySelectorAll('[data-we]').forEach(x => { const [k, e] = x.dataset.we.split(':'); x.setAttribute('aria-pressed', String(a.go[k] === +e)); }); };
+      el.querySelectorAll('[data-wh]').forEach(b => b.onclick = () => { const k = b.dataset.wh; a.go[k] = a.go[k] ? 0 : (k === 'clinic' ? 28 : 7); save(); paint(); });
+      el.querySelectorAll('[data-we]').forEach(b => b.onclick = () => { const [k, e] = b.dataset.we.split(':'); a.go[k] = +e; save(); paint(); }); } },
   { id: 'hard', html: a => `${obAsk('요즘 가장 힘든 걸 골라 주세요', 'listen')}
       <div class="onb-opts">${HARD.map(([k, l]) => `<button type="button" class="onb-opt" data-h="${k}" aria-pressed="${(a.ans || []).includes(k)}">${l}</button>`).join('')}</div>
       <h2 class="onb-h2">연령대</h2><div class="onb-opts">${[['10', '10대'], ['20', '20대'], ['30', '30대']].map(([k, l]) => `<button type="button" class="onb-opt" data-ag="${k}" aria-pressed="${a.age === k}">${l}</button>`).join('')}</div>
@@ -18038,7 +18107,7 @@ function obAlert(p, done) {
   $('#onb').appendChild(d); d.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => { d.remove(); done(b.dataset.ok === '1'); });
 }
 function obStart() {
-  S.onb = { i: 0, run: Date.now() % 1e6, a: { name: '수아', code: '', org: null, visit: null, perms: {}, callTime: '21:30', voice: 'warm', trust: null, ans: ['mood', 'worry', 'sleep'], age: '20', anc: { mode: null, tone: 'firm', wake: true, n: '', days: [2, 4], h: '09:00', wh: '07:30' } } };
+  S.onb = { i: 0, run: Date.now() % 1e6, a: { name: '수아', code: '', org: null, visit: null, perms: {}, callTime: '21:30', voice: 'warm', trust: null, ans: ['mood', 'worry', 'sleep'], age: '20', go: { clinic: 28, center: 7 }, anc: { mode: null, tone: 'firm', wake: true, n: '', days: [2, 4], h: '09:00', wh: '07:30' } } };
   save(); obRender(1);
 }
 function obRender(dir = 1) {
@@ -18067,7 +18136,8 @@ function ancFromOnb(o) {
 function obFinish() {
   const a = S.onb.a; VOX.stop();
   S.anc = ancFromOnb(a.anc || {});
-  S.nick = a.name || '수아'; S.sub = { tier: 'free', org: a.org || null }; S.measure = { ans: a.ans || ['mood'], age: a.age || '20' }; S.callTime = a.callTime; S.voice = a.voice; S.trust = a.trust || null; S.metAt = OB_DAY;
+  S.nick = a.name || '수아'; S.sub = { tier: 'free', org: a.org || null }; S.measure = { ans: a.ans || ['mood'], age: a.age || '20' };
+  { const g = a.go || {}; S.attend = { clinic: { st: g.clinic ? 'on' : 'none', every: g.clinic || 28 }, center: { st: g.center ? 'on' : 'none', every: g.center || 7, of: 12 }, linked: false }; } S.callTime = a.callTime; S.voice = a.voice; S.trust = a.trust || null; S.metAt = OB_DAY;
   OB_PERMS.forEach(p => p.keys.forEach(k => { if (a.perms[p.id] === false) S.perms[k] = false; }));
   S.onb = null; S.tab = 'today'; S.stack = []; save(); rebuild(); renderAll();
   const el = $('#onb'); if (el) { el.classList.add('out'); setTimeout(() => el.remove(), 520); }
@@ -18091,7 +18161,7 @@ const PN = {
       ['기록이 자동이라 앱을 열지 않은 날에도 진료 사이의 시간이 남아요.', 'Because recording is automatic, the time between visits is kept even on days the app stays closed.']],
     x: ['첫 카드의 버튼을 눌러 보세요.', 'Tap the button on the first card.'] },
   between: { t: ['치료 사이', 'Between care'],
-    d: [['다니는 곳에 맞춰 이름이 바뀌어요. 진료만 다니면 「진료 사이」, 상담만 다니면 「상담 사이」, 둘 다 다니면 「치료 사이」예요. 설정의 「다니는 곳」에서 바꿔 볼 수 있어요.', 'The name follows where the person goes: "Between visits" for a clinic only, "Between sessions" for counseling only, "Between care" for both. Switch it under "Where you go" in settings.'],
+    d: [['다니는 곳에 맞춰 이름이 바뀌어요. 진료만 다니면 「진료 사이」, 상담만 다니면 「상담 사이」, 둘 다 다니면 「치료 사이」예요. 설정의 「다니는 곳」에서 진료와 상담마다 다니는 중 · 쉬는 중 · 마침 · 안 다님과 주기(매주 · 격주 · 4주)를 바꿔 볼 수 있어요. 쉬거나 마친 곳은 다음 만남 카드에 한 줄로 남고, 점수 기록도 그대로예요.', 'The name follows where the person goes: "Between visits" for a clinic only, "Between sessions" for counseling only, "Between care" for both. Under "Where you go" in settings, each place can be attending, on a break, finished or none, with a weekly, every-two-weeks or four-weekly rhythm. A paused or finished place stays as one line on the next-appointment card, and its scores stay too.'],
       ['맨 위는 다음 만남이에요. 가장 가까운 만남을 크게 보여 주고, 준비는 선생님별로 따로 해요. 연계 기관에서 진료 바로 뒤에 상담을 받는 날은 두 줄로 나란히 보여요.', 'The top card is the next appointment. The nearest one is shown large, and each clinician gets their own prep. On days when a linked clinic holds a session right after the visit, both appear side by side.'],
       ['그 아래 상태 흐름은 척도마다 한 줄이에요. 진료와 상담에서 적은 점수, 그리고 2주 체크가 시간축 하나에 이어지고, 약을 바꾼 날과 오늘이 표시돼요. 머리에는 다음 체크 날짜가 있어요.', 'Below it, the status trend has one line per scale. Scores from visits, sessions and the two-weekly check run on one timeline, with the medication change and today marked. The header shows when the next check is.']],
     w: [['나빠진 점수도 그대로 보여 줘요. 자기 상태가 어떻게 움직였는지 볼 권리는 환자에게 있어요. 대신 세로 축을 전체 범위로 고정해서 작은 움직임이 부풀지 않게 했어요.', 'Scores that got worse are shown as they are, because patients have the right to see how they have moved. The y-axis is fixed to the full range so small movements are not exaggerated.'],
