@@ -2189,7 +2189,7 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .mk.center{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .meet .mrow b{display:block;font-size:17px;font-weight:700;line-height:1.35}
 .meet .mrow>div>span{display:block;font-size:14.5px;color:var(--ink2);margin-top:3px}
-.meet .mrow .btn{margin-top:12px}
+.meet .mrow>.btn{grid-column:1/-1}
 .meet .then{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-top:12px;border-top:1px solid var(--line2);font-size:14.5px;color:var(--ink2)}
 .meet .then b{color:var(--ink);font-weight:650}
 .meet .then .link{width:auto;padding:4px 0;font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
@@ -7971,7 +7971,10 @@ const I18N_EN = {
 "한 번": "Once",
 "20대": "20s",
 "30대": "30s",
-"한 번 한 체크는 지금 다니는 선생님 모두에게 같이 가요. 이름만 보이는 척도는 공인 한국어판을 확보한 뒤에 물어요.": "One check goes to every clinician you see now. Scales shown by name only will be asked once a validated Korean version is in place.",
+"한 번 한 체크는 지금 다니는 선생님 모두에게 같이 가요. 「아직 묻지 않아요」라고 적힌 것은 준비가 끝나면 묻기 시작해요.": "One check goes to every clinician you see now. Ones marked “Not asked yet” will start once they are ready.",
+"전혀 없었어요": "Not at all",
+"한두 번": "Once or twice",
+"여러 번": "Several times",
 "요즘 가장 힘든 걸 골라 주세요": "Pick what's hardest lately",
 "고른 것에 맞춰 2주마다 물어볼 것을 정해요. 한 번 하면 다니는 선생님 모두에게 같이 가요. 설정에서 언제든 바꿀 수 있어요.": "What you pick sets what we ask every two weeks. One check goes to all your clinicians. You can change it any time in settings.",
 "두 선생님께 같이 보냈어요": "Sent to both clinicians",
@@ -11585,7 +11588,7 @@ function meetCard(m) {
   const A = aheadOf(m), stop = stopLines(m); if (!A.length && !stop && !missLines(m)) return '';
   if (!A.length) return `<div class="card meet"><div class="ct" style="margin-bottom:2px"><h2>다음 만남</h2></div>${missLines(m)}<p class="p" style="margin:4px 0 2px">${KE('지금 잡힌 만남이 없어요. 기록과 체크는 그대로 이어져요.', 'No appointments are set right now. Your records and checks carry on.')}</p>${stop}</div>`;
   const g = A[0], d = dIn(g.t), day = d <= 0 ? '오늘' : d === 1 ? '내일' : KE(`${d}일 뒤`, `in ${d} days`);
-  const rows = g.items.map(x => `<div class="mrow"><span class="mk ${x.kind}">${KIND_W[x.kind]}</span><div><b>${x.kind === 'center' && x.n ? KE(`${x.n}회기 · `, `Session ${x.n} · `) : ''}${meetWhen(x)}</b><span>${esc(x.org)} · ${esc(x.who)}</span><span class="rh" data-i18n-skip>${rhythmW(x)}${x.h && !x.link ? ` · ${KE(`${hhmm(meetLeave(x))}에 나가면 제시간이에요`, `leave by ${hhmm(meetLeave(x))} to be on time`)}` : ''}</span>${prepBtn(x.kind, true)}</div></div>`).join('');
+  const rows = g.items.map(x => `<div class="mrow"><span class="mk ${x.kind}">${KIND_W[x.kind]}</span><div><b>${x.kind === 'center' && x.n ? KE(`${x.n}회기 · `, `Session ${x.n} · `) : ''}${meetWhen(x)}</b><span>${esc(x.org)} · ${esc(x.who)}</span><span class="rh" data-i18n-skip>${rhythmW(x)}${x.h && !x.link ? ` · ${KE(`${hhmm(meetLeave(x))}에 나가면 제시간이에요`, `leave by ${hhmm(meetLeave(x))} to be on time`)}` : ''}</span></div>${prepBtn(x.kind, true)}</div>`).join('');
   const then = A[1] ? A[1].items.map(x => `<div class="then"><span><b>${KE(`그다음 · ${KIND_W[x.kind]}`, `Then · ${x.kind === 'clinic' ? 'visit' : 'session'}`)}</b> ${meetWhen(x)}</span>${prepBtn(x.kind, false)}</div>`).join('') : '';
   const plan = coWent() ? `<button type="button" class="link plan" data-cop="plan">${I.heart}내 안전 계획</button>` : '';
   return `<div class="card meet"><div class="ct" style="margin-bottom:2px"><h2>다음 만남</h2><span class="fine">${day}</span></div>${missLines(m)}${alliBlock()}${rows}${then}${stop}${plan}</div>`;
@@ -11696,7 +11699,7 @@ function sevCard(m) {
   return `<div class="card sev">${head}<p class="hl" data-i18n-skip>${esc(hl)}</p>${sevChart(m, pts, k, sel)}
     <p class="pick" id="sev-pick" data-i18n-skip>${esc(sevPick(sel, k))}</p>
     <div class="lg">${kinds.has('clinic') ? '<span><i></i>진료</span>' : ''}${kinds.has('center') ? '<span><i class="center"></i>상담</span>' : ''}${kinds.has('check') ? '<span><i class="check"></i>체크</span>' : ''}<span data-i18n-skip>${M.name} · 0–${M.max}${KE(u, u === '개' ? ' items' : '')}</span></div>
-    <p class="fine">${KE(`점수는 ${M.recall}을 돌아본 내 답이에요. 높을수록 힘들었다는 뜻이고, 진단은 아니에요.`, `Each score is your own answer about the ${I18N.tx(M.recall).toLowerCase()}. Higher means it was harder. It is not a diagnosis.`)}</p></div>`;
+    <p class="fine">${KE(`점수는 ${josaKo(M.recall, '을/를')} 돌아본 내 답이에요. 높을수록 힘들었다는 뜻이고, 진단은 아니에요.`, `Each score is your own answer about the ${I18N.tx(M.recall).toLowerCase()}. Higher means it was harder. It is not a diagnosis.`)}</p></div>`;
 }
 /* 선생님이 남긴 것 — 진료(전할 말 · 다음 진료까지 볼 것)와 상담(정한 실천 · 목표). 출처를 줄마다 달고, 다음에 만날 선생님 것이 위 */
 function handoffCard(m) {
@@ -12373,6 +12376,8 @@ const PREP_STEP_W = { talk: '말하고 싶은 것', since: '지난 만남 뒤', 
 const prepSteps = k => k === 'clinic' ? ['talk', 'since', 'show', 'fx', 'one'] : ['talk', 'since', 'show', 'one'];
 let VK = 'clinic';   // 지금 열린 준비가 어느 선생님 것인지 — bindP가 읽는다
 const PREP_EV = [['none', '없었어요'], ['work', '학교·일'], ['people', '사람'], ['body', '몸'], ['home', '집'], ['etc', '기타']];
+/* 준비의 안전 한 문항 — 지난 만남 뒤(첫 만남 전이면 지난 2주)를 묻는다. 그 기간이 1주에서 4주까지 달라서 「일주일 넘게」 같은 2주 기준 답 대신 횟수로 */
+const PREP_SAFE = ['전혀 없었어요', '한두 번', '여러 번', '거의 매일'];
 /* 가장 최근 체크 — 척도마다 마지막 값. since(날짜)가 있으면 그 뒤에 한 것만 */
 function checkNow(m, since = null, kind = null) {
   const L = sevLog(m), out = measureSet().filter(x => x.ready).map(x => { const p = (L[x.id] || []).filter(q => (since == null || q.t > since) && (!kind || q.to.includes(kind))).pop(); return p ? { M: x, ...p } : null; }).filter(Boolean);
@@ -12418,7 +12423,7 @@ function pVisit(m, arg) {
     <input id="vp-evnote" class="vinput" type="text" autocomplete="off" placeholder="무슨 일이었는지 한 줄로 적어도 돼요" value="${esc(P.evNote || '')}" aria-label="있었던 일 한 줄">
     ${sf ? `<div class="vsub">${KE(`안전 질문은 ${md(sf.t)} 체크에 함께 들어 있어요`, `The safety question was in your ${md(sf.t)} check`)}</div>`
       : `<div class="vsub" data-i18n-skip>${lastK ? KE('지난 만남 뒤로 이런 생각이 든 적이 있나요?', 'Since the last meeting, have you had this thought?') : KE('지난 2주 동안 이런 생각이 든 적이 있나요?', 'Over the last two weeks, have you had this thought?')}</div><p class="p" style="margin-top:4px;color:var(--ink)">${PHQ9[8]}</p>
-        <div class="scq" style="border:0;padding-top:4px"><div class="opts">${SC_OPT.map((o, v) => `<button type="button" data-vsafe="${v}" aria-pressed="${P.safe === v}">${o}</button>`).join('')}</div><div class="i9box"${P.safe > 0 ? '' : ' hidden'}>${scCrisis(who)}</div></div>`}
+        <div class="scq" style="border:0;padding-top:4px"><div class="opts">${PREP_SAFE.map((o, v) => `<button type="button" data-vsafe="${v}" aria-pressed="${P.safe === v}">${o}</button>`).join('')}</div><div class="i9box"${P.safe > 0 ? '' : ' hidden'}>${scCrisis(who)}</div></div>`}
     ${due.length ? `<div class="ckdue"><div><b>${KE('2주 체크 할 때예요', 'Time for your check')}</b><span>${due.map(x => x.name).join(' · ')} · ${KE('2분 · 한 번 하면 선생님 모두에게 가요', '2 min · goes to all your clinicians')}</span></div><button type="button" class="soft sm" data-check="due">${KE('같이 하기', 'Do it now')}</button></div>` : ''}
     ${nav(true)}</div>`; }
   else if (step === 'show') body = `<div class="card"><div class="ct" style="margin-bottom:2px"><h2>선생님께 보여 줄 것</h2><span class="fine">${since}</span></div><p class="fine">페치가 적어 본 초안이에요. 보여 주고 싶지 않은 줄은 빼요.</p>
@@ -15468,10 +15473,10 @@ function measureCard() {
   return `<div class="card" style="padding:4px 16px 14px"><div class="ct" style="margin:10px 0 0"><h2>묻는 것과 주기</h2><span class="fine">체크는 만남과 따로 돌아요</span></div>
     ${row('매일 · 데일리콜', '기분 · 약 · 돌아가며 한 문항')}
     ${row('만남마다 · 준비', '말하고 싶은 것 · 지난 만남 뒤 · 안전 한 문항 · 약과 불편(진료) · 회기 뒤 두 문항(상담)')}
-    ${row('내 체크 묶음', set.map(x => `<span class="mrw${x.ready ? '' : ' off'}" data-i18n-skip>${[`<b>${x.name}</b> ${KE(x.what, x.en)}`, KE(everyW(x.every), I18N.tx(everyW(x.every))), x.ready ? '' : KE(x.note, I18N.tx(x.note)), x.why && x.why !== '기본' ? KE(`「${x.why}」`, `“${I18N.tx(x.why)}”`) : ''].filter(Boolean).join(' · ')}</span>`).join(''))}
+    ${row('내 체크 묶음', set.map(x => `<span class="mrw${x.ready ? '' : ' off'}" data-i18n-skip>${[`<b>${x.name}</b> ${KE(x.what, x.en)}`, KE(everyW(x.every), I18N.tx(everyW(x.every))), x.ready ? '' : KE('아직 묻지 않아요', 'Not asked yet'), x.why && x.why !== '기본' ? KE(`「${x.why}」`, `“${I18N.tx(x.why)}”`) : ''].filter(Boolean).join(' · ')}</span>`).join(''))}
     <div class="vsub">요즘 가장 힘든 것</div><div class="chips" style="margin-top:8px">${HARD.map(([k, l]) => { const on = (a.ans || []).includes(k); return `<button type="button" class="chip ${on ? 'on' : ''}" data-mans="${k}" aria-pressed="${on}">${l}</button>`; }).join('')}</div>
     <div class="vsub">연령대</div><div class="seg2" style="margin-top:8px">${[['10', '10대'], ['20', '20대'], ['30', '30대']].map(([k, l]) => `<button type="button" data-mage="${k}" aria-pressed="${a.age === k}">${l}</button>`).join('')}</div>
-    <p class="fine" style="margin-top:8px">한 번 한 체크는 지금 다니는 선생님 모두에게 같이 가요. 이름만 보이는 척도는 공인 한국어판을 확보한 뒤에 물어요.</p></div>`;
+    <p class="fine" style="margin-top:8px">한 번 한 체크는 지금 다니는 선생님 모두에게 같이 가요. 「아직 묻지 않아요」라고 적힌 것은 준비가 끝나면 묻기 시작해요.</p></div>`;
 }
 /* 선생님 화면의 한 줄 — 이 환자에게 무엇을 얼마마다 묻는지(환자 답으로 정함) */
 const checkSetTxt = () => KE(`체크 묶음 · ${measureSet().filter(x => x.ready).map(x => `${x.name} ${everyW(x.every)}`).join(' · ')} · 환자 답으로 정함`,
