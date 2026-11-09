@@ -2181,6 +2181,102 @@ html[lang="en"] [data-ko-only]{display:none}   /* 한국어 이름 옆 영어 �
 .stl .a{display:flex;gap:6px;align-items:center}
 .stl-x{display:flex;flex-wrap:wrap;gap:2px 14px;padding:0 0 10px 38px;margin-top:-6px}
 .stl-x .link{width:auto;padding:2px 0;font-size:12.5px}
+/* 오늘 할 일 — 영역 꼬리표 · 쉬운 것부터 나눈 걸음(2026-11-08). 걸음 목록은 약속 스레드의 .sd-steps를 카드 안 모양으로 */
+.ltag{display:inline-block;font-size:11.5px;font-weight:700;line-height:1;padding:4px 7px;border-radius:999px;background:var(--paper);color:var(--ink2);white-space:nowrap}
+.now1.lift .k,.fx-say.lift .k{color:var(--ink2);font-weight:600;flex-wrap:wrap;row-gap:4px}
+.now1.shut .t{margin-top:8px}
+/* 길 — 걸음 목록 대신 동그라미(한 것은 초록 체크, 지금 것은 파란 맥박). 시작 버튼은 듀오링고 입체 버튼 */
+.lpath{display:flex;align-items:center;margin:16px 2px 2px}
+.lpath i{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 12.5px/1 var(--round);font-style:normal;color:var(--ink3);background:var(--paper);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.lpath i svg{width:15px;height:15px}
+.lpath i.done{background:var(--feather);color:var(--on);box-shadow:inset 0 -3px 0 var(--tree-frog)}
+.lpath i.now{width:38px;height:38px;font-size:15px;background:var(--macaw);color:var(--on);box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--macaw) 70%,#000);animation:lpulse 1.8s ease-out infinite}
+.lpath b{flex:1;height:4px;min-width:4px;border-radius:2px;background:var(--paper)}
+.lpath i.done+b{background:var(--feather)}
+@keyframes lpulse{0%{outline:0 solid color-mix(in srgb,var(--macaw) 40%,transparent);outline-offset:0}70%{outline:8px solid transparent;outline-offset:2px}100%{outline:0 solid transparent;outline-offset:0}}
+.now1 .lf-go,.fx-say .lf-go{margin-top:14px}
+.fx-say .lpath{margin-top:10px}.fx-say .lpath i{width:24px;height:24px;font-size:11px}.fx-say .lpath i.now{width:30px;height:30px;font-size:12.5px}
+/* 레슨 — 전체 화면, 듀오링고 레슨처럼: 위 막대 · 가운데 한 걸음 · 아래 입체 버튼 · 해내면 초록 띠 · 끝나면 타일 */
+.view:has(> .lsn){padding-bottom:0}
+.lsn{min-height:100%;display:flex;flex-direction:column;padding:56px 18px 22px;background:var(--bg);position:relative}
+.lsn-fast{font-size:11px;color:var(--ink3);margin-top:4px;text-align:right}
+.lsn-top{display:flex;align-items:center;gap:12px}
+.lsn-x{width:36px;height:36px;display:grid;place-items:center;color:var(--ink3);flex:0 0 auto}.lsn-x svg{width:20px;height:20px}
+.lsn-bar{flex:1;height:16px;border-radius:999px;background:var(--track);overflow:hidden}
+.lsn-bar i{display:block;height:100%;border-radius:999px;background:var(--feather);position:relative;transition:width .7s cubic-bezier(.3,1.3,.5,1)}
+.lsn-bar i::after{content:"";position:absolute;left:10px;right:10px;top:4px;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
+.lsn-n{font:800 13px var(--round);color:var(--ink3);min-width:28px;text-align:right}
+.lsn-auto{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--feather) 14%,var(--card));color:var(--tree-frog);font-size:13px;font-weight:700;animation:lsnIn .45s ease-out}
+.lsn-auto svg{width:16px;height:16px;flex:0 0 auto}
+.lsn-body{flex:1;display:flex;flex-direction:column;padding-top:18px}
+.lsn-kind{font:800 12.5px var(--round);color:var(--macaw);letter-spacing:.02em}
+.lsn-h{font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-top:6px;color:var(--ink)}
+.lsn-say{display:flex;align-items:flex-end;gap:10px;margin-top:14px}
+.lsn-say p{flex:1;font-size:14px;line-height:1.5;color:var(--ink);padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+.lsn-paper{margin-top:16px;padding:16px 16px 14px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-family:var(--display);color:var(--ink);max-height:270px;overflow:auto}
+.lsn-paper small{display:block;font:600 11px var(--sans);color:var(--ink3)}
+.lsn-paper b{display:block;font-size:17px;line-height:1.35;margin-top:6px}
+.lsn-paper h4{font:800 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-top:12px}
+.lsn-paper p{font-size:14.5px;line-height:1.6;margin-top:4px}
+.lsn-fig{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:start}.lsn-fig+.lsn-fig{margin-top:12px}
+.lsn-fig i{height:42px;border-radius:8px;background:repeating-linear-gradient(135deg,var(--paper) 0 6px,var(--line) 6px 8px)}
+.lsn-fig p{margin:0;font-size:13.5px}.lsn-fig p b{display:inline;font-size:13.5px}
+.lsn-lines{display:grid;gap:7px;margin-top:12px}.lsn-lines i{height:7px;border-radius:4px;background:var(--paper)}.lsn-lines i:nth-child(3n){width:72%}
+.lsn-demo{align-self:flex-end;font-style:normal;font-size:11px;color:var(--ink3);margin-top:6px}
+.lsn-tm{display:flex;align-items:center;gap:10px;margin-top:14px}
+.lsn-tbar{flex:1;height:8px;border-radius:999px;background:var(--track);overflow:hidden}.lsn-tbar i{display:block;height:100%;width:0;background:var(--macaw);border-radius:999px;transition:width .9s linear}
+.lsn-tm .num{font-size:13px;font-weight:700;color:var(--ink2)}
+.lsn-opts{display:grid;gap:10px;margin-top:16px}
+.lsn-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink)}
+.lsn-opt b{display:block;font-size:15px;font-weight:700;line-height:1.4}.lsn-opt small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.lsn-key{flex:0 0 auto;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:800 13px var(--round);color:var(--ink3)}
+.lsn-opt[aria-checked="true"]{border-color:var(--macaw);background:color-mix(in srgb,var(--macaw) 12%,var(--card))}
+.lsn-opt[aria-checked="true"] .lsn-key{border-color:var(--macaw);color:var(--macaw)}
+.lsn-set{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:24px}
+.lsn-set b{font:900 56px/1 var(--round-num,var(--round));letter-spacing:-.02em;color:var(--ink)}
+.lsn-alts{display:flex;gap:8px}.lsn-alts button{padding:8px 14px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;font-weight:700;font-size:14px;background:var(--card);color:var(--ink2)}
+.lsn-alts button[aria-pressed="true"]{border-color:var(--macaw);color:var(--macaw);background:color-mix(in srgb,var(--macaw) 12%,var(--card))}
+.lsn-open{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:28px}
+.lsn-open .ai.s44{width:72px;height:72px}
+.lsn-route{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;align-self:stretch;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:12.5px;color:var(--ink2);text-align:center}
+.lsn-route i{display:block;width:10px;height:10px;margin:0 auto 4px;border-radius:50%;background:var(--macaw)}.lsn-route b{font-size:13px;color:var(--ink);border-bottom:3px dotted var(--macaw);padding-bottom:4px}
+.lsn-go{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px}
+.lsn-draft{align-self:stretch;padding:12px 14px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:14.5px;line-height:1.5}
+.lsn-later{font:800 14px var(--round);color:var(--macaw)}
+.lsn-ol{display:grid;gap:10px;margin-top:16px}.lsn-ol label{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center}
+.lsn-ol label span{width:28px;height:28px;border-radius:8px;background:var(--paper);display:grid;place-items:center;font:800 13px var(--round);color:var(--ink3)}
+.lsn-ol input,.lsn-vent{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:inherit;font-size:15px;color:var(--ink)}
+.lsn-ol small{font-size:12px;color:var(--ink3)}
+.lsn-foot{padding-top:18px}
+.lsn .duo-btn:disabled{background:var(--line);color:var(--ink3);box-shadow:0 4px 0 color-mix(in srgb,var(--line) 75%,#000);cursor:default}
+.lsn .duo-btn.ready{animation:lsnPop .9s ease-in-out infinite}
+.lsn.won .lsn-foot{visibility:hidden}
+.lsn-win{position:sticky;bottom:-22px;margin:18px -18px -22px;padding:18px 18px 26px;background:color-mix(in srgb,var(--feather) 22%,var(--card));border-radius:22px 22px 0 0;animation:lsnUp .35s cubic-bezier(.2,1.2,.3,1);z-index:2}
+.lsn-wh{display:flex;align-items:center;gap:10px;color:var(--tree-frog)}.lsn-wh svg{width:30px;height:30px;padding:5px;border-radius:50%;background:var(--card);color:var(--feather)}
+.lsn-wh b{font:900 22px var(--round)}
+.lsn-win p{font-size:14px;font-weight:700;color:var(--tree-frog);margin:6px 0 14px}
+.lsn-stop{display:block;width:100%;margin-top:10px;padding:8px;font:800 14px var(--round);color:var(--tree-frog);letter-spacing:.02em}
+.lsn-end{align-items:center;text-align:center}
+.lsn-end .lsn-top{align-self:stretch}
+.lsn-end-fx{margin-top:20px;width:150px;height:150px;display:grid;place-items:center}
+.lsn-end h1{font:900 26px var(--round);color:color-mix(in srgb,var(--fox) 82%,#000);margin-top:6px}
+.lsn-end>p{font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:8px;max-width:300px}
+.lsn-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-self:stretch;margin-top:22px}
+.lsn-tiles .tl{border-radius:16px;border:2px solid var(--tc);overflow:hidden;background:var(--card);animation:lsnIn .5s ease-out both}
+.lsn-tiles .tl:nth-child(2){animation-delay:.12s}.lsn-tiles .tl:nth-child(3){animation-delay:.24s}
+.lsn-tiles small{display:block;background:color-mix(in srgb,var(--tc) 82%,#000);color:var(--on);font:800 11.5px var(--round);padding:5px 4px;letter-spacing:.03em}
+.lsn-tiles b{display:block;font:900 18px var(--round);padding:12px 4px;color:color-mix(in srgb,var(--tc) 82%,#000)}
+.lsn-tiles .a{--tc:var(--fox)}.lsn-tiles .b{--tc:var(--feather)}.lsn-tiles .c{--tc:var(--macaw)}
+.lsn-check{font-size:13px;color:var(--ink3);margin-top:16px;line-height:1.5;max-width:300px}
+.lsn-end .duo-btn{margin-top:auto}
+.cft{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:50}
+.cft i{position:absolute;top:-14px;left:var(--x);width:8px;height:13px;border-radius:2px;background:var(--c);transform:rotate(var(--r));animation:cft 1.7s var(--d) cubic-bezier(.25,.6,.4,1) forwards}
+@keyframes cft{to{transform:translate(var(--dx),900px) rotate(calc(var(--r) + 600deg));opacity:.2}}
+@keyframes lsnUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes lsnIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes lsnPop{0%,100%{transform:none}50%{transform:translateY(-2px) scale(1.02)}}
+@media (prefers-reduced-motion: reduce){.lpath i.now,.lsn .duo-btn.ready,.lsn-win,.lsn-auto,.lsn-tiles .tl{animation:none}.lsn-bar i,.lsn-tbar i{transition:none}}
+.fx-say .link#lf-stop,.fx-say .link#lf-less{text-align:center}
 /* 치료 사이 — 다음 만남 · 상태 흐름 · 선생님이 남긴 것 · 리듬 입구(2026-11-08). 이 탭의 본문은 15px 이상으로 */
 .meet .mday{font-size:13px;font-weight:650;color:var(--ink2);margin:2px 0 8px}
 .meet .mrow{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:2px 0 12px}
@@ -4334,6 +4430,8 @@ const FRESH = () => ({ view: 'app', story: { step: 0, mode: 'guide' }, tab: 'tod
   ver: 'base', group: null, prof: null, care: null });   // 버전 · 모임 방(단체방 버전) · 병원 연결(의료연결 버전)
 let S = FRESH();
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(FRESH(), s); } catch (e) {}
+/* 예전 저장값 — 오늘 탭 「다른 거」가 올려 둔 S.nextPick은 이제 일 맡기기 카드만 쓰고 돌지 않으니, 오늘 끌어올릴 곳(S.lift)이 생기기 전 저장값이면 한 번 0으로 */
+if (!('lift' in S)) S.nextPick = 0;
 /* 예전 저장값 — 지갑의 「오늘 남은 무료」를 「오늘 쓴 무료」로 옮긴다(요금제마다 하루 무료 수가 달라서) */
 /* 재설계 시연 — 예전 저장값에도 지난 진료의 인계(환자에게 전할 말 · 통화에서 물을 것)를 한 번 넣어 둔다 */
 /* 10월에 지운 모임의 저장값(v 없음) — 털어놓기 안전 신호만 새 자리로 옮긴다. 단체방 버전의 방은 v: 2로 새로 시작한다 */
@@ -10684,7 +10782,7 @@ const SCREENS = { step: () => pStep, stepgo: () => pStepGo, med: () => pMed, set
 function renderP() {
   if (!TABS.some(t => t[0] === S.tab)) S.tab = S.tab === 'rhythm' || S.tab === 'visit' ? 'between' : 'today';
   S.stack = S.stack.filter(x => SCREENS[x.name]);
-  const m = M0(), v = $('#view'), top = S.stack[S.stack.length - 1], isFetch = S.tab === 'fetch' && !top, chat = top && ['vent', 'room', 'clinic', 'bubble'].includes(top.name), sgo = top && top.name === 'stepgo', full = isFetch || chat;
+  const m = M0(), v = $('#view'), top = S.stack[S.stack.length - 1], isFetch = S.tab === 'fetch' && !top, chat = top && ['vent', 'room', 'clinic', 'bubble'].includes(top.name), sgo = top && (top.name === 'stepgo' || top.name === 'lesson'), full = isFetch || chat;
   const fxFull = isFetch && ((S.fxMode && S.fxMode !== 'home') || S.fxMenu);
   $('#screen').classList.remove('typing'); $('#screen').classList.toggle('notab', !!(chat || fxFull || sgo)); $('#screen').classList.toggle('fxon', isFetch);
   attendSync();
@@ -10864,7 +10962,7 @@ const magOf = id => id === 'onset' ? (x => Math.max(1, x + 240)) : (x => Math.ma
 const stepPickOf = m => stepById(m, S.stepId || STEPS(m)[0].id);
 const gname = m => m.P.name.slice(1) + ' 님';
 
-/* ── 오늘 — 개입 우선 홈: 지금 할 것 → 이렇게 권한 이유 → 오늘의 기록 → 잠·활동 ── */
+/* ── 오늘 — 끌어올릴 영역 하나와 그 일(세 출처가 함께 가리킨 곳), 그 아래는 시연 스위치로 고르는 세 안 ── */
 function whyRow(m, id) {
   const s = sigOf(m, id); if (!s) return '';
   const ln = s.gated ? `관측 없음 <em>· ${(REASONS[(s.series[s.series.length - 1] || {}).reason] || REASONS.module_off).short}</em>` : `${s.fmt(s.recentVal)} <em>· 평소 ${s.fmt(s.ref.wd.m)}${s.onset ? ` · ${md(s.onset)}부터` : ''}</em>`;
@@ -10934,21 +11032,278 @@ function whyOf(m, act) {
   const up = s.recentVal > s.ref.wd.m, w = VISIT_WORDS[s.id] || ['늘었어요', '줄었어요'];
   return { s, text: `${josaKo(agHeadName(s), '이/가')} 평소보다 ${w[up ? 0 : 1]}${s.onset ? ` · ${md(s.onset)}부터` : ''}`, am: afterMed(m, s) };
 }
-/* 지금 할 것 — 오늘 탭의 첫 카드와 페치 탭의 말풍선이 같은 것을 고른다 */
+/* ── 오늘 할 일 — 데일리콜 · 페치와의 대화 · 자동 기록으로 떨어진 영역을 찾고(liftDoms), 캘린더 · 메일 · LMS · 통화 이야기에 이어
+   실제로 할 일 하나를 정해(TASK_BOOK), 가장 쉬운 걸음부터 잘게 나눈다(2026-11-08). 영역은 안에서 고르는 데만 쓰고 화면에는 작은 꼬리표로만.
+   하나를 하면 카드가 닫히고, 원할 때만 하나 더 — 다음으로 낮은 영역에서, 하루 세 영역까지. 「다른 방법」은 같은 영역 안에서만, 돌지 않는다 ── */
+const LIFT_TAG = { ar: ['잠과 리듬', 'Sleep and rhythm'], sm: ['몸', 'Body'], pv: ['하고 싶은 마음', 'Wanting'], nv: ['걱정', 'Worry'], cg: ['집중', 'Focus'], so: ['사람', 'People'] };
+/* 페치와 나눈 대화에서 영역을 가리킨 말 — 시연용 수아의 지난 며칠(d = 며칠 전). 실제로는 기기 안에서 영역만 뽑고 원문은 보내지 않는다 */
+const FX_HEARD = { sua: [
+  { d: 1, dom: 'cg', said: ['논문을 펴도 한 페이지를 못 넘겨요', "I open the paper and can't get past one page"] },
+  { d: 1, dom: 'pv', said: ['요즘은 드라마를 틀어 놔도 재미가 없어요', "Even dramas aren't fun lately, even when I put one on"] },
+  { d: 1, dom: 'nv', said: ['논문 생각만 하면 막막해요', 'Just thinking about my thesis feels overwhelming'] },
+  { d: 2, dom: 'cg', said: ['랩 미팅 내내 딴생각만 했어요', 'My mind wandered through the whole lab meeting'] },
+  { d: 2, dom: 'pv', said: ['주말에 하고 싶은 게 딱히 없어요', "There's nothing I really want to do this weekend"] },
+  { d: 3, dom: 'so', said: ['룸메이트랑 며칠째 말을 안 했어요', "I haven't talked with my roommate for days"] },
+  { d: 4, dom: 'ar', said: ['새벽까지 휴대폰 보다가 잤어요', 'I was on my phone until dawn before I fell asleep'] }] };
+const TALK_DOM = { sleep: 'ar', night: 'ar', act: 'sm', mood: 'nv', friend: 'so', rel: 'so' };   // 묻기 대화의 갈래(S.chat[].kind) → 영역
+/* 영역이 움직였는지 무엇으로 볼지 — 한 일의 개수가 아니라 영역의 상태로 확인한다 */
+const LIFT_CHECK = {
+  ar: ['잠과 하루 리듬이 움직였는지는 오늘 밤 잠든 시각과 내일 일어난 시각으로 볼게요.', "Tonight's sleep time and tomorrow's wake time will show whether your sleep and daily rhythm moved."],
+  sm: ['몸의 움직임이 달라졌는지는 걸음과 움직인 시간으로 볼게요.', 'Your steps and time on the move will show whether your body got moving.'],
+  pv: ['하고 싶은 마음이 움직였는지는 다음 통화의 「기다려지는 게 있었어요?」로 볼게요.', 'The next call\'s "Was there anything you looked forward to?" will show whether your wanting moved.'],
+  nv: ['걱정과 가라앉음이 가벼워졌는지는 오늘 밤 통화의 기분 점수로 볼게요.', "Tonight's mood score in the call will show whether the worry eased."],
+  cg: ['집중이 돌아왔는지는 다음 통화의 「하려던 일에 집중이 됐어요?」로 볼게요.', 'The next call\'s "Could you focus on what you meant to do?" will show whether focus came back.'],
+  so: ['사람과의 연결이 움직였는지는 다음 통화의 「마음 편히 이야기한 사람이 있었어요?」로 볼게요.', 'The next call\'s "Did you talk with someone you feel at ease with?" will show whether connection moved.'] };
+function liftHeard(m) {
+  const seen = new Set(), live = (S.chat || []).filter(c => TALK_DOM[c.kind] && c.q).reverse()   // 묻기 대화는 물은 날로 · 영역마다 한 줄까지(질문 하나로 영역이 크게 올라가지 않게)
+    .map(c => ({ t: TODAY - Math.max(0, Math.floor((Date.now() - (c.at || Date.now())) / DAY)) * DAY, dom: TALK_DOM[c.kind], said: c.q })).filter(x => !seen.has(x.dom) && seen.add(x.dom));
+  return [...live, ...(FX_HEARD[m.P.id] || []).map(x => ({ t: TODAY - x.d * DAY, dom: x.dom, said: KE(...x.said) }))];   // 새것부터
+}
+/* 여섯 영역마다 세 출처의 수준(0 평소 안 · 1 조금 · 2 많이 · null 모름)과 근거 문장. 나빠진 쪽만 센다.
+   need는 값이 있는 출처의 평균 — 잴 수 있는 출처 수가 적은 영역(답으로만 보는 집중 · 사람 · 걱정)이 밀리지 않게 */
+function liftDoms(m) {
+  const heard = liftHeard(m), quiet = noUpsell(), sum = a => a.reduce((x, y) => x + y, 0);
+  const rec = d => {
+    const ax = d.feats && m.ready ? (m.axes || []).find(a => a.id === d.id) : null; if (!ax || ax.score == null) return null;
+    const lv = ax.score <= -2 ? 2 : ax.score <= -1 ? 1 : 0, s = [d.lead, ...d.feats].map(id => sigOf(m, id)).find(x => x && !x.gated && x.out);
+    if (!lv) return { lv, text: '' };
+    if (!s) return { lv, text: KE('자동 기록이 평소에서 벗어났어요', 'Your automatic records moved from usual') };
+    return { lv, s, am: afterMed(m, s), text: KE(`기록을 보면 ${josaKo(agHeadName(s), '이/가')} ${s.onset ? `${md(s.onset)}부터 ` : ''}평소보다 ${rhVerb(s)}`, `Your records show ${I18N.tx(agHeadName(s)).toLowerCase()} off from usual${s.onset ? ` since ${md(s.onset)}` : ''}`) };
+  };
+  const call = d => {
+    if (DQ[d.id]) {
+      const q = m.dq && m.dq[d.id]; if (!q) return null; const n = sum(q.now); if (n < 2) return null;
+      const avg = a => sum(a) ? (a[1] + 2 * a[2]) / sum(a) : null, now = avg(q.now), prev = avg(q.prev), k = q.now[2];
+      const lv = k / n >= .5 ? 2 : k / n >= .25 || (prev != null && now - prev >= .75) ? 1 : 0;   // 가장 아래 답의 비율, 또는 직전 2주보다 나빠진 정도
+      const v = q.now[2] ? 2 : q.now[1] ? 1 : 0, c = q.now[v], Q = DQ[d.id], qk = Q.q[0].replace(/^오늘 /, ''), qe = Q.q[1].replace(/ today\?$/, '?');
+      return { lv, text: KE(`통화에서 「${qk}」에 ${c === n ? `최근 ${n}번 모두` : `최근 ${n}번 중 ${c}번`} 「${Q.o[v][0]}」라고 했어요`, `In calls, you answered "${Q.o[v][1]}" to "${qe}" ${c === n ? `all ${n} recent times` : `${c} of the last ${n} times`}`) };
+    }
+    if (d.id === 'nv') { const mo = m.mood; if (mo.last7 == null || isNaN(mo.last7) || mo.lo == null) return null;
+      const lo = Math.max(0, Math.round(mo.lo)), hi = Math.min(10, Math.round(mo.hi ?? mo.lo)), x = mo.last7.toFixed(1);
+      return { lv: mo.last7 >= mo.lo ? 0 : mo.last7 < mo.lo - ((mo.hi ?? mo.lo) - mo.lo) / 4 ? 2 : 1,   // 평소 범위 안이면 평소 안
+        text: KE(`통화에서 답한 기분이 최근 7일 ${x}점으로 평소(${lo}–${hi}점)보다 낮아요`, `Your mood in calls averaged ${x} over 7 days, below your usual ${lo}–${hi}`) }; }
+    if (d.id === 'ar') { const L = m.self.sleepSelf || [], n = L.length, k = L.filter(x => x.v === '나쁨').length; if (n < 2) return null;
+      return { lv: k / n >= .5 ? 2 : k / n >= .25 ? 1 : 0, text: KE(`통화에서 「어젯밤 잠은 어땠어요?」에 최근 ${n}번 중 ${k}번 「나빴어요」라고 했어요`, `In calls, you said you slept badly ${k} of the last ${n} times`) }; }
+    return null;   // 몸의 움직임은 통화에서 따로 묻지 않는다
+  };
+  const talk = d => {
+    if (!heard.length) return null;
+    const L = heard.filter(x => x.dom === d.id && x.t > TODAY - 7 * DAY); if (!L.length) return { lv: 0, text: '' };
+    const x = L[0], more = L.length - 1;
+    return { lv: Math.min(2, L.length), text: quiet ? KE(`페치와 이야기할 때 이 이야기가 ${L.length}번 나왔어요`, `This came up ${L.length} times with Fetch`)
+      : KE(`${md(x.t)} 페치에게 「${x.said}」라고 했어요${more ? ` · 비슷한 말이 ${more}번 더 있었어요` : ''}`, `On ${md(x.t)} you told Fetch "${x.said}"${more ? ` · ${more} more like it` : ''}`) };
+  };
+  return DOM.map((d, i) => {
+    const src = { call: call(d), talk: talk(d), rec: rec(d) }, all = Object.values(src).filter(Boolean), on = all.filter(x => x.lv > 0);
+    return { id: d.id, d, i, src, n: on.length, need: all.length ? sum(all.map(x => x.lv)) / all.length : 0, lv: all.length ? Math.max(...all.map(x => x.lv)) : null };
+  });
+}
+/* 왜 — 이 영역을 가리킨 출처 중 통화 → 대화 → 기록 순으로 첫 것 한 문장 */
+const liftWhy1 = x => ['call', 'talk', 'rec'].map(k => x.src[k]).find(v => v && v.lv > 0 && v.text) || null;
+/* ── 상황에 이어진 할 일 — 「내부 추론」 자리. 지금은 연결된 앱(캘린더 · 메일 · LMS · 알람)과 통화 이야기를 읽는 규칙표이고,
+   제품에서는 같은 모양({ head, title, sub, fit, steps })을 돌려주는 모델 호출로 바꾼다.
+   fit = 지금 하기에 맞는 정도: 24시간 안에 날짜가 걸린 일 +1 · 72시간 안 +0.5 · 통화에서 가장 자주 나온 이야기와 이어지면 +1.
+   걸음은 다섯 종류로 나눈다(2026-11-09) — 종류마다 레슨 화면이 그 걸음을 직접 돕는다. 쉬운 것부터, 첫 걸음은 1분 안:
+     open  앱이 대신 연다(auto면 레슨을 여는 순간 끝) · pick  페치가 준비한 것 중 하나 고르기 · set  값 하나 맞추기
+     focus 내용을 앱 안에 펼쳐 놓고 타이머와 함께 조금 하기 · go  앱 밖에서 하기(later면 「알려 줘요」가 오늘 몫) ── */
+const calTom = () => linkOn('gcal') ? (CAL[TODAY + DAY] || []) : [];
+const hoursTo = (t, h) => ((t - TODAY) / 60e3 + mn(h) - NOW_MIN) / 60;
+const liftFit = (hours, topic) => (hours == null ? 0 : hours <= 24 ? 1 : hours <= 72 ? .5 : 0) + (topic ? 1 : 0);
+const topIssue = m => ((m.kw.issue || [])[0] || {}).w;
+const LST = (k, t, mins, note, x = {}) => ({ k, t, mins, note, ...x });   // 걸음 하나 — t · note는 [ko, en]
+/* 시연용 논문 — 지도교수님이 메일로 보낸 것. 실제 논문이 아니다 */
+const PAPER_DEMO = {
+  title: 'Sleep spindles gate overnight consolidation of hippocampal memory', by: 'Han, Lee & Park · J. Sleep Neurosci. · 2024 · 32 pp.',
+  abs: 'Memories formed during the day are stabilised during sleep, but which sleep events decide what is kept remains unclear. We recorded hippocampal and cortical activity in 41 participants across two nights after a word-pair learning task. Spindle density in the first two hours of sleep predicted next-morning recall, and the effect disappeared when spindles were suppressed by closed-loop auditory stimulation. Spindles may act as a gate that selects recent memories for overnight consolidation.',
+  figs: [['Fig. 1', 'Study design: word-pair learning at 21:00, overnight recording, recall test at 08:00.'], ['Fig. 2', 'Spindle density in the first two hours predicts next-morning recall.'], ['Fig. 3', 'Closed-loop stimulation lowers spindle density and removes the recall benefit.']],
+  pages: [['pp. 1–3', 'Introduction', 'Why sleep matters for memory, and the open question of which sleep events select what is kept.'], ['pp. 4–7', 'Methods', 'Participants, the word-pair task, overnight recordings and how spindles were detected.'], ['pp. 8–10', 'Results', 'Spindle density and recall, and what changed when spindles were suppressed.']],
+  qs: [['자극으로 스핀들을 줄였을 때 다른 수면 단계도 달라졌나요?', 'When stimulation cut the spindles, did other sleep stages change too?'], ['효과가 약했던 참가자들은 무엇이 달랐나요?', 'What was different about the participants with a weak effect?'], ['우리 실험에도 이 측정을 넣어 볼 수 있을까요?', 'Could we add this measure to our own study?']] };
+const SAID_TASK = {
+  alba: { title: ['주말 알바 하나 알아보기', 'Look into one weekend job'], head: x => KE(`통화에서 직접 한 말 · ${md(x.due)}까지`, `You said it in a call · by ${md(x.due)}`),
+    steps: () => [LST('pick', ['조건 하나 고르기', 'Pick one condition'], .5, ['통화에서 들은 걸로 골라 뒀어요.', 'Picked from what you said in the call.'], { opts: [['주말 오전 · 걸어서 15분', 'Weekend mornings · 15 min walk'], ['주말 오후 · 버스 20분', 'Weekend afternoons · 20 min by bus'], ['평일 저녁 · 걸어서 10분', 'Weekday evenings · 10 min walk']] }),
+      LST('pick', ['공고 하나 저장하기', 'Save one listing'], 3, ['세 개만 가져왔어요. 지원은 나중에요.', 'Just three. Applying can wait.'], { opts: ((WORKS.find(w => w.id === 'alba') || {}).opts || []).map(([a, b]) => [a, null, b]), app: appFor('alba'), demo: true }),
+      LST('go', ['한 곳에 문의하기', 'Ask one place'], 2, ['문장은 써 뒀어요. 보내는 건 직접 해요.', 'The message is drafted. You send it yourself.'], { draft: ['안녕하세요, 공고 보고 연락드려요. 주말 오전 자리 아직 있을까요?', 'Hi, I saw your listing. Is the weekend morning spot still open?'] })] },
+  lms: { title: ['과제 3 첫 문단 쓰기', 'Write the first paragraph of assignment 3'], head: x => KE(`LMS · ${md(x.due)} 마감`, `LMS · due ${md(x.due)}`),
+    steps: () => [LST('open', ['과제 3 열기', 'Open assignment 3'], .5, ['LMS에서 「남은 일 2」를 가져와 열어 뒀어요.', 'Fetch pulled "2 left" from the LMS and opened it.'], { auto: true, app: 'lms' }),
+      LST('focus', ['첫 문단 뼈대 3줄', 'A three-line outline of the first paragraph'], 5, ['문장이 아니라 한 줄씩이면 돼요.', 'Single lines, not sentences.'], { view: 'outline' }),
+      LST('go', ['30분 써 보기', 'Write for 30 minutes'], 30, ['내일 수업 끝나고요.', 'Tomorrow after class.'], { later: ['내일 16:00에 알려 줄게요', "I'll remind you tomorrow at 16:00"] })] } };
+function saidTask(id) {
+  const x = saidA().find(y => y.id === id && y.st === 'wait'), T = x && SAID_TASK[x.wk]; if (!T) return null;
+  return { said: x.id, head: T.head(x), title: KE(...T.title), sub: KE(`「${x.say}」`, `"${x.sayEn || x.say}"`), fit: liftFit((x.due - TODAY) / 36e5 - NOW_MIN / 60, false), steps: T.steps() };
+}
+const WORRY_QS = {
+  '논문': [['2장을 이번 학기 안에 끝내려면 무엇부터 하면 될까요?', 'To finish Chapter 2 this term, what should I start with?'], ['결과가 예상과 다를 때는 어떻게 정리하면 될까요?', 'How should I write it up when results differ from what we expected?'], ['다음 면담까지 어디까지 해 오면 될까요?', 'How far should I get by our next meeting?']] };
+const TASK_BOOK = [
+  { id: 'paper', dom: 'cg', twin: ['st:task'], make: m => {
+    if (!(m.kw.issue || []).some(x => x.w === '논문')) return null;
+    const mt = calTom().find(([, n]) => /면담/.test(n)), mail = linkOn('gmail');
+    return { head: mt ? KE(`내일 ${mt[0]} ${mt[1]} 전에`, `Before your ${I18N.tx(mt[1]).toLowerCase()} tomorrow at ${mt[0]}`) : KE('통화에서 자주 나온 논문', 'The paper that keeps coming up in calls'),
+      title: KE('논문 10쪽 읽기', 'Read 10 pages of the paper'),
+      sub: mail ? KE('지도교수님이 9/14 메일로 보낸 논문이에요 · 32쪽 중 1–10쪽', 'The paper your advisor emailed on 9/14 · pages 1–10 of 32') : '',
+      fit: liftFit(mt ? hoursTo(TODAY + DAY, mt[0]) : null, topIssue(m) === '논문'),
+      steps: [LST('open', ['PDF 열기', 'Open the PDF'], .5, mail ? ['메일에서 찾아 열어 뒀어요.', 'Found it in your email and opened it.'] : ['열어 뒀어요.', 'Opened it for you.'], { auto: true, app: mail ? 'gmail' : 'fetch' }),
+        LST('focus', ['제목과 초록만 읽기', 'Read just the title and abstract'], 2, ['여기까지만 해도 면담 때 할 말이 생겨요.', 'This alone gives you something to say at the meeting.'], { view: 'abstract' }),
+        LST('focus', ['그림 설명만 훑기', 'Skim just the figure captions'], 3, ['본문은 아직 안 읽어도 돼요.', 'No need for the main text yet.'], { view: 'captions' }),
+        LST('focus', ['1–3쪽 읽기', 'Read pages 1–3'], 10, ['모르는 말은 표시만 하고 넘어가요.', "Just mark words you don't know and move on."], { view: 'pages', pg: 0 }),
+        LST('focus', ['4–7쪽 읽기', 'Read pages 4–7'], 10, ['방법은 그림 1을 옆에 두고 읽으면 빨라요.', 'Methods go faster with Fig. 1 beside you.'], { view: 'pages', pg: 1 }),
+        LST('focus', ['8–10쪽 읽기', 'Read pages 8–10'], 10, ['결과는 그림 2 · 3을 다시 보며 읽어요.', 'Read the results with Figs. 2 and 3 open.'], { view: 'pages', pg: 2 }),
+        LST('pick', ['면담 때 물어볼 것 하나 고르기', 'Pick one question for the meeting'], .5, ['읽은 부분에서 셋을 뽑아 뒀어요. 고른 건 면담 질문 목록에 넣어요.', "I pulled three from what you read. The one you pick goes on your meeting list."], { opts: PAPER_DEMO.qs, agenda: true })] }; } },
+  { id: 'hw3', dom: 'cg', twin: ['said:hw3', 'work:lms'], make: () => saidTask('hw3') },
+  { id: 'alba', dom: 'pv', twin: ['said:alba', 'work:alba'], make: () => saidTask('alba') },
+  { id: 'weekend', dom: 'pv', twin: [], make: m => {
+    const L = (m.kw.like || []).map(x => x.w).slice(0, 3); if (!L.length) return null;
+    const q = L.map(x => `「${x}」`).join(' · ');
+    return { head: linkOn('gcal') && !(CAL[TODAY + 2 * DAY] || []).length ? KE('이번 주말 · 캘린더가 비어 있어요', 'This weekend · your calendar is empty') : KE('이번 주말', 'This weekend'),
+      title: KE('주말에 기다려질 일 하나 만들기', 'Make one thing to look forward to this weekend'), sub: KE(`통화에서 좋아한다고 한 ${q}에서 골라요`, `Pick from what you said you enjoy: ${L.map(x => I18N.tx(x)).join(', ')}`),
+      fit: liftFit(hoursTo(TODAY + 2 * DAY, '12:00'), false),
+      steps: [LST('pick', ['좋아하는 것 하나 고르기', 'Pick one thing you enjoy'], .5, ['통화에서 들은 것을 꺼내 뒀어요.', 'Pulled from your calls.'], { opts: L.map(x => [x, null]) }),
+        LST('set', ['토요일 언제 할지 정하기', 'Pick a time on Saturday'], .5, ['고르면 캘린더에 30분 넣어 둘게요.', "I'll put 30 minutes in your calendar."], { v: '14:00', alts: ['10:00', '19:00'], app: 'gcal' }),
+        LST('go', ['필요한 것 하나 준비해 두기', 'Get one thing ready'], 3, ['보고 싶은 회차를 찜하거나, 쓸 것을 꺼내 두기만 해요.', 'Save the episode, or set out what you need.'])] }; } },
+  { id: 'wake', dom: 'ar', twin: ['st:wake', 'work:alarm'], make: m => {
+    const first = calTom()[0], s = sigOf(m, 'onset'); if (!first && !(s && s.out)) return null;
+    const at = first ? Math.max(7 * 60, mn(first[0]) - 90) : 8 * 60 + 30, w0 = hhmm(at), L = S.lift && S.lift.day === TODAY ? S.lift : null;
+    const w = (L && ((L.tasks || {}).wake || {}).k && S.alarm) || w0;   // 레슨에서 다른 시각을 골랐으면 그 시각으로
+    return { head: first ? KE(`내일 ${first[0]} ${first[1]}에 맞춰`, `For your ${I18N.tx(first[1]).toLowerCase()} at ${first[0]} tomorrow`) : KE('내일 아침', 'Tomorrow morning'),
+      title: KE(`내일 ${w}에 일어나기`, `Wake up at ${w} tomorrow`),
+      sub: s && !s.gated && s.ref ? KE(`요즘 잠드는 시각이 ${s.fmt(s.recentVal)} 무렵이에요 · 평소 ${s.fmt(s.ref.wd.m)}`, `You've been falling asleep around ${s.fmt(s.recentVal)} · usually ${s.fmt(s.ref.wd.m)}`) : '',
+      fit: liftFit(first ? hoursTo(TODAY + DAY, first[0]) : 12, false),
+      steps: [LST('set', ['알람 맞추기', 'Set the alarm'], .5, linkOn('alarmy') ? ['알라미에 넣어 둘게요.', "I'll put it in Alarmy."] : ['알람 하나만요.', 'Just one alarm.'], { v: w0, alts: [hhmm(at - 30), hhmm(at + 30)], alarm: true, app: appFor('alarm') }),
+        LST('go', ['충전기를 침대에서 먼 곳에 두기', 'Put the charger away from the bed'], 1, ['누워서 휴대폰을 덜 보게 돼요.', "You'll scroll less in bed."]),
+        LST('set', ['불 낮출 시각 정하기', 'Pick when to dim the lights'], .5, ['그 시각에 페치가 알려 줄게요.', 'Fetch will remind you then.'], { v: '00:30', alts: ['00:00', '01:00'] }),
+        LST('go', ['일어나서 커튼 열기', 'Get up and open the curtains'], 1, ['내일 아침이에요.', 'Tomorrow morning.'], { later: ['내일 알람과 함께 알려 줄게요', "I'll remind you with tomorrow's alarm"] })] }; } },
+  { id: 'worryq', dom: 'nv', twin: ['vent'], make: m => {
+    const iss = topIssue(m); if (!iss) return null; const mt = calTom().find(([, n]) => /면담|진료|상담/.test(n));
+    return { head: mt ? KE(`내일 ${mt[0]} ${mt[1]} 전에`, `Before your ${I18N.tx(mt[1]).toLowerCase()} tomorrow at ${mt[0]}`) : KE('오늘 밤', 'Tonight'),
+      title: KE(`${iss} 걱정을 질문 하나로 바꾸기`, `Turn the ${I18N.tx(iss).toLowerCase()} worry into one question`), sub: mt ? KE(`내일 ${mt[1]} 때 물어볼 수 있게요`, `So you can ask it at the ${I18N.tx(mt[1]).toLowerCase()} tomorrow`) : '',
+      fit: liftFit(mt ? hoursTo(TODAY + DAY, mt[0]) : null, true),
+      steps: [LST('focus', ['2분 동안 적어 보기', 'Write it out for 2 minutes'], 2, ['정리되지 않아도 돼요. 이 글은 기기에만 남아요.', "It doesn't have to be sorted. This stays on your phone."], { view: 'vent' }),
+        LST('pick', ['그중 하나를 질문으로', 'Turn one part into a question'], .5, ['페치가 질문 셋으로 바꿔 봤어요.', 'Fetch turned it into three questions.'], { opts: WORRY_QS[iss] || [[`${iss} 때문에 막힌 곳을 어떻게 풀면 될까요?`, `How can I get unstuck on ${I18N.tx(iss).toLowerCase()}?`]] }),
+        LST('open', ['면담 질문 목록에 넣기', 'Add it to your meeting questions'], .5, ['면담 때 화면에 띄워 둘게요.', "It'll be on screen at the meeting."], { app: 'visit', btn: ['넣기', 'Add it'], agendaFrom: 1 })] }; } },
+  { id: 'quizwalk', dom: 'sm', twin: [], make: () => {
+    const ev = calTom().find(([h]) => mn(h) >= 12 * 60); if (!ev) return null; const go = hhmm(mn(ev[0]) - 20);
+    return { head: KE(`내일 ${ev[0]} ${ev[1]} 가는 길에`, `On the way to ${I18N.tx(ev[1]).toLowerCase()} tomorrow at ${ev[0]}`), title: KE('10분 걸어서 가기', 'Walk there for 10 minutes'),
+      sub: KE('버스 한 정거장 먼저 내리면 10분이에요', 'Getting off one stop early makes it 10 minutes'), fit: liftFit(hoursTo(TODAY + DAY, ev[0]), false),
+      steps: [LST('go', ['신발을 현관에 꺼내 두기', 'Put your shoes by the door'], .5, ['오늘 밤에 해 둬요.', 'Do it tonight.']),
+        LST('open', ['걸어갈 길 보기', 'Look at the walking route'], 1, ['한 정거장 먼저 내려서 걷는 10분 길이에요.', 'Get off one stop early: a 10-minute walk.'], { app: appFor('map'), route: true, btn: ['길 봤어요', 'Got it'] }),
+        LST('go', [`${go}에 걸어서 출발하기`, `Leave on foot at ${go}`], 10, ['내일이에요.', 'Tomorrow.'], { later: [`내일 ${go}에 알려 줄게요`, `I'll remind you tomorrow at ${go}`] })] }; } },
+  { id: 'roommate', dom: 'so', twin: ['st:friend', 'work:friend'], make: m => {
+    const busy = calTom().map(([, n]) => n).join(' '), who = (m.P.who || []).map(w => [w, ((m.kw.issue || []).find(x => x.w === w) || {}).n || 0]).filter(([w, n]) => n && !busy.includes(w)).sort((a, b) => b[1] - a[1])[0];
+    if (!who) return null;
+    return { head: KE(`통화에서 ${who[0]} 이야기가 ${who[1]}번 나왔어요`, `Your ${I18N.tx(who[0]).toLowerCase()} came up ${who[1]} times in calls`), title: KE(`${who[0]}에게 짧게 한마디 건네기`, `Say a few words to your ${I18N.tx(who[0]).toLowerCase()}`), sub: '', fit: 0,
+      steps: [LST('pick', ['건넬 말 한 줄 고르기', 'Pick one line to say'], .5, ['페치가 세 개 써 뒀어요.', 'Fetch wrote three.'], { opts: [['요즘 내가 좀 바빴지. 오늘 저녁 같이 먹을래?', "I've been a bit busy lately. Want to grab dinner tonight?"], ['혹시 지난번 일 신경 쓰였으면 미안해.', 'Sorry if the other day bothered you.'], ['편의점 가는데 뭐 필요한 거 있어?', "I'm going to the store. Need anything?"]] }),
+        LST('pick', ['어떻게 건넬지 고르기', 'Pick how to say it'], .5, ['편한 쪽으로요.', 'Whichever feels easier.'], { opts: [['문자로 보내기', 'Send a text'], ['마주칠 때 말하기', 'Say it in person']] }),
+        LST('go', ['보내거나 말하기', 'Send it or say it'], 1, ['보내는 건 직접 해요.', 'You send it yourself.'], { usePick: 0 })] }; } }];
+/* 영역을 올릴 일 — 상황에 이어진 할 일을 fit 순으로 먼저, 그 뒤에 이미 있는 한 걸음짜리 대안(걸음 · 일 · 약속 · 실천 · 털어놓기). 같은 일인 대안은 뺀다 */
+function liftTasks(m, dom) {
+  const T = TASK_BOOK.filter(t => t.dom === dom).map(t => { const r = t.make(m); return r && { ...r, id: t.id, twin: t.twin }; }).filter(Boolean).sort((a, b) => b.fit - a.fit);
+  const skip = new Set(T.flatMap(t => t.twin));
+  return [...T, ...liftCands(m, dom).filter(c => !skip.has(c.act)).slice(0, 2)].slice(0, 4);
+}
+/* 영역을 올릴 일 중 한 걸음짜리 대안 — 이미 있는 것만 쓴다. 상담 선생님과 정한 실천이 그 영역이면 먼저 */
+const STEP_DOM = { walk: 'sm', move: 'sm', sun: 'ar', wake: 'ar', dim: 'ar', sns: 'ar', green: 'pv', task: 'cg', friend: 'so', kind: 'so' };
+const WORK_DOM = { alarm: 'ar', light: 'ar', phone: 'ar', out: 'sm', alba: 'pv', job: 'pv', friend: 'so', mail: 'so', lms: 'cg' };
+const PRAC_DOM = { body: 'sm', rhythm: 'ar', people: 'so' };
+const LIFT_ACTS = { ar: ['st:wake', 'st:dim', 'st:sns', 'st:sun', 'work:alarm', 'work:light', 'work:phone'], sm: ['st:walk', 'st:move', 'work:out'], pv: ['st:green', 'said', 'work:alba'],
+  nv: ['vent'], cg: ['said', 'st:task', 'work:lms'], so: ['st:friend', 'said', 'st:kind', 'work:friend', 'work:mail'] };
+const STEP_TWIN = { alarm: 'wake', friend: 'friend' };   // 같은 일을 하는 걸음과 일 — 걸음이 후보에 있으면 일은 뺀다
+const stepWinOk = id => { const w = STEP_DEF[id].win; return !w || (NOW_MIN >= w[0] && NOW_MIN < w[1]) || (w[0] < 12 * 60 && NOW_MIN >= 17 * 60); };   // STEPS와 같은 창 — 아침 걸음은 저녁에 「내일 아침」으로
+const pracCur = () => coStu() ? coPrac('sua').cur : null;
+function liftCands(m, dom) {
+  const out = [], p = pracCur();
+  if (p && PRAC_DOM[p.cat] === dom && !p.log.some(x => x.t === TODAY)) out.push({ act: 'prac', cop: true, title: p.t, label: KE('했어요', 'Done'),
+    sub: KE(`상담 선생님과 정한 실천이에요 · 이번 주 ${pDone(p)} / ${p.per}`, `The practice you set with your counselor · this week ${pDone(p)} / ${p.per}`) });
+  LIFT_ACTS[dom].forEach(a => {
+    if (a === 'said') return saidA().filter(x => x.st === 'wait' && WORK_DOM[x.wk] === dom).forEach(x => out.push({ act: `said:${x.id}`, wk: x.wk, title: KE(x.say, x.sayEn || x.say), label: KE('첫 단계 보기', 'See the first step'),
+      sub: x.src === 'lms' ? KE('학교 과제 게시판에서 가져왔어요. 페치가 첫 단계를 준비해 뒀어요.', 'Picked up from the course board. Fetch has the first step ready.') : KE('통화에서 직접 한 말이에요. 페치가 첫 단계를 준비해 뒀어요.', 'You said this yourself in a call. Fetch has the first step ready.') }));
+    if (a === 'vent') return out.push({ act: 'vent', title: KE('걱정을 페치에게 3분 털어놓기', "Tell Fetch what's weighing on you for 3 minutes"), label: KE('털어놓기', 'Vent'),
+      sub: KE('정리되지 않아도 돼요. 털어놓기는 언제나 무료예요.', "It doesn't have to be sorted. Venting is always free.") });
+    const [k, id] = a.split(':');
+    if (k === 'st') { const d = STEP_DEF[id]; if (!d || !stepWinOk(id) || S.step === 'done') return;   // 걸음은 하루 하나 — 이미 했으면 다른 걸음을 계획하게 하지 않는다(계획하면 앞 걸음 기록이 지워진다)
+      const p2 = S.stepChosen === TODAY && stepPlanOf(id);
+      out.push({ act: a, title: d.t, label: p2 ? KE('지금 시작 · 2분부터', 'Start now · from 2 minutes') : KE('언제 할지 정하기', 'Pick a time'), sub: KE(`힘들면 이것만 해도 돼요. ${d.mini}`, `If it's hard, this is enough: ${I18N.tx(d.mini)}`) }); }
+    if (k === 'work') { const w = WORKS.find(x => x.id === id); if (!w || !wLinked(w) || S.works[id]?.done || out.some(c => c.wk === id || (STEP_TWIN[id] && c.act === `st:${STEP_TWIN[id]}`))) return;
+      out.push({ act: a, title: SHORT[id] || wTitle(w), label: KE('열어 보기', 'Open'), app: wApp(w), sub: KE(`${WORK_MINS[id] || 5}분이면 돼요. 페치가 준비해 둘게요.`, `About ${WORK_MINS[id] || 5} minutes. Fetch will get it ready.`) }); }
+  });
+  return out.slice(0, 3);
+}
+/* 오늘 그 영역 몫을 했는가 — 카드에서 했든 다른 화면에서 했든. 걸음으로 나눈 할 일은 끝까지 했거나, 한 걸음 이상 하고 「여기까지」를 골랐으면 */
+function liftDid(dom) {
+  const sl = (S.stepLog || {})[TODAY], p = pracCur(), L = S.lift && S.lift.day === TODAY ? S.lift : null;
+  return !!(S.step === 'done' && sl && STEP_DOM[sl.id] === dom)
+    || Object.entries(S.works || {}).some(([id, w]) => w && w.done && WORK_DOM[id] === dom)
+    || saidLog().some(x => x.st === 'start' && x.go === TODAY && WORK_DOM[x.wk] === dom)
+    || !!(p && PRAC_DOM[p.cat] === dom && p.log.some(x => x.t === TODAY && x.st === 'done'))
+    || !!(L && dom === 'nv' && L.vent === TODAY)
+    || !!(L && Object.values(L.tasks || {}).some(t => t.dom === dom && t.k > 0 && (t.stop || t.k >= t.n)));
+}
+/* 오늘의 상태 — cur: 카드에 올린 영역 · shut: 하고 나서 닫힌 영역(「하나 더」를 누르면 비운다) · done: 오늘 한 영역 순서 · alt: 영역마다 「다른 방법」 위치 · tasks: 걸음으로 나눈 할 일마다 { dom, k 한 걸음 수, n, stop } */
+const liftUser = t => t ? t.k - (t.base || 0) : 0;   // 오늘 사람이 직접 한 걸음 — 페치가 대신 연 것과 어제에서 이어 온 것은 빼고
+const liftDay = () => {
+  if (!S.lift || S.lift.day !== TODAY) {   // 날이 바뀌면 새로 — 「여기까지」로 멈춘 할 일은 한 걸음 수를 들고 와서 다음 날 그 자리부터 이어 간다
+    const carry = Object.fromEntries(Object.entries((S.lift && S.lift.tasks) || {}).filter(([, t]) => t.stop && t.k < t.n).map(([id, t]) => [id, { dom: t.dom, k: t.k, n: t.n, base: t.k, picks: t.picks }]));
+    S.lift = { day: TODAY, cur: null, shut: null, more: false, done: [], alt: {}, tasks: carry };
+  }
+  S.lift.tasks = S.lift.tasks || {}; return S.lift; };
+/* 지금 할 것 — 오늘 탭의 첫 카드와 페치 탭의 말풍선이 같은 것을 고른다.
+   열린 영역마다 점수 = need(떨어진 정도) + 가장 맞는 할 일의 fit(지금 하기에 맞는 정도). 같으면 가리킨 출처 수 → DOM 순서 */
 function nowPick(m) {
   if (S.restDay === TODAY) return { mode: 'rest' };
   /* 진료 날과 그 앞 사흘만 준비가 첫 카드가 된다 — 매주 오는 상담 회기는 「치료 사이」의 다음 만남에서 준비한다 */
   if (goesTo('clinic') && m.dNext === 0) return { mode: 'visit' };
   if (goesTo('clinic') && m.dNext <= 3 && !prepOf().approvedAt) return { mode: 'prep' };
-  const list = nextSteps(m).filter(c => c.act !== 'call' && c.act !== 'med' && c.act !== 'step');
-  /* 페치 탭에서 고른 오늘의 한 걸음이 있으면 그게 먼저 — 한 걸음은 한 곳에서만 정해진다 */
+  const D = liftDoms(m), L = liftDay(), byId = id => D.find(x => x.id === id);
+  let ch = false;
+  const kept = L.done.filter(liftDid); if (kept.length !== L.done.length) { L.done = kept; if (L.shut && !kept.includes(L.shut)) L.shut = null; ch = true; }   // 되돌린 일(걸음 취소 등)
+  D.forEach(x => { if (!L.done.includes(x.id) && liftDid(x.id)) { L.done.push(x.id); ch = true; if (L.cur === x.id) { L.shut = x.id; L.cur = null; L.more = false; } } });
+  if (L.more && !L.done.length) { L.more = false; ch = true; }   // 한 것이 없으면 「하나 더」 상태도 없다
+  if (!L.shut && L.done.length >= 3) { L.shut = L.done[L.done.length - 1]; L.more = false; ch = true; }
+  const open = D.filter(x => x.n > 0 && x.need > 0 && !L.done.includes(x.id)).map(x => { const T = liftTasks(m, x.id); return { ...x, T, score: x.need + (T[0] && T[0].fit || 0) }; })
+    .filter(x => x.T.length).sort((a, b) => b.score - a.score || b.n - a.n || a.i - b.i);
+  if (L.shut) { if (ch) save(); return { mode: 'lifted', x: byId(L.shut), canMore: L.done.length < 3 && open.length > 0 }; }
+  /* 페치 탭에서 고른 오늘의 한 걸음이 있으면 그게 먼저 — 한 걸음은 한 곳에서만 정해진다. 그 걸음의 영역으로 꼬리표를 단다 */
   const pick = typeof fxChosen === 'function' ? fxChosen(m) : null;
-  if (pick && !S.step) { const p = stepPlanOf(pick.id), late = stepLate(p), soon = p && p.day === TODAY && NOW_MIN >= p.at - 15;
-    list.unshift(!p ? { k: '오늘 고른 한 걸음', title: pick.t, sub: '언제 할지 정하면 페치가 미리 준비해 둘게요.', act: 'step', label: '언제 할지 정하기' }
-      : late ? { k: '오늘은 작게', title: pick.t, sub: KE(`오늘은 2분짜리로 할래요? ${pick.mini}`, `Two-minute version today? ${pick.mini}`), act: 'step:mini', label: '2분짜리로 시작' }
-      : { k: p.day > TODAY ? KE(`내일 ${hhmm(p.at)} · ${p.cue[0]}`, `Tomorrow ${hhmm(p.at)} · ${p.cue[1]}`) : soon ? '지금 할 시간이에요' : KE(`${hhmm(p.at)} · ${p.cue[0]}`, `${hhmm(p.at)} · ${p.cue[1]}`), title: pick.t, sub: KE(`준비해 뒀어요 · ${pick.prep[0]}`, `Ready · ${pick.prep[1]}`), act: 'step', label: '지금 시작 · 2분부터' }); }
-  if (!list.length) return { mode: 'done', callLeft: !S.call && !(S.skipToday || []).includes('call') };
-  return { mode: 'do', c: list[(S.nextPick || 0) % list.length], n: list.length };
+  if (pick && !S.step && STEP_DOM[pick.id] && !L.done.includes(STEP_DOM[pick.id])) {
+    const p = stepPlanOf(pick.id), late = stepLate(p), soon = p && p.day === TODAY && NOW_MIN >= p.at - 15;
+    const c = !p ? { head: KE('오늘 고른 한 걸음', "Today's chosen step"), sub: KE('언제 할지 정하면 페치가 미리 준비해 둘게요.', "Pick a time and Fetch will get it ready."), act: 'step', label: KE('언제 할지 정하기', 'Pick a time') }
+      : late ? { head: KE('오늘은 작게', 'Small today'), sub: KE(`오늘은 2분짜리로 할래요? ${pick.mini}`, `Two-minute version today? ${pick.mini}`), act: 'step:mini', label: KE('2분짜리로 시작', 'Start the 2-minute version') }
+      : { head: p.day > TODAY ? KE(`내일 ${hhmm(p.at)} · ${p.cue[0]}`, `Tomorrow ${hhmm(p.at)} · ${p.cue[1]}`) : soon ? KE('지금 할 시간이에요', "It's time now") : KE(`${hhmm(p.at)} · ${p.cue[0]}`, `${hhmm(p.at)} · ${p.cue[1]}`), sub: KE(`준비해 뒀어요 · ${pick.prep[0]}`, `Ready · ${pick.prep[1]}`), act: 'step', label: KE('지금 시작 · 2분부터', 'Start now · from 2 minutes') };
+    L.cur = STEP_DOM[pick.id]; save();
+    return { mode: 'lift', x: byId(L.cur), c: { ...c, title: pick.t }, n: 1, i: 0, more: L.more };
+  }
+  if (!open.length && L.done.length) { L.shut = L.done[L.done.length - 1]; L.more = false; save(); return { mode: 'lifted', x: byId(L.shut), canMore: false }; }
+  if (!open.length) return { mode: D.some(x => x.lv != null) ? 'calm' : 'learn' };
+  const x = open[0], i = Math.min(L.alt[x.id] || 0, x.T.length - 1), c = x.T[i];
+  if (c.steps) { const t = L.tasks[c.id]; if (!t) { L.tasks[c.id] = { dom: x.id, k: 0, n: c.steps.length }; ch = true; } else if (t.n !== c.steps.length) { t.n = c.steps.length; ch = true; } }
+  if (L.cur !== x.id) { L.cur = x.id; ch = true; }
+  if (ch) save();
+  return { mode: 'lift', x, c, n: x.T.length, i, more: L.more, t: c.steps ? L.tasks[c.id] : null };
+}
+const CIRC = '①②③④⑤⑥⑦⑧⑨';
+const minsTxt = n => n < 1 ? KE('30초', '30 sec') : KE(`${n}분`, `${n} min`);
+const liftTagH = (x, head) => `<span class="ltag">${esc(KE(...LIFT_TAG[x.id]))}</span><span>${esc(head || KE('오늘 할 일', 'For today'))}</span>`;
+const liftMain = (c, cls) => `<button type="button" class="${cls}" ${c.cop ? 'data-cop="done"' : `data-now="${c.act}"`}>${I.check}${esc(c.label)}</button>`;
+const liftAlt = N => `<button type="button" class="soft gray" id="lf-alt" ${N.i < N.n - 1 ? '' : 'disabled'}>${KE('다른 방법', 'Another way')}</button>`;
+/* 둘째 버튼 — 한 걸음이라도 했으면 「여기까지 할래요」(그만큼으로 오늘 몫), 하나 더 중이면 「여기까지 할래요」(앞 카드로), 아니면 「오늘은 쉬기」 */
+const liftSecond = (N, cls) => liftUser(N.t) > 0 ? `<button type="button" class="${cls}" id="lf-stop">${KE('여기까지 할래요', "I'll stop here")}</button>`
+  : N.more ? `<button type="button" class="${cls}" id="lf-less">${KE('여기까지 할래요', "I'll stop here")}</button>` : `<button type="button" class="${cls}" id="nx-rest">오늘은 쉬기</button>`;
+/* 길 — 걸음 목록 대신 듀오링고 길처럼 동그라미만. 맨 앞의 자동 열기는 이미 한 것으로 보여 준다(시작하기 전부터 한 칸이 차 있다) */
+const liftFirst = (c, t) => { let k = t.k; while (k === 0 && c.steps[k] && c.steps[k].auto) k++; return k; };
+const liftPath = (c, t) => { const f = liftFirst(c, t), n = c.steps.length;
+  return `<div class="lpath" role="img" aria-label="${esc(KE(`${n}걸음 중 ${t.k}걸음 했어요`, `${t.k} of ${n} steps done`))}">${c.steps.map((s, j) => `<i class="${j < f ? 'done' : j === f ? 'now' : ''}">${j < f ? I.check : j + 1}</i>`).join('<b></b>')}</div>`; };
+const liftGo = (N, cls) => { const c = N.c, k = liftFirst(c, N.t), st = c.steps[k];
+  return `<button type="button" class="${cls}" id="lf-go">${esc(N.t.k ? KE(`이어서 · ${CIRC[k]} ${st.t[0]}`, `Continue · ${st.t[1]}`) : KE(`지금 시작 · ${minsTxt(st.mins)}`, `Start now · ${minsTxt(st.mins)}`))}</button>`; };
+/* 닫힌 카드 — 머리줄은 그 영역에서 한 할 일의 제목(약속에서 온 일은 시작한 뒤 목록에서 빠지므로 SAID_TASK에서) */
+const liftShutTask = x => { const T = Object.entries(liftDay().tasks).filter(([, y]) => y.dom === x.id && (liftUser(y) > 0 || y.k >= y.n)); return (T.find(([, y]) => y.stop || y.k >= y.n) || T[0] || [])[0] || null; };
+function liftShutHead(m, x) {
+  const id = liftShutTask(x); if (!id) return KE('오늘 몫', "Today's part");
+  const tb = TASK_BOOK.find(t => t.id === id), r = tb && tb.make(m); if (r) return r.title;
+  const sd = saidGet(id); return sd && SAID_TASK[sd.wk] ? KE(...SAID_TASK[sd.wk].title) : KE('오늘 몫', "Today's part");
+}
+/* 닫힌 카드의 말 — 걸음으로 나눈 할 일은 어디까지 했는지, 그다음 그 영역을 무엇으로 확인할지 */
+function liftShutS(N) {
+  const L = liftDay(), id = liftShutTask(N.x), t = id ? L.tasks[id] : null;
+  const how = t ? (t.k >= t.n ? KE('끝까지 했어요.', 'You finished it.') : KE(`${CIRC[t.k - 1]}까지 했어요. 남은 건 내일 이어서 할게요.`, `You got through step ${t.k}. We'll pick up the rest tomorrow.`)) : '';
+  return [how, KE(...LIFT_CHECK[N.x.id]), L.done.length >= 3 ? KE('오늘은 여기까지예요. 내일 다시 하나만 골라 둘게요.', "That's it for today. I'll pick just one again tomorrow.") : ''].filter(Boolean).map(esc).join(' ');
 }
 function nowCard(m) {
   const P = prepOf(prepKind()), N = nowPick(m);
@@ -10956,15 +11311,132 @@ function nowCard(m) {
     <div class="opt1"><small>하고 싶으면 하나만</small><b>창문 열고 5분 앉아 있기</b></div><div class="act2" style="grid-template-columns:1fr"><button type="button" class="soft gray" id="nx-unrest">다시 골라 보기</button></div></div>`;
   if (N.mode === 'visit') return `<div class="nx1 now1"><div class="k">${I.visit}<span>오늘 진료</span></div><b class="t">진료실에서 보여 줄 한 장이 준비돼 있어요</b><p class="s">기억으로 설명하지 않아도 돼요. 이 한 장을 선생님과 같이 봐요.</p><button type="button" class="soft lg main" id="go-prep">${I.check}한 장 열기</button></div>`;
   if (N.mode === 'prep') return `<div class="nx1 now1"><div class="k">${I.visit}<span>진료까지 ${m.dNext}일</span></div><b class="t">진료 준비 3분</b><p class="s">가장 말하고 싶은 것을 고르고, 2분 체크를 하고, 선생님이 보게 될 것을 확인해요.</p><button type="button" class="soft lg main" id="go-prep">${I.check}진료 준비하기</button></div>`;
-  if (N.mode === 'done') { const callLeft = N.callLeft;
-    return `<div class="nx1 now1"><div class="k">${mascot('calm', 22)}<span>오늘</span></div><b class="t">오늘 할 건 다 했어요</b><p class="s">${callLeft ? `${S.callTime} 통화만 남았어요. 아래에서 바로 받을 수도 있어요.` : '푹 쉬어요. 내일 다시 하나만 골라 둘게요.'}</p></div>`; }
-  const c = N.c, why = whyOf(m, c.act), inVisit = why && P.ok.includes(`life:${why.s.id}`);
-  return `<div class="nx1 now1"><div class="k">${c.app ? appIcon(c.app, 's22') : mascot('calm', 22)}<span>${esc(c.k)}</span></div><b class="t">${esc(c.title)}</b>${c.sub ? `<p class="s">${esc(c.sub)}</p>` : ''}
-    ${why ? `<div class="why1"><span class="wk">왜</span><span>${esc(why.text)}</span>${why.am ? `<em class="medtag">${md(why.am.t)} 약 변경(${esc(why.am.label)}) ${why.am.days}일 뒤부터예요. 약 때문인지는 선생님이 함께 봐요</em>` : ''}</div>` : ''}
-    <button type="button" class="soft lg main" data-now="${c.act}">${I.check}${esc(c.label)}</button>
-    <div class="act2"><button type="button" class="soft gray" id="nx-other" ${N.n > 1 ? '' : 'disabled'}>다른 거</button><button type="button" class="soft gray" id="nx-rest">오늘은 쉬기</button></div>
-    ${why && why.am ? `<button type="button" class="link" data-rvisit="life:${why.s.id}" aria-pressed="${inVisit}">${inVisit ? I.check + '진료 준비에 담았어요' : '이 변화는 진료 준비에도 담기'}</button>` : ''}</div>`;
+  if (N.mode === 'calm' || N.mode === 'learn') return `<div class="nx1 now1"><div class="k">${mascot('calm', 22)}<span>${KE('오늘', 'Today')}</span></div><b class="t">${N.mode === 'calm' ? KE('오늘은 크게 달라진 게 없어요', 'Nothing has shifted much today') : KE('아직 평소를 익히는 중이에요', 'Still learning your usual')}</b>
+    <p class="s">${N.mode === 'calm' ? KE('통화 · 대화 · 기록 모두 평소와 크게 다르지 않아요. 하던 대로 지내요.', 'Calls, chats and records all sit close to your usual. Carry on as you are.') : KE('통화와 기록이 쌓이면 오늘 할 일을 골라 드릴게요.', 'Once calls and records build up, I will pick what to do today.')}</p></div>`;
+  if (N.mode === 'lifted') return `<div class="nx1 now1 lift shut"><div class="k">${liftTagH(N.x, liftShutHead(m, N.x))}</div><b class="t">${KE('오늘 몫은 했어요', "You've done today's part")}</b><p class="s">${liftShutS(N)}</p>
+    ${N.canMore ? `<button type="button" class="link" id="lf-more">${KE('하나 더 해 볼래요?', 'Try one more?')}</button>` : ''}</div>`;
+  const x = N.x, c = N.c, w = liftWhy1(x), am = w && w.am, inVisit = am && P.ok.includes(`life:${w.s.id}`);
+  const why = w ? `<div class="why1"><span class="wk">왜</span><span>${esc(w.text)}</span>${am ? `<em class="medtag">${md(am.t)} 약 변경(${esc(am.label)}) ${am.days}일 뒤부터예요. 약 때문인지는 선생님이 함께 봐요</em>` : ''}</div>` : '';
+  return `<div class="nx1 now1 lift"><div class="k">${c.app ? appIcon(c.app, 's22') : ''}${liftTagH(x, c.head)}</div>
+    <b class="t">${esc(c.title)}</b>${c.sub ? `<p class="s">${esc(c.sub)}</p>` : ''}${why}
+    ${c.steps ? `${liftPath(c, N.t)}${liftGo(N, 'duo-btn lf-go')}` : liftMain(c, 'soft lg main')}
+    <div class="act2">${liftAlt(N)}${liftSecond(N, 'soft gray')}</div>
+    ${am ? `<button type="button" class="link" data-rvisit="life:${w.s.id}" aria-pressed="${inVisit}">${inVisit ? I.check + '진료 준비에 담았어요' : '이 변화는 진료 준비에도 담기'}</button>` : ''}</div>`;
 }
+function liftStop(m) {
+  const N = nowPick(m); if (N.mode !== 'lift' || liftUser(N.t) <= 0) return;
+  N.t.stop = true; save(); renderP();   // 약속에서 온 일은 목록에 남겨 둔다 — 남은 걸음을 내일 이어서 권한다
+}
+
+/* ── 레슨 — 할 일을 듀오링고 레슨처럼 한 걸음씩, 전체 화면에서(2026-11-09). 위에 채워지는 막대, 가운데 지금 걸음 하나와 그 걸음을 돕는 화면,
+   아래 입체 버튼. 해내면 초록 띠 · 색종이 · 차임 · 진동, 끝나면 타일 화면. 얻는 것만 크게 보여 주고, 끊기면 잃는 장치(연속 일수 · 하트)는 두지 않는다.
+   진행은 S.lift.tasks[id](k · stop · 고른 것)에 남고, 레슨 안에서만 쓰는 값(시작 시각 · 타이머 · 지금 고른 칸)은 LS에 둔다 ── */
+let LS = null;
+const LSN_KIND = { open: ['페치가 열어요', 'Fetch opens it'], pick: ['하나 고르기', 'Pick one'], set: ['하나 맞추기', 'Set one'], focus: ['조금만 하기', 'Just a little'], go: ['몸으로 하기', 'Do it'] };
+const LSN_WIN = [['해냈어요!', 'Nice work!'], ['좋아요!', 'Great!'], ['바로 그거예요!', "That's it!"], ['한 걸음 더 왔어요!', 'One more step!']];
+const lsnTask = m => LS && liftTasks(m, LS.dom).find(x => x.id === LS.id && x.steps);
+const lsnPct = (k, n) => Math.round(k / n * 100);
+/* 시연에서는 흉내만 내는 걸음 — 앱 연결 · 캘린더 · 알림. 실제로 남는 것은 기상 알람(S.alarm)과 면담 질문(S.agenda)뿐이라 나머지는 「시연」을 붙인다 */
+const lsnDemo = st => !!(st.demo || st.later || st.auto || (st.k === 'set' && !st.alarm) || (st.k === 'open' && st.agendaFrom == null));
+const lsnDemoTag = st => lsnDemo(st) ? KE(' · 시연', ' · demo') : '';
+function openLesson(m) {
+  const N = nowPick(m); if (N.mode !== 'lift' || !N.c.steps) return;
+  const t = N.t; t.picks = t.picks || {};
+  LS = { id: N.c.id, dom: N.x.id, t0: Date.now(), got: [], sel: null, phase: 'step', sec: 0, timer: null, from: lsnPct(t.k, t.n), auto: null };
+  if (t.k === 0 && N.c.steps[0].auto) { LS.auto = N.c.steps[0]; LS.got.push({ ...N.c.steps[0], secs: 0 }); t.k = 1; t.base = (t.base || 0) + 1; save(); }   // 맨 앞 「열기」는 페치가 해 둔 채로 시작한다
+  push('lesson', N.c.id);
+}
+/* 걸음마다 돕는 화면 — focus는 내용 · pick은 선택 카드 · set은 큰 값과 대안 · open은 앱 · go는 페치와 초안 */
+function lsnView(st) {
+  const P = PAPER_DEMO, demo = `<em class="lsn-demo">${KE('시연용 논문이에요', 'A demo paper')}</em>`;
+  if (st.view === 'abstract') return `<div class="lsn-paper" data-i18n-skip><small>${esc(P.by)}</small><b>${esc(P.title)}</b><h4>Abstract</h4><p>${esc(P.abs)}</p></div>${demo}`;
+  if (st.view === 'captions') return `<div class="lsn-paper" data-i18n-skip>${P.figs.map(([f, c]) => `<div class="lsn-fig"><i aria-hidden="true"></i><p><b>${esc(f)}</b> ${esc(c)}</p></div>`).join('')}</div>${demo}`;
+  if (st.view === 'pages') { const [pp, h, s] = P.pages[st.pg];
+    return `<div class="lsn-paper lsn-pg" data-i18n-skip><small>${esc(pp)}</small><h4>${esc(h)}</h4><p>${esc(s)}</p><span class="lsn-lines" aria-hidden="true">${'<i></i>'.repeat(7)}</span></div>${demo}`; }
+  if (st.view === 'outline') return `<div class="lsn-ol">${[['주장 한 줄', 'One line: the claim'], ['근거 한 줄', 'One line: the evidence'], ['다음 문단으로 넘길 한 줄', 'One line: what leads to the next paragraph']].map(([ko, en], i) => `<label><span>${i + 1}</span><input type="text" placeholder="${esc(KE(ko, en))}" aria-label="${esc(KE(ko, en))}"></label>`).join('')}<small>${KE('여기 적은 건 저장되지 않아요. 과제 파일에 옮겨 적어요.', "Nothing here is saved. Copy it into your assignment file.")}</small></div>`;
+  if (st.view === 'vent') return `<div class="lsn-ol"><textarea class="lsn-vent" rows="6" placeholder="${esc(KE('생각나는 대로 적어요', 'Write whatever comes to mind'))}" aria-label="${esc(KE('걱정 적기', 'Write the worry'))}"></textarea><small>${KE('이 글은 기기에만 남고 선생님께 가지 않아요.', 'This stays on your phone and never goes to your clinician.')}</small></div>`;
+  return '';
+}
+function lsnWidget(c, st, t, i) {
+  if (st.k === 'focus') return `${lsnView(st)}<div class="lsn-tm"><span class="lsn-tbar"><i id="lsn-tbar"></i></span><span class="num" id="lsn-t">0:00 / ${mmss(st.mins * 60)}</span></div><p class="lsn-fast">${KE('시연에서는 10배 빠르게 흘러요', 'The demo runs ten times faster')}</p>`;
+  if (st.k === 'pick') return `<div class="lsn-opts" role="radiogroup" aria-label="${esc(KE(...st.t))}">${st.opts.map((o, j) => `<button type="button" class="lsn-opt" role="radio" data-lo="${j}" aria-checked="${LS.sel === j}">${st.app && !o[1] ? appIcon(st.app, 's30') : `<span class="lsn-key">${j + 1}</span>`}<span><b>${esc(o[1] ? KE(o[0], o[1]) : o[0])}</b>${o[2] ? `<small>${esc(o[3] ? KE(o[2], o[3]) : o[2])}</small>` : ''}</span></button>`).join('')}</div>`;
+  if (st.k === 'set') { const L = [st.v, ...st.alts], v = L[LS.sel ?? 0];
+    return `<div class="lsn-set">${st.app ? appIcon(st.app, 's30') : ''}<b class="num" id="lsn-v">${v}</b><div class="lsn-alts">${L.map((a, j) => `<button type="button" data-lo="${j}" aria-pressed="${a === v}">${a}</button>`).join('')}</div></div>`; }
+  if (st.k === 'open') return `<div class="lsn-open">${appIcon(st.app || 'fetch', 's44')}${st.route ? `<div class="lsn-route"><span><i></i>${KE('정류장 한 곳 전', 'One stop early')}</span><b>${KE('걸어서 10분', '10 min walk')}</b><span><i></i>${KE('강의실', 'Classroom')}</span></div>` : ''}</div>`;
+  const draft = st.usePick != null ? (o => o && (o[1] ? KE(o[0], o[1]) : o[0]))((c.steps[st.usePick].opts || [])[(t.picks || {})[st.usePick] ?? 0]) : st.draft ? KE(...st.draft) : '';
+  return `<div class="lsn-go">${mascot('cheer', 96)}${draft ? `<div class="lsn-draft">${esc(draft)}</div>` : ''}${st.later ? `<p class="lsn-later">${esc(KE(...st.later))}</p>` : ''}</div>`;
+}
+const lsnBtn = st => st.k === 'focus' ? KE('다 했어요', 'Done') : st.k === 'pick' ? KE('이걸로 할게요', 'This one') : st.k === 'set' ? KE('맞추기', 'Set it')
+  : st.k === 'open' ? KE(...(st.btn || ['열기', 'Open'])) : st.later ? KE('알려 줘요', 'Remind me') : KE('했어요', 'Done');
+function pLesson(m, id) {
+  if (!LS && id) { const tb = TASK_BOOK.find(x => x.id === id), t0 = liftDay().tasks[id];   // 레슨이 열린 채 새로 고쳤을 때 — 저장된 걸음 수에서 다시 시작
+    if (tb && t0) LS = { id, dom: tb.dom, t0: Date.now(), got: [], sel: null, phase: t0.k >= t0.n ? 'end' : 'step', sec: 0, timer: null, from: lsnPct(t0.k, t0.n), auto: null }; }
+  const c = lsnTask(m), t = c && liftDay().tasks[c.id]; if (!c || !t) return `<div class="lsn"><button type="button" class="lsn-x" id="lsn-x" aria-label="${KE('닫기', 'Close')}">${FX_SVG.x}</button></div>`;
+  const n = c.steps.length, top = `<div class="lsn-top"><button type="button" class="lsn-x" id="lsn-x" aria-label="${KE('닫기', 'Close')}">${FX_SVG.x}</button><span class="lsn-bar"><i id="lsn-bar" style="width:${LS.from}%" data-to="${lsnPct(t.k, n)}"></i></span><span class="lsn-n num">${t.k}/${n}</span></div>`;
+  if (LS.phase === 'end') {
+    const all = t.k >= n, secs = LS.got.reduce((a, s) => a + (s.auto ? 0 : s.secs ?? s.mins * 60), 0), mins = Math.round(secs / 60);
+    return `<div class="lsn lsn-end">${top}<div class="lsn-end-fx">${fetch3d('lsn', 'cheer', 150)}</div>
+      <h1>${all ? KE('다 했어요!', 'All done!') : KE('오늘 몫을 해냈어요!', "You did today's part!")}</h1>
+      <p>${esc(all ? KE(`${c.title}, 끝까지 했어요.`, `${c.title}: finished.`) : KE(`${CIRC[t.k - 1]}까지 했어요. 남은 건 내일 이어서 할게요.`, `You got through step ${t.k}. We'll pick up the rest tomorrow.`))}</p>
+      <div class="lsn-tiles"><div class="tl a"><small>${KE('걸린 시간', 'Time')}</small><b class="num">${mins < 1 ? KE('1분 안', 'Under 1 min') : KE(`${mins}분`, `${mins} min`)}</b></div><div class="tl b"><small>${KE('한 걸음', 'Steps')}</small><b class="num">${t.k}/${n}</b></div><div class="tl c"><small>${KE('올린 곳', 'Lifted')}</small><b>${esc(KE(...LIFT_TAG[LS.dom]))}</b></div></div>
+      <p class="lsn-check">${esc(KE(...LIFT_CHECK[LS.dom]))}</p>
+      <button type="button" class="duo-btn" id="lsn-ok">${KE('확인', 'Continue')}</button></div>`;
+  }
+  const i = LS.phase === 'win' ? t.k - 1 : t.k, st = c.steps[i], nx = c.steps[t.k];
+  const win = LS.phase === 'win' ? `<div class="lsn-win" role="status"><div class="lsn-wh">${I.check}<b>${esc(KE(...LSN_WIN[i % LSN_WIN.length]))}</b></div>
+      <p>${esc((st.later ? KE(...st.later) : st.agenda || st.agendaFrom != null ? KE('면담 질문 목록에 넣었어요', 'Added to your meeting questions') : KE(`${st.t[0]} · ${minsTxt(st.mins)}`, `${st.t[1]} · ${minsTxt(st.mins)}`)) + lsnDemoTag(st))}</p>
+      <button type="button" class="duo-btn" id="lsn-next">${esc(nx ? KE(`계속 · ${nx.t[0]} ${minsTxt(nx.mins)}`, `Continue · ${nx.t[1]} ${minsTxt(nx.mins)}`) : KE('계속', 'Continue'))}</button>
+      ${nx ? `<button type="button" class="lsn-stop" id="lsn-stop">${KE('여기까지 할래요', "I'll stop here")}</button>` : ''}</div>` : '';
+  return `<div class="lsn${LS.phase === 'win' ? ' won' : ''}">${top}
+    ${LS.auto && t.k === 1 && LS.phase === 'step' ? `<div class="lsn-auto">${I.check}<span>${esc(KE(...LS.auto.note) + lsnDemoTag(LS.auto))}</span></div>` : ''}
+    <div class="lsn-body"><span class="lsn-kind">${esc(KE(...LSN_KIND[st.k]))} · ${minsTxt(st.mins)}</span><h1 class="lsn-h">${esc(KE(...st.t))}</h1>
+      <div class="lsn-say">${mascot(LS.phase === 'win' ? 'cheer' : 'calm', 44)}<p>${esc(KE(...st.note))}</p></div>
+      ${lsnWidget(c, st, t, i)}</div>
+    <div class="lsn-foot"><button type="button" class="duo-btn" id="lsn-go" ${st.k === 'pick' && LS.sel == null ? 'disabled' : ''}>${esc(lsnBtn(st))}</button></div>${win}</div>`;
+}
+/* 축하 — 색종이(동작 줄이기 설정이면 빼고) · 두 음 차임 · 짧은 진동. 끝 화면은 더 크게 */
+let LSN_AC = null;
+function lsnChime(big) {
+  try { LSN_AC = LSN_AC || new (window.AudioContext || window.webkitAudioContext)(); const a = LSN_AC, t0 = a.currentTime;
+    (big ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 987.77]).forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(), at = t0 + i * (big ? .11 : .09);
+      o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.16, at + .012); g.gain.exponentialRampToValueAtTime(.001, at + .42);
+      o.connect(g).connect(a.destination); o.start(at); o.stop(at + .45); }); } catch (e) {}
+}
+function lsnCheer(big) {
+  lsnChime(big); try { navigator.vibrate && navigator.vibrate(big ? [20, 60, 20, 60, 40] : [18, 40, 18]); } catch (e) {}
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const host = $('#screen'), box = document.createElement('div'), C = ['--feather', '--macaw', '--bee', '--fox', '--beetle', '--cardinal'];
+  box.className = 'cft'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = Array.from({ length: big ? 72 : 30 }, (_, i) => `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--dx:${(Math.random() * 120 - 60).toFixed(0)}px;--r:${(Math.random() * 360).toFixed(0)}deg;--d:${(Math.random() * (big ? .5 : .25)).toFixed(2)}s;--c:var(${C[i % C.length]})"></i>`).join('');
+  host.appendChild(box); setTimeout(() => box.remove(), 2200);
+}
+function bindLesson(m) {
+  const root = $('#view .lsn'); if (!root) return;
+  const c = lsnTask(m), t = c && liftDay().tasks[c.id], close = () => { const said = t && c && t.k >= t.n && c.said; clearInterval(LS && LS.timer); LS = null; pop(); if (said) saidStart(said, 2); };   // 끝까지 한 약속은 어떻게 나가든 「시작했어요」로
+  $('#lsn-x').onclick = () => { if (LS && t && LS.got.some(s => !s.auto) && LS.phase !== 'end') { clearInterval(LS.timer); t.stop = t.k < t.n; LS.phase = 'end'; save(); renderP(); lsnCheer(true); } else close(); };
+  if (!c || !t) return;
+  const bar = $('#lsn-bar'), g0 = LS; if (bar) requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = bar.dataset.to + '%'; if (g0) g0.from = +bar.dataset.to; }));   // 닫힌 뒤에 와도 지난 레슨만 건드린다
+  const ok = $('#lsn-ok'); if (ok) ok.onclick = close;
+  const nx = $('#lsn-next'); if (nx) nx.onclick = () => { if (t.k >= t.n) { LS.phase = 'end'; renderP(); lsnCheer(true); return; } LS.phase = 'step'; LS.sel = null; LS.sec = 0; renderP(); };
+  const sp = $('#lsn-stop'); if (sp) sp.onclick = () => { t.stop = true; LS.phase = 'end'; save(); renderP(); lsnCheer(true); };
+  if (LS.phase !== 'step') return;
+  const st = c.steps[t.k];
+  root.querySelectorAll('[data-lo]').forEach(b => b.onclick = () => { LS.sel = +b.dataset.lo; renderP(); });
+  clearInterval(LS.timer);
+  if (st.k === 'focus') { const goal = st.mins * 60, g = LS, draw = () => { const tb = $('#lsn-tbar'), tt = $('#lsn-t'); if (!tb) return; tb.style.width = `${Math.min(100, g.sec / goal * 100)}%`; tt.textContent = `${mmss(Math.min(g.sec, goal))} / ${mmss(goal)}`; if (g.sec >= goal) $('#lsn-go')?.classList.add('ready'); };
+    g.timer = setInterval(() => { if (LS !== g || !$('#view .lsn')) { clearInterval(g.timer); return; } g.sec += 10; draw(); if (g.sec >= goal) clearInterval(g.timer); }, 1000); draw(); }   // 시연은 10배 빠르게
+  $('#lsn-go').onclick = () => {
+    clearInterval(LS.timer); if (st.k === 'pick' && LS.sel == null) return;
+    const typed = [...root.querySelectorAll('textarea, input[type=text]')].map(x => x.value).join(' ');   // 자유 입력은 다른 화면처럼 위험 문구부터 본다 — 맞으면 축하 대신 바로 번호로
+    if (typed && (RISK_RE.test(typed) || VENT_CRISIS_RE.test(typed))) { riskPush('lesson', KE('오늘 할 일 · 적어 보기 · 109·1577-0199 안내', 'Today task · writing step · 109 and 1577-0199 shown')); clearInterval(LS.timer); LS = null; pop(); helpSheet(); return; }
+    if (st.k === 'pick' || st.k === 'set') t.picks = { ...(t.picks || {}), [t.k]: LS.sel ?? 0 };
+    if (st.k === 'set' && st.alarm) S.alarm = [st.v, ...st.alts][LS.sel ?? 0];   // 기상 알람은 내일 정렬의 알람으로
+    if (st.agenda || st.agendaFrom != null) { const ps = st.agenda ? st : c.steps[st.agendaFrom], o = ps.opts[st.agenda ? LS.sel ?? 0 : (t.picks || {})[st.agendaFrom] ?? 0], q = o && (o[1] ? KE(o[0], o[1]) : o[0]);   // 면담 질문 목록(진료 준비)에 실제로 넣는다
+      if (q) { S.agenda = S.agenda || []; if (!S.agenda.includes(q)) S.agenda.push(q); } }
+    LS.got.push({ ...st, secs: st.k === 'focus' ? Math.min(LS.sec, st.mins * 60) : st.mins * 60 }); t.k++; LS.phase = 'win'; save(); renderP(); lsnCheer(false);
+  };
+}
+SCREENS.lesson = () => pLesson;
 /* 오늘의 상태 — 통화 · 저녁 약 · 고정 일정. 입력하는 곳이 아니라 채워진 것을 보는 곳. 통화를 놓친 날만 약을 직접 적는다 */
 function todayLines(m) {
   const call = S.call, skipped = (S.skipToday || []).includes('call'), rest = S.restDay === TODAY;
@@ -10987,7 +11459,7 @@ function pToday(m) {
   const d = new Date(TODAY);
   return `<div class="ph"><div><h1>오늘</h1><p class="sub">${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${DOWS(TODAY)}) · ${dLabel(m)}</p></div><div class="ph-r">${topBtns()}</div></div>
   <div class="sec" style="padding-top:8px">${nowCard(m)}${todayLines(m)}${verOn('care') ? careToday(m) : ''}${verOn('group') ? groupToday(m) : ''}
-  <p class="fine" style="padding:12px 6px 0">잠 · 걸음 · 집 밖 시간은 자동으로 쌓여요. 평소와 견준 것은 「내 리듬」에서 봐요.</p><div class="endsp" aria-hidden="true"></div></div>`;
+  <p class="fine" style="padding:12px 6px 0">${KE('잠 · 걸음 · 집 밖 시간은 자동으로 쌓여요. 통화와 페치 대화에서 들은 것과 연결된 앱을 함께 보고 오늘 할 일을 골라요. 자세한 리듬은 「내 리듬」에서 봐요.', 'Sleep, steps and time out build up on their own. Fetch reads them with what it heard in calls and chats and with your connected apps to pick what to do today. The detailed rhythm is in "My rhythm".')}</p><div class="endsp" aria-hidden="true"></div></div>`;
 }
 
 /* ── 리듬 — 평소의 나와 견준 이번 주. 축 카드 4장 ── */
@@ -12612,10 +13084,10 @@ function nextCard(m) {
   if (S.restDay === TODAY) return `<div class="nx1 rest"><div class="k">${mascot('calm', 22)}<span>오늘</span></div><b class="t">오늘은 쉬어요</b><p class="s">잘 쉬는 것도 오늘 할 일이에요. 내일 다시 하나만 골라 둘게요.</p><div class="act2"><button type="button" class="soft gray" id="nx-unrest">다시 보기</button></div></div>`;
   const list = nextSteps(m);
   if (!list.length) return `<div class="nx1"><div class="k">${mascot('calm', 22)}<span>지금</span></div><b class="t">지금은 할 게 없어요</b><p class="s">쉬어도 괜찮아요.</p>${day}</div>`;
-  const c = list[(S.nextPick || 0) % list.length];
+  const at = Math.min(S.nextPick || 0, list.length - 1), c = list[at];   // 끝에서 멈춘다 — 다른 거를 눌러도 목록을 돌지 않는다
   return `<div class="nx1"><div class="k">${c.app ? appIcon(c.app, 's22') : mascot('calm', 22)}<span>${esc(c.k)}</span></div><b class="t">${esc(c.title)}</b>${c.sub ? `<p class="s">${esc(c.sub)}</p>` : ''}
     <button type="button" class="soft lg main" data-now="${c.act}">${I.check}${esc(c.label)}</button>
-    <div class="act2"><button type="button" class="soft gray" id="nx-other" ${list.length > 1 ? '' : 'disabled'}>다른 거</button><button type="button" class="soft gray" id="nx-rest">오늘은 쉬기</button></div>${day}</div>`;
+    <div class="act2"><button type="button" class="soft gray" id="nx-other" ${at < list.length - 1 ? '' : 'disabled'}>다른 거</button><button type="button" class="soft gray" id="nx-rest">오늘은 쉬기</button></div>${day}</div>`;
 }
 /* ── 오늘의 정렬 — 같은 정보(캘린더 · 페치가 끼운 일 · 시각 · 완료)를 우울한 날에 맞게 다시 묶는다.
    ① 벌써 해낸 것을 먼저(지난 일정 참석도 해낸 것) ② 지금부터 평소 잠드는 시각까지 남은 것만, 다음 하나에 버튼
@@ -13139,11 +13611,13 @@ function fxNow(m) {
   if (N.mode === 'rest') return `<div class="fx-say">${K(mascot('sleepy', 18), '오늘')}<b class="t">오늘은 쉬어도 돼요</b><p class="s">잘 쉬는 것도 오늘 할 일이에요. 밤 통화도 1분만 할게요.</p><button type="button" class="link" id="nx-unrest">다시 골라 보기</button></div>`;
   if (N.mode === 'visit') return `<div class="fx-say">${K(I.visit, '오늘 진료')}<b class="t">진료실에서 보여 줄 한 장이 준비돼 있어요</b><div class="a" style="grid-template-columns:1fr"><button type="button" class="soft main" id="go-prep">${I.check}한 장 열기</button></div></div>`;
   if (N.mode === 'prep') return `<div class="fx-say">${K(I.visit, `진료까지 ${m.dNext}일`)}<b class="t">진료 준비 3분</b><div class="a" style="grid-template-columns:1fr"><button type="button" class="soft main" id="go-prep">${I.check}진료 준비하기</button></div></div>`;
-  if (N.mode === 'done') return `<div class="fx-say">${K(mascot('calm', 18), '오늘')}<b class="t">오늘 할 건 다 했어요</b><p class="s">${N.callLeft ? `${S.callTime} 통화만 남았어요. 아래에서 바로 받을 수도 있어요.` : '푹 쉬어요. 내일 다시 하나만 골라 둘게요.'}</p></div>`;
+  if (N.mode === 'calm' || N.mode === 'learn') return `<div class="fx-say">${K(mascot('calm', 18), KE('오늘', 'Today'))}<b class="t">${N.mode === 'calm' ? KE('오늘은 크게 달라진 게 없어요', 'Nothing has shifted much today') : KE('아직 평소를 익히는 중이에요', 'Still learning your usual')}</b></div>`;
+  if (N.mode === 'lifted') return `<div class="fx-say lift shut"><div class="k">${liftTagH(N.x, liftShutHead(m, N.x))}</div><b class="t">${KE('오늘 몫은 했어요', "You've done today's part")}</b><p class="s">${liftShutS(N)}</p>
+    ${N.canMore ? `<button type="button" class="link" id="lf-more">${KE('하나 더 해 볼래요?', 'Try one more?')}</button>` : ''}</div>`;
   const c = N.c;
-  return `<div class="fx-say">${K(c.app ? appIcon(c.app, 's22') : mascot('calm', 18), esc(c.k))}<b class="t">${esc(c.title)}</b>${c.sub ? `<p class="s">${esc(c.sub)}</p>` : ''}
-    <div class="a"><button type="button" class="soft main" data-now="${c.act}">${I.check}${esc(c.label)}</button><button type="button" class="soft gray" id="nx-other" ${N.n > 1 ? '' : 'disabled'}>다른 거</button></div>
-    <button type="button" class="link" id="nx-rest">오늘은 쉬기</button></div>`;
+  return `<div class="fx-say lift"><div class="k">${c.app ? appIcon(c.app, 's22') : ''}${liftTagH(N.x, c.head)}</div><b class="t">${esc(c.title)}</b>
+    ${c.steps ? `${liftPath(c, N.t)}${liftGo(N, 'duo-btn lf-go')}<div class="a">${liftAlt(N)}${liftSecond(N, 'soft gray')}</div>`
+      : `<div class="a">${liftMain(c, 'soft main')}${liftAlt(N)}</div>${liftSecond(N, 'link')}`}</div>`;
 }
 /* 아래 시트 — 오늘 페치와 할 수 있는 것. 오늘 탭의 줄(.stl)과 같은 모양. 일 맡기기도 여기서 바로 보인다 */
 function fxRows(m) {
@@ -13356,6 +13830,9 @@ function doNow(m, act) {
     if (k === 'med') rcptBar('알겠어요', '나중에 적어도 괜찮아요'); else { rcptBar('오늘은 쉬어 가요', '잘 쉬는 것도 오늘 할 일이에요'); earn('rest'); } }
   else if (act.startsWith('work:')) openTask(act.slice(5));
   else if (act.startsWith('said:')) openSaid(act.slice(5));
+  /* 오늘 끌어올릴 곳의 일 — 걸음을 골라 계획하거나 바로 시작, 털어놓기는 여는 순간 한 것으로 */
+  else if (act.startsWith('st:')) { const id = act.slice(3), p = S.stepChosen === TODAY && stepPlanOf(id); p ? stepStart(id, p.size || 'mini') : stepPlanSheet(id); }
+  else if (act === 'vent') { liftDay().vent = TODAY; save(); openVent(m); }
 }
 
 /* ── 환자 앱 이벤트 ─────────────────────────────────────────────── */
@@ -13393,6 +13870,7 @@ function bindP(m) {
   all('[data-corr]', b => { SIGV.corr = b.dataset.corr === '1'; renderP(); });
   on('fold-f', () => { SIGV.open = !SIGV.open; renderP(); });
   if ($('#view .sgo')) bindStepGo();
+  if ($('#view .lsn')) bindLesson(m);
   on('st-done', stepSelf); on('st-rest', () => { S.step = 'rest'; S.feel = null; save(); rebuild(); renderAll(); earn('rest'); }); on('st-undo', stepUndo);
   on('st-go', () => doNow(m, 'step')); on('st-plan', () => stepPlanSheet(stepPickOf(m).id));
   all('[data-pick]', b => { S.stepId = b.dataset.pick; save(); renderP(); });
@@ -13476,6 +13954,11 @@ function bindP(m) {
   all('[data-pl]', b => { const x = L[+b.dataset.pl]; if (!x) return; if (x.kind === 'cal') calSheet(m, t); else if (x.kind === 'step') { goTab('today'); push('step'); } else if (x.kind === 'med') { goTab('today'); push('med'); } else if (x.kind === 'call') goTab('today'); else if (x.id) { if (x.done) toast('오늘 이미 해냈어요'); else openTask(x.id); } });
   on('pl-align', () => { const toAdd = L.filter(x => x.kind !== 'cal' && !x.done && (t !== TODAY || mn(x.h) > NOW_MIN)), left = L.filter(x => x.kind !== 'cal' && !x.done && t === TODAY && mn(x.h) <= NOW_MIN); S.aligned = t; save(); renderP(); rcptBar('캘린더에 넣었어요', '알림은 10분 전에 한 번'); setTimeout(() => calSheet(M0(), t), 700); });
   on('nx-other', () => { S.nextPick = (S.nextPick || 0) + 1; save(); renderP(); });
+  /* 오늘 끌어올릴 곳 — 다른 방법(같은 영역 안, 돌지 않음) · 하나 더(다음으로 낮은 영역) · 여기까지 */
+  on('lf-alt', () => { const N = nowPick(m); if (N.mode !== 'lift') return; liftDay().alt[N.x.id] = Math.min(N.i + 1, N.n - 1); save(); renderP(); });
+  on('lf-go', () => openLesson(m)); on('lf-stop', () => liftStop(m));
+  on('lf-more', () => { const L = liftDay(); L.shut = null; L.more = true; save(); renderP(); });
+  on('lf-less', () => { const L = liftDay(); L.shut = L.done[L.done.length - 1] || null; L.more = false; save(); renderP(); });
   on('nx-rest', () => { S.restDay = TODAY; save(); renderP(); rcptBar('오늘은 쉬어요', '내일 다시 하나만 골라 둘게요'); earn('rest'); });
   on('pl-letfold', () => { S.letOpen = !S.letOpen; save(); renderP(); });
   all('[data-carry]', b => { const x = L.find(y => y.key === b.dataset.carry); if (!x) return; S.carry[x.key] = { to: 'tomorrow', item: { h: x.h, n: x.n, sub: x.sub, kind: x.kind, app: x.app, id: x.id } }; save(); renderP(); toast(`내일 ${x.h}로 옮겼어요`); });
@@ -17888,12 +18371,16 @@ function obSkip() {
    환자 앱 · 개입은 화면 양옆, 의사 대시보드는 위쪽 띠. 줄마다 [한국어, 영어] — 번역층을 거치지 않고 언어에 맞는 쪽을 쓴다 ── */
 const PN = {
   today: { t: ['오늘', 'Today'],
-    d: [['지금 할 것 하나만 크게 보여 줘요. 진료가 다가오면 진료 준비, 아니면 오늘의 한 걸음이에요.', 'Shows one thing to do now, large: visit prep when a visit is near, otherwise today\'s step.'],
-      ['아래 세 줄(데일리콜 · 약 · 고정 일정)은 알아서 채워져요. 적을 것이 없어요.', 'The three lines below (daily call, meds, fixed schedule) fill themselves. Nothing to type.'],
-      ['오른쪽 위 「지금 힘들어요」는 어느 화면에서나 한 번에 닿아요.', '"I\'m struggling" at the top right is one tap away on every screen.']],
-    w: [['무기력한 날에는 고를 것이 많을수록 아무것도 못 해요. 화면이 하나만 권해요.', 'On a low-energy day, more choices mean nothing gets done. The screen suggests just one.'],
-      ['기록이 자동이라 앱을 열지 않은 날에도 진료 사이의 시간이 남아요.', 'Because recording is automatic, the time between visits is kept even on days the app stays closed.']],
-    x: ['첫 카드의 버튼을 눌러 보세요.', 'Tap the button on the first card.'] },
+    d: [['맨 위 카드는 오늘 실제로 할 일 하나예요. 데일리콜 답 · 페치와 나눈 대화 · 자동 기록으로 어느 영역이 떨어졌는지 찾고, 캘린더 · 메일 · LMS · 통화 이야기에서 그 영역을 올릴 일을 골라요.', 'The top card is one real thing to do today. Daily call answers, chats with Fetch and automatic records show which area has slipped, and the calendar, email, LMS and call topics supply the task that lifts it.'],
+      ['시연에서는 집중이 떨어졌고 내일 11시에 지도교수 면담이 있어서, 메일로 받은 논문 10쪽 읽기가 올라와요. 영역은 머리줄의 작은 꼬리표로만 보여요.', 'In the demo, focus has slipped and there is an advisor meeting at 11 tomorrow, so reading 10 pages of the emailed paper comes up. The area shows only as a small tag.'],
+      ['할 일은 다섯 종류 걸음(열기 · 고르기 · 맞추기 · 조금만 하기 · 몸으로 하기)으로 나뉘어요. 카드에는 길과 「지금 시작」 버튼 하나만 보여요.', 'The task is split into five kinds of step: open, pick, set, a little focus, and do. The card shows only the path and one Start button.'],
+      ['누르면 듀오링고 레슨처럼 전체 화면이 열려요. PDF는 페치가 이미 열어 둬서 막대가 한 칸 찬 채로 시작하고, 첫 동작은 화면에 펼쳐진 초록을 2분 읽는 거예요. 해낼 때마다 초록 띠 · 색종이 · 차임이 나와요.', 'Tapping it opens a full-screen lesson, like Duolingo. Fetch has already opened the PDF, so the bar starts one notch in, and the first action is two minutes on the abstract shown on screen. Each step done brings a green band, confetti and a chime.'],
+      ['한 걸음이라도 하고 「여기까지 할래요」를 누르면 오늘 몫은 한 거예요. 「하나 더 해 볼래요?」를 누를 때만 다음으로 떨어진 영역의 일이 나오고, 하루 세 영역에서 멈춰요.', 'Doing even one step and tapping "I\'ll stop here" counts as today\'s part. Only "Try one more?" brings up the next area, and it stops at three a day.']],
+    w: [['「공원 5분」 같은 일반 권유는 그 사람의 하루와 닿지 않아요. 떨어진 영역과 그 사람의 실제 일정 · 과제를 이어야 할 일이 돼요.', 'Generic advice like "five minutes in a park" never touches the person\'s day. A task only lands when the slipped area is tied to their real schedule and work.'],
+      ['무기력한 날에는 첫 걸음이 30초여야 시작돼요. 앱이 문을 먼저 열어 두고, 한 화면에 한 걸음만 보여 줘요. 어디서 멈춰도 그만큼을 해낸 것으로 봐요.', 'On a low day, the first step has to take 30 seconds. The app opens the door first and shows one step per screen. Stopping anywhere still counts as what got done.'],
+      ['축하는 얻는 것만 크게 해요. 연속 일수 불꽃이나 하트처럼 끊기면 잃는 장치는 두지 않아요.', 'Celebration is big only for what is gained. Nothing like streak flames or hearts that can be lost.'],
+      ['한 일이 효과가 있었는지는 개수가 아니라 그 영역의 다음 기록(다음 통화의 답 · 잠든 시각)으로 확인해요.', 'Whether it helped is checked against that area\'s next record, such as the next call answer or the time asleep, not a count.']],
+    x: ['「지금 시작」을 누르고 두 걸음을 한 뒤 「여기까지 할래요」를 눌러 끝 화면을 보세요. 그다음 「하나 더 해 볼래요?」.', 'Tap Start, do two steps, then "I\'ll stop here" to see the finish screen. Then "Try one more?".'] },
   between: { t: ['치료 사이', 'Between care'],
     d: [['다니는 곳에 맞춰 이름이 바뀌어요. 진료만 다니면 「진료 사이」, 상담만 다니면 「상담 사이」, 둘 다 다니면 「치료 사이」예요. 설정의 「다니는 곳」에서 바꿔 볼 수 있어요.', 'The name follows where the person goes: "Between visits" for a clinic only, "Between sessions" for counseling only, "Between care" for both. Switch it under "Where you go" in settings.'],
       ['맨 위는 다음 만남이에요. 가장 가까운 만남을 크게 보여 주고, 준비는 선생님별로 따로 해요. 연계 기관에서 진료 바로 뒤에 상담을 받는 날은 두 줄로 나란히 보여요.', 'The top card is the next appointment. The nearest one is shown large, and each clinician gets their own prep. On days when a linked clinic holds a session right after the visit, both appear side by side.'],
