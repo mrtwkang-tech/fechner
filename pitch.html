@@ -268,6 +268,80 @@ body.print .cue{display:none!important}
 body.print #live,body.print #hud,body.print #bg{display:none}
 body.print .s .pimg{position:absolute;object-fit:contain}
 @page{size:1920px 1080px;margin:0}
+
+/* E5 text-first pitch, November 2026. */
+.editorial{gap:28px;padding-bottom:130px}
+.editorial .e-title{font-size:51px;line-height:1.22;letter-spacing:-1.3px}
+.editorial .e-body{display:flex;flex-direction:column;gap:28px;min-height:0}
+.editorial p{font-size:27px;line-height:1.5}
+.editorial h3{font-size:32px;line-height:1.3;margin-bottom:14px}
+.editorial .foot{font-size:20px;line-height:1.4;bottom:44px;right:200px}
+.editorial .foot a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.editorial .caption,.caption{font-size:22px;line-height:1.45;color:var(--muted)}
+.editorial .lead{font-size:28px;line-height:1.5}
+.cols{display:flex;gap:28px}.cols>*{flex:1;min-width:0}
+.e-grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{padding:32px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.panel.accent{background:var(--tint);border-color:#B6D59F}
+.panel.numbered{padding:40px 32px;border-top:5px solid var(--green)}
+.takeaway{padding:22px 28px;border-left:5px solid var(--green);background:var(--tint);color:var(--ink);font-weight:500}
+.four-stats{display:grid;grid-template-columns:1fr 1fr;column-gap:60px;row-gap:36px}
+.four-stats>div{padding:0 0 24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:240px 1fr;gap:4px 20px}
+.four-stats h3{margin:0;align-self:end}.four-stats p:not(.stat-number){grid-column:2}
+.editorial .stat-number{font:800 80px/1.15 var(--num);color:var(--green);letter-spacing:-2px;margin-bottom:14px}
+.stat-number span{font:700 30px/1 var(--sans);margin-left:5px;letter-spacing:0}
+.four-stats .stat-number{grid-row:1/4;margin:0;align-self:center}
+.quotes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.quotes blockquote{padding:30px 28px;background:var(--card);border-top:5px solid var(--purple);display:flex;flex-direction:column;gap:24px}
+.quotes .quote{font-size:32px;line-height:1.55;color:var(--ink);flex:1}
+.quote-insight{padding-top:20px;border-top:1px solid var(--line)}
+.research-col{padding:20px 38px 30px 0}.research-col+.research-col{border-left:1px solid var(--line);padding-left:60px}
+.research-col p{margin:18px 0}
+.e-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:25px;line-height:1.4}
+.e-table th,.e-table td{text-align:left;vertical-align:middle;padding:18px 20px;border-bottom:1px solid var(--line)}
+.e-table th{background:#EEF1EA;font-size:23px;font-weight:700}.e-table th:first-child{width:24%}
+.e-table td:first-child{font-weight:700}.e-table tr:last-child td{border-bottom:0}
+.comparison{font-size:23px}.comparison th:first-child{width:20%}.comparison th,.comparison td{padding:18px 12px}
+.comparison th:last-child,.comparison td:last-child{background:var(--tint2);font-weight:700;color:var(--green)}
+.position{position:relative;flex:1.05;padding:0 10px;font-size:24px}
+.axis-top,.axis-bottom{text-align:center;font-weight:700;padding:10px;color:var(--body)}
+.axis-x{display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin-top:8px}
+.quad{height:380px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:1px solid var(--line2);background:var(--card)}
+.quad>div{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:20px;border:1px solid var(--line2);line-height:1.5}
+.quad .target{background:var(--tint2);border:3px solid var(--green)}.target strong{font-size:38px;color:var(--green)}.target small{font-size:20px}
+.position-copy{padding:26px 10px 0 26px}.position-copy p{font-size:25px;margin-bottom:26px;line-height:1.6}
+.price-plan{padding:36px 28px;border:1px solid var(--line2);border-radius:20px;background:var(--card)}
+.price-plan.primary{background:var(--tint);border:2px solid var(--green)}
+.editorial .eyebrow{font-size:23px;font-weight:700;color:var(--green);margin-bottom:20px}
+.editorial .price{font:800 62px/1.2 var(--num);color:var(--ink);margin:20px 0 30px}.price span{font:500 26px/1 var(--sans)}
+.economics{display:grid;grid-template-columns:1.35fr 1fr;gap:48px}.economics .e-table th:first-child{width:72%}
+.economics .e-table td:last-child{text-align:right;white-space:nowrap;font-family:var(--num)}
+.economics-result{padding:36px;background:var(--tint);border-radius:20px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.economics-result .mid{font-size:60px;color:var(--green)}
+.scenario{padding:36px;border:1px solid var(--line2);border-radius:20px;background:var(--card);display:flex;flex-direction:column;gap:16px}
+.scenario.expansion{background:var(--tint)}.scenario p{font-size:26px}.scenario .mid{font-size:58px;color:var(--green)}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.months>div{border-top:5px solid var(--green);padding:20px 20px 16px;background:var(--card);border-radius:0 0 16px 16px}
+.months .month-date{font:800 26px/1.2 var(--num);color:var(--green);margin-bottom:16px}.months h3{font-size:30px}.months p{font-size:24px}
+.team-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:12px}.team-bottom p{font-size:25px}
+.cover-new{justify-content:center;gap:0}.cover-new .e-body{gap:32px}.cover-new h1{font-size:75px}.cover-new .brand{font:800 42px/1 var(--num);color:white}
+.cover-new .cover-sub{font-size:32px}.cover-new .foot{max-width:1000px}
+.closing{display:flex;flex-direction:column;gap:18px}.closing .closing-line{font-size:38px;color:var(--lav);margin-top:24px}
+.wide-live{justify-content:flex-start!important}.wide-live .e-title{font-size:44px}.wide-live .demo-caption{font-size:24px}.wide-live .e-body{gap:0}
+.demo-status{position:absolute;bottom:18px;left:120px;right:180px;color:var(--muted);font:400 19px/1.3 var(--sans)}
+.dark .demo-status{color:var(--dmut)}
+#decknav{position:absolute;right:20px;bottom:34px;display:flex;gap:8px;pointer-events:auto}
+#decknav button{width:42px;height:42px;border:1px solid var(--line2);border-radius:50%;background:var(--card);color:var(--ink);font:700 22px/1 var(--sans);cursor:pointer}
+#decknav button:focus-visible{outline:4px solid var(--purple);outline-offset:4px}
+body.print #decknav{display:none}
+body.print .s.dark{background:#1D1A30}body.print .s[data-bg="alt"]{background:#F1F4EC}
+html[lang=en] .editorial h3{font-size:29px}html[lang=en] .editorial p{font-size:26px}html[lang=en] .editorial .caption{font-size:21px}
+html[lang=en] .editorial .foot{font-size:19px}html[lang=en] .editorial .e-title{font-size:48px}
+html[lang=en] .editorial .stat-number{font-size:76px}html[lang=en] .four-stats{column-gap:40px}
+html[lang=en] .four-stats>div{grid-template-columns:240px 1fr}html[lang=en] .e-table{font-size:23px}
+html[lang=en] .comparison{font-size:21px}html[lang=en] .comparison th{font-size:21px}
+html[lang=en] .editorial .price{font-size:58px}html[lang=en] .months p{font-size:23px}html[lang=en] .months h3{font-size:26px}
+
 </style>
 </head>
 <body>
@@ -275,460 +349,72 @@ body.print .s .pimg{position:absolute;object-fit:contain}
 <div id="bg"></div>
 <div id="live"></div>
 <div id="slides">
+<section class="s editorial dark lr cover-new" id="cover" data-bg="cover" data-sec="main" data-t="15" data-live="cover"><div class="e-body"><p class="brand"><ko>Fechner</ko><en>Fechner</en></p><h1><ko>먼저 말을 걸고,<br>진료 사이의 실천을<br>다음 진료로</ko><en>Reaching out first.<br>Bringing daily steps<br>into the next visit.</en></h1><p class="cover-sub"><ko>텍스트로 시작하는 AI 컴패니언 페치</ko><en>Fetch, a text-first AI companion</en></p><p class="sm"><ko>강태우 · 노연서 · 이다민<br>KAIST E5 · 2026년 11월</ko><en>Taewoo Kang · Yeonseo Noh · Damin Lee<br>KAIST E5 · November 2026</en></p></div><p class="foot"><ko>프로토타입 시연 · 예시 인물과 생성 데이터</ko><en>Prototype demonstration · fictional person and synthetic data</en></p><aside class="notes"><ko>Fechner는 환자의 일상 실천과 다음 진료를 잇는 서비스입니다. 고객 인터뷰 이후 텍스트 에이전트에 먼저 집중합니다. 화면은 브라우저 프로토타입이며 음성은 후속 확장입니다.</ko><en>Fechner connects daily actions with the next care visit. Customer discovery led us to prioritize a text agent. These are browser prototypes; voice is a later expansion.</en></aside></section>
 
-<!-- ═══════════ 1 · 표지 ═══════════ -->
-<section class="s dark lr" id="cover" data-bg="cover" data-sec="main" data-live="cover" data-t="15">
-  <p class="num" style="font:800 40px/1 var(--num);letter-spacing:-1px;color:#F4F2FA" data-in>Fechner</p>
-  <h1 data-in style="--i:1"><ko>진료와 진료 사이,<br>사라지는 시간을<br>남깁니다</ko><en>Keeping the time<br>between visits</en></h1>
-  <p data-in style="--i:2;font-size:34px"><ko>우울을 매일 재고, 오늘 한 걸음을 돕고,<br>진료실에 전하는 AI 컴패니언 페치</ko><en>Fetch, an AI companion that tracks depression<br>every day, helps with one step today,<br>and carries it into the clinic.</en></p>
-  <p class="sm mut" data-in style="--i:3"><ko>강태우 · 노연서 · 이다민 · 2026년 10월</ko><en>Taewoo Kang · Yeonseo Noh · Damin Lee · October 2026</en></p>
-  <aside class="notes"><ko>안녕하세요, Fechner입니다. 진료는 6분 남짓이면 끝나지만, 우울은 진료실 밖에서 몇 주 동안 움직입니다. 저희는 그 사이 시간을 재고, 버티게 돕고, 다음 진료실에 전하는 AI 컴패니언 페치를 만듭니다. 오른쪽 화면은 그림이 아니라 실제로 돌아가는 저희 앱입니다.</ko><en>Hi, we're Fechner. A clinic visit is over in about six minutes, but depression moves for weeks outside the clinic. We're building Fetch, an AI companion that measures that time, helps people get through it, and carries it into the next visit. The phone on the right isn't a picture. It's our app, running live.</en></aside>
-</section>
+<section class="s editorial " id="problem" data-bg="light" data-sec="main" data-t="25" data-toc="problem"><h2 class="e-title"><ko>진료 사이의 공백</ko><en>The gap between visits</en></h2><div class="e-body"><div class="four-stats"><div><p class="stat-number"><ko>6.4<span>분</span></ko><en>6.4<span>min</span></en></p><h3><ko>짧은 진료</ko><en>Short visits</en></h3><p class=""><ko>외래 재진 평균 · 전 진료과</ko><en>Average follow-up visit · all specialties</en></p><p class="caption"><ko>2020 전국의사조사</ko><en>2020 Korean National Physician Survey</en></p></div><div><p class="stat-number"><ko>4<span>/35명</span></ko><en>4<span>/35</span></en></p><h3><ko>전하지 못한 말</ko><en>Unspoken concerns</en></h3><p class=""><ko>자신의 의제를 모두 말한 환자</ko><en>Patients who voiced every agenda item</en></p><p class="caption"><ko>Barry 외 · BMJ 2000 · 질적 연구</ko><en>Barry et al. · BMJ 2000 · qualitative study</en></p></div><div><p class="stat-number"><ko>3.3<span>%</span></ko><en>3.3<span>%</span></en></p><h3><ko>이어지지 않는 사용</ko><en>Low persistence</en></h3><p class=""><ko>정신건강 앱 30일 유지율 중앙값</ko><en>Median 30-day mental health app retention</en></p><p class="caption"><ko>Baumel 외 · JMIR 2019</ko><en>Baumel et al. · JMIR 2019</en></p></div><div><p class="stat-number"><ko>15.7<span>%</span></ko><en>15.7<span>%</span></en></p><h3><ko>부족한 재평가</ko><en>Limited reassessment</en></h3><p class=""><ko>의원급 우울증상 재평가 시행률</ko><en>Depression reassessment rate in clinics</en></p><p class="caption"><ko>심평원 · 우울증 외래 2차 적정성 평가</ko><en>HIRA · second depression outpatient quality review</en></p></div></div><p class="takeaway"><ko>기록을 시작하고, 지속하고, 진료에서 쓰는 과정이 끊겨 있습니다.</ko><en>Starting a record, sustaining it, and using it in care remain disconnected.</en></p></div><p class="foot"><ko>각 수치는 서로 다른 조사·집단의 결과입니다. 6.4분은 정신과만의 통계가 아닙니다. 출처는 부록.</ko><en>These figures describe different studies and populations. The 6.4-minute figure is not psychiatry-specific. Sources in appendix.</en></p><aside class="notes"><ko>진료 사이의 공백</ko><en>The gap between visits</en></aside></section>
 
-<!-- ═══════════ 2 · 문제 ═══════════ -->
-<section class="s" id="problem" data-bg="light" data-sec="main" data-toc="problem" data-t="40" style="padding-bottom:140px;gap:24px">
-  <div class="grid2x2">
-    <div style="display:flex;align-items:center" data-in style="--i:2"><svg width="64" height="64" viewBox="0 0 96 96" aria-hidden="true"><path d="M14 54L6 62M82 54l8 8" stroke="#CE82FF" stroke-width="7" stroke-linecap="round"/><path d="M48 10c22 0 38 14 38 36s-14 40-38 40S10 68 10 46 26 10 48 10z" fill="#CE82FF"/><path d="M33 50l7 3M63 50l-7 3" stroke="#3B2A58" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="57" r="3.5" fill="#3B2A58"/><circle cx="58" cy="57" r="3.5" fill="#3B2A58"/><path d="M41 70c4-3 10-3 14 0" stroke="#3B2A58" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
-    <div style="display:flex;align-items:center;padding:0 28px" data-in style="--i:2"><p style="font-size:28px;font-weight:700;color:var(--green)"><ko>환자</ko><en>Patient</en></p></div>
-    <div style="display:flex;align-items:center;padding:0 28px" data-in><p style="font-size:28px;font-weight:700;color:var(--ink)"><ko>의사 · 상담사</ko><en>Doctor · counselor</en></p></div>
-    <div style="display:flex;align-items:center" data-b="1"><h3><ko>측정의<br>어려움</ko><en>Hard to<br>measure</en></h3></div>
-    <div class="fail" data-b="1"><div class="stat"><p class="n">11%</p><p><ko>하고 싶은 말을<br>다 하고 나온 환자</ko><en>of patients said<br>all they meant to</en></p></div>
-      <div class="col f1 g8"><h3><ko>설명의 실패</ko><en>Failure to explain</en></h3><p><ko>짧은 진료에서 <b>몇 주를 기억만으로</b> 다시 짜 맞춰야 한다.</ko><en>One short visit rebuilds <b>weeks from memory</b>.</en></p><div class="f1"></div><p class="to g">→ <ko>매일 통화 · 진료 준비 한 장</ko><en>Daily call · one-page visit prep</en></p></div></div>
-    <div class="fail" data-b="1"><div class="stat"><p class="n">15.7%</p><p><ko>의원의 PHQ-9<br>재평가 시행률</ko><en>PHQ-9 re-assessment<br>rate at clinics</en></p></div>
-      <div class="col f1 g8"><h3><ko>판단의 실패</ko><en>Failure to judge</en></h3><p><ko>진술 말고는 근거가 없어, 약을 바꿔도 <b>확인할 데이터가 없다.</b></ko><en><b>No data</b> beyond what she says to check a med change.</en></p><div class="f1"></div><p class="to">→ <ko>임상가 화면 · PHQ-9 재평가</ko><en>Clinician screen · PHQ-9</en></p></div></div>
-    <div style="display:flex;align-items:center" data-b="2"><h3><ko>개입의<br>어려움</ko><en>Hard to<br>intervene</en></h3></div>
-    <div class="fail" data-b="2"><div class="stat"><p class="n">3.3%</p><p><ko>정신건강 앱을<br>30일 뒤에도<br>쓰는 사람</ko><en>still use a mental<br>health app<br>after 30 days</en></p></div>
-      <div class="col f1 g8"><h3><ko>지속의 실패</ko><en>Failure to persist</en></h3><p><ko>나빠질수록 병원은 멀어지는데, 그 사이 쓸 <b>도구가 없다.</b></ko><en>Worse days push the clinic away, with <b>nothing to use</b> in between.</en></p><div class="f1"></div><p class="to g">→ <ko>페치의 전화 · 오늘 한 걸음</ko><en>Fetch's call · one step today</en></p></div></div>
-    <div class="fail" data-b="2"><div class="stat"><p class="n"><ko>6.4분</ko><en>6.4 min</en></p><p><ko>외래 재진<br>1회 진료 시간<br>(전 진료과)</ko><en>per follow-up<br>visit (all<br>specialties)</en></p></div>
-      <div class="col f1 g8"><h3><ko>연결의 실패</ko><en>Failure to connect</en></h3><p><ko>회복은 진료실 밖에서 일어나는데, 병원은 <b>그 시간에 닿지 않는다.</b></ko><en>Recovery happens outside; the clinic <b>can't reach that time.</b></en></p><div class="f1"></div><p class="to">→ <ko>회기 사이 실천 · 안전 신호</ko><en>Session practice · safety flags</en></p></div></div>
-  </div>
-  <p class="foot"><ko>출처: Barry 외, BMJ 2000(35명 중 4명) · 심평원 우울증 외래 2차 적정성 평가 · Baumel 외, JMIR 2019 · 2020 전국의사조사(전 진료과)</ko><en>Sources: Barry et al., BMJ 2000 · HIRA quality review (Korea) · Baumel et al., JMIR 2019 · 2020 Korean Physician Survey</en></p>
-  <aside class="notes"><ko>진료 사이 몇 주 동안 네 가지가 실패합니다. 먼저 측정이에요. 환자는 몇 주를 기억만으로 설명해야 하고, 하고 싶은 말을 다 하고 나오는 환자는 11%뿐입니다. 의사는 진술 말고는 판단할 근거가 없어서, 의원에서 PHQ-9로 다시 재는 비율이 15.7%에 그칩니다. (→) 다음은 개입이에요. 나빠질수록 병원은 멀어지는데 그 사이 쓸 도구가 없고, 정신건강 앱을 30일 뒤에도 쓰는 사람은 3.3%입니다. 병원은 6분 남짓한 진료 말고는 그 시간에 닿지 못합니다.</ko><en>Four things fail in the weeks between visits. First, measurement. Patients have to rebuild weeks from memory, and only 11% leave having said everything they meant to. Doctors have little to judge by beyond what they hear; Korean clinics re-check the PHQ-9 only 15.7% of the time. (→) Then intervention. As people get worse the clinic feels farther away, and there's nothing to use in between: only 3.3% still use a mental health app after 30 days. And the clinic can't reach that time beyond a six-minute visit.</en></aside>
-</section>
+<section class="s editorial " id="voices" data-bg="light" data-sec="main" data-t="25" data-toc="problem"><h2 class="e-title"><ko>고객이 들려준 세 가지 어려움</ko><en>Three difficulties customers described</en></h2><div class="e-body"><div class="quotes"><blockquote><p class="quote"><ko>“몇 번 시도 했는데 안보니까 그냥 안챙김”</ko><en>“I tried a few times, but they did not look, so I stopped bringing it.”</en></p><p class="caption"><ko>환자 · 태우-환자5</ko><en>Patient · Taewoo-P5</en></p><p class="quote-insight"><ko>기록을 남겨도 진료에서 쓰이지 않음</ko><en>Records are not always used during a visit</en></p></blockquote><blockquote><p class="quote"><ko>“같은 말만 반복하고 의미 없는 것 같아서 관뒀어요”</ko><en>“It kept repeating the same things and felt meaningless, so I stopped.”</en></p><p class="caption"><ko>환자 · 다민-환자7</ko><en>Patient · Damin-P7</en></p><p class="quote-insight"><ko>AI의 반응과 수용성에 차이가 있음</ko><en>AI acceptance depends on the interaction</en></p></blockquote><blockquote><p class="quote"><ko>“증상이 심해진 걸 의사한테 잘 얘기 안 하는 사람이 너무 많았어요”</ko><en>“Many people did not really tell their doctor that symptoms had worsened.”</en></p><p class="caption"><ko>상담사 1명</ko><en>One counselor</en></p><p class="quote-insight"><ko>환자가 고른 변화를 전달할 수단이 필요</ko><en>Patients need a way to share changes they choose</en></p></blockquote></div></div><p class="foot"><ko>E5 2차 자료 8–10쪽 · 환자 17명·상담사 1명의 질적 인터뷰. 영어는 번역. 전체 환자·상담사로 일반화하지 않습니다.</ko><en>E5 discovery, pp. 8–10 · qualitative interviews with 17 patients and one counselor. English is translated. Not population estimates.</en></p><aside class="notes"><ko>고객이 들려준 세 가지 어려움</ko><en>Three difficulties customers described</en></aside></section>
 
-<!-- ═══════════ 3 · 고객과 시장 ═══════════ -->
-<section class="s" id="customer" data-bg="light" data-sec="main" data-toc="customer" data-t="25" style="gap:36px">
-  <div class="row">
-    <div class="card f1 col g16" data-in style="--i:2"><p class="eb"><ko>쓰는 사람</ko><en>Users</en></p><p class="big" style="color:var(--ink)"><ko>19.4만 명</ko><en>194K</en></p><h3><ko>진료·상담 중인 20대</ko><en>People in their 20s in care</en></h3><p><ko>2024년 우울증 진료 인원 중 가장 많은 연령대. 전체 110.7만 명은 2018년보다 47% 늘었다.</ko><en>The largest age group among 1.107M people treated for depression in Korea in 2024, a total up 47% since 2018.</en></p></div>
-    <div class="card f1 col g16" data-in style="--i:3"><p class="eb"><ko>데려오는 사람</ko><en>Referrers</en></p><p class="big" style="color:var(--ink)"><ko>무료</ko><en>Free</en></p><h3><ko>대학 상담센터 · 정신과 의원</ko><en>Counseling centers · clinics</en></h3><p><ko>상담사·의사 화면은 늘 무료. 상담사 한 명이 재학생 212~1,505명을 맡는다.</ko><en>Counselor and doctor screens are always free. One university counselor covers 212–1,505 students.</en></p></div>
-    <div class="card f1 col g16" data-in style="--i:4"><p class="eb"><ko>내는 사람</ko><en>Payers</en></p><p class="big" style="color:var(--ink)">₩4,900~</p><h3><ko>환자 본인, 또는 학교</ko><en>The patient, or the school</en></h3><p><ko>월 구독. 대학 상담센터는 지원금으로 학생 구독을 미리 낸다.</ko><en>Monthly subscription. University centers prepay student plans from their support budget.</en></p></div>
-  </div>
-  <div class="row" data-in style="--i:5">
-    <div class="f1 col g8" style="background:var(--tint);border-radius:20px;padding:22px 32px"><p class="num" style="font:800 34px/1.2 var(--num);color:var(--green)"><ko>TAM 연 1,315억 원</ko><en>TAM ₩131.5B/yr</en></p><p class="sm"><ko>우울증 진료 110.7만 명<br>× 플러스 연 11.88만 원</ko><en>1.107M in depression care × Plus ₩118,800/yr (≈ $94M)</en></p></div>
-    <div class="f1 col g8" style="background:var(--tint);border-radius:20px;padding:22px 32px"><p class="num" style="font:800 34px/1.2 var(--num);color:var(--green)"><ko>SAM 연 457억 원</ko><en>SAM ₩45.7B/yr</en></p><p class="sm"><ko>20·30대 우울증 진료 38.5만 명<br>× 연 11.88만 원</ko><en>385K people in their 20s–30s × ₩118,800/yr (≈ $33M)</en></p></div>
-    <div class="f1 col g8" style="background:var(--leaf);border-radius:20px;padding:22px 32px"><p class="num" style="font:800 34px/1.2 var(--num);color:#FFFFFD"><ko>SOM 3년차 연 약 10.6억 원</ko><en>SOM yr 3 ≈ ₩1.06B/yr</en></p><p class="sm" style="color:#F2FBE9"><ko>상담센터 150곳 · 의원 300곳<br>유료 약 1.1만 명 (가설)</ko><en>~11K paying from 150 centers and 300 clinics (hypothesis, ≈ $0.75M)</en></p></div>
-  </div>
-  <p class="foot"><ko>출처: 건강보험심사평가원(2024 우울증 진료 인원) · 국민건강보험공단 자료(언론 보도) · 한국대학교육협의회(2022). 가격과 SOM은 가설(계산은 부록 E).</ko><en>Sources: HIRA (2024 depression care) · NHIS data (press) · Korean Council for University Education (2022). Prices and SOM are hypotheses (Appendix E); $1 = ₩1,400.</en></p>
-  <aside class="notes"><ko>쓰는 사람은 진료나 상담을 받고 있는 20대입니다. 2024년 우울증 진료 인원 중 가장 많은 19만 4천 명이에요. 데려오는 사람은 상담사와 의사고, 이분들께는 늘 무료입니다. 돈은 환자 본인이 내거나, 대학 상담센터가 지원금으로 학생 몫을 미리 냅니다.</ko><en>Our users are people in their 20s who are already in treatment or counseling: 194,000 in Korea in 2024, the largest age group. Counselors and doctors bring them in, and their screens are always free. The patient pays, or a university counseling center prepays for its students from its support budget.</en></aside>
-</section>
+<section class="s editorial " id="research" data-bg="light" data-sec="main" data-t="25" data-toc="problem"><h2 class="e-title"><ko>먼저 오는 안부, 진료 전에 보는 요약</ko><en>An incoming check-in. A summary before care.</en></h2><div class="e-body"><div class="cols"><div class="research-col"><p class="stat-number"><ko>87.9<span>%</span></ko><en>87.9<span>%</span></en></p><h3><ko>안부 문자에서 지지감을 느낌</ko><en>Felt supported by caring texts</en></h3><p class=""><ko>퇴원 후 안부 문자를 받은 청소년의 선택적 설문 응답자 264명 중 232명</ko><en>232 of 264 respondents to an optional survey of adolescents receiving postdischarge caring texts</en></p><p class="caption"><ko>약 88% · Fechner나 AI에 대한 평가가 아님</ko><en>About 88% · not an evaluation of Fechner or AI</en></p></div><div class="research-col"><p class="stat-number"><ko>74.1<span>%</span></ko><en>74.1<span>%</span></en></p><h3><ko>진료 전 대시보드 확인 의향</ko><en>Would consult a pre-visit dashboard</en></h3><p class=""><ko>임상가 139명 중 103명. 실제 도입률이 아닌 설문 응답</ko><en>103 of 139 clinicians. A stated intention, not an observed adoption rate</en></p><p class="caption"><ko>시간 부담을 줄이고 해석하기 쉬워야 함</ko><en>The information must be easy to interpret and fit the workflow</en></p></div></div></div><p class="foot"><ko><a href="https://pediatrics.jmir.org/2024/1/e51570/" target="_blank" rel="noopener">Caring Contacts, 2024</a> · <a href="https://formative.jmir.org/2022/11/e33676/" target="_blank" rel="noopener">Sterling 외, 2022</a> · 외부 연구 근거</ko><en><a href="https://pediatrics.jmir.org/2024/1/e51570/" target="_blank" rel="noopener">Caring Contacts, 2024</a> · <a href="https://formative.jmir.org/2022/11/e33676/" target="_blank" rel="noopener">Sterling et al., 2022</a> · external research</en></p><aside class="notes"><ko>먼저 오는 안부, 진료 전에 보는 요약</ko><en>An incoming check-in. A summary before care.</en></aside></section>
 
+<section class="s editorial " id="traction" data-bg="light" data-sec="main" data-t="25" data-toc="traction"><h2 class="e-title"><ko>고객을 만나고, 함께 검증할 기반을 만들었습니다</ko><en>Building a base for customer validation</en></h2><div class="e-body"><div class="e-grid2"><div class="panel "><h3><ko>400건+ 연락</ko><en>400+ outreach contacts</en></h3><p class=""><ko>상담센터 메일 발송 등 접촉 활동<br><span class="caption">자료 기준은 발송 건수 · 고유 기관 수와 구별</span></ko><en>Outreach including emails to counseling centers<br><span class="caption">Counts sent contacts, not deduplicated institutions</span></en></p></div><div class="panel "><h3><ko>18명 인터뷰</ko><en>18 interviews</en></h3><p class=""><ko>환자 17명 · 상담사 1명 · 의사 0명<br><span class="caption">환자는 커뮤니티·지인 소개로 모집</span></ko><en>17 patients · one counselor · no doctors yet<br><span class="caption">Patients recruited through communities and referrals</span></en></p></div><div class="panel "><h3><ko>20명 디스코드</ko><en>20 Discord members</en></h3><p class=""><ko>영어 15명 · 한국어 5명<br><span class="caption">지속적인 피드백 채널 · 팀 최신 집계</span></ko><en>15 English-speaking · 5 Korean-speaking<br><span class="caption">Ongoing feedback channel · latest team report</span></en></p></div><div class="panel "><h3><ko>3곳 PoC 접점</ko><en>3 PoC institution contacts</en></h3><p class=""><ko>기관별 협의·합의 상태를 관리<br><span class="caption">첨부 확인: 대학 2곳 구두합의 · 추가 1곳 단계 확인 중</span></ko><en>Track discussions and agreements by institution<br><span class="caption">Attachments: two verbal university agreements; third status to confirm</span></en></p></div></div></div><p class="foot"><ko>각 활동은 모집 경로·대상이 달라 단일 전환 퍼널이 아닙니다. 디스코드·PoC는 팀 보고이며 PoC 완료 실적이 아닙니다.</ko><en>Different channels and populations; these are not one conversion funnel. Discord and PoC counts are team-reported, not completed PoCs.</en></p><aside class="notes"><ko>고객을 만나고, 함께 검증할 기반을 만들었습니다</ko><en>Building a base for customer validation</en></aside></section>
 
+<section class="s editorial " id="learning" data-bg="light" data-sec="main" data-t="25" data-toc="traction"><h2 class="e-title"><ko>인터뷰 이후, 네 가지를 바꿨습니다</ko><en>Four decisions changed after interviews</en></h2><div class="e-body"><table class="e-table "><thead><tr><th scope="col"><ko>항목</ko><en>Area</en></th><th scope="col"><ko>기존 구상</ko><en>Earlier concept</en></th><th scope="col"><ko>현재 우선순위</ko><en>Current priority</en></th></tr></thead><tbody><tr><td><ko>데이터</ko><en>Data</en></td><td><ko>센서 기록이 핵심 가치</ko><en>Passive sensing as the core</en></td><td><ko>대화·설문·실천 기록 중심, 센서는 보조</ko><en>Conversation, check-ins and actions first; sensors support</en></td></tr><tr><td><ko>상호작용</ko><en>Interaction</en></td><td><ko>음성 데일리콜 우선</ko><en>Voice calls first</en></td><td><ko>텍스트 에이전트 우선 · 음성 MVP 보류</ko><en>Text agent first; voice MVP deferred</en></td></tr><tr><td><ko>고객</ko><en>Customer</en></td><td><ko>우울증이라는 질환명</ko><en>Depression as a broad diagnosis</en></td><td><ko>진료 사이 실천·전달이 어려운 치료 이용자</ko><en>People in care who struggle with actions and communication</en></td></tr><tr><td><ko>연결</ko><en>Care connection</en></td><td><ko>앱 내부 기록 축적</ko><en>Records inside an app</en></td><td><ko>환자 선택 요약을 실제 진료 흐름에 연결</ko><en>Patient-selected summaries in the actual care workflow</en></td></tr></tbody></table><p class="takeaway"><ko>박은우 대표 멘토링: 시장을 좁게, 기술보다 문제 정의에 집중</ko><en>Mentoring from Eunwoo Park: narrow the market and focus on the problem</en></p></div><p class="foot"><ko>E5 2차 자료 7·12·14쪽. 후속 아이디어는 현재 MVP와 구별합니다.</ko><en>E5 discovery, pp. 7, 12, 14. Later ideas are separate from the current MVP.</en></p><aside class="notes"><ko>인터뷰 이후, 네 가지를 바꿨습니다</ko><en>Four decisions changed after interviews</en></aside></section>
 
+<section class="s editorial " id="sol-id" data-bg="light" data-sec="main" data-t="25" data-toc="sol"><h2 class="e-title"><ko>먼저 묻고, 실천을 돕고, 진료에 전합니다</ko><en>Ask first. Support action. Share with care.</en></h2><div class="e-body"><div class="cols"><div class="panel numbered"><h3><ko>01 · 먼저 묻는다</ko><en>01 · Reach out</en></h3><p class=""><ko>사용자가 정한 시간에 짧은 안부<br>이전 대화의 맥락으로 질문</ko><en>A short check-in at a chosen time<br>Questions grounded in earlier conversations</en></p></div><div class="panel numbered"><h3><ko>02 · 실천을 돕는다</ko><en>02 · Help with a step</en></h3><p class=""><ko>본인이 고른 오늘 할 일 하나<br>의사·상담사 과제와 연결</ko><en>One action the person chooses<br>Connected to clinician-assigned tasks</en></p></div><div class="panel numbered"><h3><ko>03 · 진료에 전한다</ko><en>03 · Bring it to care</en></h3><p class=""><ko>일상 변화와 실천 경험을 정리<br>보여 줄 내용은 환자가 선택</ko><en>Summarize changes and actions<br>The patient chooses what to share</en></p></div></div><p class="takeaway"><ko>다음 진료에서 정한 계획이 다시 일상의 실천으로 이어집니다.</ko><en>The next care plan becomes the next daily step.</en></p></div><p class="foot"><ko>텍스트 우선 MVP 설계 · 진단·치료 효과를 검증한 제품이 아닙니다. 판단과 치료 결정은 의료진의 역할입니다.</ko><en>Text-first MVP design · clinical efficacy has not been established. Diagnosis and treatment decisions remain with clinicians.</en></p><aside class="notes"><ko>먼저 묻고, 실천을 돕고, 진료에 전합니다</ko><en>Ask first. Support action. Share with care.</en></aside></section>
 
+<section class="s editorial lr" id="text-checkin" data-bg="light" data-sec="main" data-t="35" data-toc="sol" data-live="text-checkin"><h2 class="e-title"><ko>앱을 열기 전에,<br>페치가 먼저 묻습니다</ko><en>Fetch reaches out<br>before the app is opened</en></h2><div class="e-body"><h3><ko>짧게 묻고, 글로 답하기</ko><en>A short question, a text reply</en></h3><p class=""><ko>안부 메시지에서 시작해 오늘의 기분과 실천을 돌아봅니다.</ko><en>Start with an incoming message, then reflect on mood and daily actions.</en></p><h3><ko>쉬는 날과 연락 시간을 직접 선택</ko><en>Control the timing and take days off</en></h3><p class=""><ko>먼저 연락하되 답을 강요하지 않습니다. 음성은 후속 확장입니다.</ko><en>Reach out without demanding a response. Voice is a later expansion.</en></p></div><p class="foot"><ko>기존 브라우저 시안으로 텍스트 흐름 시연 · 예시 데이터 · 자동 연락의 실제 운영은 베타에서 검증</ko><en>Text-flow demonstration in the browser prototype · synthetic data · delivery operations to be tested in beta</en></p><aside class="notes"><ko>앱을 열기 전에,<br>페치가 먼저 묻습니다</ko><en>Fetch reaches out<br>before the app is opened</en></aside></section>
 
+<section class="s editorial lr" id="c1-step" data-bg="light" data-sec="main" data-t="30" data-toc="sol" data-live="c1-step"><h2 class="e-title"><ko>오늘 할 일 하나,<br>시작할 수 있는 크기로</ko><en>One action today,<br>small enough to start</en></h2><div class="e-body"><h3><ko>내가 고른 목표와 선생님의 과제</ko><en>A chosen goal and a clinician’s task</en></h3><p class=""><ko>언제, 얼마나, 막히면 어떻게 할지 먼저 정합니다.</ko><en>Decide when, how much, and what to do if it feels too hard.</en></p><h3><ko>실천과 경험을 다음 만남에 전달</ko><en>Bring the action and experience to care</en></h3><p class=""><ko>완료 여부뿐 아니라 어려웠던 점도 남깁니다. 센서 데이터는 보조로 사용합니다.</ko><en>Record what happened and what was difficult. Sensor data is supplementary.</en></p></div><p class="foot"><ko>프로토타입 시연 · 실천 지속성 향상은 검증할 목표입니다.</ko><en>Prototype demonstration · better persistence is a hypothesis to test.</en></p><aside class="notes"><ko>오늘 할 일 하나,<br>시작할 수 있는 크기로</ko><en>One action today,<br>small enough to start</en></aside></section>
 
+<section class="s editorial wide-live" id="c3-doctor" data-bg="light" data-sec="main" data-t="35" data-toc="sol" data-live="c3-doctor"><h2 class="e-title"><ko>환자가 고른 내용을, 진료 전 한 장으로</ko><en>A patient-selected summary before care</en></h2><div class="e-body"><p class="demo-caption"><ko>환자 준비 화면과 상담사·의사 요약을 연결합니다.</ko><en>Connect patient preparation with counselor and physician summaries.</en></p></div><p class="foot"><ko>프로토타입 · 생성 데이터 · 기록·질문·실천 경험을 전달하며 AI가 진단이나 약물 변경을 결정하지 않습니다.</ko><en>Prototype · synthetic data · shares records, questions and actions; AI does not diagnose or decide medication changes.</en></p><aside class="notes"><ko>수아가 고른 질문, 일상 변화, 실천 경험을 진료 전 한 장으로 봅니다. 방향키로 근거 화면을 열 수 있습니다. 상담사 화면과 자유 체험은 데모 부록에 있습니다.</ko><en>Review selected questions, daily changes and actions before a visit. Advance to inspect the evidence view. Counselor and free exploration screens are in the demo appendix.</en></aside></section>
 
+<section class="s editorial " id="compete" data-bg="light" data-sec="main" data-t="25" data-toc="compete"><h2 class="e-title"><ko>일상의 시작과 진료 연결을 함께 설계합니다</ko><en>Designing daily engagement and care linkage together</en></h2><div class="e-body"><table class="e-table comparison"><thead><tr><th scope="col"><ko>비교 기준</ko><en>Criterion</en></th><th scope="col"><ko>기분·일기 앱</ko><en>Mood / diary</en></th><th scope="col"><ko>AI 챗봇</ko><en>AI chatbot</en></th><th scope="col"><ko>상담·진료</ko><en>Usual care</en></th><th scope="col"><ko>디지털 치료제</ko><en>Digital therapy</en></th><th scope="col"><ko>Fechner</ko><en>Fechner</en></th></tr></thead><tbody><tr><td><ko>먼저 연락</ko><en>Proactive contact</en></td><td><ko>△ 알림</ko><en>△ Reminders</en></td><td><ko>△ 제품별</ko><en>△ Varies</en></td><td><ko>△ 기관별</ko><en>△ Varies</en></td><td><ko>△ 제품별</ko><en>△ Varies</en></td><td><ko>● 설계</ko><en>● Designed</en></td></tr><tr><td><ko>기록 부담 완화</ko><en>Lower logging burden</en></td><td><ko>△ 직접 입력</ko><en>△ Self-entry</en></td><td><ko>△ 대화 입력</ko><en>△ Conversation</en></td><td><ko>△ 회상 중심</ko><en>△ Recall</en></td><td><ko>△ 과제 입력</ko><en>△ Activities</en></td><td><ko>● 대화·체크</ko><en>● Chat / check-in</en></td></tr><tr><td><ko>개인 맥락 기억</ko><en>Personal context</en></td><td><ko>△ 기록 기반</ko><en>△ Logs</en></td><td><ko>△ 제품별</ko><en>△ Varies</en></td><td><ko>● 치료 관계</ko><en>● Care history</en></td><td><ko>△ 프로그램</ko><en>△ Program</en></td><td><ko>● 설계</ko><en>● Designed</en></td></tr><tr><td><ko>일상 실천 지원</ko><en>Everyday actions</en></td><td><ko>△ 제품별</ko><en>△ Varies</en></td><td><ko>△ 조언 중심</ko><en>△ Advice</en></td><td><ko>● 과제 제안</ko><en>● Care tasks</en></td><td><ko>● 치료 과제</ko><en>● Therapy tasks</en></td><td><ko>● 과제 연결</ko><en>● Linked tasks</en></td></tr><tr><td><ko>상태 변화 구조화</ko><en>Structured changes</en></td><td><ko>● 추이 기록</ko><en>● Trends</en></td><td><ko>△ 제품별</ko><en>△ Varies</en></td><td><ko>● 임상 평가</ko><en>● Assessment</en></td><td><ko>● 제품 목적</ko><en>● Intended use</en></td><td><ko>● 요약 설계</ko><en>● Summary design</en></td></tr><tr><td><ko>진료 흐름 연결</ko><en>Care workflow</en></td><td><ko>△ 공유 기능</ko><en>△ Sharing</en></td><td><ko>△ 임상형 제품</ko><en>△ Clinical tools</en></td><td><ko>● 핵심 역할</ko><en>● Core role</en></td><td><ko>△ 제품별</ko><en>△ Varies</en></td><td><ko>● 핵심 설계</ko><en>● Core design</en></td></tr></tbody></table><p class="takeaway"><ko>기능의 개수보다, 환자의 실천이 다음 진료에서 쓰이는 연결에 집중합니다.</ko><en>The focus is a connection: daily actions that can be used in the next visit.</en></p></div><p class="foot"><ko>팀 자체 정성 평가 · 2026.11 · ● 핵심 역할/설계, △ 제품·기관별 차이. Fechner는 프로토타입이며 구현·효과 검증은 진행 전입니다.</ko><en>Team qualitative assessment · Nov 2026 · ● core role/design, △ varies. Fechner is a prototype; implementation and effectiveness require validation.</en></p><aside class="notes"><ko>일상의 시작과 진료 연결을 함께 설계합니다</ko><en>Designing daily engagement and care linkage together</en></aside></section>
 
+<section class="s editorial " id="positioning" data-bg="light" data-sec="main" data-t="25" data-toc="compete"><h2 class="e-title"><ko>차별화의 중심: 먼저 연락하고, 진료로 연결</ko><en>Positioning: reach out first and connect to care</en></h2><div class="e-body"><div class="cols"><div class="position"><div class="axis-top"><ko>진료·상담 흐름에 연결</ko><en>Connected to clinical care</en></div><div class="quad"><div><ko>기존 상담·진료<br>일부 디지털 치료제</ko><en>Usual care<br>Some digital therapies</en></div><div class="target"><strong>Fechner</strong><span><ko>목표 위치</ko><en>Target position</en></span><small><ko>선제 접촉 + 실천 + 요약</ko><en>Outreach + action + summary</en></small></div><div><ko>기분·일기 앱</ko><en>Mood and diary apps</en></div><div><ko>일부 AI 컴패니언</ko><en>Some AI companions</en></div></div><div class="axis-bottom"><ko>진료와 별개</ko><en>Separate from care</en></div><div class="axis-x"><span><ko>사용자가 시작</ko><en>User initiates</en></span><span><ko>서비스가 먼저 연락</ko><en>Service initiates</en></span></div></div><div class="position-copy"><h3><ko>독창성 3가지</ko><en>Three design choices</en></h3><p class=""><ko><b>선제 접촉</b> · 사용자가 여는 부담을 줄임<br><b>실천과 기록</b> · 과제 수행 경험을 남김<br><b>환자 선택 요약</b> · 진료에서 확인할 내용으로</ko><en><b>Proactive contact</b> · reduce the effort of opening an app<br><b>Actions and records</b> · capture the experience<br><b>Patient-selected summaries</b> · ready for the next visit</en></p><h3><ko>진입장벽 구축 계획</ko><en>Building defensibility</en></h3><p class=""><ko>기관 협력과 업무 흐름 정착<br>동의 기반의 개인 맥락 축적<br>실제 사용 피드백으로 제품 개선</ko><en>Institutional relationships and workflow fit<br>Consented personal context<br>Product learning from real use</en></p></div></div></div><p class="foot"><ko>팀의 개념적 포지셔닝 · 범주 내 예외가 있습니다. Limbic Care 등 임상 연결 서비스 존재. 시장 유일성·네트워크 효과를 입증한 도표가 아닙니다.</ko><en>Conceptual team positioning; categories have exceptions. Clinical tools such as Limbic Care exist. This does not establish uniqueness or network effects.</en></p><aside class="notes"><ko>차별화의 중심: 먼저 연락하고, 진료로 연결</ko><en>Positioning: reach out first and connect to care</en></aside></section>
 
+<section class="s editorial " id="customer" data-bg="light" data-sec="main" data-t="25" data-toc="customer"><h2 class="e-title"><ko>초기 고객은 좁게, 확장 시장은 단계적으로</ko><en>A focused first customer, a staged market expansion</en></h2><div class="e-body"><p class="lead"><ko><b>초기 고객</b> · 대학 상담·정신과 치료 중, 회기 사이 실천과 진료 전달에 어려움이 있는 20·30대</ko><en><b>Initial customer</b> · people in their 20s–30s in care who struggle with daily actions and communication</en></p><div class="cols"><div class="panel "><h3><ko>TAM · 연 5.9조 원</ko><en>TAM · ₩5.9T / year</en></h3><p class=""><ko>한국·영어권 약 2,400만 명<br>국가별 치료·처방 통계 기반 추정</ko><en>About 24M across Korea and English markets<br>Estimated from treatment / prescription statistics</en></p></div><div class="panel "><h3><ko>SAM · 연 2.3조 원</ko><en>SAM · ₩2.3T / year</en></h3><p class=""><ko>20·30대 약 920만 명<br>연령 구간과 구독료 가정 적용</ko><en>About 9.2M people in their 20s–30s<br>Age-band and subscription assumptions</en></p></div><div class="panel accent"><h3><ko>SOM · 3년차 30만 명</ko><en>SOM · 300K in year 3</en></h3><p class=""><ko>SAM의 약 3.3% · 확장 목표<br>6,000개 기관 × 유료 50명</ko><en>About 3.3% of SAM · expansion target<br>6,000 institutions × 50 subscribers</en></p></div></div></div><p class="foot"><ko>시장액은 첨부 시드덱의 가정치. 미국 치료 인원·잉글랜드 처방 인원 등 정의가 달라 정밀 시장 조사 전 추정입니다. 초기 실증 범위와 구별합니다.</ko><en>Market estimates from the seed deck. US treatment and England prescription populations differ; estimates precede detailed market validation and exceed initial pilot scope.</en></p><aside class="notes"><ko>초기 고객은 좁게, 확장 시장은 단계적으로</ko><en>A focused first customer, a staged market expansion</en></aside></section>
 
+<section class="s editorial " id="bm-gtm" data-bg="light" data-sec="main" data-t="25" data-toc="customer"><h2 class="e-title"><ko>대학에서 검증하고, 의원으로 확장합니다</ko><en>Validate at universities, then expand into clinics</en></h2><div class="e-body"><div class="cols"><div class="panel "><h3><ko>01 · 대학 상담센터</ko><en>01 · University centers</en></h3><p class=""><ko>2027년 3–6월 PoC 목표<br>환자 실천과 상담 전 요약 검증<br><b>다음 단계 조건:</b> 반복 사용·현장 활용</ko><en>Target PoC: March–June 2027<br>Test actions and pre-session summaries<br><b>Gate:</b> repeat use and workflow adoption</en></p></div><div class="panel "><h3><ko>02 · 정신건강의학과</ko><en>02 · Psychiatry clinics</en></h3><p class=""><ko>짧은 진료 전 요약으로 진입<br>환자 본인 결제와 소개 경로 검증<br><b>다음 단계 조건:</b> 재사용·유료 전환</ko><en>Enter with a short pre-visit summary<br>Test self-pay and referral channels<br><b>Gate:</b> repeat use and conversion</en></p></div><div class="panel "><h3><ko>03 · 영어권 시장</ko><en>03 · English markets</en></h3><p class=""><ko>현지 상담센터·치료사와 검증<br>가격·언어·데이터 운영 현지화<br><b>다음 단계 조건:</b> 현지 운영 적합성</ko><en>Validate with local centers and therapists<br>Localize pricing, language and data operations<br><b>Gate:</b> local operating fit</en></p></div></div></div><p class="foot"><ko>순차 진입 전략과 일정은 목표입니다. 무료 의료진 화면을 유입 경로로 쓰되 실제 추천·전환율은 PoC에서 측정합니다.</ko><en>Sequence and dates are targets. Free clinician tools are an acquisition hypothesis; actual referral and conversion rates will be measured.</en></p><aside class="notes"><ko>대학에서 검증하고, 의원으로 확장합니다</ko><en>Validate at universities, then expand into clinics</en></aside></section>
 
+<section class="s editorial " id="bm-plans" data-bg="light" data-sec="main" data-t="25" data-toc="channel"><h2 class="e-title"><ko>의료진은 무료, 환자는 구독</ko><en>Free for clinicians. Subscription for patients.</en></h2><div class="e-body"><div class="cols"><div class="price-plan"><p class="eyebrow"><ko>의사·상담사</ko><en>Physicians and counselors</en></p><p class="price"><ko>무료</ko><en>Free</en></p><p class=""><ko>환자 선택 요약과 실천 기록 확인<br>기관 도입과 사용 부담을 낮춤</ko><en>Review selected summaries and actions<br>Lower the barrier to adoption</en></p></div><div class="price-plan primary"><p class="eyebrow"><ko>국내 환자 구독 · 가정</ko><en>Korean patient subscription · proposed</en></p><p class="price"><ko>₩9,900<span>/월</span></ko><en>₩9,900<span>/mo</span></en></p><p class=""><ko>텍스트 에이전트·실천 지원<br>구독 범위와 결제 의향을 베타에서 검증</ko><en>Text agent and action support<br>Validate scope and willingness to pay</en></p></div><div class="price-plan"><p class="eyebrow"><ko>영어권 구독 · 가정</ko><en>English-market subscription · proposed</en></p><p class="price"><ko>$14.99<span>/월</span></ko><en>$14.99<span>/mo</span></en></p><p class=""><ko>현지 고객과 가격 검증<br>기관 지원 결제는 선택 사항</ko><en>Validate pricing with local users<br>Institution-sponsored payment is optional</en></p></div></div><p class="takeaway"><ko>기관이 권유하고, 환자가 선택합니다. 지원 기관은 환자 구독료를 대신 낼 수 있습니다.</ko><en>Clinicians recommend; patients choose. Sponsoring institutions may cover a patient’s subscription.</en></p></div><p class="foot"><ko>가격·유료 범위는 가정. 음성은 현재 MVP 구독 모델에 포함하지 않습니다. 위기 연락 안내는 무료 원칙.</ko><en>Prices and paid scope are assumptions. Voice is outside the current MVP model. Crisis-contact guidance remains free.</en></p><aside class="notes"><ko>의료진은 무료, 환자는 구독</ko><en>Free for clinicians. Subscription for patients.</en></aside></section>
 
+<section class="s editorial " id="bm-pl" data-bg="light" data-sec="main" data-t="25" data-toc="pl"><h2 class="e-title"><ko>텍스트 우선 모델의 한 명·한 달</ko><en>One subscriber, one month: a text-first model</en></h2><div class="e-body"><div class="economics"><table class="e-table "><thead><tr><th scope="col"><ko>항목</ko><en>Item</en></th><th scope="col"><ko>원 / 유료 사용자·월</ko><en>KRW / subscriber-month</en></th></tr></thead><tbody><tr><td><ko>소비자 가격 → VAT 제외 매출 가정</ko><en>Consumer price → assumed revenue excluding VAT</en></td><td><ko>9,900 → 9,000</ko><en>9,900 → 9,000</en></td></tr><tr><td><ko>결제·유통 수수료 · 순매출의 15% 가정</ko><en>Payment / distribution · assumed 15% of net revenue</en></td><td><ko>−1,350</ko><en>−1,350</en></td></tr><tr><td><ko>유료 사용자 AI·서버 비용 가정</ko><en>Assumed AI / server cost per subscriber</en></td><td><ko>−1,200</ko><en>−1,200</en></td></tr><tr><td><ko>무료 사용자 비용 배분 · 2명 × 600원</ko><en>Allocated free-user cost · 2 users × ₩600</en></td><td><ko>−1,200</ko><en>−1,200</en></td></tr><tr><td><ko>고정비 충당 전 기여이익</ko><en>Contribution before fixed costs</en></td><td><ko><b>5,250</b></ko><en><b>5,250</b></en></td></tr></tbody></table><div class="economics-result"><p class="mid"><ko>약 9,524명</ko><en>≈ 9,524</en></p><h3><ko>월 손익분기 유료 사용자</ko><en>Subscribers for monthly break-even</en></h3><p class=""><ko>월 고정비 5,000만 원 ÷ 5,250원<br>유료 1만 명이면 월 영업이익 약 250만 원</ko><en>₩50M monthly fixed cost ÷ ₩5,250<br>10K subscribers imply about ₩2.5M monthly operating profit</en></p></div></div></div><p class="foot"><ko>설계용 시뮬레이션 가정 · 실측 원가 아님 · VAT 10%, 수수료 기준·세금 처리는 실제 계약에 따라 재검토. 상세·민감도는 부록.</ko><en>Planning assumptions, not measured costs. Assumes 10% VAT; fee bases and tax treatment need contract-specific review. Sensitivity in appendix.</en></p><aside class="notes"><ko>텍스트 우선 모델의 한 명·한 달</ko><en>One subscriber, one month: a text-first model</en></aside></section>
 
-<!-- ═══════════ 솔루션 1 · 페치 한눈에 ═══════════ -->
-<section class="s" id="sol-id" data-bg="light" data-sec="main" data-toc="sol" data-t="30" style="gap:30px">
-  <h2 class="ft idt" data-in><ko>환자에게는 <em>먼저 연락하는 친구</em>,<br>선생님에게는 <em class="g">진료 사이를 재는 눈</em></ko><en>For patients, <em>a friend who reaches out first</em>.<br>For clinicians, <em class="g">eyes on the weeks between visits</em>.</en></h2>
-  <div class="vs" data-in style="--i:1">
-    <div class="vsr"><p class="vk"><ko>기존 앱</ko><en>Other apps</en></p><span class="nd"><ko>사용자</ko><en>User</en></span><i class="ar d"><b><ko>열어야</ko><en>has to open</en></b></i><span class="nd"><ko>앱</ko><en>App</en></span><p class="vt"><ko>기다리기만 한다 → 30일 뒤 <b>3.3%</b>만 남는다</ko><en>just waits → only <b>3.3%</b> remain at 30 days</en></p></div>
-    <div class="vsr me"><p class="vk"><ko>페치</ko><en>Fetch</en></p><span class="nd p"><ko>페치</ko><en>Fetch</en></span><i class="ar"><b><ko>먼저 연락</ko><en>reaches out</en></b></i><span class="nd"><ko>사용자</ko><en>User</en></span><i class="ar"><b><ko>대화가 기록으로</ko><en>talk becomes record</en></b></i><span class="nd g"><ko>진료 전 한 장</ko><en>Pre-visit page</en></span></div>
-  </div>
-  <div class="row pil" style="gap:16px" data-in>
-    <div class="pc"><p class="pk"><ko>① 잰다</ko><en>① Measure</en></p><h3><ko>폰은 알아서, 페치는 매일 물어서</ko><en>The phone on its own, Fetch by asking daily</en></h3><p class="sm"><ko>113개 일일 지표 + 매일 밤의 통화</ko><en>113 daily metrics + a nightly call</en></p></div>
-    <i class="arrow"></i>
-    <div class="pc"><p class="pk p"><ko>② 돕는다</ko><en>② Help</en></p><h3><ko>먼저 다가가고, 첫 걸음까지</ko><en>Reach out first, up to the first step</en></h3><p class="sm"><ko>전화로 먼저 챙기고 상담하면 ‘많이 나아졌다’ <b>55% → 80%</b></ko><en>Proactive phone care plus phone therapy: much improved <b>55% → 80%</b></en></p></div>
-    <i class="arrow"></i>
-    <div class="pc"><p class="pk k"><ko>③ 전한다</ko><en>③ Deliver</en></p><h3><ko>진료 전 1분, 달라진 것만</ko><en>One minute before the visit, only what changed</en></h3><p class="sm"><ko>측정 기반 진료 관해율 <b>29% → 74%</b></ko><en>Measurement-based care remission <b>29% → 74%</b></en></p></div>
-  </div>
-  <p class="loop" data-in><ko>↻ 선생님이 정한 계획은 다시 페치의 한 걸음이 된다. 셋은 하나의 기록으로 돈다.</ko><en>↻ The clinician's plan becomes Fetch's next step. All three run on one record.</en></p>
-  <aside class="notes"><ko>페치를 한 문장으로 말하면, 환자에게는 먼저 연락하는 친구, 선생님에게는 진료 사이를 재는 눈입니다. 기존 앱은 사용자가 열어 주기를 기다리고, 30일 뒤엔 3.3%만 남습니다. 페치는 반대로 먼저 연락하고, 그 대화가 기록이 되어 진료실의 한 장이 됩니다. 그래서 하는 일은 셋입니다. 잰다, 돕는다, 전한다. 그리고 선생님이 정한 계획은 다시 페치의 한 걸음이 됩니다.</ko><en>In one sentence: for patients, Fetch is a friend who reaches out first; for clinicians, it's eyes on the weeks between visits. Other apps wait to be opened, and only 3.3% remain after 30 days. Fetch reaches out first, and that conversation becomes the record that lands on one page in the clinic. So it does three things: measure, help, deliver. And the clinician's plan becomes Fetch's next step.</en></aside>
-</section>
+<section class="s editorial " id="scenarios" data-bg="light" data-sec="main" data-t="25" data-toc="pl"><h2 class="e-title"><ko>손익분기와 확장 목표를 따로 봅니다</ko><en>Separate break-even from the expansion target</en></h2><div class="e-body"><div class="cols"><div class="scenario"><p class="eyebrow"><ko>보수 운영 모델 · 목표</ko><en>Conservative operating model · target</en></p><h3><ko>2029년 2월경 월 손익분기</ko><en>Monthly break-even around February 2029</en></h3><p class=""><ko>유료 약 9,524명 이상<br>월 고정비 5,000만 원<br>기여이익 5,250원/명</ko><en>About 9,524 paying users<br>₩50M monthly fixed costs<br>₩5,250 contribution per subscriber</en></p><p class="caption"><ko>이 시점에 필요한 고객 수를 역산한 계획입니다. 월별 성장 실측에 따른 예측은 아닙니다.</ko><en>A plan working backward from the target date, not a forecast based on measured monthly growth.</en></p></div><div class="scenario expansion"><p class="eyebrow"><ko>확장 모델 · 3년차 목표</ko><en>Expansion model · year-3 target</en></p><p class="mid"><ko>30만 명</ko><en>300K paying users</en></p><h3><ko>도달 시 연환산 약 689억 원</ko><en>About ₩68.9B annualized at target</en></h3><p class=""><ko>한국 5만 × 9,900원 × 12개월<br>영어권 25만 × $14.99 × 12개월<br>환율 가정 $1 = 1,400원</ko><en>50K Korea × ₩9,900 × 12 months<br>250K English markets × $14.99 × 12<br>FX assumption: $1 = ₩1,400</en></p></div></div></div><p class="foot"><ko>모두 목표·가정. 689억 원은 구독 결제액 기준 연환산 규모이며 세금·수수료 차감 전입니다. 연말 30만 명이면 당해 연매출과 다릅니다.</ko><en>Targets and assumptions. ₩68.9B is annualized gross subscription billings before tax and fees, not year-3 recognized revenue if 300K is reached at year end.</en></p><aside class="notes"><ko>손익분기와 확장 목표를 따로 봅니다</ko><en>Separate break-even from the expansion target</en></aside></section>
 
-<!-- ═══════════ 솔루션 2 · 수아의 진료 사이 ═══════════ -->
-<section class="s" id="overview" data-bg="alt" data-sec="main" data-toc="sol" data-t="20" style="gap:30px">
-  <div class="tb"><h2 class="ft" data-in style="--i:1"><ko>수아의 진료 사이</ko><en>Sua's time between visits</en></h2>
-  <p data-in style="--i:2"><ko>수아(27)는 대학원생이다. 우울로 정신과 외래와 학생상담센터에 다닌다. <span class="mut">(예시 인물 · 생성한 데이터)</span></ko><en>Sua, 27, is a grad student in care for depression at a psychiatric clinic and her university counseling center. <span class="mut">(Example persona · generated data)</span></en></p></div>
-  <div class="tl" data-in style="--i:3">
-    <div class="ln"><i></i></div>
-    <div class="pt2" style="left:6%"><b></b><p><b2>8/20</b2><ko>지난 진료</ko><en>Last visit</en></p></div>
-    <div class="pt2 now" style="left:58%"><b></b><p><b2><ko>9/17 목</ko><en>Thu 9/17</en></b2><ko>오늘</ko><en>Today</en></p></div>
-    <div class="pt2" style="left:92%"><b></b><p><b2>9/24</b2><ko>다음 진료 · D-7</ko><en>Next visit · in 7 days</en></p></div>
-  </div>
-  <div class="row" style="gap:24px">
-    <div class="chap" data-in style="--i:4"><span class="n" style="background:var(--green)">1</span><h3><ko>잰다</ko><en>Measure</en></h3><p class="sm"><ko>밤 9시 반 페치의 전화, 그리고 폰이 알아서 잰 변화.</ko><en>Fetch's 9:30 PM call, and the changes the phone picked up.</en></p></div>
-    <div class="chap" data-in style="--i:5"><span class="n" style="background:var(--purple)">2</span><h3><ko>돕는다</ko><en>Help</en></h3><p class="sm"><ko>오늘 할 일 하나, 수업 전 전화, 말해 둔 일의 첫 걸음, 털어놓기.</ko><en>One thing today, a call before class, the first step on what she mentioned, venting.</en></p></div>
-    <div class="chap" data-in style="--i:6"><span class="n">3</span><h3><ko>전한다</ko><en>Deliver</en></h3><p class="sm"><ko>다음 날 아침 상담사, 9/24 진료 전 의사가 보는 1분.</ko><en>The counselor next morning, and the doctor's minute before 9/24.</en></p></div>
-  </div>
-  <div class="band" data-in style="--i:7"><p><ko>판단은 언제나 상담사와 의사의 몫. Fechner는 기록하고, 요약하고, 평소와 견줄 뿐 진단하지 않는다.</ko><en>Judgment always stays with the counselor and the doctor. Fechner records, summarizes and compares with her usual. It never diagnoses.</en></p></div>
-  <aside class="notes"><ko>한 사람으로 보겠습니다. 수아는 우울로 정신과와 학생상담센터에 다니는 대학원생이에요. 지난 진료는 8월 20일, 오늘은 9월 17일, 다음 진료는 일주일 뒤입니다. 잰다, 돕는다, 전한다 순서로 보겠습니다.</ko><en>Let's see it through one person. Sua is a grad student in care for depression at a psychiatric clinic and her campus counseling center. Her last visit was August 20, today is September 17, and the next visit is a week away. We'll go through measure, help, deliver.</en></aside>
-</section>
+<section class="s editorial " id="mvp" data-bg="light" data-sec="main" data-t="20" data-toc="build"><h2 class="e-title"><ko>지금은 검증 가능한 프로토타입 단계입니다</ko><en>A prototype ready to test the core workflow</en></h2><div class="e-body"><p class="stat-number"><ko>72개 커밋</ko><en>72 commits</en></p><p class="lead"><ko>팀이 보고한 프로토타입 제작 현황 · 제품 완성도나 실제 운영 성과를 뜻하지 않습니다.</ko><en>Team-reported prototype activity, not a measure of production readiness or real-world outcomes.</en></p><div class="cols"><div class="panel "><h3><ko>현재 시연</ko><en>Demonstrated now</en></h3><p class=""><ko>환자 앱과 의료진 화면<br>텍스트·실천·진료 준비 흐름<br>한국어·영어 시안</ko><en>Patient and clinician interfaces<br>Text, actions and visit preparation<br>Korean and English prototypes</en></p></div><div class="panel "><h3><ko>PoC 전 구현·검증</ko><en>Before the PoC</en></h3><p class=""><ko>동의와 계정·공유 권한<br>실제 메시지 운영과 사용 로그<br>요약 정확도와 데이터 처리</ko><en>Consent, accounts and sharing access<br>Message delivery and usage logs<br>Summary accuracy and data handling</en></p></div><div class="panel "><h3><ko>후속 확장</ko><en>Later expansion</en></h3><p class=""><ko>음성 통화<br>센서 수집 고도화<br>기관별 업무 흐름 연동</ko><en>Voice calls<br>Expanded sensor capture<br>Institution-specific integration</en></p></div></div></div><p class="foot"><ko>72개는 팀 제공 수치. 현재 화면은 생성 데이터 시연이며 운영 시스템·임상 검증 완료를 의미하지 않습니다.</ko><en>72 is a team-provided count. Screens use synthetic data and do not establish production readiness or clinical validation.</en></p><aside class="notes"><ko>지금은 검증 가능한 프로토타입 단계입니다</ko><en>A prototype ready to test the core workflow</en></aside></section>
 
-<!-- ═══════════ ① 잰다 ═══════════ -->
-<section class="s lr dark" id="c2-call" data-bg="night" data-sec="main" data-ch="1" data-live="c2-call" data-toc="sol" data-t="30">
-  <div class="tb"><p class="eb" data-in style="--i:1"><ko>① 잰다 · 밤 9시 30분</ko><en>① Measure · 9:30 PM</en></p>
-  <h2 class="ft" data-in style="--i:2"><ko>AI 데일리콜</ko><en>AI daily call</en></h2></div>
-  <div class="pt" data-in style="--i:3"><h3><ko>앱을 열 힘도 없는 날, 먼저 건다</ko><en>On days she can't open the app, it calls first</en></h3><p><ko>"오늘 하루 어땠어요?"로 시작해 기분 점수, 복약, 돌아가며 한 문항. 첫마디에 AI라고 밝힌다. 목소리는 라이트부터, 채팅은 무료.</ko><en>"How was your day?", then a mood score, meds and one rotating question. It says it's an AI up front. Voice from Lite; chat is free.</en></p></div>
-  <div class="chip" data-in style="--i:4"><p class="mid"><ko>55→80%</ko><en>55→80%</en></p><p class="sm"><ko>항우울제를 시작한 환자를 전화로 먼저 챙기고 전화 상담까지 했을 때 ‘많이 나아졌다’는 환자 비율(전화 관리만은 66%) · Simon 외, JAMA 2004 · 600명 RCT</ko><en>patients starting antidepressants who felt much improved with proactive phone care plus phone therapy (66% with care management alone) · Simon et al., JAMA 2004 · RCT, n=600</en></p></div>
-  <p class="cue"><i></i><ko>→ 전화 받기</ko><en>→ answer</en></p>
-  <aside class="notes"><ko>첫째, 잰다입니다. 밤 9시 30분, 페치가 진짜 전화처럼 먼저 겁니다. 정말 필요한 날은 앱을 열 힘도 없는 날이니까요. (→ 전화 받기) "오늘 하루 어땠어요?"로 시작해 기분이 10점 중 몇 점인지, 약은 먹었는지 묻고, 이 답이 매일의 측정이 됩니다. 항우울제를 시작한 환자를 전화로 먼저 챙겼더니 ‘많이 나아졌다’는 환자가 55%에서 66%로, 전화 상담까지 더하면 80%로 늘었다는 연구가 있습니다.</ko><en>First, measure. At 9:30 PM Fetch calls first, like a real phone call, because the days that matter most are the days you can't open an app. (→ answer) It starts with "How was your day?", then a mood score out of ten and meds, and those answers become the daily measurement. In a randomized trial of patients starting antidepressants, proactive phone care raised the share who felt much improved from 55% to 66%, and to 80% with phone therapy added.</en></aside>
-</section>
+<section class="s editorial " id="data" data-bg="light" data-sec="main" data-t="25" data-toc="build"><h2 class="e-title"><ko>원자료는 폰에, 필요한 요약만 서버에</ko><en>Raw sensor data on-device, daily summaries on-server</en></h2><div class="e-body"><div class="cols"><div class="panel "><h3><ko>01 · 폰 안에서</ko><en>01 · On the phone</en></h3><p class=""><ko>센서 원자료 보관·계산<br>위치 좌표 등 세부 원자료<br>권한 거부 시 직접 기록 활용</ko><en>Store and process raw sensor data<br>Including detailed location coordinates<br>Use manual input if permissions are declined</en></p></div><div class="panel "><h3><ko>02 · 하루 단위 요약</ko><en>02 · Daily summary</en></h3><p class=""><ko>원자료에서 일일 수치 생성<br>서버에는 필요한 요약만 전달<br>센서는 대화·실천 기록의 보조</ko><en>Derive daily metrics<br>Send only necessary summaries to server<br>Sensors supplement chat and action records</en></p></div><div class="panel "><h3><ko>03 · 환자가 고른 공유</ko><en>03 · Patient-selected sharing</en></h3><p class=""><ko>질문·상태 변화·실천 경험<br>진료·상담 전에 확인<br>진단과 치료 결정은 의료진</ko><en>Questions, changes and actions<br>Reviewed before care visits<br>Clinical decisions remain with clinicians</en></p></div></div></div><p class="foot"><ko>목표 데이터 구조. 센서 원자료 기준이며 대화·설문·요약의 보관 기간, 삭제·접근 권한은 PoC 전에 별도 확정·검증합니다.</ko><en>Target architecture for sensor data. Retention, deletion and access policies for chats, check-ins and summaries must be defined and tested before the PoC.</en></p><aside class="notes"><ko>원자료는 폰에, 필요한 요약만 서버에</ko><en>Raw sensor data on-device, daily summaries on-server</en></aside></section>
 
-<section class="s lr" id="c1-between" data-bg="light" data-sec="main" data-ch="1" data-live="c1-between" data-toc="sol" data-t="25">
-  <div class="tb"><p class="eb" data-in><ko>① 잰다 · 치료 사이 탭</ko><en>① Measure · Between Care tab</en></p>
-  <h2 class="ft" data-in style="--i:1"><ko>치료 사이 · 상태 흐름과 내 리듬</ko><en>Between care · status trend and my rhythm</en></h2></div>
-  <div class="pt" data-in style="--i:2"><h3><ko>척도로: 진료와 상담의 점수를 한 시간축에</ko><en>From scales: visit and session scores on one timeline</en></h3><p><ko>PHQ-9 · GAD-7을 진료와 상담에서 적은 그대로 잇는다. 나빠진 점수도 보여 주되, 세로 축을 고정해 부풀리지 않는다.</ko><en>PHQ-9 and GAD-7 from visits and sessions, joined as they were taken. Worse scores are shown too, on a fixed axis so nothing is exaggerated.</en></p></div>
-  <div class="pt" data-in style="--i:3"><h3><ko>기록에서: 여섯 영역은 「내 리듬」에서</ko><en>From the record: six areas under "My rhythm"</en></h3><p><ko>수면·각성, 감각운동, 긍정·부정 정서, 인지, 사회 과정이 평소에서 얼마나 벗어났는지. 선생님께 보여 줄 줄은 준비 안에서 본인이 고른다.</ko><en>How far sleep, movement, feelings, thinking and people moved from usual. She picks which lines her clinicians see inside prep.</en></p></div>
-  <p class="cue"><i></i><ko>→ 다음</ko><en>→ next</en></p>
-  <aside class="notes"><ko>진료와 상담을 둘 다 다니는 수아에게 이 탭은 '치료 사이'입니다. 맨 위에 내일 상담과 다음 주 진료가 있고, 그 아래 진료와 상담에서 적은 우울·불안 점수가 한 시간축에 이어집니다. 나빠진 점수도 그대로 보여 줍니다. 자기 상태를 볼 권리는 환자에게 있으니까요. 대신 세로 축을 고정해 작은 움직임이 부풀지 않게 했습니다. 잠과 움직임 같은 여섯 영역은 '내 리듬'에서 보고, 선생님께 보여 줄 줄은 준비 안에서 수아가 고릅니다.</ko><en>Sua sees both a psychiatrist and a counselor, so for her this tab is "Between care". At the top are tomorrow's session and next week's visit; below, her depression and anxiety scores from both places run on one timeline. Worse scores are shown as they are, because she has the right to see her own state, but the axis is fixed so small moves don't look bigger than they are. The six areas like sleep and movement live under "My rhythm", and Sua picks which lines go to her clinicians inside prep.</en></aside>
-</section>
+<section class="s editorial " id="roadmap" data-bg="light" data-sec="main" data-t="25" data-toc="roadmap"><h2 class="e-title"><ko>11월 베타부터, 6월 확장 판단까지</ko><en>From November beta to a June expansion decision</en></h2><div class="e-body"><div class="months"><div><p class="month-date"><ko>2026.11</ko><en>2026.11</en></p><h3><ko>베타</ko><en>Beta</en></h3><p class=""><ko>텍스트 핵심 흐름<br>인터뷰 참여자 피드백</ko><en>Core text workflow<br>Interview-participant feedback</en></p></div><div><p class="month-date"><ko>12</ko><en>12</en></p><h3><ko>기관 준비</ko><en>Site preparation</en></h3><p class=""><ko>협의 단계 정리<br>동의·연구 요건 확인</ko><en>Clarify agreements<br>Consent / study requirements</en></p></div><div><p class="month-date"><ko>2027.01</ko><en>2027.01</en></p><h3><ko>MVP 보완</ko><en>MVP iteration</en></h3><p class=""><ko>실제 메시지·요약<br>사용 로그 구현</ko><en>Message delivery / summaries<br>Usage instrumentation</en></p></div><div><p class="month-date"><ko>02</ko><en>02</en></p><h3><ko>PoC 설계</ko><en>PoC design</en></h3><p class=""><ko>측정 지표 사전 정의<br>모집·권한·안전 점검</ko><en>Define measures<br>Recruitment / access / safety</en></p></div><div><p class="month-date"><ko>03</ko><en>03</en></p><h3><ko>PoC 시작</ko><en>Start PoC</en></h3><p class=""><ko>참여자 온보딩<br>초기 사용·피드백</ko><en>Onboard participants<br>Initial use / feedback</en></p></div><div><p class="month-date"><ko>04</ko><en>04</en></p><h3><ko>사용성 개선</ko><en>Improve usability</en></h3><p class=""><ko>이탈 구간 수정<br>의료진 열람 확인</ko><en>Fix drop-off points<br>Check clinician review</en></p></div><div><p class="month-date"><ko>05</ko><en>05</en></p><h3><ko>사업성 검증</ko><en>Business validation</en></h3><p class=""><ko>반복 사용·결제 의향<br>기관 운영 비용</ko><en>Repeat use / willingness to pay<br>Institutional operating cost</en></p></div><div><p class="month-date"><ko>06</ko><en>06</en></p><h3><ko>확장 판단</ko><en>Expansion decision</en></h3><p class=""><ko>결과 분석·개선<br>의원 확장 여부 결정</ko><en>Analyze / iterate<br>Decide on clinic expansion</en></p></div></div></div><p class="foot"><ko>월별 일정은 실행 목표입니다. 기관 합의와 필요한 연구·운영 절차를 충족한 뒤 참여자를 모집합니다.</ko><en>Monthly dates are execution targets. Recruitment follows institutional agreements and applicable research / operating requirements.</en></p><aside class="notes"><ko>11월 베타부터, 6월 확장 판단까지</ko><en>From November beta to a June expansion decision</en></aside></section>
 
-<section class="s" id="measure" data-bg="light" data-sec="main" data-ch="1" data-toc="sol" data-t="20" style="gap:40px">
-  <div class="tb"><p class="eb" data-in><ko>① 잰다</ko><en>① Measure</en></p><h2 class="ft" data-in style="--i:1"><ko>측정 체계</ko><en>How we measure</en></h2></div>
-  <div class="row" style="gap:64px">
-    <div class="col g20" style="width:820px">
-      <h3 style="font-size:28px" data-in style="--i:2"><ko>우울증 진단 기준 9개 · 폰이 보는 것</ko><en>Nine DSM-5 criteria · what a phone sees</en></h3>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px" data-in style="--i:3">
-        <div class="tile t-ask"><p><ko>우울한 기분</ko><en>Depressed mood</en></p><p><ko>물어야 앎</ko><en>Ask</en></p></div>
-        <div class="tile t-part"><p><ko>흥미·즐거움 저하</ko><en>Loss of interest</en></p><p><ko>일부만 봄</ko><en>Partly</en></p></div>
-        <div class="tile t-ask"><p><ko>체중·식욕 변화</ko><en>Appetite, weight</en></p><p><ko>물어야 앎</ko><en>Ask</en></p></div>
-        <div class="tile t-see"><p><ko>불면 · 과다수면</ko><en>Sleep too little or much</en></p><p><ko>폰이 봄</ko><en>Phone sees</en></p></div>
-        <div class="tile t-see"><p><ko>정신운동<br>지연·초조</ko><en>Slowed or restless</en></p><p><ko>폰이 봄</ko><en>Phone sees</en></p></div>
-        <div class="tile t-part"><p><ko>피로·기력 저하</ko><en>Fatigue</en></p><p><ko>일부만 봄</ko><en>Partly</en></p></div>
-        <div class="tile t-ask"><p><ko>무가치감 · 죄책감</ko><en>Worthless, guilty</en></p><p><ko>물어야 앎</ko><en>Ask</en></p></div>
-        <div class="tile t-part"><p><ko>집중력 저하</ko><en>Poor focus</en></p><p><ko>일부만 봄</ko><en>Partly</en></p></div>
-        <div class="tile t-ask"><p><ko>죽음·자살 생각</ko><en>Thoughts of death</en></p><p><ko>물어야 앎</ko><en>Ask</en></p></div>
-      </div>
-      <p class="sm" data-in style="--i:3"><ko>폰이 봄 2개 · 일부만 봄 3개 · 물어야 앎 4개</ko><en>Phone sees 2 · partly 3 · must ask 4</en></p>
-    </div>
-    <div class="col f1 g20" data-in style="--i:4">
-      <p class="eb"><ko>폰이 알아서</ko><en>The phone, on its own</en></p>
-      <div class="row" style="align-items:baseline;gap:16px"><p class="big" style="color:var(--ink)"><ko>113개</ko><en>113</en></p><h3><ko>일일 지표</ko><en>daily metrics</en></h3></div>
-      <p><ko>그중 73개는 iOS와 Android가 함께 모을 수 있는 것만, 특수 권한 없이 폰 하나로.</ko><en>73 of them work on both iOS and Android with just the phone and no special permissions.</en></p>
-      <p class="eb p" style="margin-top:12px"><ko>물어서 채운다</ko><en>The rest, by asking</en></p>
-      <p><ko>매일 통화로 기분·복약·돌아가며 한 문항(기대 · 사람 · 집중). 식욕·죄책감·죽음 생각은 회기·진료 전 PHQ-9로.</ko><en>The daily call asks mood, meds and one rotating question (anticipation · people · focus). Appetite, guilt and thoughts of death come from the PHQ-9 before sessions and visits.</en></p>
-      <div class="chips"><span><ko>수면·각성</ko><en>Sleep · arousal</en></span><span><ko>감각운동</ko><en>Sensorimotor</en></span><span><ko>긍정 정서</ko><en>Positive valence</en></span><span><ko>부정 정서</ko><en>Negative valence</en></span><span><ko>인지</ko><en>Cognition</en></span><span><ko>사회 과정</ko><en>Social processes</en></span></div>
-      <p class="sm mut"><ko>모든 지표와 답은 NIMH RDoC 6영역으로 나눠 본다.</ko><en>Every metric and answer is sorted into the six NIMH RDoC domains.</en></p>
-    </div>
-  </div>
-  <p class="foot"><ko>DSM-5 우울증 기준 요약. 폰 측정 가능성은 Fechner 문헌 검토(2026.10): Saeb 2015, Zhang 2021, Wüthrich 2022 등. 폰으로 우울을 맞히는 기존 모델은 다른 집단에서 우연 수준이었다(GLOBEM, Xu 외 2022). 그래서 기록·요약·평소와 견줌까지만 한다.</ko><en>DSM-5 criteria summarized. Phone coverage: Fechner literature review (Oct 2026; Saeb 2015, Zhang 2021, Wüthrich 2022). Depression-prediction models fell to chance on new cohorts (GLOBEM, Xu et al. 2022).</en></p>
-  <aside class="notes"><ko>폰이 어디까지 보는지는 정직하게 나눴습니다. 진단 기준 아홉 개 중 폰이 직접 보는 건 잠과 움직임 둘, 일부만 보는 게 셋, 기분이나 죄책감 같은 넷은 물어봐야 압니다. 그래서 폰은 113개 지표를 알아서 쌓고, 나머지는 매일 통화와 회기 전 PHQ-9로 묻습니다. 우울을 맞힌다고는 말하지 않습니다.</ko><en>We are honest about what a phone can see. Of the nine criteria for depression, it directly sees two, sleep and movement; three partly; and four, like mood and guilt, you have to ask about. So the phone collects 113 metrics on its own, and the rest comes from the daily call and the PHQ-9 before each session. We don't claim to predict depression.</en></aside>
-</section>
+<section class="s editorial " id="poc-kpi" data-bg="light" data-sec="main" data-t="25" data-toc="roadmap"><h2 class="e-title"><ko>PoC는 무엇을 확인할 것인가</ko><en>What the PoC will measure</en></h2><div class="e-body"><table class="e-table "><thead><tr><th scope="col"><ko>질문</ko><en>Question</en></th><th scope="col"><ko>측정 기준</ko><en>Definition</en></th><th scope="col"><ko>초기 목표안</ko><en>Proposed target</en></th></tr></thead><tbody><tr><td><ko>계속 쓰는가</ko><en>Do people return?</en></td><td><ko>가입 30일차 ±3일 내 의미 있는 활동 / 관찰 가능한 가입자</ko><en>Meaningful activity at day 30 ±3 / eligible enrolled users</en></td><td><ko>≥30%</ko><en>≥30%</en></td></tr><tr><td><ko>실천으로 이어지는가</ko><en>Does it support action?</en></td><td><ko>주 1회 이상 실천 기록 / 해당 주 활성 사용자</ko><en>At least one action logged / weekly active users</en></td><td><ko>≥50%</ko><en>≥50%</en></td></tr><tr><td><ko>진료에서 확인하는가</ko><en>Is it used in care?</en></td><td><ko>만남 전 열람한 요약 / 공유 동의 후 생성된 해당 만남 요약</ko><en>Summaries viewed before a visit / consented visit summaries</en></td><td><ko>≥60%</ko><en>≥60%</en></td></tr><tr><td><ko>부담을 줄이는가</ko><en>Is it quick to review?</en></td><td><ko>의료진 요약 확인 시간 중앙값</ko><en>Median clinician summary review time</en></td><td><ko>≤60초</ko><en>≤60 sec</en></td></tr><tr><td><ko>돈을 낼 의향이 있는가</ko><en>Would users pay?</en></td><td><ko>9,900원 제안에 긍정 응답 / 가격 제안에 응답한 참여자</ko><en>Positive response to ₩9,900 / participants answering the price offer</en></td><td><ko>≥20%</ko><en>≥20%</en></td></tr></tbody></table><p class="takeaway"><ko>먼저 사용성과 업무 적합성을 검증합니다. 임상적 치료 효과는 별도 연구 과제입니다.</ko><en>Test usability and workflow fit first. Clinical efficacy requires a separate study.</en></p></div><p class="foot"><ko>새로 설계한 PoC 목표안 · 달성 실적 아님. 기관과 표본·활동 정의·측정 기간을 시작 전 고정. 결제 의향은 실제 결제 전환과 구별합니다.</ko><en>Newly proposed PoC targets, not results. Fix sample, activity definitions and periods with partners before launch. Stated willingness differs from payment conversion.</en></p><aside class="notes"><ko>PoC는 무엇을 확인할 것인가</ko><en>What the PoC will measure</en></aside></section>
 
-<!-- ═══════════ ② 돕는다 ═══════════ -->
-<section class="s lr" id="c1-today" data-bg="light" data-sec="main" data-ch="2" data-live="c1-today" data-toc="sol" data-t="25">
-  <div class="tb"><p class="eb p" data-in><ko>② 돕는다 · 9/17 목</ko><en>② Help · Thu 9/17</en></p>
-  <h2 class="ft" data-in style="--i:1"><ko>오늘 할 일 하나</ko><en>One thing today</en></h2></div>
-  <div class="pt" data-in style="--i:2"><h3><ko>폰이 알아서 잰 변화가 이유가 된다</ko><en>A change the phone noticed is the reason</en></h3><p><ko>잠드는 시각이 9/8부터 평소보다 늦어졌다. 그래서 오늘은 '내일 기상 알람 맞추기' 하나.</ko><en>Her bedtime has drifted later than usual since 9/8, so today's one thing is setting tomorrow's wake-up alarm.</en></p></div>
-  <div class="pt" data-in style="--i:3"><h3><ko>따로 적지 않아도 채워진다</ko><en>It fills in without typing</en></h3><p><ko>데일리콜, 복약, 고정 일정, 상담에서 정한 실천이 '오늘'에 알아서 모인다.</ko><en>The daily call, meds, fixed schedule and counseling practice gather on Today by themselves.</en></p></div>
-  <p class="cue"><i></i><ko>→ 다음</ko><en>→ next</en></p>
-  <aside class="notes"><ko>둘째, 돕는다입니다. 수아의 '오늘' 화면에는 할 일 목록 대신 오늘 할 것 하나만 있어요. 잠드는 시각이 9월 8일부터 늦어졌으니, 오늘은 내일 기상 알람 하나만 맞추자고 합니다. 잰 것이 곧 도울 이유가 되는 거죠.</ko><en>Second, help. Sua's Today screen has no to-do list, just one thing for today. Her bedtime has drifted later since September 8, so today it only asks her to set tomorrow's wake-up alarm. What we measure becomes the reason to help.</en></aside>
-</section>
+<section class="s editorial " id="risks" data-bg="light" data-sec="main" data-t="20" data-toc="build"><h2 class="e-title"><ko>가설이 틀렸을 때의 대응도 정했습니다</ko><en>Plan for the hypotheses that may fail</en></h2><div class="e-body"><table class="e-table "><thead><tr><th scope="col"><ko>위험</ko><en>Risk</en></th><th scope="col"><ko>확인할 신호</ko><en>Signal to watch</en></th><th scope="col"><ko>대응 계획</ko><en>Response</en></th></tr></thead><tbody><tr><td><ko>알림 피로·사용 이탈</ko><en>Notification fatigue / churn</en></td><td><ko>연락 거절·활동 중단 증가</ko><en>More opt-outs or inactive users</en></td><td><ko>빈도·시간 선택, 쉬기, 핵심 과제 축소</ko><en>Choice of timing, pauses and fewer tasks</en></td></tr><tr><td><ko>의료진이 요약을 안 봄</ko><en>Clinicians do not use summaries</en></td><td><ko>낮은 진료 전 열람률</ko><en>Low pre-visit review</en></td><td><ko>현장 동선 관찰, 요약 길이·전달 방식 수정</ko><en>Observe workflow; revise length and delivery</en></td></tr><tr><td><ko>AI 비용·오류 증가</ko><en>AI cost or error increases</en></td><td><ko>사용자당 원가, 사실 불일치</ko><en>Cost per user; factual mismatches</en></td><td><ko>사용량·요약 범위 제한, 원기록 확인 경로</ko><en>Bound usage and scope; retain source references</en></td></tr><tr><td><ko>민감정보·안전 대응</ko><en>Sensitive data / safety</en></td><td><ko>권한·삭제·대응 절차 누락</ko><en>Missing access, deletion or response controls</en></td><td><ko>최소 수집, 동의·접근 관리, 전문의 검토</ko><en>Minimize collection, control access, clinical review</en></td></tr><tr><td><ko>기관 도입 지연</ko><en>Institutional delay</en></td><td><ko>합의·운영 요건 미충족</ko><en>Agreements or operating conditions unmet</en></td><td><ko>단계별 착수 조건, 소규모 사용성 검증</ko><en>Stage gates and smaller usability studies</en></td></tr></tbody></table></div><p class="foot"><ko>운영 전 점검 계획. 현재 24시간 의료진 모니터링이나 자동 치료 판단을 제공한다는 의미가 아닙니다.</ko><en>Pre-operation planning. This does not imply 24/7 clinician monitoring or automated treatment decisions.</en></p><aside class="notes"><ko>가설이 틀렸을 때의 대응도 정했습니다</ko><en>Plan for the hypotheses that may fail</en></aside></section>
 
-<section class="s lr" id="c2-anchor" data-bg="morning" data-sec="main" data-ch="2" data-live="c2-anchor" data-toc="sol" data-t="30">
-  <div class="tb"><p class="eb p" data-in style="--i:1"><ko>② 돕는다 · 아침 7시 50분</ko><en>② Help · 7:50 AM</en></p>
-  <h2 class="ft" data-in style="--i:2"><ko>고정 일정 콜</ko><en>Schedule call</en></h2></div>
-  <div class="pt" data-in style="--i:3"><h3><ko>9시 수업인데 아직 집이면</ko><en>Class at 9 and still home</en></h3><p><ko>기준은 본인이 등록한 수업·기상 일정. 위치는 폰 안에서만 계산한다.</ko><en>The anchor is the class or wake time she registered. Location is worked out on the phone itself.</en></p></div>
-  <div class="pt" data-in style="--i:4"><h3><ko>알림 한 번, 10분 뒤 짧은 전화</ko><en>One note, then a short call 10 minutes later</en></h3><p><ko>지금 나가요 / 가기 싫어요 / 다른 이유. 말투는 단호하게, 부드럽게 중에 본인이 고른다.</ko><en>Heading out / don't want to / another reason. She picks the tone, firm or gentle.</en></p></div>
-  <p class="cue"><i></i><ko>→ 전화 받기</ko><en>→ answer</en></p>
-  <aside class="notes"><ko>앱을 열지 않아도 먼저 다가갑니다. 아침 7시 50분, 9시 수업인데 수아가 아직 집에 있어요. 페치는 알림을 한 번 보내고, 10분 뒤에도 그대로면 짧게 전화합니다. (→ 전화 받기) 지금 나갈지, 가기 싫은지, 다른 이유가 있는지 세 갈래로 이야기하고, 말투는 수아가 골라 둔 대로입니다.</ko><en>Fetch reaches out even when the app stays closed. 7:50 AM, class at nine, and Sua is still home. Fetch sends one note, and if nothing changes in ten minutes, it calls briefly. (→ answer) She can say she's heading out, that she doesn't want to go, or that there's another reason, and Fetch uses the tone she chose in advance.</en></aside>
-</section>
+<section class="s editorial " id="team" data-bg="light" data-sec="main" data-t="25" data-toc="team"><h2 class="e-title"><ko>세 명이 고객 발견과 제품 구현을 함께 진행합니다</ko><en>Three founders working across discovery and delivery</en></h2><div class="e-body"><div class="cols"><div class="panel "><h3><ko>강태우</ko><en>Taewoo Kang</en></h3><p class=""><ko>대표 · 제품·AI 엔지니어링<br>한양대 유기나노공학과<br>제품 시안과 핵심 흐름 구현</ko><en>Founder · product / AI engineering<br>Hanyang University<br>Prototype and core workflow</en></p></div><div class="panel "><h3><ko>노연서</ko><en>Yeonseo Noh</en></h3><p class=""><ko>운영 · 상담센터 협력<br>KAIST 바이오및뇌공학과<br>인터뷰와 기관 협력 운영</ko><en>Operations / institutional partnerships<br>KAIST Bio and Brain Engineering<br>Interviews and partner coordination</en></p></div><div class="panel "><h3><ko>이다민</ko><en>Damin Lee</en></h3><p class=""><ko>연구 · 측정 프로토콜<br>KAIST 바이오및뇌공학과<br>연구·IRB·동의 절차 준비</ko><en>Research / measurement protocols<br>KAIST Bio and Brain Engineering<br>Study, IRB and consent preparation</en></p></div></div><div class="team-bottom"><p class=""><ko><b>실행</b> · 인터뷰 18명 · 연락 400건+ · 프로토타입</ko><en><b>Execution</b> · 18 interviews · 400+ contacts · prototype</en></p><p class=""><ko><b>자문·멘토</b> · 정신건강의학과 전문의 · 박은우 대표 멘토링</ko><en><b>Support</b> · psychiatry advisor · mentoring from Eunwoo Park</en></p><p class=""><ko><b>채용 계획</b> · 텍스트 AI·데이터 엔지니어링, 임상·사용성 협력 역량 보강</ko><en><b>Hiring plan</b> · text AI / data engineering and clinical / usability expertise</en></p></div></div><p class="foot"><ko>역할은 첨부 자료와 팀 보고 기준입니다. 자문·멘토링은 기관의 투자·제품 보증을 의미하지 않습니다.</ko><en>Roles are based on supplied materials and team reports. Advice and mentoring do not imply institutional investment or endorsement.</en></p><aside class="notes"><ko>세 명이 고객 발견과 제품 구현을 함께 진행합니다</ko><en>Three founders working across discovery and delivery</en></aside></section>
 
-<section class="s lr" id="c2-said" data-bg="noon" data-sec="main" data-ch="2" data-live="c2-said" data-toc="sol" data-t="25">
-  <div class="tb"><p class="eb p" data-in style="--i:1"><ko>② 돕는다 · 오후 1시 10분</ko><en>② Help · 1:10 PM</en></p>
-  <h2 class="ft" data-in style="--i:2"><ko>일 맡기기 · 첫 걸음까지</ko><en>First-step help</en></h2></div>
-  <div class="pt" data-in style="--i:3"><h3><ko>본인이 말한 것만 다룬다</ko><en>Only what she actually said</en></h3><p><ko>통화에서 말했거나 캘린더·LMS에 있는 일만. 목표를 지어내지 않고, 한 번에 3개까지만 기억한다.</ko><en>Only things she said on a call or that sit in her calendar or school LMS. Fetch never invents goals and holds three at most.</en></p></div>
-  <div class="pt" data-in style="--i:4"><h3><ko>쪼개고, 준비하고, 5분 같이 시작</ko><en>Split, prepare, start five minutes together</en></h3><p><ko>지원·제출·보내기는 늘 본인이 한다. '해냈다'는 감각이 회복을 만든다.</ko><en>Applying, submitting and sending stay with her. The sense of having done it drives recovery.</en></p></div>
-  <p class="cue"><i></i><ko>→ 열어 보기</ko><en>→ open</en></p>
-  <aside class="notes"><ko>오후 1시 10분. 일요일 통화에서 수아가 주말 알바를 알아봐야 한다고 했어요. 페치는 걸어갈 만한 곳 세 군데를 골라 둡니다. (→ 열어 보기) 첫 걸음까지만 준비하고, 지원하고 보내는 건 수아가 합니다. '해냈다'는 감각이 회복을 만드니까요.</ko><en>1:10 PM. On Sunday's call Sua mentioned she needs to look for a weekend job. Fetch picks three places within walking distance. (→ open) It prepares only the first step; applying and sending stay with Sua, because the sense of having done it is what drives recovery.</en></aside>
-</section>
+<section class="s editorial dark" id="ask" data-bg="cover" data-sec="main" data-t="20" data-toc="ask"><h2 class="e-title"><ko>다음 목표는, 실제 진료에서 쓰이는 한 장입니다</ko><en>Next: a summary that is actually used in care</en></h2><div class="e-body"><div class="closing"><h3><ko>함께 검증할 기관</ko><en>Institutions to validate with</en></h3><p class=""><ko>대학 상담센터와 정신건강의학과 의원<br>실제 업무 흐름 안에서 PoC를 설계합니다.</ko><en>University counseling centers and psychiatry clinics<br>Design a PoC within the actual care workflow.</en></p><h3><ko>함께 만들 사람</ko><en>People to build with</en></h3><p class=""><ko>텍스트 AI·데이터 엔지니어링과 임상·사용성 전문가</ko><en>Text AI / data engineers and clinical / usability experts</en></p><p class="closing-line"><ko><b>먼저 묻기. 오늘의 실천. 다음 진료로.</b></ko><en><b>A check-in. An action. The next care visit.</b></en></p></div></div><p class="foot"><ko>Fechner · fechner.vercel.app · A: 자유 체험 · P: 발표자 노트 · L: 언어 · ← →: 이동</ko><en>Fechner · fechner.vercel.app · A: demo · P: presenter notes · L: language · ← →: navigation</en></p><aside class="notes"><ko>다음 목표는, 실제 진료에서 쓰이는 한 장입니다</ko><en>Next: a summary that is actually used in care</en></aside></section>
 
-<section class="s lr" id="c1-step" data-bg="light" data-sec="main" data-ch="2" data-live="c1-step" data-toc="sol" data-t="25">
-  <div class="tb"><p class="eb p" data-in><ko>② 돕는다</ko><en>② Help</en></p>
-  <h2 class="ft" data-in style="--i:1"><ko>오늘의 한 걸음</ko><en>Today's one step</en></h2></div>
-  <div class="pt" data-in style="--i:2"><h3><ko>언제·얼마나·막히면 어떻게를 먼저 정한다</ko><en>When, how much, and what if it gets hard</en></h3><p><ko>근거 있는 한 걸음 10가지를 작게·보통·크게 중에 고른다.</ko><en>Ten evidence-based steps, each in small, medium or large.</en></p></div>
-  <div class="pt" data-in style="--i:3"><h3><ko>끝나면 센서와 타이머로 확인</ko><en>Sensors and timers confirm it</en></h3><p><ko>연속 기록도 벌점도 없다. 해낸 기록은 상담사 화면에 '회기 사이 실천'으로 간다.</ko><en>No streaks, no penalties. What she did reaches her counselor as practice between sessions.</en></p></div>
-  <div class="chip" data-in style="--i:4"><p class="mid">0.74</p><p class="sm"><ko>행동 활성화의 효과 크기(대조군 대비) · 26개 RCT, Ekers 외 2014</ko><en>Behavioral activation effect size vs. control · 26 RCTs, Ekers et al. 2014</en></p></div>
-  <p class="cue"><i></i><ko>→ 시작</ko><en>→ start</en></p>
-  <aside class="notes"><ko>돕는 방식의 바탕은 행동 활성화입니다. 오늘 한 걸음을 고르면, 언제 할지, 얼마나 할지, 막히면 어떻게 할지를 먼저 정해요. (→) 시작하면 타이머가 돌고, 끝나면 걸음 수나 타이머로 확인합니다. 연속 기록이나 벌점은 없어요.</ko><en>The way we help is grounded in behavioral activation. When Sua picks today's step, she first decides when, how much, and what to do if it gets hard. (→) Once she starts, the timer runs, and when she's done, steps or the timer confirm it. No streaks, no penalties.</en></aside>
-</section>
-
-<section class="s lr" id="c1-fetch" data-bg="light" data-sec="main" data-ch="2" data-live="c1-fetch" data-toc="sol" data-t="25">
-  <div class="tb"><p class="eb p" data-in><ko>② 돕는다 · 언제든</ko><en>② Help · anytime</en></p>
-  <h2 class="ft" data-in style="--i:1"><ko>털어놓기</ko><en>Venting to Fetch</en></h2></div>
-  <div class="pt" data-in style="--i:2"><h3><ko>숲속의 페치가 말을 받아 준다</ko><en>Fetch listens, in its own forest</en></h3><p><ko>털어놓기는 언제나 무료. 위기 표현이 나오면 바로 위기 상담 번호로 잇는다.</ko><en>Venting is always free. Crisis words connect straight to a crisis line.</en></p></div>
-  <div class="pt" data-in style="--i:3"><h3><ko>대화 원문은 임상가에게 가지 않는다</ko><en>The conversation never goes to clinicians</en></h3><p><ko>임상가에게는 본인이 고른 말과 점수만 간다. 페치는 대화에서 알게 된 것을 다음 통화에 기억한다.</ko><en>Clinicians get only what she chooses and her scores. Fetch remembers what it learned for the next call.</en></p></div>
-  <p class="cue"><i></i><ko>→ 다음</ko><en>→ next</en></p>
-  <aside class="notes"><ko>힘든 말은 언제든 페치에게 털어놓습니다. 페치는 정답 대신 그 마음이 언제 시작됐는지 묻고, 위기 표현이 나오면 바로 위기 상담 번호로 잇습니다. 털어놓기는 언제나 무료고, 대화 원문은 상담사나 의사에게 가지 않아요.</ko><en>Anytime, Sua can vent to Fetch. Instead of handing her an answer, Fetch asks when the feeling started, and crisis words connect her straight to a crisis line. Venting is always free, and the conversation itself never goes to her counselor or doctor.</en></aside>
-</section>
-
-<!-- ═══════════ ③ 전한다 ═══════════ -->
-<section class="s" id="c3-counselor" data-bg="light" data-sec="main" data-ch="3" data-live="c3-counselor" data-toc="sol" data-t="30" style="padding-top:124px;gap:14px">
-  <div class="row" data-in style="align-items:baseline;gap:28px"><h2 class="ft" style="font-size:52px"><ko>상담사 태블릿 · 회기 노트</ko><en>Counselor tablet · session notes</en></h2><p class="eb k"><ko>③ 전한다 · 다음 날 아침 9시 12분 · 학생상담센터</ko><en>③ Deliver · next morning, 9:12 AM · campus center</en></p></div>
-  <p class="cue" style="position:absolute;right:120px;top:84px"><i></i><ko>→ 학생 요약 · 회기 노트</ko><en>→ summary · session note</en></p>
-  <aside class="notes"><ko>셋째, 전한다입니다. 다음 날 아침 상담사의 태블릿이에요. 확인하지 않은 안전 신호가 맨 위, 그 아래 오늘 시간표와 확인할 일이 있습니다. (→) 수아를 열면 접수 이후 척도 추이와 실천, 회기 뒤 답이 한 장에 있어요. (→) 회기를 시작하면 종이처럼 쓰는 노트가 열리고, 녹음은 학생 동의를 받은 뒤에만 합니다. (→) 녹음이 끝나면 말한 내용만 옮긴 상담일지 초안이 문장마다 녹음 시각과 함께 나오고, 원본 음성은 바로 지웁니다. 소견과 위험성 평가는 상담사가 쓰고 확정합니다. 상담심리학회 조사에서 AI 축어록을 써 본 상담사 가운데 미리 동의를 받은 사람은 40%였습니다. 동의와 파기를 도구가 챙기는 것이 저희가 종이 노트와 녹음 앱을 대신할 이유입니다.</ko><en>Third, deliver. The next morning, on the counselor's tablet. Unreviewed safety flags sit on top, then today's timetable and what needs attention. (→) Opening Sua shows her scales since intake, her practice and her after-session answers on one page. (→) Starting the session opens a note you write like paper, and recording happens only after the student agrees. (→) When it ends, a draft note carries only what was said, each sentence tied to its recording time, and the original audio is deleted right away. The counselor writes the impression and risk assessment and confirms. In a Korean counseling association survey, only 40% of counselors who had used AI transcripts asked for consent first. Taking care of consent and deletion is why this replaces the paper notebook and the recorder app.</en></aside>
-</section>
-
-<section class="s" id="c3-doctor" data-bg="light" data-sec="main" data-ch="3" data-live="c3-doctor" data-toc="sol" data-t="30" style="padding-top:112px;gap:14px">
-  <div class="row" style="align-items:center;justify-content:space-between;gap:40px">
-    <div class="row" data-in style="align-items:baseline;gap:28px"><h2 class="ft" style="font-size:52px"><ko>의사 화면 · 진료 전 30초</ko><en>Doctor · 30 seconds</en></h2><p class="eb k"><ko>③ 전한다 · 진료 전 · 정신과 의원</ko><en>③ Deliver · before the visit</en></p></div>
-    <div data-in style="--i:2;background:var(--tint);border-radius:18px;padding:12px 24px;flex:none"><p class="num" style="font:800 30px/1.2 var(--num);color:var(--green)"><ko>관해율 29% → 74%</ko><en>Remission 29% → 74%</en></p><p class="sm"><ko>측정 기반 진료 · Guo 외 2015, 120명 RCT</ko><en>measurement-based care · Guo et al. 2015, RCT n=120</en></p></div>
-  </div>
-  <p class="cue" style="position:absolute;right:120px;top:40px"><i></i><ko>→ 근거</ko><en>→ evidence</en></p>
-  <aside class="notes"><ko>정신과 의원의 의사 화면입니다. 진료 전 30초 안에, 무엇이 언제부터 달라졌는지 한 문장으로 보여 줍니다. 아래에는 대기실에서 환자 폰으로 받은 PHQ-9가 자동 채점돼 있어요. 의원이 해야 하는데 잘 못 하던 재평가를 돕는 겁니다. (→) 근거 탭에서는 영역별 원래 기록을 볼 수 있어요. 측정을 바탕으로 진료했을 때 관해율이 29%에서 74%로 올랐다는 연구가 있습니다. 저희는 진단, 위험 점수, 약 권고를 만들지 않고, 진료 사이에 의사에게 알림을 보내지 않습니다.</ko><en>This is the doctor's screen at the clinic. Within 30 seconds before the visit it says, in one sentence, what changed and since when. Below, the PHQ-9 she filled in on her phone in the waiting room is already scored, which helps the clinic do the re-assessment it's supposed to do but rarely does. (→) The evidence tab shows the underlying records by domain. In a randomized trial, measurement-based care raised remission from 29% to 74%. We don't produce diagnoses, risk scores or medication advice, and we never alert doctors between visits.</en></aside>
-</section>
-
-<!-- ═══════════ 채널 (매출구조) 1/3 · 요금제 ═══════════ -->
-<section class="s" id="bm-plans" data-bg="light" data-sec="main" data-toc="channel" data-t="20" style="gap:24px">
-  <div class="row" style="gap:20px;align-items:stretch" data-in>
-    <div class="tier"><p class="pill" style="background:#EEF1EA;color:var(--ink)"><ko>무료</ko><en>Free</en></p><p class="mid">₩0</p><p class="sm mut"><ko>누구나, 임상가가 권해서 시작</ko><en>Anyone; often started on a clinician's advice</en></p>
-      <ul class="ck"><li><ko>털어놓기 · 위기 연결</ko><en>Venting · crisis links</en></li><li class="on"><ko>모든 대화는 채팅으로</ko><en>Every conversation by chat</en></li><li><ko>진료 준비 한 장</ko><en>One-page visit prep</en></li><li><ko>페치 하루 3회</ko><en>Fetch 3×/day</en></li></ul></div>
-    <div class="tier"><p class="pill" style="background:#E6F0FB;color:#1F5FA8"><ko>라이트</ko><en>Lite</en></p><p class="mid"><ko>월 ₩4,900</ko><en>₩4,900/mo</en></p><p class="sm mut"><ko>목소리로 통화하고 싶은 사람</ko><en>For those who want to talk by voice</en></p>
-      <ul class="ck"><li><ko>무료의 모든 것</ko><en>Everything in Free</en></li><li class="on"><ko>실시간 음성 데일리콜</ko><en>Real-time voice daily call</en></li><li class="on"><ko>페치 하루 10회</ko><en>Fetch 10×/day</en></li></ul></div>
-    <div class="tier best"><p class="pill" style="background:var(--leaf);color:#FFFFFD"><ko>플러스 · 학교가 내는 요금제</ko><en>Plus · schools pay</en></p><p class="mid"><ko>월 ₩9,900</ko><en>₩9,900/mo</en></p><p class="sm mut"><ko>패턴과 몸의 신호까지</ko><en>Patterns and body signals too</en></p>
-      <ul class="ck"><li><ko>라이트의 모든 것</ko><en>Everything in Lite</en></li><li class="on"><ko>비슷한 리듬의 사람들 패턴</ko><en>Patterns from people with similar rhythms</en></li><li class="on"><ko>심박 · HRV</ko><en>Heart rate · HRV</en></li><li class="on"><ko>페치 하루 30회</ko><en>Fetch 30×/day</en></li></ul></div>
-    <div class="tier"><p class="pill" style="background:var(--ptint);color:var(--purple)"><ko>무제한</ko><en>Unlimited</en></p><p class="mid"><ko>월 ₩39,900</ko><en>₩39,900/mo</en></p><p class="sm mut"><ko>페치와 마음껏, 목소리로</ko><en>Talk with Fetch as much as you like</en></p>
-      <ul class="ck"><li><ko>플러스의 모든 것</ko><en>Everything in Plus</en></li><li class="on"><ko>페치 제한 없이</ko><en>Unlimited Fetch</en></li><li class="on"><ko>페치와 음성 대화 자유롭게</ko><en>Voice chats with Fetch, any time</en></li></ul></div>
-  </div>
-  <div class="row" style="gap:20px" data-in>
-    <div class="info" style="background:#E6F0FB"><p><ko>누가 내나</ko><en>Who pays</en></p><p class="sm"><ko>환자 본인, 또는 학교(연결 코드). 의사·상담사는 늘 무료.</ko><en>The patient, or the school via a link code. Doctors and counselors never pay.</en></p></div>
-    <div class="info" style="background:var(--ptint)"><p><ko>등급을 가르는 것</ko><en>What separates the tiers</en></p><p class="sm"><ko>목소리 · 사람 사이 패턴 · 심박 · 페치 횟수</ko><en>Voice · cross-person patterns · heart data · Fetch uses</en></p></div>
-    <div class="info" style="background:var(--tint)"><p><ko>늘 무료</ko><en>Always free</en></p><p class="sm"><ko>털어놓기 · 채팅 데일리콜 · 진료 준비 · 위기 연결</ko><en>Venting · chat daily call · visit prep · crisis links</en></p></div>
-  </div>
-  <p class="foot"><ko>무료는 모든 대화가 채팅이고, 목소리는 라이트부터. 사용권 10회 1,900원 · 30회 4,900원. 가격과 등급 구성은 모두 가설. 페치 1회 = 페치에게 묻거나 일을 맡기는 것.</ko><en>Free is chat only; voice starts at Lite. Top-ups: 10 for ₩1,900 · 30 for ₩4,900. All prices and tiers are hypotheses. One Fetch use = one question or hand-off.</en></p>
-  <aside class="notes"><ko>이제 돈 버는 구조입니다. 무료는 모든 대화를 채팅으로 하면서 털어놓기, 데일리콜, 진료 준비, 위기 연결을 다 씁니다. 목소리는 월 4,900원 라이트부터, 사람 사이 패턴과 심박은 9,900원 플러스부터, 페치와 마음껏 목소리로 이야기하는 무제한은 39,900원입니다.</ko><en>Now, how we make money. Free is chat only, and still covers venting, the daily call, visit prep and crisis links. Voice starts with Lite at ₩4,900 a month, patterns across people and heart data with Plus at ₩9,900, and Unlimited, for talking with Fetch by voice as much as you like, is ₩39,900.</en></aside>
-</section>
-
-<!-- ═══════════ 채널 (매출구조) 2/3 · 돈의 흐름 ═══════════ -->
-<section class="s" id="bm-flow" data-bg="light" data-sec="main" data-toc="channel" data-t="20" style="gap:20px">
-  <div class="flow" data-in>
-    <svg viewBox="0 0 1680 520" width="1680" height="520" aria-hidden="true">
-      <defs>
-        <marker id="ah-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#23262B"/></marker>
-        <marker id="ah-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2C7BD9"/></marker>
-        <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#46A302"/></marker>
-      </defs>
-      <path d="M190 130V40H1490V122" fill="none" stroke="#23262B" stroke-width="3" marker-end="url(#ah-k)"/>
-      <path d="M1040 172H1292" stroke="#23262B" stroke-width="3" marker-end="url(#ah-k)"/>
-      <path d="M1300 232H1048" stroke="#2C7BD9" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ah-b)"/>
-      <path d="M640 202H388" stroke="#2C7BD9" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ah-b)"/>
-      <path d="M380 300H626" stroke="#46A302" stroke-width="12" marker-end="url(#ah-g)"/>
-      <path d="M1300 300H1054" stroke="#46A302" stroke-width="12" marker-end="url(#ah-g)"/>
-      <path d="M840 350V420" stroke="#46A302" stroke-width="12" marker-end="url(#ah-g)"/>
-      <g font-family="Noto Sans KR, sans-serif" font-size="22" fill="#545A61">
-        <path d="M0 470H70" stroke="#23262B" stroke-width="3"/><path d="M190 470H260" stroke="#2C7BD9" stroke-width="3" stroke-dasharray="10 8"/><path d="M380 470H450" stroke="#46A302" stroke-width="12"/>
-      </g>
-    </svg>
-    <div class="fb" style="left:0;top:130px;width:380px;height:210px;background:#E6F0FB;border:2px solid #2C7BD9"><h3 style="font-size:30px"><ko>대학 상담센터<br>정신과 의원</ko><en>Counseling centers<br>Clinics</en></h3><p class="sm"><ko>데려오는 사람</ko><en>Bring patients in</en></p><p class="pill" style="background:#FFFFFD;color:#1F5FA8;align-self:center"><ko>화면 무료</ko><en>Screens free</en></p></div>
-    <div class="fb" style="left:640px;top:120px;width:400px;height:230px;background:var(--leaf)"><p class="num" style="font:800 40px/1 var(--num);color:#FFFFFD">Fechner</p><p class="sm" style="color:#F2FBE9"><ko>환자 앱 · 상담사·의사 화면</ko><en>Patient app · clinician screens</en></p><p class="sm" style="color:#FFFFFD;font-weight:700"><ko>하나의 기록</ko><en>One record</en></p></div>
-    <div class="fb" style="left:1300px;top:130px;width:380px;height:210px;background:var(--card);border:2px solid var(--line2)"><h3 style="font-size:30px"><ko>학생 · 환자</ko><en>Students · patients</en></h3><p class="sm"><ko>쓰는 사람 = 대개 내는 사람</ko><en>Users, and usually payers</en></p><p class="sm" style="color:var(--purple);font-weight:700"><ko>무료 · 라이트<br>플러스 · 무제한</ko><en>Free · Lite<br>Plus · Unlimited</en></p></div>
-    <div class="fl" style="left:840px;top:8px;background:var(--bg);padding:0 14px;color:var(--ink)"><ko>① 연결 코드 · 앱 권유</ko><en>① Link code · app recommendation</en></div>
-    <div class="fl" style="left:1170px;top:136px;color:var(--ink)"><ko>③ 앱 · 콜 · 페치</ko><en>③ App · calls · Fetch</en></div>
-    <div class="fl" style="left:1170px;top:240px;color:#2C7BD9"><ko>기록</ko><en>Records</en></div>
-    <div class="fl" style="left:514px;top:140px;color:#2C7BD9"><ko>④ 회기·진료 전<br>요약 · 무료</ko><en>④ Pre-visit<br>summary · free</en></div>
-    <div class="fl" style="left:506px;top:318px;color:var(--green)"><ko>②′ 학교 선결제 ₩</ko><en>②′ School prepays ₩</en></div>
-    <div class="fl" style="left:1174px;top:318px;color:var(--green)"><ko>② 구독료 ₩</ko><en>② Subscription ₩</en></div>
-    <div class="fl" style="left:940px;top:368px;color:var(--green)"><ko>⑤ 원가 ₩</ko><en>⑤ Costs ₩</en></div>
-    <div class="fb" style="left:660px;top:430px;width:360px;height:70px;padding:0 20px;background:var(--card);border:1px solid var(--line)"><p class="sm"><ko>AI · 음성 · 앱마켓 · 서버</ko><en>AI · voice · app store · servers</en></p></div>
-    <div class="fl" style="left:84px;top:456px;transform:none;font-weight:500;color:var(--muted)"><ko>서비스</ko><en>Service</en></div>
-    <div class="fl" style="left:274px;top:456px;transform:none;font-weight:500;color:var(--muted)"><ko>데이터</ko><en>Data</en></div>
-    <div class="fl" style="left:464px;top:456px;transform:none;font-weight:500;color:var(--muted)"><ko>돈</ko><en>Money</en></div>
-  </div>
-  <div class="eq" data-in><b class="k"><ko>월 매출</ko><en>Monthly revenue</en></b><i>=</i><b><ko>활성 사용자</ko><en>Active users</en></b><i>×</i><b><ko>유료 비율</ko><en>Paid share</en></b><i>×</i><b><ko>평균 요금</ko><en>Average price</en></b><p class="sm mut" style="margin-left:12px"><ko>학교가 낸 학생은 유료로 센다<br>평균 요금 가설 9,900원</ko><en>School-paid students count as paid<br>Average price hypothesis ₩9,900</en></p></div>
-  <p class="foot"><ko>돈은 ② 구독 한 곳에서만 들어온다. 내는 사람은 환자 또는 학교이고, 의사·상담사에게는 받지 않는다. 일반 상담센터에는 나중에 기록 시스템을 조건 없이 무료로 준다.</ko><en>Money comes only from ② subscriptions, paid by the patient or the school. Doctors and counselors never pay. Later, private centers get a session-record system free, no strings attached.</en></p>
-  <aside class="notes"><ko>돈은 구독 한 곳에서만 들어옵니다. 상담센터와 의원이 환자를 데려오고, 요약 화면은 무료로 받습니다. 구독료는 환자가 내거나, 대학 상담센터가 학생 몫을 미리 냅니다. 그래서 월 매출은 활성 사용자 곱하기 유료 비율 곱하기 평균 요금입니다.</ko><en>Money comes from one place: subscriptions. Counseling centers and clinics bring patients in and get the summary screens free. The subscription is paid by the patient, or a university center prepays for its students. So monthly revenue is active users times the paid share times the average price.</en></aside>
-</section>
-
-<!-- ═══════════ 채널 (매출구조) 3/3 · 고객 확보 ═══════════ -->
-<section class="s" id="bm-gtm" data-bg="alt" data-sec="main" data-toc="channel" data-t="25" style="gap:28px">
-  <div class="row" style="gap:56px;align-items:flex-start">
-    <div class="col g16" style="width:760px;flex:none" data-in>
-      <h3 style="font-size:28px"><ko>1년 퍼널 · 2027년 3월 파일럿부터 (가설)</ko><en>Year-one funnel · from the March 2027 pilot (hypothesis)</en></h3>
-      <div class="fn">
-        <div style="width:100%;background:#2C6FC9;color:#FFFFFD;font-weight:700"><ko>제휴 · 대학 상담센터 20곳 · 정신과 의원 30곳</ko><en>Partners · 20 counseling centers · 30 clinics</en></div>
-        <div style="width:90%"><ko>권유받은 학생·환자 · <b>1.5만 명</b></ko><en>Students and patients invited · <b>15,000</b></en></div>
-        <div style="width:80%"><ko>설치 · <b>6,000명</b> (40%)</ko><en>Installed · <b>6,000</b> (40%)</en></div>
-        <div style="width:70%"><ko>4주 유지 · <b>3,000명</b> (50%)</ko><en>Still using at 4 weeks · <b>3,000</b> (50%)</en></div>
-        <div style="width:60%;background:var(--leaf);color:#FFFFFD;font-weight:700"><ko>유료 · 약 1,400명</ko><en>Paying · about 1,400</en></div>
-      </div>
-      <p class="sm mut"><ko>유료 = 학교가 낸 학생 1,200명 + 의원 환자 중 12% 약 220명</ko><en>Paying = 1,200 school-paid students + about 220 clinic patients (12%)</en></p>
-    </div>
-    <div class="col f1 g20" data-in>
-      <h3 style="font-size:28px"><ko>확보 경로</ko><en>How users arrive</en></h3>
-      <div class="path"><b style="color:var(--green)"><ko>A · 상담센터</ko><en>A · Centers</en></b><p class="sm"><ko>회기에서 연결 코드 → 설치 → 센터가 플러스 선결제 → 회기 사이 실천이 상담사 화면에</ko><en>Link code in session → install → center prepays Plus → practice shows up on the counselor screen</en></p></div>
-      <div class="path"><b style="color:#2C6FC9"><ko>B · 의원</ko><en>B · Clinics</en></b><p class="sm"><ko>대기실 PHQ-9 → 설치 → 무료로 시작, 목소리가 필요하면 라이트</ko><en>Waiting-room PHQ-9 → install → start free, Lite when voice is wanted</en></p></div>
-      <div class="path"><b style="color:var(--purple)"><ko>C · 환자가 먼저</ko><en>C · Patient first</en></b><p class="sm"><ko>직접 설치 → 3주 기록 → 진료에서 한 장 보여 주기 → 담당이 합류</ko><en>Installs alone → three weeks of records → shows the page at a visit → clinician joins</en></p></div>
-      <div class="card" style="padding:20px 26px"><p class="sm"><b style="color:var(--ink)"><ko>선례</ko><en>Precedent</en></b> · <ko>Dexcom Clarity. 클리닉 코드로 기록을 공유하고, 클리닉 포털은 무료</ko><en>Dexcom Clarity: patients share data with a clinic code; the clinic portal is free</en><br><b style="color:var(--ink)"><ko>근거</ko><en>Evidence</en></b> · <ko>임상가가 권한 앱은 쓸 의향이 더 높다 (Lipschitz 외 2019)</ko><en>Patients are more willing to use apps a clinician recommends (Lipschitz et al. 2019)</en></p></div>
-    </div>
-  </div>
-  <div class="row" style="gap:16px;align-items:stretch" data-in>
-    <div class="stage3 now" style="padding:22px 28px;gap:6px"><p class="pill" style="background:var(--green);color:#FFFFFD"><ko>지금</ko><en>Now</en></p><p class="sm"><b style="color:var(--ink)"><ko>대학 상담센터</ko><en>University centers</en></b> · <ko>KAIST·한양대 파일럿 구두 합의. 20대가 모여 있고, 표준 기록 시스템이 없고, 학교가 미리 낼 수 있다</ko><en>KAIST and Hanyang pilots agreed verbally. People in their 20s, no standard record system, and schools can prepay</en></p></div>
-    <i class="arrow"></i>
-    <div class="stage3" style="padding:22px 28px;gap:6px"><p class="pill" style="background:#E3E8DC;color:var(--ink)"><ko>다음</ko><en>Next</en></p><p class="sm"><b style="color:var(--ink)"><ko>정신과 의원</ko><en>Psychiatric clinics</en></b> · <ko>PHQ-9 재평가로 적정성 평가에 기여(수가 인정은 확인 중). EMR은 만들지 않는다</ko><en>PHQ-9 re-assessment helps quality reviews (reimbursement still being checked). No EMR of our own</en></p></div>
-    <i class="arrow"></i>
-    <div class="stage3" style="padding:22px 28px;gap:6px"><p class="pill" style="background:#E3E8DC;color:var(--ink)"><ko>이후</ko><en>Later</en></p><p class="sm"><b style="color:var(--ink)"><ko>일반 상담센터</ko><en>Private centers</en></b> · <ko>상담 기록 시스템을 조건 없이 무료로</ko><en>A free session-record system, no strings attached</en></p></div>
-  </div>
-  <p class="foot"><ko>곳 수·전환율은 가설. 전환율은 1차 발표와 같다(설치 40% · 4주 유지 50% · 자기 결제 12%). 곳마다 학생·환자 300명에게 권한다고 본다.</ko><en>Site counts and conversion rates are hypotheses, as in our first pitch (install 40% · 4-week 50% · self-pay 12%). Each site invites 300 people.</en></p>
-  <aside class="notes"><ko>시작은 대학 상담센터입니다. 상담사가 회기에서 연결 코드를 주면 학생이 설치하고, 센터가 플러스를 선결제합니다. KAIST와 한양대 상담센터와는 구두로 합의했어요. 의원에서는 대기실 PHQ-9로 들어갑니다. 파일럿부터 1년, 상담센터 20곳과 의원 30곳에서 유료 약 1,400명이 가설 목표입니다.</ko><en>We start with university counseling centers. A counselor hands out a link code in session, the student installs, and the center prepays Plus. The KAIST and Hanyang centers have agreed verbally. In clinics we come in through the waiting-room PHQ-9. Our hypothesis for the first year: 20 centers and 30 clinics, about 1,400 paying users.</en></aside>
-</section>
-
-<!-- ═══════════ 매출 / 비용 ═══════════ -->
-<section class="s" id="bm-pl" data-bg="light" data-sec="main" data-toc="pl" data-t="25" style="gap:24px">
-  <div class="row" style="gap:36px;align-items:flex-start">
-    <div class="col g20" style="width:1010px;flex:none" data-in>
-      <table class="cmp pl">
-        <tr><th style="width:24%"><ko>한 명 · 한 달</ko><en>Per user · month</en></th><th class="r"><ko>요금</ko><en>Price</en></th><th class="r"><ko>− 앱마켓 15%</ko><en>− Store 15%</en></th><th class="r"><ko>− AI·음성</ko><en>− AI · voice</en></th><th class="r"><ko>남는 돈</ko><en>Left</en></th><th class="r"><ko>목표 원가</ko><en>At target</en></th></tr>
-        <tr><td><ko>무료 · 채팅만</ko><en>Free · chat only</en></td><td class="r">0</td><td class="r">–</td><td class="r">600</td><td class="r neg"><ko>적자 600</ko><en>loss 600</en></td><td class="r neg"><ko>적자 600</ko><en>loss 600</en></td></tr>
-        <tr><td><ko>라이트</ko><en>Lite</en></td><td class="r">4,900</td><td class="r">735</td><td class="r">2,640</td><td class="r">1,520</td><td class="r">2,820</td></tr>
-        <tr class="me"><td><ko>플러스</ko><en>Plus</en></td><td class="r">9,900</td><td class="r">1,485</td><td class="r">2,820</td><td class="r">5,600</td><td class="r">6,900</td></tr>
-        <tr class="me"><td><ko>플러스 · 학교</ko><en>Plus · school</en></td><td class="r">9,900</td><td class="r">0</td><td class="r">2,820</td><td class="r">7,090</td><td class="r">8,390</td></tr>
-        <tr><td><ko>무제한 · 음성 하루 30분</ko><en>Unlimited · 30 min voice/day</en></td><td class="r">39,900</td><td class="r">5,985</td><td class="r">24,720</td><td class="r">9,190</td><td class="r">22,210</td></tr>
-      </table>
-      <p class="sm mut"><ko>가정: 데일리콜 하루 3분, 페치 하루 1·2·3·10회, 무제한은 음성 하루 30분. 학교 선결제는 앱 밖 계약이라 수수료 없음. '남는 돈'은 라우팅 기준, '목표 원가'는 듣기·말하기 엔진까지 바꾼 뒤.</ko><en>Assumes a 3-minute daily call, 1·2·3·10 Fetch uses a day, and 30 minutes of voice a day on Unlimited. School prepay is off-store, so no store fee. "Left" is with routing; "At target" also swaps the speech engines.</en></p>
-      <div class="eq tight"><b><ko>매출</ko><en>Revenue</en></b><i>−</i><b><ko>원가</ko><en>COGS</en></b><i>=</i><b><ko>매출총이익</ko><en>Gross profit</en></b><i>−</i><b><ko>판관비</ko><en>OpEx</en></b><i>=</i><b class="k"><ko>영업이익</ko><en>Operating profit</en></b></div>
-      <div class="band" style="padding:20px 30px"><p><ko>월 손익분기(고정비 월 5,000만 원): 유료 약 <b style="color:var(--lime)">9,000명</b>, 목표 원가면 <b style="color:var(--lime)">6,700명</b>. 3년차 목표는 유료 약 1.1만 명.</ko><en>Monthly break-even (₩50M fixed): about <b style="color:var(--lime)">9,000</b> paying, <b style="color:var(--lime)">6,700</b> at target cost. Year-3 target: about 11,000 paying.</en></p></div>
-    </div>
-    <div class="card col g16 f1" style="padding:26px 30px" data-in>
-      <p class="eb"><ko>통화 1분 원가 내리기</ko><en>Cutting the cost of a call-minute</en></p>
-      <div class="cst">
-        <div><p><ko>매 턴 큰 모델</ko><en>Big model every turn</en><b>₩59</b></p><div class="sb"><i class="s1" style="width:15%"></i><i class="s2" style="width:20%"></i><i class="s3" style="width:65%"></i></div><p class="sm mut"><ko>Sonnet 5.5가 모든 턴과 톤·기억 추출까지</ko><en>Sonnet 5.5 on every turn, tone and memory too</en></p></div>
-        <div><p><ko>라우팅</ko><en>Routing</en><b>₩26</b></p><div class="sb" style="width:44%"><i class="s1" style="width:35%"></i><i class="s2" style="width:46%"></i><i class="s3" style="width:19%"></i></div><p class="sm mut"><ko>Tolan처럼 턴마다 짧은 맥락을 다시 짜고, 가벼운 턴은 Haiku 5.5, 분류는 JEV급 저가 모델</ko><en>Short context rebuilt each turn, as Tolan does; light turns on Haiku 5.5, labels on a JEV-class model</en></p></div>
-        <div><p><ko>목표 원가</ko><en>Target</en><b>₩11</b></p><div class="sb" style="width:19%"><i class="s1" style="width:25%"></i><i class="s2" style="width:32%"></i><i class="s3" style="width:43%"></i></div><p class="sm mut"><ko>듣기 Soniox, 말하기 OpenAI TTS급으로 교체</ko><en>Listening on Soniox, speaking on OpenAI-class TTS</en></p></div>
-      </div>
-      <p class="sm"><span class="lg s1"></span><ko>듣기</ko><en>Listening</en> <span class="lg s2"></span><ko>말하기</ko><en>Speaking</en> <span class="lg s3"></span>AI</p>
-    </div>
-  </div>
-  <p class="foot"><ko>모두 가설. 단가는 2026년 10월 공개 가격(Anthropic, ElevenLabs, Soniox, OpenAI), 1달러 = 1,400원. JEV는 단가가 공개되지 않아 Haiku 5.5 단가로 셌다. 계산은 부록 E.</ko><en>All hypotheses. October 2026 list prices (Anthropic, ElevenLabs, Soniox, OpenAI), $1 = ₩1,400. JEV publishes no price, so it is costed at Haiku 5.5 rates. Math in Appendix E.</en></p>
-  <aside class="notes"><ko>한 명당 남는 돈입니다. 가장 큰 변동비는 음성 통화예요. 매 턴 큰 모델을 쓰면 통화 1분에 59원인데, Tolan처럼 턴마다 짧은 맥락을 다시 짜고 가벼운 턴은 작은 모델, 분류는 JEV 같은 저가 모델로 보내면 26원, 듣기·말하기 엔진까지 바꾸면 11원입니다. 그러면 플러스는 한 달 5,600원 넘게 남고, 유료 약 9천 명이면 월 손익분기입니다. 모두 가설이고, 계산은 부록 E에 있습니다.</ko><en>Here's what's left per user. Voice is the biggest variable cost. With a big model on every turn, a call costs ₩59 a minute. Rebuild a short context each turn as Tolan does, send light turns to a small model and labels to a JEV-class model, and it drops to ₩26; swap the speech engines and it's ₩11. Plus then leaves over ₩5,600 a month, and we break even at about 9,000 paying users. All hypotheses; the math is in Appendix E.</en></aside>
-</section>
-
-<!-- ═══════════ 경쟁과 해자 ═══════════ -->
-<section class="s" id="compete" data-bg="light" data-sec="main" data-toc="compete" data-t="20" style="gap:28px">
-  <table class="cmp" data-in style="--i:2">
-    <tr><th style="width:20%"><ko>제품</ko><en>Product</en></th><th style="width:25%"><ko>무엇</ko><en>What</en></th><th class="c" style="width:9%"><ko>잰다</ko><en>Measure</en></th><th class="c" style="width:9%"><ko>돕는다</ko><en>Help</en></th><th class="c" style="width:9%"><ko>전한다</ko><en>Deliver</en></th><th class="c" style="width:9%"><ko>안전망</ko><en>Safety</en></th><th style="width:19%"><ko>인허가 · 근거</ko><en>Clearance · evidence</en></th></tr>
-    <tr class="me"><td>Fechner</td><td><ko>진료 사이 기록·개입 · 한국</ko><en>Between-visit record and help · Korea</en></td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">◐</td><td><ko>없음(시연본)</ko><en>None (demo)</en></td></tr>
-    <tr><td><ko>블루케어</ko><en>Bluecare</en></td><td><ko>우울증 디지털치료기기</ko><en>Depression digital therapeutic</en></td><td class="c">○</td><td class="c">●</td><td class="c">–</td><td class="c">–</td><td><ko>식약처 허가 2025.6</ko><en>MFDS cleared 2025.6</en></td></tr>
-    <tr><td><ko>마인즈내비</ko><en>MindsNavi</en></td><td><ko>진단 보조</ko><en>Diagnostic aid</en></td><td class="c">◐</td><td class="c">○</td><td class="c">◐</td><td class="c">–</td><td><ko>식약처 허가 2025.4</ko><en>MFDS cleared 2025.4</en></td></tr>
-    <tr><td><ko>마인드카페</ko><en>Mindcafe</en></td><td><ko>커뮤니티 · 상담</ko><en>Community · counseling</en></td><td class="c">○</td><td class="c">●</td><td class="c">○</td><td class="c">◐</td><td><ko>회원 300만(회사 발표)</ko><en>3M members (company)</en></td></tr>
-    <tr><td><ko>클로바 케어콜</ko><en>CLOVA CareCall</en></td><td><ko>AI 안부전화</ko><en>AI check-in calls</en></td><td class="c">◐</td><td class="c">●</td><td class="c">–</td><td class="c">–</td><td><ko>지자체 도입</ko><en>Local governments</en></td></tr>
-    <tr><td>Apple Vitals</td><td><ko>건강 플랫폼</ko><en>Health platform</en></td><td class="c">●</td><td class="c">◐</td><td class="c">○</td><td class="c">○</td><td><ko>기본 탑재</ko><en>Built in</en></td></tr>
-    <tr><td>Mirah</td><td><ko>측정 기반 진료 · 미국</ko><en>Measurement-based care · US</en></td><td class="c">◐</td><td class="c">○</td><td class="c">●</td><td class="c">◐</td><td><ko>병원 도입</ko><en>Health systems</en></td></tr>
-    <tr><td>ChatGPT</td><td><ko>범용 AI</ko><en>General AI</en></td><td class="c">○</td><td class="c">◐</td><td class="c">○</td><td class="c">◐</td><td><ko>없음</ko><en>None</en></td></tr>
-  </table>
-  <div class="row" style="gap:24px" data-in style="--i:3">
-    <div class="f1" style="background:var(--tint);border-radius:20px;padding:22px 30px"><h3 style="font-size:28px"><ko>① 임상가가 데려온다</ko><en>① Clinicians bring users</en></h3><p class="sm"><ko>상담센터·의원이 환자를 데려오고, 학교가 미리 낸다. 획득 비용이 낮다.</ko><en>Centers and clinics bring patients and schools prepay, so acquisition is cheap.</en></p></div>
-    <div class="f1" style="background:var(--tint);border-radius:20px;padding:22px 30px"><h3 style="font-size:28px"><ko>② 기준선과 패턴이 쌓인다</ko><en>② Baselines and patterns compound</en></h3><p class="sm"><ko>폰 지표와 매일의 통화 답이 한 사람의 평소, 사람 사이 패턴으로 쌓인다.</ko><en>Phone metrics plus daily call answers build each person's usual and patterns across people.</en></p></div>
-    <div class="f1" style="background:var(--tint);border-radius:20px;padding:22px 30px"><h3 style="font-size:28px"><ko>③ 진료 흐름에 들어간다</ko><en>③ Built into the clinical workflow</en></h3><p class="sm"><ko>회기 준비와 PHQ-9 재평가에 자리 잡으면 바꾸기 어렵다.</ko><en>Once part of session prep and PHQ-9 re-assessment, we're hard to replace.</en></p></div>
-  </div>
-  <p class="foot"><ko>● 핵심 기능 · ◐ 일부 · ○ 없음 · – 공개 자료로 확인 못함. 출처: Fechner 경쟁 지형 조사(2026.10.1), 각 사 공개 자료·보도</ko><en>● core · ◐ partial · ○ none · – not confirmed in public sources. Source: Fechner competitive review (Oct 1, 2026), company materials and press</en></p>
-  <aside class="notes"><ko>진료 사이에 필요한 일은 재고, 돕고, 전하고, 위험할 때 사람에게 잇는 것입니다. 지금 서비스들은 이 중 한두 칸을 채웁니다. Fechner는 네 칸을 한 기록으로 잇고, 임상가가 데려오는 채널과 쌓이는 기준선, 진료 흐름 속 자리로 따라오기 어렵게 만듭니다.</ko><en>Between visits you need to measure, help, deliver, and connect to a person when there's risk. Existing services fill one or two of those boxes. Fechner ties all four into one record, and the moat is the clinician-led channel, baselines that compound, and a place inside the clinical workflow.</en></aside>
-</section>
-
-<!-- ═══════════ 지금까지 ═══════════ -->
-<section class="s" id="traction" data-bg="light" data-sec="main" data-toc="traction" data-t="20" style="gap:44px">
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
-    <div class="card col g12" data-in style="--i:2"><p class="mid" style="color:var(--green)">$20K</p><p><ko>상금 수상([대회명]). KAIST E5 2라운드 진행 중.</ko><en>Prize won ([competition]). In round 2 of KAIST E5.</en></p></div>
-    <div class="card col g12" data-in style="--i:3"><p class="mid" style="color:var(--green)"><ko>2곳</ko><en>2 sites</en></p><p><ko>KAIST·한양대 학생상담센터와 파일럿 구두 합의. 서면 합의 전.</ko><en>Pilots verbally agreed with KAIST and Hanyang University counseling centers. Not yet signed.</en></p></div>
-    <div class="card col g12" data-in style="--i:4"><p class="mid" style="color:var(--green)"><ko>정신과 자문</ko><en>Psychiatrist</en></p><p><ko>정신건강의학과 전문의가 자문. 정신과 의원과 파일럿 논의 중.</ko><en>A board-certified psychiatrist advises us. Clinic pilots are in discussion.</en></p></div>
-    <div class="card col g12" data-in style="--i:5"><p class="mid" style="color:var(--green)"><ko>시연 앱</ko><en>Live demo</en></p><p><ko>환자 앱과 상담사·의사 화면, 한국어와 영어. 오늘 보신 그 앱이다.</ko><en>Patient app plus counselor and doctor screens, in Korean and English. The app you just saw.</en></p></div>
-    <div class="card col g12" data-in style="--i:6"><p class="mid" style="color:var(--purple)"><ko>실제 페치</ko><en>Real Fetch</en></p><p><ko>말하면 바로, 뻔하지 않게 답하는 음성 컴패니언을 만드는 중.</ko><en>Building a voice companion that answers instantly and never generically.</en></p></div>
-    <div class="card col g12" data-in style="--i:7"><p class="mid" style="color:var(--green)"><ko>38명</ko><en>38</en></p><p><ko>인터뷰 스프린트 10/15–11/15. 환자 20, 상담사 10, 의사 8명 목표.</ko><en>Interview sprint Oct 15–Nov 15: 20 patients, 10 counselors, 8 doctors (target).</en></p></div>
-  </div>
-  <aside class="notes"><ko>지금까지 상금 2만 달러를 받았고, KAIST E5 2라운드를 진행하고 있습니다. 두 대학 상담센터와 파일럿을 구두로 합의했고, 정신과 전문의의 자문을 받고 있어요. 오늘 보신 앱이 공개된 시연이고, 지금은 말하면 바로 답하는 실제 페치를 만들고 있습니다.</ko><en>So far we've won $20K in prize money and are in round two of KAIST E5. Two university counseling centers have verbally agreed to pilots, and a psychiatrist advises us. The app you just saw is our public demo, and we're now building the real Fetch, a voice companion that answers instantly.</en></aside>
-</section>
-
-<!-- ═══════════ 로드맵 ═══════════ -->
-<section class="s" id="roadmap" data-bg="alt" data-sec="main" data-toc="roadmap" data-t="15" style="gap:30px">
-  <div class="rmap">
-    <div class="rtrack"></div>
-    <div class="rph" style="--c:#46A302" data-in>
-      <p class="rd"><ko>2026.10–11</ko><en>Oct–Nov 2026</en><span class="nw"><ko>지금</ko><en>now</en></span></p>
-      <h3><ko>검증</ko><en>Validate</en></h3>
-      <span class="rn now"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span>
-      <div class="rc"><ul><li><ko>환자·상담사·의사 인터뷰 38명</ko><en>Interview 38 patients, counselors, doctors</en></li><li><ko>실제 페치 음성 검증</ko><en>Test the real voice Fetch</en></li><li><ko>11/1 중간 점검, 11/15 결론</ko><en>Check-in Nov 1, conclusions Nov 15</en></li></ul>
-        <p class="gate"><b><ko>통과 기준</ko><en>Gate</en></b><ko>인터뷰 결론으로 진행 여부 결정</ko><en>Interview findings decide the BM and clinical flow</en></p></div>
-    </div>
-    <div class="rph" style="--c:#13A0A0;--i:1" data-in>
-      <p class="rd"><ko>2026.12</ko><en>Dec 2026</en></p>
-      <h3><ko>파일럿 준비</ko><en>Pilot-ready</en></h3>
-      <span class="rn"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-      <div class="rc"><ul><li><ko>IRB 신청, 측정 프로토콜</ko><en>IRB filing, measurement protocol</en></li><li><ko>상담센터와 파일럿 조건 합의</ko><en>Pilot terms with the centers</en></li><li><ko>시연을 실제 앱으로</ko><en>Demo becomes a real app</en></li></ul>
-        <p class="gate"><b><ko>통과 기준</ko><en>Gate</en></b><ko>IRB 승인 · 센터 2곳 서면 합의</ko><en>IRB approval · written terms with both centers</en></p></div>
-    </div>
-    <div class="rph" style="--c:#2C6FC9;--i:2" data-in>
-      <p class="rd"><ko>2027.3</ko><en>Mar 2027</en></p>
-      <h3><ko>첫 학기 파일럿</ko><en>First semester pilot</en></h3>
-      <span class="rn"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span>
-      <div class="rc"><ul><li><ko>KAIST·한양대 상담센터</ko><en>KAIST and Hanyang centers</en></li><li><ko>2주 임시 기준선, 8주 평소</ko><en>2-week provisional baseline, 8-week usual</en></li><li><ko>첫 학기 비용은 센터와 협의</ko><en>First-term pricing set with centers</en></li></ul>
-        <p class="gate"><b><ko>통과 기준</ko><en>Gate</en></b><ko>사전 등록 지표로 판정 · 가을 선결제</ko><en>Judged on pre-registered metrics · fall prepay</en></p></div>
-    </div>
-    <div class="rph" style="--c:#7C4DDB;--i:3" data-in>
-      <p class="rd"><ko>그다음</ko><en>Then</en></p>
-      <h3><ko>의원으로</ko><en>Clinics</en></h3>
-      <span class="rn"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
-      <div class="rc"><ul><li><ko>정신과 의원 2~3곳, 8주</ko><en>2–3 psychiatric clinics, 8 weeks</en></li><li><ko>대기실 척도 인정 여부 심평원 확인</ko><en>Confirm reimbursement for waiting-room scales</en></li><li><ko>앱 정식 출시</ko><en>Launch the app</en></li></ul>
-        <p class="gate"><b><ko>통과 기준</ko><en>Gate</en></b><ko>재평가 흐름 안착 · 자기 결제 12%</ko><en>Re-assessment flow in place · 12% self-pay</en></p></div>
-    </div>
-  </div>
-  <div class="kpi" data-in style="--i:4"><p class="kk"><ko>핵심지표 · 파일럿 전에 먼저 등록</ko><en>Key metrics · pre-registered before the pilot</en></p>
-    <div class="kc"><span class="ns"><ko>북극성 · 임상가가 회기·진료 전에 열어 본 한 장 수(주)</ko><en>North star · pre-visit pages opened by clinicians (weekly)</en></span><span><ko>30·90일 사용 지속 (기준: 앱 30일 3.3%)</ko><en>30- and 90-day retention (benchmark: 3.3% at 30 days)</en></span><span><ko>안 나아진 학생을 찾기까지 걸린 회기</ko><en>Sessions until a not-improving student is flagged</en></span><span><ko>안전 신호 확인까지 걸린 시간</ko><en>Time to acknowledge safety signals</en></span></div></div>
-  <aside class="notes"><ko>로드맵입니다. 11월 중순까지 인터뷰로 진행 여부를 정하고, 12월에 IRB와 센터 합의를 마칩니다. 내년 3월 봄 학기에 첫 파일럿을 열고, 그다음이 정신과 의원입니다. 단계마다 통과 기준이 있고, 북극성은 임상가가 진료 전에 열어 본 한 장의 수입니다.</ko><en>The roadmap. By mid-November the interviews decide whether we go ahead; in December we finish the IRB and the center agreements. The first pilot opens with the spring semester in March, and clinics come next. Every stage has a gate, and our north star is how many pre-visit pages clinicians open.</en></aside>
-</section>
-
-<!-- ═══════════ 팀 ═══════════ -->
-<section class="s" id="team" data-bg="light" data-sec="main" data-toc="team" data-t="15" style="gap:44px">
-  <div class="row">
-    <div class="card f1 col g16" data-in style="--i:2"><div class="av"><ko>태우</ko><en>TK</en></div><h3><ko>강태우 · 대표</ko><en>Taewoo Kang · CEO</en></h3><p class="eb"><ko>제품 · AI</ko><en>Product · AI</en></p><p><ko>한양대 유기나노공학과 3학년(휴학). 미국 서부에서 제품과 AI를 만든다.</ko><en>Hanyang University, Organic and Nano Engineering (on leave). Builds the product and AI from the US West Coast.</en></p></div>
-    <div class="card f1 col g16" data-in style="--i:3"><div class="av"><ko>연서</ko><en>YN</en></div><h3><ko>노연서</ko><en>Yeonseo Noh</en></h3><p class="eb"><ko>운영</ko><en>Operations</en></p><p><ko>KAIST 바이오및뇌공학과 2학년. 상담센터 협력과 팀 일정을 맡는다.</ko><en>KAIST Bio and Brain Engineering. Runs counseling-center partnerships and team operations.</en></p></div>
-    <div class="card f1 col g16" data-in style="--i:4"><div class="av"><ko>다민</ko><en>DL</en></div><h3><ko>이다민</ko><en>Damin Lee</en></h3><p class="eb"><ko>연구</ko><en>Research</en></p><p><ko>KAIST 바이오및뇌공학과 2학년. IRB, 측정 프로토콜, 동의 절차를 맡는다.</ko><en>KAIST Bio and Brain Engineering. Leads the IRB, measurement protocol and consent.</en></p></div>
-  </div>
-  <div class="row" style="gap:32px" data-in style="--i:5">
-    <div class="f1" style="background:var(--tint);border-radius:20px;padding:26px 36px"><h3 style="font-size:28px"><ko>자문</ko><en>Advisor</en></h3><p class="sm"><ko>정신건강의학과 전문의 [이름]</ko><en>Psychiatrist [name]</en></p></div>
-    <div style="flex:2;background:var(--ptint);border-radius:20px;padding:26px 36px"><h3 style="font-size:28px"><ko>찾는 사람</ko><en>Hiring</en></h3><p class="sm"><ko>CTO 공동창업자(AI 통화·개입 설계) · 행동 활성화 경험이 있는 임상가 · 리텐션 디자이너</ko><en>CTO co-founder (AI calls and interventions) · clinician with behavioral activation experience · retention designer</en></p></div>
-  </div>
-  <aside class="notes"><ko>팀은 공동창업자 세 명입니다. 강태우가 대표로 제품과 AI를, 노연서가 운영과 상담센터 협력을, 이다민이 IRB와 측정 연구를 맡습니다. 정신건강의학과 전문의가 자문합니다.</ko><en>We're three co-founders. Taewoo leads product and AI as CEO, Yeonseo runs operations and counseling-center partnerships, and Damin leads the IRB and measurement research. A psychiatrist advises us.</en></aside>
-</section>
-
-<!-- ═══════════ 원하는 것 ═══════════ -->
-<section class="s dark" id="ask" data-bg="cover" data-sec="main" data-toc="ask" data-t="20" style="gap:40px">
-  <div class="col g20">
-    <div class="ask" data-in style="--i:2" data-aud="vc"><p class="k"><ko>① 투자</ko><en>① Funding</en></p><p class="v"><ko>시드 $1.5M</ko><en>$1.5M seed</en></p><p class="f1"><ko>2027년 3월 첫 학기 파일럿부터 정신과 의원 확장까지.<br>팀, 실제 페치와 AI, 파일럿과 인허가에 쓴다.</ko><en>From the March 2027 pilot through clinic expansion.<br>Team, the real Fetch and AI, pilots and regulatory.</en></p></div>
-    <div class="ask" data-in style="--i:3"><p class="k"><ko>② 사람</ko><en>② People</en></p><p class="v"><ko>CTO 공동창업자</ko><en>CTO co-founder</en></p><p class="f1"><ko>AI 통화와 개입을 함께 설계할 엔지니어.<br>행동 활성화 경험이 있는 임상가 자문도 찾는다.</ko><en>An engineer to co-design the AI calls and interventions.<br>Also a clinician advisor with behavioral activation experience.</en></p></div>
-    <div class="ask" data-in style="--i:4"><p class="k"><ko>③ 소개</ko><en>③ Intros</en></p><p class="v"><ko>파일럿 기관</ko><en>Pilot sites</en></p><p class="f1"><ko>정신과 의원 2~3곳(8주 파일럿)과 대학 학생상담센터.<br>11/15까지 만날 환자·상담사·의사도 찾는다.</ko><en>2–3 psychiatric clinics (8-week pilot) and university counseling centers.<br>Patients, counselors and doctors to interview by Nov 15.</en></p></div>
-  </div>
-  <p data-in style="--i:5;font:700 34px/1.3 var(--sans);color:#F4F2FA"><ko>진료와 진료 사이, 사라지는 시간을 남깁니다.</ko><en>Keeping the time between visits.</en></p>
-  <p class="foot"><ko>Fechner · [연락처] · fechner.vercel.app</ko><en>Fechner · [contact] · fechner.vercel.app</en></p>
-  <aside class="notes"><ko>마지막으로 저희가 원하는 건 세 가지입니다. 첫째, 150만 달러 시드입니다. 내년 3월 첫 학기 파일럿부터 정신과 의원 확장까지 쓰겠습니다. 둘째, AI 통화와 개입을 함께 설계할 CTO 공동창업자와 행동 활성화 경험이 있는 임상가를 찾고 있습니다. 셋째, 파일럿을 함께할 대학 상담센터와 정신과 의원, 그리고 11월 중순까지 만날 인터뷰 대상을 소개해 주세요. 진료와 진료 사이, 사라지는 시간을 남기겠습니다. 감사합니다.</ko><en>Finally, three asks. First, a $1.5M seed, to take us from the first semester pilot in March through clinic expansion. Second, a CTO co-founder to co-design the AI calls and interventions, and a clinician with behavioral activation experience. Third, introductions: university counseling centers and psychiatric clinics for pilots, and people to interview by mid-November. We want to keep the time between visits. Thank you.</en></aside>
-</section>
-
-<!-- ═══════════ 데모 부록 ═══════════ -->
 <section class="s dark" id="demo" data-bg="cover" data-sec="demo" data-t="5" style="justify-content:center;gap:24px">
   <p class="eb" data-in><ko>데모 부록</ko><en>Demo appendix</en></p>
   <h1 data-in style="--i:1"><ko>질문이 나오면,<br>직접 눌러 보며 답한다</ko><en>For questions,<br>we answer in the live app</en></h1>
-  <p data-in style="--i:2"><ko>모든 화면은 실제 앱이다. 폰과 대시보드를 그대로 눌러 볼 수 있다. R 키는 장면 다시 재생.</ko><en>Every screen is the real app; you can tap the phone and the dashboard. Press R to replay a scene.</en></p>
+  <p data-in style="--i:2"><ko>모든 화면은 브라우저 프로토타입입니다. 폰과 대시보드를 그대로 눌러 볼 수 있다. R 키는 장면 다시 재생.</ko><en>Every screen is the real app; you can tap the phone and the dashboard. Press R to replay a scene.</en></p>
   <aside class="notes"><ko>여기부터는 질문용 데모입니다.</ko><en>From here on, live demos for Q&amp;A.</en></aside>
-</section>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
 
 <section class="s" id="d-free" data-bg="alt" data-sec="demo" data-live="d-free" style="padding-left:620px;padding-top:64px;gap:14px">
   <p class="eb"><ko>데모 · 자유 체험</ko><en>Demo · free play</en></p>
   <h2 style="font-size:44px"><ko>수아의 폰과 의사 화면, 직접 눌러 보기</ko><en>Sua's phone and the doctor's screen, hands-on</en></h2>
   <aside class="notes"><ko>폰과 의사 화면을 자유롭게 눌러 보는 장입니다.</ko><en>Tap freely on the phone and the doctor screen.</en></aside>
-</section>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
 
-<section class="s lr" id="d-crisis" data-bg="light" data-sec="demo" data-live="d-crisis">
-  <p class="eb"><ko>데모 · 안전</ko><en>Demo · safety</en></p>
-  <h2><ko>"지금 힘들어요"를 누르면</ko><en>When she taps "I'm struggling"</en></h2>
-  <p><ko>이야기하기, 전화하기, 안전 계획, 믿는 사람. 위기 번호는 언제나 무료로 바로 연결된다.</ko><en>Talk, call, safety plan or a trusted person. Crisis lines are always free and one tap away.</en></p>
-  <p class="cue"><i></i><ko>→ 위기 번호</ko><en>→ crisis lines</en></p>
-  <aside class="notes"><ko>안전 장치를 묻는 질문에 쓰는 장입니다. (→) 위기 번호 목록이 열립니다.</ko><en>For questions about safety. (→) Opens the crisis line list.</en></aside>
-</section>
+<section class="s" id="c3-counselor" data-bg="light" data-sec="demo" data-live="c3-counselor" data-t="30" style="padding-top:124px;gap:14px">
+  <div class="row" data-in style="align-items:baseline;gap:28px"><h2 class="ft" style="font-size:52px"><ko>상담사 태블릿 · 회기 노트</ko><en>Counselor tablet · session notes</en></h2><p class="eb k"><ko>③ 전한다 · 다음 날 아침 9시 12분 · 학생상담센터</ko><en>③ Deliver · next morning, 9:12 AM · campus center</en></p></div>
+  <p class="cue" style="position:absolute;right:120px;top:84px"><i></i><ko>→ 학생 요약 · 회기 노트</ko><en>→ summary · session note</en></p>
+  <aside class="notes"><ko>셋째, 전한다입니다. 다음 날 아침 상담사의 태블릿이에요. 확인하지 않은 안전 신호가 맨 위, 그 아래 오늘 시간표와 확인할 일이 있습니다. (→) 수아를 열면 접수 이후 척도 추이와 실천, 회기 뒤 답이 한 장에 있어요. (→) 회기를 시작하면 종이처럼 쓰는 노트가 열리고, 녹음은 학생 동의를 받은 뒤에만 합니다. (→) 녹음이 끝나면 말한 내용만 옮긴 상담일지 초안이 문장마다 녹음 시각과 함께 나오고, 원본 음성은 바로 지웁니다. 소견과 위험성 평가는 상담사가 쓰고 확정합니다. 상담심리학회 조사에서 AI 축어록을 써 본 상담사 가운데 미리 동의를 받은 사람은 40%였습니다. 동의와 파기를 도구가 챙기는 것이 저희가 종이 노트와 녹음 앱을 대신할 이유입니다.</ko><en>Third, deliver. The next morning, on the counselor's tablet. Unreviewed safety flags sit on top, then today's timetable and what needs attention. (→) Opening Sua shows her scales since intake, her practice and her after-session answers on one page. (→) Starting the session opens a note you write like paper, and recording happens only after the student agrees. (→) When it ends, a draft note carries only what was said, each sentence tied to its recording time, and the original audio is deleted right away. The counselor writes the impression and risk assessment and confirms. In a Korean counseling association survey, only 40% of counselors who had used AI transcripts asked for consent first. Taking care of consent and deletion is why this replaces the paper notebook and the recorder app.</en></aside>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
 
 <section class="s lr" id="d-prep" data-bg="light" data-sec="demo" data-live="d-prep">
   <p class="eb"><ko>데모 · 준비</ko><en>Demo · prep</en></p>
@@ -736,7 +422,33 @@ body.print .s .pimg{position:absolute;object-fit:contain}
   <p><ko>준비: 말하고 싶은 것 → 지난 만남 뒤 → 보여 줄 것 → 불편했던 것(진료만) → 한 장. 체크(PHQ-9·GAD-7, 답에 따라 더함)는 만남과 따로 2주마다, 한 번이면 선생님 모두에게.</ko><en>Prep: what to say → since the last meeting → what to show → side effects (visits only) → one page. The check (PHQ-9, GAD-7, plus what her answers add) runs every two weeks on its own and goes to all her clinicians at once.</en></p>
   <p class="cue"><i></i><ko>→ 2주 체크</ko><en>→ the two-weekly check</en></p>
   <aside class="notes"><ko>진료 준비 화면입니다. 만남마다 묻는 것만 있고, 척도는 여기서 묻지 않습니다. (→) 척도는 2주마다 도는 체크에서 한 번 묻고, 진료와 상담 선생님께 같이 갑니다. 9번 문항에 답이 있으면 바로 위기 안내가 뜹니다.</ko><en>The visit prep. It only asks what belongs to each meeting; scales are not asked here. (→) Scales come from the check that runs every two weeks, once, and go to both her doctor and counselor. Any answer on item 9 brings up crisis support right away.</en></aside>
-</section>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
+
+<section class="s lr" id="d-crisis" data-bg="light" data-sec="demo" data-live="d-crisis">
+  <p class="eb"><ko>데모 · 안전</ko><en>Demo · safety</en></p>
+  <h2><ko>"지금 힘들어요"를 누르면</ko><en>When she taps "I'm struggling"</en></h2>
+  <p><ko>이야기하기, 전화하기, 안전 계획, 믿는 사람. 위기 번호는 언제나 무료로 바로 연결된다.</ko><en>Talk, call, safety plan or a trusted person. Crisis lines are always free and one tap away.</en></p>
+  <p class="cue"><i></i><ko>→ 위기 번호</ko><en>→ crisis lines</en></p>
+  <aside class="notes"><ko>안전 장치를 묻는 질문에 쓰는 장입니다. (→) 위기 번호 목록이 열립니다.</ko><en>For questions about safety. (→) Opens the crisis line list.</en></aside>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
+
+<section class="s lr" id="c1-between" data-bg="light" data-sec="demo" data-live="c1-between" data-t="25">
+  <div class="tb"><p class="eb" data-in><ko>① 잰다 · 치료 사이 탭</ko><en>① Measure · Between Care tab</en></p>
+  <h2 class="ft" data-in style="--i:1"><ko>치료 사이 · 상태 흐름과 내 리듬</ko><en>Between care · status trend and my rhythm</en></h2></div>
+  <div class="pt" data-in style="--i:2"><h3><ko>척도로: 진료와 상담의 점수를 한 시간축에</ko><en>From scales: visit and session scores on one timeline</en></h3><p><ko>PHQ-9 · GAD-7을 진료와 상담에서 적은 그대로 잇는다. 나빠진 점수도 보여 주되, 세로 축을 고정해 부풀리지 않는다.</ko><en>PHQ-9 and GAD-7 from visits and sessions, joined as they were taken. Worse scores are shown too, on a fixed axis so nothing is exaggerated.</en></p></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>기록에서: 여섯 영역은 「내 리듬」에서</ko><en>From the record: six areas under "My rhythm"</en></h3><p><ko>수면·각성, 감각운동, 긍정·부정 정서, 인지, 사회 과정이 평소에서 얼마나 벗어났는지. 선생님께 보여 줄 줄은 준비 안에서 본인이 고른다.</ko><en>How far sleep, movement, feelings, thinking and people moved from usual. She picks which lines her clinicians see inside prep.</en></p></div>
+  <p class="cue"><i></i><ko>→ 다음</ko><en>→ next</en></p>
+  <aside class="notes"><ko>진료와 상담을 둘 다 다니는 수아에게 이 탭은 '치료 사이'입니다. 맨 위에 내일 상담과 다음 주 진료가 있고, 그 아래 진료와 상담에서 적은 우울·불안 점수가 한 시간축에 이어집니다. 나빠진 점수도 그대로 보여 줍니다. 자기 상태를 볼 권리는 환자에게 있으니까요. 대신 세로 축을 고정해 작은 움직임이 부풀지 않게 했습니다. 잠과 움직임 같은 여섯 영역은 '내 리듬'에서 보고, 선생님께 보여 줄 줄은 준비 안에서 수아가 고릅니다.</ko><en>Sua sees both a psychiatrist and a counselor, so for her this tab is "Between care". At the top are tomorrow's session and next week's visit; below, her depression and anxiety scores from both places run on one timeline. Worse scores are shown as they are, because she has the right to see her own state, but the axis is fixed so small moves don't look bigger than they are. The six areas like sleep and movement live under "My rhythm", and Sua picks which lines go to her clinicians inside prep.</en></aside>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
+
+<section class="s lr" id="c1-fetch" data-bg="light" data-sec="demo" data-live="c1-fetch" data-t="25">
+  <div class="tb"><p class="eb p" data-in><ko>② 돕는다 · 언제든</ko><en>② Help · anytime</en></p>
+  <h2 class="ft" data-in style="--i:1"><ko>털어놓기</ko><en>Venting to Fetch</en></h2></div>
+  <div class="pt" data-in style="--i:2"><h3><ko>숲속의 페치가 말을 받아 준다</ko><en>Fetch listens, in its own forest</en></h3><p><ko>털어놓기는 언제나 무료. 위기 표현이 나오면 바로 위기 상담 번호로 잇는다.</ko><en>Venting is always free. Crisis words connect straight to a crisis line.</en></p></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>대화 원문은 임상가에게 가지 않는다</ko><en>The conversation never goes to clinicians</en></h3><p><ko>임상가에게는 본인이 고른 말과 점수만 간다. 페치는 대화에서 알게 된 것을 다음 통화에 기억한다.</ko><en>Clinicians get only what she chooses and her scores. Fetch remembers what it learned for the next call.</en></p></div>
+  <p class="cue"><i></i><ko>→ 다음</ko><en>→ next</en></p>
+  <aside class="notes"><ko>힘든 말은 언제든 페치에게 털어놓습니다. 페치는 정답 대신 그 마음이 언제 시작됐는지 묻고, 위기 표현이 나오면 바로 위기 상담 번호로 잇습니다. 털어놓기는 언제나 무료고, 대화 원문은 상담사나 의사에게 가지 않아요.</ko><en>Anytime, Sua can vent to Fetch. Instead of handing her an answer, Fetch asks when the feeling started, and crisis words connect her straight to a crisis line. Venting is always free, and the conversation itself never goes to her counselor or doctor.</en></aside>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
 
 <section class="s lr" id="c2-letter" data-bg="dusk" data-sec="demo" data-live="c2-letter">
   <div class="tb"><p class="eb p" data-in style="--i:1"><ko>데모 · 오후 4시 20분 · 저녁 7시 10분</ko><en>Demo · 4:20 PM · 7:10 PM</en></p>
@@ -745,7 +457,34 @@ body.print .s .pimg{position:absolute;object-fit:contain}
   <div class="pt" data-in style="--i:4"><h3><ko>힘든 날은 준비만 하고 조용히</ko><en>On hard days, it prepares quietly</en></h3><p><ko>기분이 낮은 날, 안전 확인 뒤, 쉬는 날, 조용한 시간에는 알리지 않는다.</ko><en>Low-mood days, after a safety check, rest days and quiet hours stay silent.</en></p></div>
   <p class="cue"><i></i><ko>→ 편지</ko><en>→ letter</en></p>
   <aside class="notes"><ko>모든 알림이 할 일이면 그건 리마인더 서비스예요. 페치의 알림은 대부분 친구 같은 말입니다. 통화에서 나온 이야기를 기억했다가, 아무것도 요구하지 않는 말을 툭 남겨요. (→ 편지) 저녁엔 편지도 옵니다. 그리고 기분이 낮은 날이나 조용한 시간엔 알리지 않아요.</ko><en>If every notification is a task, it's just a reminder service. Most of Fetch's notes are what a friend would say: it remembers what came up in calls and leaves a line that asks for nothing. (→ letter) In the evening, a letter arrives. And on low days or during quiet hours, it doesn't notify at all.</en></aside>
-</section>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
+
+<section class="s lr dark" id="c2-call" data-bg="night" data-sec="demo" data-live="c2-call" data-t="30">
+  <div class="tb"><p class="eb" data-in style="--i:1"><ko>① 잰다 · 밤 9시 30분</ko><en>① Measure · 9:30 PM</en></p>
+  <h2 class="ft" data-in style="--i:2"><ko>AI 데일리콜</ko><en>AI daily call</en></h2></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>앱을 열 힘도 없는 날, 먼저 건다</ko><en>On days she can't open the app, it calls first</en></h3><p><ko>"오늘 하루 어땠어요?"로 시작해 기분 점수, 복약, 돌아가며 한 문항. 첫마디에 AI라고 밝힌다. 텍스트 우선 MVP 이후 검토할 음성 기능입니다.</ko><en>"How was your day?", then a mood score, meds and one rotating question. It says it's an AI up front. Voice from Lite; chat is free.</en></p></div>
+  <div class="chip" data-in style="--i:4"><p class="mid"><ko>55→80%</ko><en>55→80%</en></p><p class="sm"><ko>항우울제를 시작한 환자를 전화로 먼저 챙기고 전화 상담까지 했을 때 ‘많이 나아졌다’는 환자 비율(전화 관리만은 66%) · Simon 외, JAMA 2004 · 600명 RCT</ko><en>patients starting antidepressants who felt much improved with proactive phone care plus phone therapy (66% with care management alone) · Simon et al., JAMA 2004 · RCT, n=600</en></p></div>
+  <p class="cue"><i></i><ko>→ 전화 받기</ko><en>→ answer</en></p>
+  <aside class="notes"><ko>첫째, 잰다입니다. 밤 9시 30분, 페치가 진짜 전화처럼 먼저 겁니다. 정말 필요한 날은 앱을 열 힘도 없는 날이니까요. (→ 전화 받기) "오늘 하루 어땠어요?"로 시작해 기분이 10점 중 몇 점인지, 약은 먹었는지 묻고, 이 답이 매일의 측정이 됩니다. 항우울제를 시작한 환자를 전화로 먼저 챙겼더니 ‘많이 나아졌다’는 환자가 55%에서 66%로, 전화 상담까지 더하면 80%로 늘었다는 연구가 있습니다.</ko><en>First, measure. At 9:30 PM Fetch calls first, like a real phone call, because the days that matter most are the days you can't open an app. (→ answer) It starts with "How was your day?", then a mood score out of ten and meds, and those answers become the daily measurement. In a randomized trial of patients starting antidepressants, proactive phone care raised the share who felt much improved from 55% to 66%, and to 80% with phone therapy added.</en></aside>
+<div class="demo-status"><ko>후속 확장 · 음성 컨셉 시연 · MVP 범위 밖</ko><en>Future expansion · voice concept · outside the MVP</en></div></section>
+
+<section class="s lr" id="c2-anchor" data-bg="morning" data-sec="demo" data-live="c2-anchor" data-t="30">
+  <div class="tb"><p class="eb p" data-in style="--i:1"><ko>② 돕는다 · 아침 7시 50분</ko><en>② Help · 7:50 AM</en></p>
+  <h2 class="ft" data-in style="--i:2"><ko>고정 일정 콜</ko><en>Schedule call</en></h2></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>9시 수업인데 아직 집이면</ko><en>Class at 9 and still home</en></h3><p><ko>기준은 본인이 등록한 수업·기상 일정. 위치는 폰 안에서만 계산한다.</ko><en>The anchor is the class or wake time she registered. Location is worked out on the phone itself.</en></p></div>
+  <div class="pt" data-in style="--i:4"><h3><ko>알림 한 번, 10분 뒤 짧은 전화</ko><en>One note, then a short call 10 minutes later</en></h3><p><ko>지금 나가요 / 가기 싫어요 / 다른 이유. 말투는 단호하게, 부드럽게 중에 본인이 고른다.</ko><en>Heading out / don't want to / another reason. She picks the tone, firm or gentle.</en></p></div>
+  <p class="cue"><i></i><ko>→ 전화 받기</ko><en>→ answer</en></p>
+  <aside class="notes"><ko>앱을 열지 않아도 먼저 다가갑니다. 아침 7시 50분, 9시 수업인데 수아가 아직 집에 있어요. 페치는 알림을 한 번 보내고, 10분 뒤에도 그대로면 짧게 전화합니다. (→ 전화 받기) 지금 나갈지, 가기 싫은지, 다른 이유가 있는지 세 갈래로 이야기하고, 말투는 수아가 골라 둔 대로입니다.</ko><en>Fetch reaches out even when the app stays closed. 7:50 AM, class at nine, and Sua is still home. Fetch sends one note, and if nothing changes in ten minutes, it calls briefly. (→ answer) She can say she's heading out, that she doesn't want to go, or that there's another reason, and Fetch uses the tone she chose in advance.</en></aside>
+<div class="demo-status"><ko>후속 확장 · 음성 컨셉 시연 · MVP 범위 밖</ko><en>Future expansion · voice concept · outside the MVP</en></div></section>
+
+<section class="s lr" id="c2-said" data-bg="noon" data-sec="demo" data-live="c2-said" data-t="25">
+  <div class="tb"><p class="eb p" data-in style="--i:1"><ko>② 돕는다 · 오후 1시 10분</ko><en>② Help · 1:10 PM</en></p>
+  <h2 class="ft" data-in style="--i:2"><ko>일 맡기기 · 첫 걸음까지</ko><en>First-step help</en></h2></div>
+  <div class="pt" data-in style="--i:3"><h3><ko>본인이 말한 것만 다룬다</ko><en>Only what she actually said</en></h3><p><ko>통화에서 말했거나 캘린더·LMS에 있는 일만. 목표를 지어내지 않고, 한 번에 3개까지만 기억한다.</ko><en>Only things she said on a call or that sit in her calendar or school LMS. Fetch never invents goals and holds three at most.</en></p></div>
+  <div class="pt" data-in style="--i:4"><h3><ko>쪼개고, 준비하고, 5분 같이 시작</ko><en>Split, prepare, start five minutes together</en></h3><p><ko>지원·제출·보내기는 늘 본인이 한다. '해냈다'는 감각이 회복을 만든다.</ko><en>Applying, submitting and sending stay with her. The sense of having done it drives recovery.</en></p></div>
+  <p class="cue"><i></i><ko>→ 열어 보기</ko><en>→ open</en></p>
+  <aside class="notes"><ko>오후 1시 10분. 일요일 통화에서 수아가 주말 알바를 알아봐야 한다고 했어요. 페치는 걸어갈 만한 곳 세 군데를 골라 둡니다. (→ 열어 보기) 첫 걸음까지만 준비하고, 지원하고 보내는 건 수아가 합니다. '해냈다'는 감각이 회복을 만드니까요.</ko><en>1:10 PM. On Sunday's call Sua mentioned she needs to look for a weekend job. Fetch picks three places within walking distance. (→ open) It prepares only the first step; applying and sending stay with Sua, because the sense of having done it is what drives recovery.</en></aside>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
 
 <section class="s lr" id="d-walk" data-bg="noon" data-sec="demo" data-live="d-walk">
   <p class="eb p"><ko>데모 · 오전 11시 50분</ko><en>Demo · 11:50 AM</en></p>
@@ -753,7 +492,7 @@ body.print .s .pimg{position:absolute;object-fit:contain}
   <p><ko>걷는 동안 남은 시간이 다이내믹 아일랜드와 잠금 화면에 남는다. 도중에 엄마 전화가 와도 이어진다.</ko><en>Time left stays in the Dynamic Island and on the lock screen, even when Mom calls mid-walk.</en></p>
   <p class="cue"><i></i><ko>→ 엄마 전화</ko><en>→ Mom calls</en></p>
   <aside class="notes"><ko>점심 전 10분 걷기입니다. (→) 걷는 도중 엄마 전화가 와도 걷기는 작게 줄어들어 이어집니다.</ko><en>The walk before lunch. (→) When Mom calls mid-walk, the walk shrinks but keeps going.</en></aside>
-</section>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
 
 <section class="s lr dark" id="d-night" data-bg="night" data-sec="demo" data-live="d-night">
   <p class="eb p"><ko>데모 · 밤 9시 · 10시 40분</ko><en>Demo · 9:00 PM · 10:40 PM</en></p>
@@ -761,123 +500,39 @@ body.print .s .pimg{position:absolute;object-fit:contain}
   <p><ko>약은 잠금 화면에서 한 번에. 밤 10시 40분부터는 알리지 않고 모아 두었다가 아침에 한 번만.</ko><en>Meds logged from the lock screen in one tap. From 10:40 PM nothing notifies; it waits for one morning summary.</en></p>
   <p class="cue"><i></i><ko>→ 조용한 밤</ko><en>→ quiet night</en></p>
   <aside class="notes"><ko>저녁 약 알림입니다. (→) 조용한 시간에는 알림을 모아 두었다가 아침에 한 번만 보여 줍니다.</ko><en>The evening meds reminder. (→) During quiet hours notes are held and shown once in the morning.</en></aside>
-</section>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
 
 <section class="s lr dark" id="d-appcall" data-bg="night" data-sec="demo" data-live="d-appcall">
   <p class="eb p"><ko>데모 · 앱 안 데일리콜</ko><en>Demo · in-app daily call</en></p>
   <h2><ko>앱에서 바로 받는 데일리콜</ko><en>The daily call, from inside the app</en></h2>
   <p><ko>무료 요금제는 같은 통화를 채팅으로. 통화가 끝나면 한 줄 돌아보기와 내일 한 걸음이 남는다.</ko><en>On the free plan the same call runs as chat. It ends with a one-line reflection and tomorrow's step.</en></p>
   <aside class="notes"><ko>앱 안에서 바로 받는 데일리콜입니다.</ko><en>The daily call started inside the app.</en></aside>
-</section>
+<div class="demo-status"><ko>후속 확장 · 음성 컨셉 시연 · MVP 범위 밖</ko><en>Future expansion · voice concept · outside the MVP</en></div></section>
 
 <section class="s" id="d-coflow" data-bg="light" data-sec="demo" data-live="d-coflow" style="padding-top:64px;gap:14px">
   <p class="eb"><ko>데모 · 상담사 흐름과 의뢰서</ko><en>Demo · counselor flow and referral</en></p>
   <h2><ko>회기별 척도 흐름, 그리고 정신과 의뢰서</ko><en>Session-by-session scales, then a psychiatry referral</en></h2>
   <p class="cue" style="position:absolute;right:120px;top:84px"><i></i><ko>→ 의뢰서</ko><en>→ referral</en></p>
   <aside class="notes"><ko>상담사의 흐름 탭입니다. (→) 정신과 의뢰서가 미리 채워져 열립니다.</ko><en>The counselor's flow tab. (→) A pre-filled psychiatry referral opens.</en></aside>
-</section>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
 
 <section class="s" id="d-docflow" data-bg="light" data-sec="demo" data-live="d-docflow" style="padding-top:64px;gap:14px">
   <p class="eb"><ko>데모 · 의사 진료 흐름</ko><en>Demo · doctor's visit timeline</en></p>
   <h2><ko>진료와 진료 사이를 한 줄의 시간축으로</ko><en>Visits and the time between, on one timeline</en></h2>
   <aside class="notes"><ko>의사의 진료 흐름 탭입니다.</ko><en>The doctor's visit-timeline tab.</en></aside>
-</section>
+<div class="demo-status"><ko>브라우저 프로토타입 · 생성 데이터 · 시연 기능과 운영 구현은 구별</ko><en>Browser prototype · synthetic data · demonstration is separate from production implementation</en></div></section>
 
-<!-- ═══════════ 정지 부록 ═══════════ -->
-<section class="s" id="ap-changes" data-bg="alt" data-sec="ap" style="gap:32px">
-  <div class="tb"><p class="eb"><ko>부록 A</ko><en>Appendix A</en></p><h2><ko>1차 발표 이후 바뀐 것</ko><en>What changed since our first pitch</en></h2></div>
-  <table class="cmp">
-    <tr><th style="width:28%"><ko>1차 미션 때</ko><en>Mission 1</en></th><th style="width:36%"><ko>지금</ko><en>Now</en></th><th style="width:36%"><ko>왜</ko><en>Why</en></th></tr>
-    <tr><td><ko>우리 선생님 방(같은 담당의 환자 모임)</ko><en>"Our doctor's room" (patient group)</en></td><td><ko>뺐다</ko><en>Removed</en></td><td><ko>진료 사이 기록과 개입에 집중</ko><en>Focus on the between-visit record and help</en></td></tr>
-    <tr><td><ko>나의 평소와만 비교</ko><en>Compare only with yourself</en></td><td><ko>평소 + 비슷한 사람들 사이의 패턴</ko><en>Usual + patterns across similar people</en></td><td><ko>사람 사이 패턴이 해석의 기준을 더한다</ko><en>Cross-person patterns add a reference</en></td></tr>
-    <tr><td><ko>71개 신호</ko><en>71 signals</en></td><td><ko>113개 일일 지표(기본 73개), RDoC 6영역</ko><en>113 daily metrics (73 base), six RDoC domains</en></td><td><ko>iOS·Android에서 실제로 모을 수 있는 것으로 다시 짰다</ko><en>Rebuilt around what iOS and Android can actually collect</en></td></tr>
-    <tr><td><ko>플러스 7,900원 · 프로 22,900원</ko><en>Plus ₩7,900 · Pro ₩22,900</en></td><td><ko>무료(채팅만) · 라이트 4,900 · 플러스 9,900 · 무제한 39,900원</ko><en>Free (chat only) · Lite ₩4,900 · Plus ₩9,900 · Unlimited ₩39,900</en></td><td><ko>목소리는 라이트부터, 학교가 플러스를 대신 낸다</ko><en>Voice from Lite; schools pay for Plus</en></td></tr>
-    <tr><td><ko>의사 대시보드 30초 요약</ko><en>30-second doctor summary</en></td><td><ko>상담사 화면 먼저, 의사 쪽은 PHQ-9 재평가까지</ko><en>Counselor screen first; doctors get PHQ-9 re-assessment</en></td><td><ko>파일럿이 상담센터이고, 의원이 이미 해야 하는 일에 붙는다</ko><en>Pilots are counseling centers; clinics already owe that work</en></td></tr>
-    <tr><td><ko>오늘의 한 걸음 제안</ko><en>Suggesting one step</en></td><td><ko>고정 일정 콜, 근거 있는 한 걸음 10가지, 일 맡기기</ko><en>Schedule calls, 10 evidence-based steps, first-step help</en></td><td><ko>권하는 데서 실제로 하게 하는 데로</ko><en>From suggesting to actually doing</en></td></tr>
-    <tr><td><ko>정지 화면 슬라이드</ko><en>Static screenshots</en></td><td><ko>실제 앱이 움직이는 라이브 덱</ko><en>A live deck running the real app</en></td><td><ko>보여 주는 게 설명보다 빠르다</ko><en>Showing beats describing</en></td></tr>
-  </table>
-  <aside class="notes"><ko>E5 1차 미션 발표 뒤에 바뀐 것들입니다.</ko><en>What changed after the first E5 mission pitch.</en></aside>
-</section>
+<section class="s editorial " id="ap-changes" data-bg="alt" data-sec="ap" data-t="25"><h2 class="e-title"><ko>부록 · 제품 방향과 근거의 구분</ko><en>Appendix · product direction and evidence</en></h2><div class="e-body"><table class="e-table "><thead><tr><th scope="col"><ko>근거 종류</ko><en>Evidence type</en></th><th scope="col"><ko>이번 페이지에서의 사용</ko><en>How it is used</en></th></tr></thead><tbody><tr><td><ko>자체 인터뷰</ko><en>Own interviews</en></td><td><ko>E5 2차 자료: 환자 17명·상담사 1명. 직접 인용과 제품 수정의 근거</ko><en>E5 discovery: 17 patients and one counselor. Direct quotes and product decisions</en></td></tr><tr><td><ko>외부 연구</ko><en>External research</en></td><td><ko>문제·설계 근거. Fechner의 고객 응답이나 치료 성과로 사용하지 않음</ko><en>Motivation for the problem and design, not Fechner customer outcomes</en></td></tr><tr><td><ko>팀 최신 보고</ko><en>Latest team reports</en></td><td><ko>디스코드 20명, PoC 접점 3곳, 프로토타입 72개 커밋</ko><en>20 Discord members, three PoC contacts, 72 prototype commits</en></td></tr><tr><td><ko>가정·목표</ko><en>Assumptions and targets</en></td><td><ko>시장 규모·가격·원가·KPI·손익분기·확장 계획</ko><en>Market size, pricing, cost, KPIs, break-even and expansion</en></td></tr></tbody></table></div><p class="foot"><ko>첨부 E5 PPTX·시드덱 PDF 및 2026.11 팀 업데이트. 구형 음성 시안은 부록에서 후속 확장으로 표시합니다.</ko><en>Supplied E5 deck, seed deck and November 2026 team update. Earlier voice concepts are labeled as future expansion.</en></p><aside class="notes"><ko>부록 · 제품 방향과 근거의 구분</ko><en>Appendix · product direction and evidence</en></aside></section>
 
-<section class="s" id="ap-data" data-bg="alt" data-sec="ap" style="gap:36px">
-  <div class="tb"><p class="eb"><ko>부록 B</ko><en>Appendix B</en></p><h2><ko>측정은 네 층으로 쌓인다</ko><en>Measurement is built in four layers</en></h2></div>
-  <div class="row" style="gap:16px;align-items:stretch">
-    <div class="card f1 col g8" style="padding:28px"><p class="eb"><ko>1 · 출처</ko><en>1 · Sources</en></p><p class="sm"><ko>폰 센서, 워치, 통화 답, 등록한 일정</ko><en>Phone sensors, watch, call answers, registered schedule</en></p></div><i class="arrow"></i>
-    <div class="card f1 col g8" style="padding:28px"><p class="eb"><ko>2 · 수집 경로</ko><en>2 · Collection</en></p><p class="sm"><ko>OS 건강 데이터, 위치, 통화 기록 화면</ko><en>OS health data, location, call records</en></p></div><i class="arrow"></i>
-    <div class="card f1 col g8" style="padding:28px"><p class="eb"><ko>3 · 원기록</ko><en>3 · Raw records</en></p><p class="sm"><ko>날것의 기록은 폰에서 먼저 계산</ko><en>Raw data is computed on the phone first</en></p></div><i class="arrow"></i>
-    <div class="f1 col g8" style="padding:28px;background:var(--ink);border-radius:24px"><p class="eb" style="color:var(--lime)"><ko>4 · 일일 지표</ko><en>4 · Daily metrics</en></p><p class="sm" style="color:#E4E7DF"><ko>113개, 단위·공식·기간이 정해진 숫자. 하루는 새벽 4시에 끊는다.</ko><en>113 numbers with fixed units, formulas and windows. Days end at 4 AM.</en></p></div>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
-    <div class="tile t-see" style="padding:24px"><p><ko>기본 73개</ko><en>Base 73</en></p><p style="color:var(--body);font-weight:400"><ko>iOS·Android 둘 다, 폰만으로, 특수 승인 없이</ko><en>Both iOS and Android, phone only, no special approval</en></p></div>
-    <div class="card" style="padding:24px"><h3 style="font-size:28px"><ko>워치</ko><en>Watch</en></h3><p class="sm"><ko>심박·HRV와 수면. HRV는 iOS와 Android를 서로 비교하지 않는다</ko><en>Heart rate, HRV, sleep. HRV is never compared across iOS and Android</en></p></div>
-    <div class="card" style="padding:24px"><h3 style="font-size:28px"><ko>OS별</ko><en>OS-specific</en></h3><p class="sm"><ko>폰 사용 시간은 Android만. iPhone은 스크린타임 기준 넘김 알림만</ko><en>Phone use on Android only; iPhone gives Screen Time threshold events only</en></p></div>
-    <div class="card" style="padding:24px"><h3 style="font-size:28px"><ko>연구용</ko><en>Research</en></h3><p class="sm"><ko>SensorKit 등은 IRB 승인 파일럿 참여자에게만</ko><en>SensorKit and similar, for IRB-approved pilot participants only</en></p></div>
-  </div>
-  <div class="card" style="padding:24px 32px"><p class="sm" style="color:var(--ink)"><ko>위치는 10분마다 약 100m 정확도로. 좌표는 폰에 남고 서버엔 숫자만 간다. 앱 이름은 본인이 고른 앱만 기록한다.</ko><en>Location every 10 minutes at about 100 m. Coordinates stay on the phone; only numbers reach the server. App names are recorded only for apps she chooses.</en></p></div>
-  <aside class="notes"><ko>측정 구조를 묻는 질문에 여는 장입니다.</ko><en>For questions about the measurement pipeline.</en></aside>
-</section>
+<section class="s editorial " id="ap-sources" data-bg="alt" data-sec="ap" data-t="25"><h2 class="e-title"><ko>부록 · 수치와 출처</ko><en>Appendix · figures and sources</en></h2><div class="e-body"><table class="e-table "><thead><tr><th scope="col"><ko>수치</ko><en>Figure</en></th><th scope="col"><ko>출처·대상</ko><en>Source / population</en></th></tr></thead><tbody><tr><td><ko>6.4분</ko><en>6.4 minutes</en></td><td><ko>2020 전국의사조사 · 전 진료과 외래 재진. 기존 덱 인용</ko><en>2020 Korean National Physician Survey · follow-up visits across specialties; cited in prior deck</en></td></tr><tr><td><ko>4/35</ko><en>4/35</en></td><td><ko>Barry 외, BMJ 2000 · Patients’ unvoiced agendas in general practice consultations</ko><en>Barry et al., BMJ 2000 · Patients’ unvoiced agendas in general practice consultations</en></td></tr><tr><td><ko>3.3%</ko><en>3.3%</en></td><td><ko>Baumel 외, JMIR 2019 · Objective User Engagement With Mental Health Apps</ko><en>Baumel et al., JMIR 2019 · Objective User Engagement With Mental Health Apps</en></td></tr><tr><td><ko>15.7%</ko><en>15.7%</en></td><td><ko>심평원 우울증 외래 2차 적정성 평가 · 의원 재평가. 기존 덱 인용</ko><en>HIRA second depression outpatient quality review · clinic reassessment; cited in prior deck</en></td></tr><tr><td><ko>87.9%</ko><en>87.9%</en></td><td><ko><a href="https://pediatrics.jmir.org/2024/1/e51570/" target="_blank" rel="noopener">Caring Contacts, JMIR Pediatrics and Parenting 2024</a> · 232/264 응답자</ko><en><a href="https://pediatrics.jmir.org/2024/1/e51570/" target="_blank" rel="noopener">Caring Contacts, JMIR Pediatrics and Parenting 2024</a> · 232/264 respondents</en></td></tr><tr><td><ko>74.1%</ko><en>74.1%</en></td><td><ko><a href="https://formative.jmir.org/2022/11/e33676/" target="_blank" rel="noopener">Sterling 외, JMIR Formative Research 2022</a> · 103/139 임상가</ko><en><a href="https://formative.jmir.org/2022/11/e33676/" target="_blank" rel="noopener">Sterling et al., JMIR Formative Research 2022</a> · 103/139 clinicians</en></td></tr></tbody></table></div><p class="foot"><ko>관찰 연구·질적 연구·설문을 구분합니다. 자료 간 표본과 시점이 달라 직접 비교나 인과 해석을 하지 않습니다.</ko><en>Observational studies, qualitative work and surveys differ. Samples and dates do not support direct or causal comparisons.</en></p><aside class="notes"><ko>부록 · 수치와 출처</ko><en>Appendix · figures and sources</en></aside></section>
 
-<section class="s" id="ap-safety" data-bg="alt" data-sec="ap" style="gap:36px">
-  <div class="tb"><p class="eb"><ko>부록 C</ko><en>Appendix C</en></p><h2><ko>안전과 규제, 먼저 정해 둔 선</ko><en>Safety and regulation: lines drawn up front</en></h2></div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
-    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>말의 경계</ko><en>Wording</en></h3><p class="sm"><ko>기록·요약·평소와 견줌. '재발 감지' '악화 예측' '위험도 점수'라고 쓰지 않는다.</ko><en>Record, summarize, compare with usual. Never "relapse detection", "prediction" or "risk score".</en></p></div>
-    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>의사 화면</ko><en>Doctor screen</en></h3><p class="sm"><ko>판독 초안은 숫자를 옮기는 틀만. AI 임상 소견은 넣지 않는다.</ko><en>Drafts only restate numbers. No AI clinical impressions.</en></p></div>
-    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>진료 사이 알림</ko><en>Between-visit alerts</en></h3><p class="sm"><ko>의사에게 보내지 않는다. 의료법 34조를 검토했다.</ko><en>None to doctors, per our review of Korean Medical Service Act Art. 34.</en></p></div>
-    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>AI임을 알린다</ko><en>AI disclosure</en></h3><p class="sm"><ko>AI 기본법에 따라 미리 알리고, 통화 첫마디에 'AI 페치예요'.</ko><en>Under Korea's AI Basic Act: notice up front, and "I'm Fetch, an AI" at the start of each call.</en></p></div>
-    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>위치</ko><en>Location</en></h3><p class="sm"><ko>위치기반서비스사업 신고. 임상가에게 장소 이름은 보여 주지 않는다.</ko><en>Location-service registration. Clinicians never see place names.</en></p></div>
-    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>상담 기록</ko><en>Session notes</en></h3><p class="sm"><ko>센터가 관리 주체, Fechner는 수탁자. 녹음은 학생 동의 뒤에만, 원본 음성은 받아쓰기 직후 삭제. 학습이나 패턴 분석에 쓰지 않는다.</ko><en>The center controls them; we process them. Recording only after the student agrees; audio deleted right after transcription. Never used for training or patterns.</en></p></div>
-    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px"><ko>위기</ko><en>Crisis</en></h3><p class="sm"><ko>3단계 대응과 안전 계획. 상담사와 위기 신호를 나누려면 민감정보 별도 동의.</ko><en>Three-tier response and a safety plan. Sharing crisis flags needs separate consent.</en></p></div>
-    <div class="card col g8" style="padding:26px"><h3 style="font-size:28px">LMS</h3><p class="sm"><ko>학생 비밀번호를 저장해 대신 로그인하지 않는다(정보통신망법 48조).</ko><en>We never store student passwords to log in for them (Network Act Art. 48).</en></p></div>
-  </div>
-  <p class="foot"><ko>Fechner 규제 지도(2026.10) 기준 내부 검토. 법률 자문 전이다.</ko><en>Internal review based on Fechner's regulation map (Oct 2026). Not yet reviewed by counsel.</en></p>
-  <aside class="notes"><ko>의료기기나 개인정보 관련 질문에 여는 장입니다.</ko><en>For questions about medical-device rules and privacy.</en></aside>
-</section>
+<section class="s editorial " id="ap-calc" data-bg="alt" data-sec="ap" data-t="25"><h2 class="e-title"><ko>부록 · 보수 모델 계산과 민감도</ko><en>Appendix · conservative model and sensitivity</en></h2><div class="e-body"><table class="e-table "><thead><tr><th scope="col"><ko>항목</ko><en>Item</en></th><th scope="col"><ko>가정·계산</ko><en>Assumption / formula</en></th></tr></thead><tbody><tr><td><ko>월 기여이익</ko><en>Monthly contribution</en></td><td><ko>9,900 ÷ 1.1 − 1,350 − 1,200 − (2 × 600) = 5,250원</ko><en>9,900 ÷ 1.1 − 1,350 − 1,200 − (2 × 600) = ₩5,250</en></td></tr><tr><td><ko>월 손익분기</ko><en>Monthly break-even</en></td><td><ko>50,000,000 ÷ 5,250 = 9,523.81 → 유료 9,524명</ko><en>50,000,000 ÷ 5,250 = 9,523.81 → 9,524 subscribers</en></td></tr><tr><td><ko>무료:유료 = 1:1</ko><en>Free:paid = 1:1</en></td><td><ko>기여이익 5,850원 → 손익분기 8,548명</ko><en>₩5,850 contribution → 8,548 subscribers</en></td></tr><tr><td><ko>무료:유료 = 4:1</ko><en>Free:paid = 4:1</en></td><td><ko>기여이익 4,050원 → 손익분기 12,346명</ko><en>₩4,050 contribution → 12,346 subscribers</en></td></tr><tr><td><ko>유료 AI·서버 비용 2배</ko><en>Double paid AI / server cost</en></td><td><ko>2,400원/명, 무료:유료 2:1 → 기여 4,050원 → 12,346명</ko><en>₩2,400 per payer, free:paid 2:1 → ₩4,050 → 12,346 subscribers</en></td></tr><tr><td><ko>2029년 2월</ko><en>February 2029</en></td><td><ko>팀의 목표 시점. 그달의 성장률·유료 사용자 수는 미검증</ko><en>Team target date. Monthly growth and user counts are unvalidated</en></td></tr></tbody></table></div><p class="foot"><ko>설계용 예시 모델. 가격 VAT 포함·순매출 수수료 15%·고정비 5천만 원 가정. 현금흐름·누적 투자금 회수 시점과는 다릅니다.</ko><en>Illustrative model. VAT-inclusive price, 15% fee on net revenue and ₩50M fixed costs assumed. Not a cash-flow or cumulative investment payback calculation.</en></p><aside class="notes"><ko>부록 · 보수 모델 계산과 민감도</ko><en>Appendix · conservative model and sensitivity</en></aside></section>
 
-<section class="s" id="ap-sources" data-bg="alt" data-sec="ap" style="gap:32px">
-  <div class="tb"><p class="eb"><ko>부록 D</ko><en>Appendix D</en></p><h2><ko>숫자와 출처</ko><en>Numbers and sources</en></h2></div>
-  <div class="row" style="gap:48px">
-    <div class="col f1 g12">
-      <p class="sm" style="color:var(--ink)"><ko>외래 재진 6.4분(전 진료과) · 2020 전국의사조사</ko><en>6.4-min follow-up visit (all specialties) · 2020 Korean National Physician Survey</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>의원 PHQ-9 재평가 시행률 15.7% · 건강보험심사평가원 우울증 외래 2차 적정성 평가</ko><en>15.7% clinic PHQ-9 re-assessment · HIRA 2nd depression outpatient quality review</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>정신건강 앱 30일 사용 지속 3.3% · Baumel 외, JMIR 2019</ko><en>3.3% 30-day mental health app retention · Baumel et al., JMIR 2019</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>하고 싶은 말을 다 한 환자 11%(35명 중 4명) · Barry 외, BMJ 2000</ko><en>11% voiced all their agenda (4 of 35) · Barry et al., BMJ 2000</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>우울증 진료 110.7만 명, 20대 19.4만 명, 20·30대 38.5만 명(2024) · 건강보험심사평가원</ko><en>1.107M in depression care, 194K in their 20s, 385K in 20s–30s (2024) · HIRA</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>2018년 75.3만 명 대비 47% 증가 · 국민건강보험공단 자료(언론 보도)</ko><en>Up 47% from 753K in 2018 · NHIS data (press)</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>상담사 1명당 재학생 212~1,505명 · 한국대학교육협의회 2022</ko><en>212–1,505 students per counselor · KCUE 2022</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>임상가가 권한 앱은 쓸 의향이 더 높다 · Lipschitz 외, JMIR Ment Health 2019</ko><en>More willing to use clinician-recommended apps · Lipschitz et al., JMIR Ment Health 2019</en></p>
-    </div>
-    <div class="col f1 g12">
-      <p class="sm" style="color:var(--ink)"><ko>전화 관리 ‘많이 나아졌다’ 55% → 66%, 전화 상담을 더하면 80% · Simon 외, JAMA 2004, 항우울제를 시작한 1차 진료 환자 600명</ko><en>Phone care, much improved 55% → 66%, 80% with phone therapy added · Simon et al., JAMA 2004, 600 primary care patients starting antidepressants</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>행동 활성화 효과 크기 0.74(26개 RCT) · Ekers 외 2014</ko><en>Behavioral activation effect size 0.74 (26 RCTs) · Ekers et al. 2014</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>측정 기반 진료 관해율 28.8% → 73.8% · Guo 외, Am J Psychiatry 2015, 120명 (단일 기관 RCT)</ko><en>Measurement-based care remission 28.8% → 73.8% · Guo et al., Am J Psychiatry 2015, n=120 (single-site RCT)</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>우울증 기준 9개의 폰 측정 가능성 · Fechner 문헌 검토 2026.10</ko><en>Phone coverage of the nine criteria · Fechner literature review, Oct 2026</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>다른 집단에서 우울 예측이 우연 수준 · Xu 외 2022, GLOBEM 497명</ko><en>Depression prediction at chance on new cohorts · Xu et al. 2022, GLOBEM n=497</en></p>
-      <p class="sm" style="color:var(--ink)"><ko>경쟁 표 · Fechner 경쟁 지형 조사(2026.10.1), 각 사 공개 자료·보도</ko><en>Competition table · Fechner competitive review (Oct 1, 2026), company materials, press</en></p>
-      <p class="sm" style="color:var(--purple)"><ko>가격, 사용권, SOM, 퍼널, 원가, 고정비는 모두 가설(부록 E)</ko><en>Prices, top-ups, SOM, funnel, unit costs and fixed costs are hypotheses (Appendix E)</en></p>
-    </div>
-  </div>
-  <aside class="notes"><ko>숫자의 출처를 묻는 질문에 답할 때 여는 장입니다. 효과는 모두 퍼센트로 적었고, 다른 사람들의 연구 결과이지 Fechner의 결과가 아닙니다.</ko><en>For questions about where the numbers come from. Every effect is shown as a percentage, and these are other people's results, not Fechner's.</en></aside>
-</section>
+<section class="s editorial " id="ap-market" data-bg="alt" data-sec="ap" data-t="25"><h2 class="e-title"><ko>부록 · 확장 모델과 시장 추정</ko><en>Appendix · expansion model and market estimates</en></h2><div class="e-body"><table class="e-table "><thead><tr><th scope="col"><ko>항목</ko><en>Item</en></th><th scope="col"><ko>산식·범위</ko><en>Formula / scope</en></th></tr></thead><tbody><tr><td><ko>국내 구독 결제액</ko><en>Korean billings</en></td><td><ko>50,000명 × 9,900원 × 12개월 = 59.4억 원</ko><en>50,000 × ₩9,900 × 12 = ₩5.94B</en></td></tr><tr><td><ko>영어권 구독 결제액</ko><en>English-market billings</en></td><td><ko>250,000명 × $14.99 × 12 × 1,400원 = 629.58억 원</ko><en>250,000 × $14.99 × 12 × ₩1,400 = ₩62.958B</en></td></tr><tr><td><ko>합계</ko><en>Total</en></td><td><ko>688.98억 원/년 · 월 가중평균 결제액 약 19,138원</ko><en>₩68.898B / year · weighted monthly billings ≈ ₩19,138</en></td></tr><tr><td><ko>고객 수 목표</ko><en>Subscriber target</en></td><td><ko>6,000개 기관 × 유료 50명 = 300,000명 · 미검증 목표</ko><en>6,000 institutions × 50 subscribers = 300,000 · unvalidated target</en></td></tr><tr><td><ko>TAM / SAM</ko><en>TAM / SAM</en></td><td><ko>첨부 시드덱: 2,400만 / 920만 명. NHIS 2024, SAMHSA 2024, NHSBSA 2025/26 인용</ko><en>Seed-deck estimates: 24M / 9.2M. Cites NHIS 2024, SAMHSA 2024, NHSBSA 2025/26</en></td></tr><tr><td><ko>추정의 한계</ko><en>Estimate limitations</en></td><td><ko>미국 우울삽화 치료·잉글랜드 항우울제 처방 등 정의 상이. 연령 비례 추정 포함</ko><en>US depression treatment and England antidepressant prescriptions differ; age-band estimates included</en></td></tr></tbody></table></div><p class="foot"><ko>689억 원은 동일 고객 수가 12개월 유지될 때의 결제액 기준입니다. 환불·할인·세금·수수료·이탈 미반영.</ko><en>₩68.9B assumes the same subscriber count for 12 months. Excludes refunds, discounts, tax, fees and churn.</en></p><aside class="notes"><ko>부록 · 확장 모델과 시장 추정</ko><en>Appendix · expansion model and market estimates</en></aside></section>
 
-<section class="s" id="ap-calc" data-bg="alt" data-sec="ap" style="gap:24px">
-  <div class="tb"><p class="eb"><ko>부록 E</ko><en>Appendix E</en></p><h2><ko>BM 계산 근거</ko><en>Business model math</en></h2></div>
-  <table class="cmp" style="font-size:22px">
-    <tr><th style="width:17%"><ko>항목</ko><en>Item</en></th><th><ko>식</ko><en>Formula</en></th><th style="width:16%"><ko>결과</ko><en>Result</en></th></tr>
-    <tr><td><ko>3년차 유료</ko><en>Year-3 paying</en></td><td><ko>상담센터 150곳 × 300명 × 설치 40% × 4주 유지 50% (학교가 냄) + 의원 300곳 × 300명 × 40% × 50% × 자기 결제 12%</ko><en>150 centers × 300 × install 40% × 4-week 50% (school pays) + 300 clinics × 300 × 40% × 50% × self-pay 12%</en></td><td><ko>약 1.1만 명</ko><en>≈ 11,000</en></td></tr>
-    <tr><td><ko>SOM · 3년차</ko><en>SOM · year 3</en></td><td><ko>학생 9,000명 × 9,900원 × 8개월(학기) + 의원 유료 2,160명 × 평균 13,230원 × 12개월 (라이트·플러스·무제한 = 10 : 15 : 5)</ko><en>9,000 students × ₩9,900 × 8 months + 2,160 clinic payers × ₩13,230 average × 12 (Lite : Plus : Unlimited = 10 : 15 : 5)</en></td><td><ko>약 10.6억 원</ko><en>≈ ₩1.06B</en></td></tr>
-    <tr><td><ko>상담센터 1곳</ko><en>One center</en></td><td><ko>연결한 학생 120명(300명 × 40%) × 플러스 9,900원 × 한 학기 4개월</ko><en>120 linked students (300 × 40%) × ₩9,900 × one 4-month term</en></td><td><ko>학기당 약 475만 원</ko><en>≈ ₩4.75M/term</en></td></tr>
-    <tr><td><ko>통화 1분 · 큰 모델</ko><en>Call-minute · big model</en></td><td><ko>듣기 Scribe v2 Realtime $0.39/시간 + 말하기 ElevenLabs Flash v2.5 $0.05/1천 자 × 167자 + Sonnet 5.5 매 턴(분당 2.7턴, 맥락 4,000 토큰 중 2,000 캐시) + 톤·기억 추출</ko><en>Scribe v2 Realtime $0.39/h + ElevenLabs Flash v2.5 $0.05/1K chars × 167 + Sonnet 5.5 every turn (2.7 turns/min, 4,000-token context, 2,000 cached) + tone and memory extraction</en></td><td><ko>약 59원</ko><en>≈ ₩59</en></td></tr>
-    <tr><td><ko>통화 1분 · 라우팅</ko><en>Call-minute · routing</en></td><td><ko>첫 턴·위기 턴(8턴 중 1)만 Sonnet 5.5, 나머지는 Haiku 5.5($0.10/$0.50), 톤·기억·분류는 JEV급 저가 모델(Haiku 5.5 단가로 셈)</ko><en>Sonnet 5.5 only for the first or a crisis turn (1 in 8); the rest on Haiku 5.5 ($0.10/$0.50); tone, memory and labels on a JEV-class model (costed at Haiku 5.5)</en></td><td><ko>약 26원</ko><en>≈ ₩26</en></td></tr>
-    <tr><td><ko>통화 1분 · 목표</ko><en>Call-minute · target</en></td><td><ko>라우팅 + 듣기 Soniox 실시간 $0.12/시간 + 말하기 OpenAI TTS급 $15/100만 자</ko><en>Routing + Soniox real-time $0.12/h + OpenAI-class TTS $15/1M chars</en></td><td><ko>약 11원</ko><en>≈ ₩11</en></td></tr>
-    <tr><td><ko>페치 1회</ko><en>One Fetch use</en></td><td><ko>입력 4,000 · 출력 1,200 토큰, Haiku 5.5 80% · Sonnet 5.5 20%</ko><en>4,000 in · 1,200 out tokens; Haiku 5.5 80%, Sonnet 5.5 20%</en></td><td><ko>약 6원</ko><en>≈ ₩6</en></td></tr>
-    <tr><td><ko>플러스 · 무제한</ko><en>Plus · Unlimited</en></td><td><ko>요금 × (1 − 앱마켓 15%) − 통화 분 × 26원 − 페치 횟수 × 6원. 플러스 90분·90회, 무제한 900분·300회</ko><en>Price × (1 − 15% store) − call minutes × ₩26 − Fetch uses × ₩6. Plus 90 min · 90 uses; Unlimited 900 min · 300 uses</en></td><td><ko>월 5,600원 · 9,190원</ko><en>₩5,600 · ₩9,190/mo</en></td></tr>
-    <tr><td><ko>월 손익분기</ko><en>Monthly break-even</en></td><td><ko>월 고정비 5,000만 원 ÷ (유료 1명당 평균 6,400원 − 무료 사용자 원가 몫 860원). 유료 구성: 학교 플러스 70 · 환자 플러스 15 · 라이트 10 · 무제한 5%</ko><en>₩50M fixed ÷ (₩6,400 average per payer − ₩860 share of free users' cost). Payer mix: school Plus 70 · Plus 15 · Lite 10 · Unlimited 5%</en></td><td><ko>유료 약 9,000명 (목표 원가 6,700명)</ko><en>≈ 9,000 paying (6,700 at target)</en></td></tr>
-  </table>
-  <p class="foot"><ko>모두 가설. 단가는 2026년 10월 공개 가격(Anthropic · ElevenLabs · Soniox · OpenAI), 1달러 = 1,400원, 앱마켓 15%는 소규모 사업자 요율. 턴마다 맥락을 새로 짜는 방식은 Tolan 사례(OpenAI, 2026.1)를 참고했다.</ko><en>All hypotheses. October 2026 list prices (Anthropic · ElevenLabs · Soniox · OpenAI), $1 = ₩1,400; 15% is the small-business store rate. Rebuilding context each turn follows the Tolan case study (OpenAI, Jan 2026).</en></p>
-  <aside class="notes"><ko>BM 숫자를 어떻게 계산했는지 묻는 질문에 여는 장입니다.</ko><en>For questions about how the business-model numbers were calculated.</en></aside>
-</section>
+<section class="s editorial " id="ap-data" data-bg="alt" data-sec="ap" data-t="25"><h2 class="e-title"><ko>부록 · PoC 전 데이터 구현 체크</ko><en>Appendix · data work before the PoC</en></h2><div class="e-body"><div class="cols"><div class="panel "><h3><ko>수집·동의</ko><en>Collection / consent</en></h3><p class=""><ko>센서별 선택 동의<br>원자료·요약·대화 구분<br>권한 철회 시 동작 정의</ko><en>Separate sensor opt-ins<br>Distinguish raw data, summaries and chats<br>Define behavior after withdrawal</en></p></div><div class="panel "><h3><ko>공유·보관</ko><en>Sharing / retention</en></h3><p class=""><ko>환자 선택 범위만 의료진 공유<br>기관별 접근 권한과 열람 기록<br>보관 기간·삭제 절차 확정</ko><en>Share only the patient-selected scope<br>Institutional permissions and access logs<br>Define retention and deletion</en></p></div><div class="panel "><h3><ko>검증·운영</ko><en>Validation / operation</en></h3><p class=""><ko>요약과 원기록 대조<br>수집 실패·누락 처리<br>안전 안내와 담당자 대응 절차</ko><en>Check summaries against source records<br>Handle missing or failed capture<br>Safety guidance and response protocol</en></p></div></div></div><p class="foot"><ko>목표 구조와 구현 과제입니다. 현재 브라우저 데모가 센서를 실제로 수집하거나 운영 보안 검증을 통과했다는 주장이 아닙니다.</ko><en>Target design and implementation work, not a claim that the browser demo collects sensors or has passed production security validation.</en></p><aside class="notes"><ko>부록 · PoC 전 데이터 구현 체크</ko><en>Appendix · data work before the PoC</en></aside></section>
 
-
+<section class="s editorial " id="ap-safety" data-bg="alt" data-sec="ap" data-t="25"><h2 class="e-title"><ko>부록 · 서비스의 역할과 경계</ko><en>Appendix · service scope and boundaries</en></h2><div class="e-body"><div class="cols"><div class="panel "><h3><ko>환자를 위한 도구</ko><en>A tool for patients</en></h3><p class=""><ko>안부·실천·진료 준비<br>연락 시간·쉬기·공유 선택<br>위기 연락 안내는 무료</ko><en>Check-ins, actions and visit preparation<br>Control timing, pauses and sharing<br>Free crisis-contact guidance</en></p></div><div class="panel "><h3><ko>의료진을 위한 기록</ko><en>Records for clinicians</en></h3><p class=""><ko>환자가 고른 질문과 변화<br>요약의 원기록 확인 경로<br>판단과 처방은 의료진</ko><en>Patient-selected questions and changes<br>A way to inspect the underlying record<br>Clinical judgment stays with the clinician</en></p></div><div class="panel "><h3><ko>운영 전 확인</ko><en>Before operation</en></h3><p class=""><ko>임상·개인정보·연구 요건 검토<br>동의·삭제·접근 권한 검증<br>위기 대응 역할과 연락 경로</ko><en>Review clinical, privacy and study requirements<br>Test consent, deletion and access controls<br>Define crisis-response responsibilities</en></p></div></div></div><p class="foot"><ko>의료기기 허가나 치료 효과를 주장하지 않습니다. 구체 운영 요건은 전문 자문과 참여 기관 검토를 거쳐 확정합니다.</ko><en>No claim of medical-device authorization or therapeutic efficacy. Specific operating requirements need specialist and partner review.</en></p><aside class="notes"><ko>부록 · 서비스의 역할과 경계</ko><en>Appendix · service scope and boundaries</en></aside></section>
 </div>
 <div id="hud"><div id="chs"><b data-c="1"><ko>① 잰다</ko><en>① Measure</en></b><b data-c="2"><ko>② 돕는다</ko><en>② Help</en></b><b data-c="3"><ko>③ 전한다</ko><en>③ Deliver</en></b></div><div id="pn"></div><div id="prog"></div></div>
 </div>
@@ -909,6 +564,10 @@ const BG = { light: '#FAFAF6', alt: '#F1F4EC', cover: 'radial-gradient(circle at
    check: ?check에서 마지막에 참이어야 하는 식. needs/alt: 앱 버전에 없을 수 있는 화면. */
 const T = (ko, en) => ({ ko, en });
 const LIVE = {
+  'text-checkin': { frames: [['phone', 'R']], state: '__deck.nudge()',
+    play: [['js', "playNudge('friend')"], ['wait', 3200], ['cue', T('텍스트로 답하기', 'reply by text')],
+      ['js', "ndStop();__deck.app('today');openCall('chat')"], ['until', '#cin', 4000]],
+    check: "CS && CS.mode==='chat' && !!document.querySelector('#cin')" },
   cover: { frames: [['phone', 'R']], state: "__deck.app('fetch')", play: [], check: "S.tab==='fetch'" },
   'c1-today': { frames: [['phone', 'R']], state: "__deck.app('today')",
     play: [['wait', 2200], ['scroll', '#view', 420], ['wait', 2600], ['scroll', '#view', 0]], check: "S.tab==='today'" },
@@ -965,7 +624,7 @@ const LIVE = {
 
 /* 자리(무대 좌표). phone 창은 기기만 430×902로 잘라 보여 준다. desk는 대시보드를 1440폭으로 그려 비율대로 늘린다 */
 const SLOT = { R: { x: 1330, y: 89, w: 430, h: 902 }, L: { x: 120, y: 89, w: 430, h: 902 },
-  D: { x: 120, y: 214, w: 1680, h: 768 }, DR: { x: 620, y: 214, w: 1180, h: 768 }, T: { x: 378, y: 214, w: 1164, h: 826 } };   // T = the counselor tablet frame
+  D: { x: 190, y: 330, w: 1540, h: 650 }, DR: { x: 620, y: 214, w: 1180, h: 768 }, T: { x: 378, y: 214, w: 1164, h: 826 } };   // T = the counselor tablet frame
 const FRAME = { phone: { w: 520, h: 960 }, desk: { w: 1440, h: 1100 } };
 
 /* ═════════════ 앱 창 안에 심는 코드 ═════════════
@@ -989,6 +648,18 @@ window.__deck={errors:[],kind:${JSON.stringify(kind)},ls:true};
 try{Object.defineProperty(window,'localStorage',{configurable:true,get:function(){return store}});}catch(e){__deck.ls=false;}
 var BC=function(){this.onmessage=null};BC.prototype.postMessage=function(){};BC.prototype.close=function(){};BC.prototype.addEventListener=function(){};BC.prototype.removeEventListener=function(){};
 window.BroadcastChannel=BC;window.open=function(){return null};
+addEventListener('DOMContentLoaded',function(){
+ var localize=function(){
+  if(typeof CS==='undefined'||!CS||CS.mode!=='chat')return;
+  var en=${JSON.stringify(lang)}==='en';
+  var set=function(sel,text){var x=document.querySelector(sel);if(x&&x.textContent!==text)x.textContent=text};
+  set('#call .nc-meta b',en?'Daily check-in':'데일리 체크인');
+  set('#call .nc-meta span:last-child',en?'· by text':'· 텍스트로');
+  set('#ac-mode',en?'Text-first prototype':'텍스트 우선 프로토타입');
+  var mode=document.querySelector('#cmode');if(mode)mode.hidden=true;
+ };
+ new MutationObserver(localize).observe(document.body,{childList:true,subtree:true});
+});
 addEventListener('error',function(e){__deck.errors.push(String(e.message||e))});
 addEventListener('unhandledrejection',function(e){__deck.errors.push(String(e.reason&&e.reason.message||e.reason))});
 var NAV=['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Home','End','Escape'];
@@ -1020,9 +691,9 @@ const BC = 'BroadcastChannel' in window ? new BroadcastChannel('fechner-deck') :
 if (AUD === 'e5') $$('[data-aud="vc"]').forEach(x => x.remove());
 
 /* ── 목차 머리: 목차 이름 + 쪽 배지(전체 쪽 · 목차 안 순서) ── */
-const TOC = { problem: T('문제', 'Problem'), customer: T('고객', 'Customers'), sol: T('솔루션', 'Solution'),
-  channel: T('채널 (매출구조)', 'Channel (revenue)'), pl: T('매출 / 비용', 'Revenue / cost'), compete: T('경쟁우위', 'Competitive edge'),
-  traction: T('진행 현황', 'Traction'), roadmap: T('로드맵', 'Roadmap'), team: T('팀', 'Team'), ask: T('우리가 원하는 것', 'What we need') };
+const TOC = { problem: T('문제', 'Problem'), customer: T('시장과 진입', 'Market and entry'), sol: T('솔루션', 'Solution'),
+  channel: T('수익모델', 'Business model'), pl: T('매출 / 비용', 'Revenue / cost'), compete: T('경쟁우위', 'Competitive edge'),
+  traction: T('고객 검증', 'Customer discovery'), roadmap: T('로드맵', 'Roadmap'), build: T('실현가능성', 'Execution'), team: T('팀', 'Team'), ask: T('우리가 원하는 것', 'What we need') };
 MAIN.forEach((s, i) => {
   const key = s.dataset.toc; if (!key) return;
   const grp = MAIN.filter(x => x.dataset.toc === key), j = grp.indexOf(s);
@@ -1101,7 +772,7 @@ async function enterLive(i, token) {
   const used = [];
   for (const [kind, slot] of L.frames) {
     const fr = pick(kind, used); if (!fr) continue; used.push(fr); fr.slot = slot;
-    fr.el.querySelector('.poster').src = `pitch/posters/${LANG}/${s.id}${L.frames.length > 1 ? '-' + kind : ''}.png`;
+    fr.el.querySelector('.poster').src = `pitch/posters/${LANG}/${s.id}${L.frames.length > 1 ? '-' + kind : ''}.${s.id === 'text-checkin' ? 'jpg' : 'png'}`;
     fr.el.querySelector('.poster').onerror = function () { this.removeAttribute('src'); };
     fr.want = token;
   }
@@ -1240,7 +911,7 @@ function printMode() {
   document.body.classList.add('print');
   SL.forEach(s => { const L = LIVE[s.dataset.live]; if (!L) return;
     L.frames.forEach(([kind, slot]) => { const r = SLOT[slot], img = new Image(); img.className = 'pimg'; img.alt = '';
-      img.src = `pitch/posters/${LANG}/${s.id}${L.frames.length > 1 ? '-' + kind : ''}.png`;
+      img.src = `pitch/posters/${LANG}/${s.id}${L.frames.length > 1 ? '-' + kind : ''}.${s.id === 'text-checkin' ? 'jpg' : 'png'}`;
       Object.assign(img.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: (kind === 'desk' ? r.h : 902) + 'px' });
       img.onerror = () => img.remove(); s.appendChild(img); }); });
 }
@@ -1296,6 +967,10 @@ async function boot(re) {
   P1.ready.then(() => { makeFrame('phone'); makeFrame('desk'); });
   if (MODE === 'check') { await Promise.all(FR.map(f => f.ready)); await sleep(800); await Promise.all(FR.map(f => f.ready)); check(); }
 }
+const nav = document.createElement('nav'); nav.id = 'decknav'; nav.setAttribute('aria-label', LANG === 'en' ? 'Slide navigation' : '발표 탐색');
+nav.innerHTML = '<button type="button" aria-label="Previous slide">‹</button><button type="button" aria-label="Next slide">›</button>';
+nav.children[0].setAttribute('aria-label',LANG==='en'?'Previous slide':'이전 슬라이드');nav.children[1].setAttribute('aria-label',LANG==='en'?'Next slide':'다음 슬라이드');
+nav.children[0].onclick = prev; nav.children[1].onclick = next; $('#hud').appendChild(nav);
 boot();
 </script>
 </body>
