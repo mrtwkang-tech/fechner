@@ -2806,7 +2806,7 @@ details.crowd[open] summary svg{transform:rotate(90deg)}
 .rewrite .o{margin-top:6px;color:var(--ink2);text-decoration:line-through;font-size:12.5px}
 .rewrite .a{display:flex;gap:8px;margin-top:8px}
 /* ── 버전 — 머리의 버전 고르기 · 버전이 더한 자리의 꼬리표 · 설명 카드 위 한 줄 · 비교 창(2026-11-06) ─────────── */
-.sh-ver{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.sh-ver{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.sh-ver[hidden]{display:none}
 .ver-b{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
 .ver-b span{color:var(--sh-sub)}
 .ver-b b{font-weight:800}
@@ -3905,7 +3905,7 @@ document.documentElement.classList.toggle('phone-land', phoneOnly() && phoneLand
 <div class="shell">
   <header class="top">
     <span class="logo" id="logo">Fechner</span>
-    <div class="sh-ver"><div class="sh-mn"><button type="button" class="tbtn ver-b" id="ver" aria-haspopup="true" aria-expanded="false" data-i18n-skip></button><div class="sh-menu ver-m" id="ver-menu" hidden data-i18n-skip></div></div>
+    <div class="sh-ver" hidden><div class="sh-mn"><button type="button" class="tbtn ver-b" id="ver" aria-haspopup="true" aria-expanded="false" data-i18n-skip></button><div class="sh-menu ver-m" id="ver-menu" hidden data-i18n-skip></div></div>
       <button type="button" class="tbtn" id="ver-talk" data-i18n-skip></button></div>
     <nav class="sh-chs" aria-label="데모 순서">
       <button type="button" class="sh-ch" id="vw-app" data-i18n-skip><b>1</b><span></span></button>
@@ -4418,7 +4418,7 @@ const FRESH = () => ({ view: 'app', story: { step: 0, mode: 'guide' }, tab: 'tod
   risk: [], riskShare: true,
   notes: {}, reminders: { sua: [{ t: '증량 뒤 아침 두통·속 불편이 이어지는지', done: false, ask: true }] }, toPatient: { sua: '설트랄린을 100mg으로 올렸어요. 아침에 머리가 무겁거나 속이 불편하면 통화에서 말해 주세요. 2주쯤 지나면 보통 줄어들어요.' }, ack: {}, rel: [], lang: 'en', seedV2: true,
   anc: JSON.parse(JSON.stringify(ANC_SEED)), appsNamed: ['insta', 'youtube'],   // 고정 일정 · 이름으로 볼 앱
-  ver: 'group', group: null, prof: null, care: null });   // 버전 · 모임 방(단체방 버전) · 병원 연결(의료연결 버전)
+  ver: 'base', group: null, prof: null, care: null });   // 버전 · 모임 방(단체방 버전) · 병원 연결(의료연결 버전)
 let S = FRESH();
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(FRESH(), s); } catch (e) {}
 /* 예전 저장값 — 지갑의 「오늘 남은 무료」를 「오늘 쓴 무료」로 옮긴다(요금제마다 하루 무료 수가 달라서) */
@@ -4434,12 +4434,11 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 /* Versions — a switch for the team to compare branches on the same demo (2026-11-06). Base has no feature bundle; each other version turns one on.
    Opening with ?v= shows that version, so one link shows everyone the same screens. The feature code is in the version script, just before the shell */
 const VERS = [
-  { id: 'base', c: '--hare', n: ['기본', 'Base'], s: ['모임 방 없이', 'Without the group room'], f: [] },
-  { id: 'group', c: '--fox', n: ['단체방 강화', 'Group room'], s: ['10월에 지운 모임 방을 되살려요', 'Brings back the group room removed in October'], f: ['group'] }
+  { id: 'base', c: '--hare', n: ['기본', 'Base'], s: ['모임 방 없이', 'Without the group room'], f: [] }
 ];
-// Decided on 2026-11-08: the demo opens on Group room, and Base stays to compare.
-// The clinic link (care) was dropped the same day. Its code stays in the version script, but no version turns it on
-const VER_DEC = 'group';
+// 2026-11-17: the demo ships without the group room. Base is the only version, so ?v=group no longer turns it on and the picker is hidden.
+// The group room version lives on the feat/group-room branch. Its code below stays parked, like the clinic link (care): no version turns it on
+const VER_DEC = 'base';
 if (S.verDec !== VER_DEC) { S.ver = VER_DEC; S.verDec = VER_DEC; if (S.vtagOff === false) delete S.vtagOff; }   // a state saved before the decision opens on it once; a version picked after it stays. An old "show tags" was the old default, so it gives way
 if (!VERS.some(x => x.id === S.ver)) S.ver = VER_DEC;   // Clinic link and Both no longer exist
 { const v = new URLSearchParams(location.search).get('v'); if (VERS.some(x => x.id === v)) S.ver = v; }
