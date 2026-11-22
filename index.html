@@ -706,18 +706,53 @@ dialog.fsheet{width:min(940px,calc(100vw - 32px))}
 .ph .icon{width:34px;height:34px;border-radius:50%;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05);display:grid;place-items:center;color:var(--ink2);flex:0 0 auto;margin-top:2px}
 .ph .icon svg{width:17px;height:17px}
 .ph-r{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-/* 오른쪽 위 메뉴 — 버튼 바로 아래에서 펼쳐지는 작은 카드 */
-.hm-bg{position:absolute;inset:0;z-index:15;background:rgba(0,0,0,.08);animation:fade .15s ease-out}
-.hm{position:absolute;width:268px;max-width:calc(100% - 28px);background:var(--card);border-radius:22px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.16),0 0 0 1px var(--line);transform-origin:top right;animation:hm-in .26s var(--spring)}
-.hm button{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:16px;text-align:left;color:var(--ink)}
+/* 오른쪽 위 메뉴 — 오른쪽에서 밀려 나오는 서랍. 맨 위는 나, 가운데는 가끔 여는 곳, 아래는 설정 · 도움말 · 위기 상담 */
+.hm-bg{position:absolute;inset:0;z-index:15;background:rgba(0,0,0,0);transition:background .28s ease}
+.hm-bg.on{background:rgba(0,0,0,.3)}
+.hm{position:absolute;top:0;bottom:0;right:0;width:82%;max-width:330px;background:var(--card);transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;padding-top:54px;box-shadow:-10px 0 30px rgba(0,0,0,.12);overflow-y:auto;overscroll-behavior:contain}
+.hm-bg.on .hm{transform:none}
+.hm button{display:flex;align-items:center;width:100%;text-align:left;color:var(--ink)}
 .hm button:active{background:var(--paper)}
-.hm-ic{width:38px;height:38px;border-radius:13px;background:var(--paper);display:grid;place-items:center;color:var(--ink2);flex:0 0 auto}
-.hm-ic svg{width:20px;height:20px}
-.hm .tx{flex:1;min-width:0}
-.hm b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
-.hm small{display:block;font-size:12px;line-height:1.35;color:var(--ink3);margin-top:2px;text-wrap:pretty}
-.hm-sep{display:block;height:1px;background:var(--line);margin:4px 12px}
-@keyframes hm-in{from{opacity:0;transform:scale(.92) translateY(-6px)}to{opacity:1;transform:none}}
+.hm svg .ti{display:none}
+.hm .hm-me{flex-direction:column;align-items:flex-start;padding:6px 22px 14px}
+.hm-me .me-av{width:50px;height:50px}
+.hm-nm{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-top:10px}
+.hm-me small{font-size:13px;color:var(--ink3);margin-top:2px}
+.hm-st{display:flex;gap:14px;margin-top:10px;font-size:13px;color:var(--ink3)}
+.hm-st b{margin-right:3px;font-weight:700;color:var(--ink)}
+.hm-nav button{gap:16px;padding:10px 22px}
+.hm-nav svg{width:24px;height:24px;flex:0 0 auto}
+.hm-nav b{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.hm-sep{display:block;height:1px;background:var(--line);margin:8px 22px}
+.hm-sub button{gap:14px;padding:9px 22px}
+.hm-sub svg{width:21px;height:21px;flex:0 0 auto}
+.hm-sub b{font-size:15px;font-weight:600}
+.hm-new{font-size:11.5px;font-weight:700;color:var(--ink);background:var(--primary-tint);padding:2px 8px;border-radius:999px;margin-left:8px}
+.hm .hm-sos{gap:8px;margin-top:auto;padding:14px 22px 34px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--link)}
+.hm-sos svg{width:16px;height:16px;flex:0 0 auto}
+/* 설정 — 맨 위 검색, 아래 항목 목록(묶음마다 카드 하나). 항목을 누르면 그 화면으로 */
+.st-q{display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:0 12px;color:var(--ink3)}
+.st-q:focus-within{border-color:var(--link)}
+.st-q svg{width:17px;height:17px;flex:0 0 auto}
+.st-q input{flex:1;min-width:0;border:0;background:none;outline:0;padding:11px 0;font-size:15px;color:var(--ink)}
+.st-gl{font-size:12px;font-weight:700;color:var(--ink2);padding:16px 6px 6px}
+.card.st-list{padding:2px 12px}
+.st-it{display:flex;align-items:center;gap:12px;width:100%;padding:9px 2px;text-align:left;color:var(--ink);border-bottom:1px solid var(--line)}
+.st-it:last-child{border-bottom:0}
+.st-it .ic{width:34px;height:34px;border-radius:11px;background:var(--paper);display:grid;place-items:center;color:var(--ink2);flex:0 0 auto}
+.st-it .ic svg{width:20px;height:20px}
+.st-it .tx{flex:1;min-width:0}
+.st-it .tx b{display:block;font-size:15px;font-weight:600}
+.st-it .tx small{display:block;font-size:12.5px;color:var(--ink3);margin-top:1px}
+.st-it .v,.st-v{font-size:13px;color:var(--ink3);white-space:nowrap;max-width:40%;overflow:hidden;text-overflow:ellipsis;margin-left:auto}
+.st-none{padding:18px 6px;font-size:14px;color:var(--ink3);text-align:center}
+.st-ck{color:var(--primary);flex:0 0 auto;display:grid}
+.st-ck svg{width:20px;height:20px}
+.st-in{width:100%;margin-top:12px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-size:16px;background:var(--paper);color:var(--ink);outline:0}
+.st-in:focus{border-color:var(--link)}
+/* 접근성 — 글자 크게(페치 장면은 그대로) · 움직임 줄이기 */
+.view.big>*{zoom:1.12}
+#screen.still *,#screen.still *::before,#screen.still *::after{animation:none!important;transition:none!important}
 /* 리듬 — 평소 거리(종합 값 하나) · 여섯 영역(기여 요인) · 재고 있는 지표 */
 .rh-sub{padding:4px 20px 0}
 .rh-hero .rh-k{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:600;color:var(--ink2)}
@@ -4568,6 +4603,68 @@ const rebuild = () => { for (const k in MODELS) delete MODELS[k]; };
 <script>
 /* 영어 사전 — I18N 번역층이 읽는다. 열쇠는 화면에 그려진 한국어 문장(숫자는 #), 값은 영어 */
 const I18N_EN = {
+/* 설정 · 오른쪽 위 서랍 */
+"설정 검색": "Search settings",
+"찾는 설정이 없어요": "No matching settings",
+"계정": "Account",
+"보안": "Security",
+"개인정보와 안전": "Privacy and safety",
+"하루": "Your day",
+"대화": "Chats",
+"통화와 목소리": "Calls and voice",
+"접근성": "Accessibility",
+"화면": "Display",
+"언어": "Language",
+"데이터": "Data",
+"더 알아보기": "More",
+"앱": "App",
+"페치와 하루": "Fetch and your day",
+"별명": "Nickname",
+"함께한 날": "Days together",
+"지원 기관": "Supporting organization",
+"로그인 방법": "Sign-in method",
+"앱 잠금": "App lock",
+"로그인된 기기": "Signed-in devices",
+"안전 확인을 선생님께 알림": "Tell my doctor about safety checks",
+"멤버십": "Membership",
+"기관 코드": "Organization code",
+"페치가 기억하는 것": "What Fetch remembers",
+"페치가 맡지 않는 일": "What Fetch doesn't take on",
+"캘린더": "Calendar",
+"메일": "Mail",
+"지도": "Maps",
+"글자 크게": "Larger text",
+"움직임 줄이기": "Reduce motion",
+"한국어": "Korean",
+"위기 상담": "Crisis lines",
+"이용약관": "Terms of use",
+"개인정보 처리방침": "Privacy policy",
+"버전": "Version",
+"페치가 이 이름으로 불러요": "Fetch calls you by this name",
+"휴대폰 번호": "Phone number",
+"앱을 열 때 지문으로 풀어요": "Unlock with your fingerprint when the app opens",
+"앱을 열 때 Face ID로 풀어요": "Unlock with Face ID when the app opens",
+"Android · 이 기기 · 지금 쓰는 중": "Android · This device · In use now",
+"iPhone · 이 기기 · 지금 쓰는 중": "iPhone · This device · In use now",
+"털어놓은 말은 이 기기에만 남아요. 잠금을 켜 두면 휴대폰을 잠깐 빌려줘도 열리지 않아요.": "What you let out stays only on this device. With the lock on, the app stays closed even if you lend someone your phone.",
+"누르면 들려줘요": "Tap to hear it",
+"글자와 버튼을 조금 더 크게 보여 줘요": "Shows text and buttons a little larger",
+"화면 전환과 튀어 오르는 효과를 멈춰요": "Stops screen transitions and bouncing effects",
+"휴대폰에서 「동작 줄이기」를 켜 두었다면 이미 줄어 있어요.": "If Reduce Motion is on in your phone settings, motion is already reduced.",
+"바꾸면 앱을 새로 불러와요.": "Switching reloads the app.",
+"Fechner 시연판": "Fechner demo build",
+"일 함께": "days together",
+"새로": "New",
+"도움말": "Help",
+"별명 바꾸기": "Change nickname",
+"별명을 바꿨어요": "Nickname changed",
+"로그인 방법을 바꿔요": "Change how you sign in",
+"앱 잠금을 켰어요": "App lock on",
+"앱 잠금을 껐어요": "App lock off",
+"이용약관을 열어요": "Opening the terms of use",
+"개인정보 처리방침을 열어요": "Opening the privacy policy",
+"없어요 · 기관 코드는 요금제에서 넣어요": "None · Enter an organization code under Plans",
+"털어놓기 · 채팅 데일리콜 · 진료 준비와 요약 · 위기 연락처는 어느 요금제든 무료예요.": "Letting it out, the chat daily call, visit prep and summary, and crisis contacts are free on every plan.",
 "메일 초안 · 알람 · 나갈 곳 고르기 같은 거요. 보내기 전엔 항상 보여 줘요.": "Like email drafts, alarms or picking a place to go. You always see it before anything is sent.",
 "할 일을 하나 적어 주면 제가 준비해 올게요": "Give me one task and I'll go get it ready",
 "#:# 말해 둔 일이 멈췄을 때": "#:# When something you said stalls",
@@ -10916,11 +11013,11 @@ function renderP() {
   S.stack = S.stack.filter(x => SCREENS[x.name]);
   const m = M0(), v = $('#view'), top = S.stack[S.stack.length - 1], isFetch = S.tab === 'fetch' && !top, chat = top && ['vent', 'room', 'clinic', 'bubble'].includes(top.name), sgo = top && top.name === 'stepgo', full = isFetch || chat;
   const fxFull = isFetch && ((S.fxMode && S.fxMode !== 'home') || S.fxMenu);
-  $('#screen').classList.remove('typing'); $('#screen').classList.toggle('notab', !!(chat || fxFull || sgo)); $('#screen').classList.toggle('fxon', isFetch);
+  $('#screen').classList.remove('typing'); $('#screen').classList.toggle('notab', !!(chat || fxFull || sgo)); $('#screen').classList.toggle('fxon', isFetch); $('#screen').classList.toggle('still', !!S.still);
   attendSync();
   renderTabbar($('#tabbar'), TABS, S.tab, k => { goTab(k); $('#view').scrollTop = 0; });
   const f = top ? SCREENS[top.name]() : { today: pToday, fetch: pFetchTab, between: pBetween, group: pGroup }[S.tab];
-  v.className = 'view ' + (full ? 'fetch ' : '') + (S.hideNums ? 'nonum ' : '') + (navDir === 'push' ? 'push' : navDir === 'pop' ? 'popb' : ''); void v.offsetWidth;
+  v.className = 'view ' + (full ? 'fetch ' : '') + (S.hideNums ? 'nonum ' : '') + (S.bigText && !full ? 'big ' : '') + (navDir === 'push' ? 'push' : navDir === 'pop' ? 'popb' : ''); void v.offsetWidth;
   v.innerHTML = f(m, top && top.arg); navDir = 'tab';
   attachGlass($('#tabbar'), isFetch ? ($('#gw-scroll') || v) : chat ? ($('#vent-scroll') || $('#room-scroll') || v) : v);
   bindP(m);
@@ -11155,20 +11252,29 @@ const dIn = t => Math.round((t - TODAY) / DAY);
 const dWhen = (t, w) => { const d = dIn(t); return d <= 0 ? `오늘 ${w}` : d === 1 ? `내일 ${w}` : `${w} D-${d}`; };
 const dLabel = m => aheadOf(m).map(g => dWhen(g.t, g.items.map(x => KIND_W[x.kind]).join('·'))).join(' · ');
 const topBtns = () => `<button type="button" class="help-chip tap" id="go-hard">지금 힘들어요</button><button type="button" class="icon tap" id="go-menu" aria-label="메뉴" aria-haspopup="menu">${I.ham}</button>`;
-/* 오른쪽 위 메뉴 — 매일 볼 것은 탭에, 가끔 깊이 볼 것(리듬: 평소 거리 · 여섯 영역 · 지표)과 설정은 여기에 */
-function hamMenu(ev) {
-  const host = $('#screen'); host.querySelector('.hm-bg')?.remove();
-  const btn = ev.currentTarget, sr = host.getBoundingClientRect(), br = btn.getBoundingClientRect(), k = sr.width / host.offsetWidth || 1;
-  const it = (go, ic, t, sub) => `<button type="button" role="menuitem" data-hm="${go}"><span class="hm-ic">${ic}</span><span class="tx"><b>${t}</b><small>${sub}</small></span></button>`;
+/* 오른쪽 위 메뉴 — 오른쪽에서 밀려 나오는 서랍. 맨 위는 나(별명 · 요금제 · 함께한 날 · 다음 진료),
+   가운데는 탭 밖에서 가끔 여는 곳, 아래는 설정 · 도움말, 맨 아래는 위기 상담 */
+function hamMenu() {
+  const host = $('#screen'), m = M0(); host.querySelector('.hm-bg')?.remove();
+  const t = subT(), org = subOrg(), days = Math.round((TODAY - (S.metAt || m.P.start)) / DAY) + 1;
+  const it = (go, ic, label, tag = '') => `<button type="button" role="menuitem" data-hm="${go}">${ic}<b>${label}</b>${tag}</button>`;
   const bg = document.createElement('div'); bg.className = 'hm-bg'; bg.id = 'hm-bg';
-  bg.innerHTML = `<nav class="hm" role="menu" aria-label="메뉴" style="top:${(br.bottom - sr.top) / k + 8}px;right:${(sr.right - br.right) / k}px">
-    ${it('rhythm', I.rhythm, '리듬', '평소 거리 · 여섯 영역 · 재고 있는 지표')}<i class="hm-sep"></i>${it('settings', I.gear, '설정', '알림 · 지난 대화 · 모으는 것')}</nav>`;
-  host.appendChild(bg); capRender();
-  const close = () => { bg.remove(); document.removeEventListener('keydown', onKey); capRender(); };
+  bg.innerHTML = `<nav class="hm" role="menu" aria-label="메뉴">
+    <button type="button" role="menuitem" class="hm-me" data-hm="acct"><span class="me-av">${mascot('cheer', 40)}</span><b class="hm-nm">${esc(nick())}</b><small>Fechner <span>${t.name}</span>${org ? ` · <span>${esc(org.name)}</span>` : ''}</small>
+      <span class="hm-st"><span><b class="num">${days}</b>일 함께</span>${(g => g ? `<span><b class="num">${dIn(g.t) <= 0 ? '오늘' : `D-${dIn(g.t)}`}</b>${g.items.map(x => KIND_W[x.kind]).join('·')}</span>` : '')(aheadOf(m)[0])}</span></button>
+    <div class="hm-nav">${it('rhythm', I.rhythm, '리듬')}${it('insights', I.starO, '알아낸 것')}${it('prep', I.visit, attendKey() === 'center' ? '상담 준비' : '진료 준비')}${it('med', I.pill, '복약')}${it('anchors', SET_IC.cal, '고정 일정')}${it('calls', SET_IC.call, '지난 통화')}${it('hist', SET_IC.chat, '지난 대화')}${coWent() ? it('safety', I.heart, '안전 계획') : ''}${it('plans', SET_IC.plan, '요금제')}</div>
+    <i class="hm-sep"></i>
+    <div class="hm-sub">${it('work', I.spark, '일 맡기기', '<span class="hm-new">새로</span>')}${it('settings', I.gear, '설정')}${it('more', SET_IC.help, '도움말')}</div>
+    <button type="button" role="menuitem" class="hm-sos" data-hm="sos">${I.call}<span>${KE('위기 상담 109 · 1577-0199', 'Crisis line 988')}</span></button></nav>`;
+  host.appendChild(bg); requestAnimationFrame(() => bg.classList.add('on')); capRender();
   const onKey = e => { if (e.key === 'Escape') close(); };
+  const close = () => { bg.classList.remove('on'); bg.id = ''; document.removeEventListener('keydown', onKey); setTimeout(() => bg.remove(), 300); capRender(); };
   document.addEventListener('keydown', onKey);
   bg.onclick = e => { if (e.target === bg) close(); };
-  bg.querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { close(); push(b.dataset.hm); $('#view').scrollTop = 0; });
+  const GO = { acct: () => push('settings', 'acct'), rhythm: () => push('rhythm'), insights: () => push('insights'), prep: () => goTab('visit'), med: () => push('med'), anchors: () => push('anchors'),
+    calls: () => callHistSheet(m), hist: () => openDrawer(m), safety: () => push('safety'), plans: openPlans, work: () => fxGo('chat', { fetchMode: 'work', fetchView: 'thread', task: null }),
+    settings: () => push('settings'), more: () => push('settings', 'more'), sos: helpSheet };
+  bg.querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { close(); GO[b.dataset.hm](); $('#view').scrollTop = 0; });
 }
 /* 이 걸음을 고른 근거 — 평소와 달라진 신호 하나를 말로. 약 변경 뒤에 시작했으면 그것도 같이 */
 const SIG_OF_ACT = { 'work:alarm': ['onset', 'dur'], 'work:light': ['onset'], 'work:out': ['out', 'steps'], 'work:phone': ['night'], step: ['out', 'steps'] };
@@ -12353,54 +12459,136 @@ const LINKS = [['gcal', '오늘 일정을 읽고 사이에 정렬'], ['acal', '�
   .concat(I18N.lang === 'en' ? [['pharm', '약 리필']] : []);
 const HABITS = [['baemin', '배달의민족', '주문 전에 페치가 먼저 나와요'], ['insta', '인스타그램', '스크롤 전에 페치가 먼저 나와요'], ['youtube', '유튜브', '쇼츠 전에 페치가 먼저 나와요']];
 const linkOn = k => S.links[k] !== false || k === 'fetch' || k === 'visit';
+/* 설정 — 맨 위 검색, 아래 열네 항목. 항목을 누르면 그 화면(push('settings', 키))으로 들어간다.
+   카드와 스위치 id는 예전 그대로이고, 항목별로 나눠 담았을 뿐이다 */
+const SET_IC = {
+  acct: sv('<circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 19.6c1.2-3.4 3.9-5.2 7.2-5.2s6 1.8 7.2 5.2"/>'),
+  sec: sv('<rect x="5.2" y="10.4" width="13.6" height="9.8" rx="2.8"/><path d="M8.6 10.4V8a3.4 3.4 0 0 1 6.8 0v2.4M12 14.4v1.8"/>'),
+  priv: sv('<path d="M12 3.6l6.8 2.7v5.3c0 4.2-2.9 7.4-6.8 8.6-3.9-1.2-6.8-4.4-6.8-8.6V6.3z"/><path d="M9.2 12l2 2 3.8-3.9"/>'),
+  plan: sv('<rect x="3.6" y="6" width="16.8" height="12" rx="2.8"/><path d="M3.6 10h16.8M7.4 14.6h3"/>'),
+  day: sv('<circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l2.9 1.8"/>'),
+  chat: sv('<path d="M5 18.6V7.6A2.6 2.6 0 0 1 7.6 5h8.8A2.6 2.6 0 0 1 19 7.6v5.8a2.6 2.6 0 0 1-2.6 2.6H8.4z"/>'),
+  apps: sv('<rect x="4.2" y="4.2" width="6.4" height="6.4" rx="1.8"/><rect x="13.4" y="4.2" width="6.4" height="6.4" rx="1.8"/><rect x="4.2" y="13.4" width="6.4" height="6.4" rx="1.8"/><rect x="13.4" y="13.4" width="6.4" height="6.4" rx="1.8"/>'),
+  notif: sv('<path d="M6.2 16.6c.6-.9.9-1.9.9-3V11a4.9 4.9 0 0 1 9.8 0v2.6c0 1.1.3 2.1.9 3l.6.9H5.6Z"/><path d="M10.2 20.3c1 .7 2.6.7 3.6 0"/>'),
+  call: sv('<path d="M6.3 4.3c.9-.6 2.1-.3 2.6.7l1.3 2.6c.4.8.2 1.8-.5 2.4l-1 .8c1 2.1 2.7 3.8 4.8 4.8l.8-1c.6-.7 1.6-.9 2.4-.5l2.6 1.3c1 .5 1.3 1.7.7 2.6l-.6 1c-.8 1.2-2.2 1.8-3.6 1.5C10 19.2 4.8 14 3.5 8.2c-.3-1.4.3-2.8 1.5-3.6Z"/>'),
+  a11y: sv('<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none"/><path d="M8.2 10.4l3.8.9 3.8-.9M12 11.3v2.9l-2 3.2M12 14.2l2 3.2"/>'),
+  look: sv('<path d="M2.8 12S6.2 5.8 12 5.8 21.2 12 21.2 12 17.8 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.9"/>'),
+  lang: sv('<circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.4 2.4 3.4 5.2 3.4 8.4s-1 6-3.4 8.4c-2.4-2.4-3.4-5.2-3.4-8.4s1-6 3.4-8.4Z"/>'),
+  data: sv('<ellipse cx="12" cy="6.6" rx="6.8" ry="2.7"/><path d="M5.2 6.6v10.8c0 1.5 3 2.7 6.8 2.7s6.8-1.2 6.8-2.7V6.6M5.2 12c0 1.5 3 2.7 6.8 2.7s6.8-1.2 6.8-2.7"/>'),
+  more: sv('<circle cx="12" cy="12" r="8.4"/><path d="M8.4 12h.01M12 12h.01M15.6 12h.01" stroke-width="2.8"/>'),
+  help: sv('<circle cx="12" cy="12" r="8.4"/><path d="M9.7 9.6a2.4 2.4 0 0 1 4.6.9c0 1.6-2.3 2-2.3 3.4"/><path d="M12 16.8h.01" stroke-width="2.8"/>'),
+  cal: sv('<rect x="4.4" y="5.6" width="15.2" height="14" rx="2.8"/><path d="M8.4 3.6v3.6M15.6 3.6v3.6M4.4 10.2h15.2"/>')
+};
+/* t: 이름 · k: 안에 든 것(검색이 찾는 말 — 영어 화면에서는 사전의 영어로도 찾는다) · v: 오른쪽에 보이는 값 */
+const SET_ITEMS = {
+  acct: { t: '계정', v: () => esc(nick()), k: ['별명', '함께한 날', '다니는 곳', '연계', '지원 기관', '로그인 방법'] },
+  sec: { t: '보안', k: ['앱 잠금', 'Face ID', '로그인된 기기'] },
+  priv: { t: '개인정보와 안전', k: ['털어놓기', '안전 확인을 선생님께 알림', '선생님께 보이는 것', '휴대폰을 떠나는 것', '모으지 않는 것'] },
+  plan: { t: '요금제', v: () => subT().name, k: ['멤버십', '기관 코드'] },
+  day: { t: '하루', k: ['고정 일정', '복약 알림', '묻는 것과 주기', '체크 묶음'] },
+  chat: { t: '대화', k: ['지난 대화', '페치가 기억하는 것', '페치가 맡지 않는 일', '이렇게는 말하지 않아요'] },
+  apps: { t: '연결된 앱', k: ['페치가 연결된 앱', '캘린더', '메일', '지도'] },
+  notif: { t: '알림', k: ['안부 전화', '조용한 시간'] },
+  call: { t: '통화와 목소리', v: () => S.callTime, k: ['통화 시각', '페치 목소리', '데일리콜'] },
+  a11y: { t: '접근성', k: ['글자 크게', '움직임 줄이기'] },
+  look: { t: '화면', k: ['숫자 숨기기'] },
+  lang: { t: '언어', v: () => I18N.lang === 'en' ? 'English' : '한국어', k: ['한국어', 'English'] },
+  data: { t: '데이터', k: ['모으는 것', '무엇을 재나요', '기록이 끊기지 않게', '모든 기록 삭제'] },
+  more: { t: '더 알아보기', k: ['위기 상담', '이용약관', '개인정보 처리방침', '버전'] }
+};
+const SET_GROUPS = [['나', ['acct', 'sec', 'priv', 'plan']], ['페치와 하루', ['day', 'chat', 'apps', 'notif', 'call']], ['앱', ['a11y', 'look', 'lang', 'data', 'more']]];
+const setRow = (key, title, sub) => { const it = SET_ITEMS[key], v = !title && it.v ? String(it.v()) : '';
+  return `<button type="button" class="st-it" data-set="${key}"><span class="ic">${SET_IC[key]}</span><span class="tx"><b>${title || it.t}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v ? `<span class="v"${key === 'lang' ? ' data-i18n-skip' : ''}>${v}</span>` : ''}<span class="chev">${I.chev}</span></button>`; };
+function setBody(q) {
+  q = (q || '').trim().toLowerCase();
+  if (!q) return SET_GROUPS.map(([g, keys]) => `<div class="st-gl">${g}</div><div class="card st-list">${keys.map(k => setRow(k)).join('')}</div>`).join('');
+  const hit = s => s.toLowerCase().includes(q) || String(I18N.tx(s)).toLowerCase().includes(q), L = Object.entries(SET_ITEMS);
+  const rows = [...L.filter(([, it]) => hit(it.t)).map(([key]) => setRow(key)), ...L.flatMap(([key, it]) => it.k.filter(hit).map(w => setRow(key, w, it.t)))];   // 항목 이름이 맞으면 먼저, 그다음 안에 든 것
+  return rows.length ? `<div class="card st-list" style="margin-top:12px">${rows.join('')}</div>` : '<p class="st-none">찾는 설정이 없어요</p>';
+}
 const PERM_ROWS = [['sleep', '수면', 'Sleep'], ['activity', '걸음 · 활동', 'Steps and activity'], ['phone', '휴대폰 사용', 'Phone use'], ['place', '집 안팎 · 등록한 장소', 'Home and registered places']];
-function pSettings(m) {
-  /* 권한 한 줄마다 그 권한이 채우는 영역을 꼬리표로 — 스위치 id(pm-*)는 예전 그대로 */
-  const axRows = PERM_ROWS.map(([pk, ko, en]) => { const sg = [...m.sig, ...(m.sub || [])].filter(s => s.perm === pk), live = sg.filter(s => !s.gated), doms = [...new Set(sg.map(s => s.axis).filter(Boolean))].map(domOf), cov = sg.length ? mean(sg.map(s => s.cover || 0)) : 0;
-    return `<div class="row"><div style="min-width:0"><div class="t">${KE(ko, en)}${pk === 'phone' && !m.P.android ? ' <span class="pill mute">iPhone은 정한 시간 넘음만</span>' : ''}</div><div class="s">${doms.map(d => KE(d.name, d.en)).join(' · ')}</div><div class="s mono">${sg.filter(s => s.code).map(s => s.code).join(' · ')}</div><div class="s">${live.length ? KE(`커버리지 ${Math.round(cov * 100)}% · 지표 ${live.length}개`, `Coverage ${Math.round(cov * 100)}% · ${live.length} measures`) : '지금은 비어 있어요'}</div></div><button type="button" class="switch" role="switch" id="pm-${pk}" aria-checked="${S.perms[pk]}" aria-label="${ko}"></button></div>`; }).join('');
-  const ou = sigOf(m, 'out'), home = ou && !ou.gated ? durKo(1440 - Math.round(ou.recentVal)) : '—';
-  const t = subT(), org = subOrg(), met = S.metAt || m.P.start, days = Math.round((TODAY - met) / DAY) + 1;
-  return `${subhdr('설정')}<div class="sec" style="padding-top:10px">
-  <div class="me-hd"><span class="me-av">${mascot('cheer', 46)}</span><div><b><span>${esc(nick())}</span> &amp; 페치</b><small>함께한 지 ${days}일 · ${md(met)}부터</small></div></div>
-  <button type="button" class="mem tap" id="go-plans" style="--pc:var(${t.c})"><span class="mem-n"><small>Fechner</small><b>${t.name}</b></span><span class="mem-s">${org ? `${esc(josaKo(org.name, '이/가'))} 지원해요` : subTier() === 'free' ? '요금제 보기' : `월 ${won(PRICE[subTier()])} · 요금제 보기`}</span>${I.chev}</button>
-  ${subTier() === 'unlimited' || PARK.coins ? '' : `<button type="button" class="row tap mem-row" id="go-wallet"><div><div class="t">사용권</div><div class="s">${tickets()}회 남았어요 · 더하기</div></div><span class="chev">${I.chev}</span></button>`}
-  <button type="button" class="help-row tap" id="go-help2" style="margin-bottom:12px"><b>털어놓기</b><span>페치에게 털어놓거나 바로 전화할 수 있어요</span></button>
-  ${phoneOnly() ? `<div class="card" style="padding:4px 16px"><button type="button" class="row tap" id="go-lang" style="width:100%;text-align:left"><div><div class="t">${KE('언어', 'Language')}</div><div class="s">${KE('한국어', 'English')}</div></div><span class="pill mute" data-i18n-skip>${I18N.lang === 'en' ? '한국어로 보기' : 'View in English'}</span></button></div>` : ''}
+const SET_PAGES = {
+  acct: m => { const org = subOrg(), met = S.metAt || m.P.start, days = Math.round((TODAY - met) / DAY) + 1;
+    return `<div class="me-hd"><span class="me-av">${mascot('cheer', 46)}</span><div><b><span>${esc(nick())}</span> &amp; 페치</b><small>함께한 지 ${days}일 · ${md(met)}부터</small></div></div>
+  <div class="card" style="padding:4px 16px">
+    <div class="row"><div style="min-width:0"><div class="t">별명</div><div class="s">${esc(nick())} · 페치가 이 이름으로 불러요</div></div><button type="button" class="soft gray sm" id="st-nick" data-en="Change">바꾸기</button></div>
+    <div class="row"><div style="min-width:0"><div class="t">지원 기관</div><div class="s">${org ? `${esc(josaKo(org.name, '이/가'))} 지원해요` : '없어요 · 기관 코드는 요금제에서 넣어요'}</div></div></div>
+    <button type="button" class="row tap" id="st-login" style="width:100%;text-align:left"><div><div class="t">로그인 방법 <span class="demo">시연</span></div><div class="s">휴대폰 번호</div></div><span class="chev">${I.chev}</span></button></div>
   <div class="card" style="padding:4px 16px 14px"><div class="ct" style="margin:10px 0 6px"><h2>다니는 곳</h2><span class="fine">시연</span></div>
     ${['clinic', 'center'].map(k => { const x = attendOf()[k], fol = k === 'center' && attendOf().linked; return `<div class="att"><b>${k === 'clinic' ? '정신건강의학과 진료' : '상담'}</b>
       ${fol ? `<p class="fine">${KE('연계 상담은 진료를 따라가요', 'Linked counseling follows your visits')}</p>` : `<div class="seg2" role="radiogroup" aria-label="${KIND_W[k]}">${[['on', '다니는 중'], ['paused', '쉬는 중'], ['ended', '마침'], ['none', '안 다님']].map(([st, l]) => `<button type="button" role="radio" data-att="${k}:${st}" aria-pressed="${x.st === st}" aria-checked="${x.st === st}">${l}</button>`).join('')}</div>`}
       ${x.st === 'on' && !fol ? `<div class="seg2" role="radiogroup" aria-label="주기">${[[7, '매주'], [14, '격주'], [28, '4주']].map(([e, l]) => `<button type="button" role="radio" data-aev="${k}:${e}" aria-pressed="${x.every === e}" aria-checked="${x.every === e}">${l}</button>`).join('')}</div>` : ''}</div>`; }).join('')}
     <div class="row" style="padding:10px 0 4px"><div><div class="t">연계</div><div class="s">같은 의원에서 진료 바로 뒤에 상담을 이어서 받아요</div></div><button type="button" class="switch" role="switch" id="att-link" aria-checked="${!!attendOf().linked}" aria-label="연계"${attendOf().linked || goesTo('clinic') && goesTo('center') ? '' : ' disabled'}></button></div>
-    <p class="fine" style="margin-top:6px">${KE(`「${betweenName()}」 탭, 다음 만남, 준비와 체크 받는 곳이 여기에 맞춰져요. 쉬는 중이거나 마친 곳의 기록은 남아요.`, `The "${I18N.tx(betweenName())}" tab, next appointments, prep and who gets your checks follow this. Records from a place you paused or finished stay.`)}</p></div>
-  ${measureCard()}
-  ${verOn('group') ? groupSettings() : ''}<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>알림</h2><span class="fine">부담 없이</span></div>
+    <p class="fine" style="margin-top:6px">${KE(`「${betweenName()}」 탭, 다음 만남, 준비와 체크 받는 곳이 여기에 맞춰져요. 쉬는 중이거나 마친 곳의 기록은 남아요.`, `The "${I18N.tx(betweenName())}" tab, next appointments, prep and who gets your checks follow this. Records from a place you paused or finished stay.`)}</p></div>`; },
+  sec: m => `<div class="card" style="padding:4px 16px">
+    <div class="row"><div><div class="t">앱 잠금 <span class="demo">시연</span></div><div class="s">${m.P.android ? '앱을 열 때 지문으로 풀어요' : '앱을 열 때 Face ID로 풀어요'}</div></div><button type="button" class="switch" role="switch" id="st-lock" aria-checked="${!!S.appLock}" aria-label="앱 잠금"></button></div>
+    <div class="row"><div><div class="t">로그인된 기기 <span class="demo">시연</span></div><div class="s">${m.P.android ? 'Android' : 'iPhone'} · 이 기기 · 지금 쓰는 중</div></div></div></div>
+  <p class="fine" style="padding:10px 4px 0">털어놓은 말은 이 기기에만 남아요. 잠금을 켜 두면 휴대폰을 잠깐 빌려줘도 열리지 않아요.</p>`,
+  priv: m => { const ou = sigOf(m, 'out');
+    return `<button type="button" class="help-row tap" id="go-help2" style="margin:0"><b>털어놓기</b><span>페치에게 털어놓거나 바로 전화할 수 있어요</span></button>
+  <div class="card" style="padding:4px 16px"><div class="row"><div><div class="t">안전 확인을 선생님께 알림 · 통화와 털어놓기</div><div class="s">자해·자살 표현이 있던 날, 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요</div></div><button type="button" class="switch" role="switch" id="st-risk" aria-checked="${!!S.riskShare}" aria-label="안전 확인 알림"></button></div></div>
+  <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>선생님께 보이는 것</h2><span class="fine">끄면 진료 요약에서 빠져요</span></div>
+    ${SHARE_KEYS.map(([k, t, d]) => `<div class="row"><div><div class="t">${t}</div><div class="s">${d}</div></div><button type="button" class="switch" role="switch" data-share="${k}" aria-checked="${S.share[k] !== false}" aria-label="${t}"></button></div>`).join('')}
+    <p class="fine" style="padding:8px 0 10px">진료 준비에서 줄마다 뺄 수도 있어요. 대화 원문과 정확한 위치는 어떤 경우에도 가지 않아요.</p></div>
+  <div class="card"><div class="ct" style="margin-bottom:6px"><h2>휴대폰을 떠나는 것</h2><span class="fine">하루 한 줄</span></div>
+    <ul class="pipe"><li><b>위치 점</b><span>10분에 한 번 · 약 100 m · 휴대폰 안에서만</span></li><li><b>하루 숫자로 계산</b><span>새벽 4시 기준 · 집에 있던 비율 · 집 밖 · 이동 거리 · 들른 장소 수</span></li><li class="drop"><b>원본 좌표 삭제</b><span>지나간 길은 남기지 않음</span></li><li><b>서버로 가는 값</b><span>하루 숫자와 덮음률뿐 · 집 밖 ${ou && !ou.gated ? durKo(ou.recentVal) : '—'} · 이동 거리 · 걸음 · 잠 · 일정 지킴 · 콜 기분 · 복약</span></li></ul>
+    <div class="fine">화면 사용은 Android에서 앱 종류별 분과, 내가 고른 앱만 이름으로 가요. iPhone은 정한 시간을 넘었는지만 알아요. 서버에는 사람당 하루 한 줄(5KB 이하)만 가요.</div></div>
+  <div class="card"><div class="ct" style="margin-bottom:6px"><h2>모으지 않는 것</h2></div><div class="chips">${CAT_NEVER.map(x => `<span class="chip lock">${x}</span>`).join('')}</div><div class="fine" style="margin-top:8px">등록한 장소에 도착·출발한 시각만 남기고 지나간 길은 남기지 않아요. 앱은 종류별 시간과 내가 고른 앱만 이름으로 남아요.</div></div>`; },
+  plan: m => { const t = subT(), org = subOrg();
+    return `<button type="button" class="mem tap" id="go-plans" style="--pc:var(${t.c})"><span class="mem-n"><small>Fechner</small><b>${t.name}</b></span><span class="mem-s">${org ? `${esc(josaKo(org.name, '이/가'))} 지원해요` : subTier() === 'free' ? '요금제 보기' : `월 ${won(PRICE[subTier()])} · 요금제 보기`}</span>${I.chev}</button>
+  ${subTier() === 'unlimited' || PARK.coins ? '' : `<button type="button" class="row tap mem-row" id="go-wallet"><div><div class="t">사용권</div><div class="s">${tickets()}회 남았어요 · 더하기</div></div><span class="chev">${I.chev}</span></button>`}
+  <p class="fine" style="padding:10px 4px 0">털어놓기 · 채팅 데일리콜 · 진료 준비와 요약 · 위기 연락처는 어느 요금제든 무료예요.</p>`; },
+  day: m => `<div class="card" style="padding:4px 16px"><button type="button" class="row tap" id="go-anc" style="width:100%;text-align:left"><div><div class="t">고정 일정</div><div class="s">${KE(`${ancA().items.length}개 · ${ancA().term || ''} ${md(ancA().from)}부터 · 깨워도 되는 일정 ${ancA().items.filter(a => a.wake).length}개`, `${ancA().items.length} items · since ${md(ancA().from)} · ${ancA().items.filter(a => a.wake).length} may wake you`)}</div></div><span class="chev">${I.chev}</span></button></div>
+  <div class="card"><div class="row" style="border:0;padding:0"><div><div class="t">복약 알림</div><div class="s">매일 ${S.medTime} · 통화 ${S.callTime}</div></div><select id="md-time" class="sel" aria-label="복약 알림 시각">${['20:00', '20:30', '21:00', '21:30', '22:00'].map(t => `<option ${t === S.medTime ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
+  ${measureCard()}`,
+  chat: m => `<div class="card" style="padding:4px 16px"><button type="button" class="row tap" id="go-hist" style="width:100%;text-align:left"><div><div class="t">지난 대화</div><div class="s">털어놓기 · 묻기 · 맡긴 일 · 털어놓은 말은 이 기기에만 남아요</div></div><span class="chev">${I.chev}</span></button></div>
+  ${verOn('group') ? groupSettings() : ''}${saidMemCard()}${saidNotCard()}
+  <div class="card"><div class="ct" style="margin-bottom:8px"><h2>이렇게는 말하지 않아요</h2></div>${(typeof FORBIDDEN_F !== 'undefined' ? FORBIDDEN_F : []).map(f => `<div class="forbid"><div class="bad">${esc(f.bad)}</div><div class="why">${esc(f.why)}</div><div class="good">${esc(f.good)}</div></div>`).join('')}</div>`,
+  apps: m => `<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>페치가 연결된 앱</h2><span class="demo">화면 시연</span></div>${LINKS.map(([k, n]) => `<div class="row"><div style="display:flex;align-items:center;gap:10px;min-width:0">${appIcon(k, 's30')}<div style="min-width:0"><div class="t">${APPS[k][2]}</div><div class="s">${n}</div></div></div><button type="button" class="switch" role="switch" id="lk-${k}" aria-checked="${S.links[k] !== false}" aria-label="${APPS[k][2]}"></button></div>`).join('')}
+    <p class="fine" style="padding:8px 0 10px">연결을 끄면 그 앱과 관련된 일은 페치 제안에서 사라져요. 보내기 전엔 항상 보여 줘요.</p></div>
+  ${PARK.habits ? '' : `<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>끊고 싶은 습관</h2><span class="fine">앱을 열면 페치가 먼저</span></div>${HABITS.map(([k, n, s]) => `<div class="row"><div style="display:flex;align-items:center;gap:10px">${appIcon(k, 's30')}<div><div class="t">${n}</div><div class="s">${s}</div></div></div><button type="button" class="switch" role="switch" id="hb-${k}" aria-checked="${S.habits.includes(k)}" aria-label="${n}"></button></div>`).join('')}<p class="fine" style="padding:8px 0 10px">개입 판단은 기기 안에서만 해요. 서버로는 앱 종류별 하루 합계와, 「이름으로 볼 앱」에 고른 앱의 합계만 가요.</p></div>`}`,
+  notif: m => `<div class="card" style="padding:4px 16px">
     <div class="row"><div><div class="t">안부 전화는 저녁에 한 번</div><div class="s">수업에 늦을 것 같은 날만 따로 깨워요</div></div></div>
     <div class="row"><div><div class="t">밤 10시부터 아침 8시는 조용히</div><div class="s">깨워도 된다고 한 일정만 알림과 전화를 해요</div></div></div>
-    <div class="row"><div><div class="t">숫자 숨기기</div><div class="s">평소 대비 수치 대신 말로만 보여 줘요</div></div><button type="button" class="switch" role="switch" id="st-hidenums" aria-checked="${!!S.hideNums}" aria-label="숫자 숨기기"></button></div>
-    <div class="row"><div><div class="t">안전 확인을 선생님께 알림 · 통화와 털어놓기</div><div class="s">자해·자살 표현이 있던 날, 날짜와 페치가 한 일만 가요. 쓴 말은 가지 않아요</div></div><button type="button" class="switch" role="switch" id="st-risk" aria-checked="${!!S.riskShare}" aria-label="안전 확인 알림"></button></div></div>
-  <div class="card"><div class="row"><div><div class="t">통화 시각</div><div class="s">매일 밤 이 시각에 안부 전화가 와요</div></div><select id="st-call" class="sel" aria-label="통화 시각">${[...new Set(['20:00', '20:30', '21:00', '21:30', S.callTime])].map(t => `<option ${t === S.callTime ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
-  <div class="card" style="padding:4px 16px"><button type="button" class="row tap" id="go-hist" style="width:100%;text-align:left"><div><div class="t">지난 대화</div><div class="s">털어놓기 · 묻기 · 맡긴 일 · 털어놓은 말은 이 기기에만 남아요</div></div><span class="chev">${I.chev}</span></button></div>
-  ${saidMemCard()}
-  <div class="card" style="padding:4px 16px"><button type="button" class="row tap" id="go-anc" style="width:100%;text-align:left"><div><div class="t">고정 일정</div><div class="s">${KE(`${ancA().items.length}개 · ${ancA().term || ''} ${md(ancA().from)}부터 · 깨워도 되는 일정 ${ancA().items.filter(a => a.wake).length}개`, `${ancA().items.length} items · since ${md(ancA().from)} · ${ancA().items.filter(a => a.wake).length} may wake you`)}</div></div><span class="chev">${I.chev}</span></button></div>
-  <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>모으는 것</h2><span class="fine">끄면 신뢰도가 내려가요</span></div>${axRows}
+    <button type="button" class="row tap" data-set="call" style="width:100%;text-align:left"><div><div class="t">통화 시각</div><div class="s">매일 밤 이 시각에 안부 전화가 와요</div></div><span class="st-v num">${S.callTime}</span><span class="chev">${I.chev}</span></button></div>`,
+  call: m => `<div class="card"><div class="row"><div><div class="t">통화 시각</div><div class="s">매일 밤 이 시각에 안부 전화가 와요</div></div><select id="st-call" class="sel" aria-label="통화 시각">${[...new Set(['20:00', '20:30', '21:00', '21:30', S.callTime])].map(t => `<option ${t === S.callTime ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
+  <div class="card" style="padding:4px 16px" role="radiogroup" aria-label="페치 목소리"><div class="ct" style="margin:10px 0 0"><h2>페치 목소리</h2><span class="fine">누르면 들려줘요</span></div>
+    ${Object.entries(VOICE_STYLES).map(([k, v]) => `<button type="button" class="row tap" data-vs="${k}" role="radio" aria-checked="${S.voice === k}" style="width:100%;text-align:left"><div><div class="t">${v.name}</div><div class="s">${v.sub}</div></div>${S.voice === k ? `<span class="st-ck">${I.check}</span>` : ''}</button>`).join('')}</div>`,
+  a11y: m => `<div class="card" style="padding:4px 16px">
+    <div class="row"><div><div class="t">글자 크게</div><div class="s">글자와 버튼을 조금 더 크게 보여 줘요</div></div><button type="button" class="switch" role="switch" id="st-big" aria-checked="${!!S.bigText}" aria-label="글자 크게"></button></div>
+    <div class="row"><div><div class="t">움직임 줄이기</div><div class="s">화면 전환과 튀어 오르는 효과를 멈춰요</div></div><button type="button" class="switch" role="switch" id="st-still" aria-checked="${!!S.still}" aria-label="움직임 줄이기"></button></div></div>
+  <p class="fine" style="padding:10px 4px 0">휴대폰에서 「동작 줄이기」를 켜 두었다면 이미 줄어 있어요.</p>`,
+  look: m => `<div class="card" style="padding:4px 16px"><div class="row"><div><div class="t">숫자 숨기기</div><div class="s">평소 대비 수치 대신 말로만 보여 줘요</div></div><button type="button" class="switch" role="switch" id="st-hidenums" aria-checked="${!!S.hideNums}" aria-label="숫자 숨기기"></button></div></div>`,
+  lang: m => `<div class="card" style="padding:4px 16px" role="radiogroup" aria-label="언어" data-i18n-skip>${[['ko', '한국어', '앱을 한국어로 보여 줘요'], ['en', 'English', 'Show the app in English']].map(([k, n, s]) => `<button type="button" class="row tap" data-lang="${k}" role="radio" aria-checked="${I18N.lang === k}" style="width:100%;text-align:left"><div><div class="t">${n}</div><div class="s">${s}</div></div>${I18N.lang === k ? `<span class="st-ck">${I.check}</span>` : ''}</button>`).join('')}</div>
+  <p class="fine" style="padding:10px 4px 0">바꾸면 앱을 새로 불러와요.</p>`,
+  data: m => { /* 권한 한 줄마다 그 권한이 채우는 영역을 꼬리표로 — 스위치 id(pm-*)는 예전 그대로 */
+    const axRows = PERM_ROWS.map(([pk, ko, en]) => { const sg = [...m.sig, ...(m.sub || [])].filter(s => s.perm === pk), live = sg.filter(s => !s.gated), doms = [...new Set(sg.map(s => s.axis).filter(Boolean))].map(domOf), cov = sg.length ? mean(sg.map(s => s.cover || 0)) : 0;
+      return `<div class="row"><div style="min-width:0"><div class="t">${KE(ko, en)}${pk === 'phone' && !m.P.android ? ' <span class="pill mute">iPhone은 정한 시간 넘음만</span>' : ''}</div><div class="s">${doms.map(d => KE(d.name, d.en)).join(' · ')}</div><div class="s mono">${sg.filter(s => s.code).map(s => s.code).join(' · ')}</div><div class="s">${live.length ? KE(`커버리지 ${Math.round(cov * 100)}% · 지표 ${live.length}개`, `Coverage ${Math.round(cov * 100)}% · ${live.length} measures`) : '지금은 비어 있어요'}</div></div><button type="button" class="switch" role="switch" id="pm-${pk}" aria-checked="${S.perms[pk]}" aria-label="${ko}"></button></div>`; }).join('');
+    return `<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>모으는 것</h2><span class="fine">끄면 신뢰도가 내려가요</span></div>${axRows}
     <div class="row"><div><div class="t">심박·HRV <span class="fine">연구용</span>${subHas('heart') ? '' : ' <span class="pill mute">플러스부터</span>'}</div><div class="s">모으지만 판단에는 쓰지 않아요</div></div><button type="button" class="switch" role="switch" id="pm-heart" aria-checked="${subHas('heart') && S.perms.heart}" aria-label="심박"></button></div>
     <button type="button" class="row tap" id="go-anc3" style="width:100%;text-align:left"><div><div class="t">일정 지킴 <span class="fine">참고</span></div><div class="s mono">anchor_on_time_rate · anchor_arrival_delay_min</div><div class="s">위치 권한으로 등록한 장소의 도착·출발만 봐요 · 판단에는 아직 쓰지 않아요</div></div><span class="chev">${I.chev}</span></button>
     <button type="button" class="row tap" id="go-cat" style="width:100%;text-align:left"><div><div class="t">${KE(`무엇을 재나요 · ${CATALOG.length}가지`, `What Fechner measures · ${CATALOG.length}`)}</div><div class="s">iPhone·Android에서 받을 수 있는지, 무엇이 기기를 떠나는지</div></div><span class="chev">${I.chev}</span></button>
     <p class="fine" style="padding:8px 0 10px">여섯 영역의 지표와 일정(참고), 자기보고. 자기보고(통화 · 복약 · 한 걸음 · 감정)는 센서와 한 숫자로 합치지 않아요.</p></div>
-  <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>선생님께 보이는 것</h2><span class="fine">끄면 진료 요약에서 빠져요</span></div>
-    ${SHARE_KEYS.map(([k, t, d]) => `<div class="row"><div><div class="t">${t}</div><div class="s">${d}</div></div><button type="button" class="switch" role="switch" data-share="${k}" aria-checked="${S.share[k] !== false}" aria-label="${t}"></button></div>`).join('')}
-    <p class="fine" style="padding:8px 0 10px">진료 준비에서 줄마다 뺄 수도 있어요. 대화 원문과 정확한 위치는 어떤 경우에도 가지 않아요.</p></div>
   ${m.P.android ? `<div class="card" style="padding:4px 16px"><button type="button" class="row tap" id="go-batt" style="width:100%;text-align:left"><div><div class="t">기록이 끊기지 않게</div><div class="s">삼성 · 샤오미는 며칠 안 연 앱을 재워요 · 한 번만 바꿔 두면 돼요</div></div><span class="chev">${I.chev}</span></button></div>` : ''}
-  <div class="card"><div class="ct" style="margin-bottom:6px"><h2>휴대폰을 떠나는 것</h2><span class="fine">하루 한 줄</span></div>
-    <ul class="pipe"><li><b>위치 점</b><span>10분에 한 번 · 약 100 m · 휴대폰 안에서만</span></li><li><b>하루 숫자로 계산</b><span>새벽 4시 기준 · 집에 있던 비율 · 집 밖 · 이동 거리 · 들른 장소 수</span></li><li class="drop"><b>원본 좌표 삭제</b><span>지나간 길은 남기지 않음</span></li><li><b>서버로 가는 값</b><span>하루 숫자와 덮음률뿐 · 집 밖 ${ou && !ou.gated ? durKo(ou.recentVal) : '—'} · 이동 거리 · 걸음 · 잠 · 일정 지킴 · 콜 기분 · 복약</span></li></ul>
-    <div class="fine">화면 사용은 Android에서 앱 종류별 분과, 내가 고른 앱만 이름으로 가요. iPhone은 정한 시간을 넘었는지만 알아요. 서버에는 사람당 하루 한 줄(5KB 이하)만 가요.</div></div>
-  <div class="card"><div class="ct" style="margin-bottom:6px"><h2>모으지 않는 것</h2></div><div class="chips">${CAT_NEVER.map(x => `<span class="chip lock">${x}</span>`).join('')}</div><div class="fine" style="margin-top:8px">등록한 장소에 도착·출발한 시각만 남기고 지나간 길은 남기지 않아요. 앱은 종류별 시간과 내가 고른 앱만 이름으로 남아요.</div></div>
-  <div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>페치가 연결된 앱</h2><span class="demo">화면 시연</span></div>${LINKS.map(([k, n]) => `<div class="row"><div style="display:flex;align-items:center;gap:10px;min-width:0">${appIcon(k, 's30')}<div style="min-width:0"><div class="t">${APPS[k][2]}</div><div class="s">${n}</div></div></div><button type="button" class="switch" role="switch" id="lk-${k}" aria-checked="${S.links[k] !== false}" aria-label="${APPS[k][2]}"></button></div>`).join('')}
-    <p class="fine" style="padding:8px 0 10px">연결을 끄면 그 앱과 관련된 일은 페치 제안에서 사라져요. 보내기 전엔 항상 보여 줘요.</p></div>
-  ${PARK.habits ? '' : `<div class="card" style="padding:4px 16px"><div class="ct" style="margin:10px 0 0"><h2>끊고 싶은 습관</h2><span class="fine">앱을 열면 페치가 먼저</span></div>${HABITS.map(([k, n, s]) => `<div class="row"><div style="display:flex;align-items:center;gap:10px">${appIcon(k, 's30')}<div><div class="t">${n}</div><div class="s">${s}</div></div></div><button type="button" class="switch" role="switch" id="hb-${k}" aria-checked="${S.habits.includes(k)}" aria-label="${n}"></button></div>`).join('')}<p class="fine" style="padding:8px 0 10px">개입 판단은 기기 안에서만 해요. 서버로는 앱 종류별 하루 합계와, 「이름으로 볼 앱」에 고른 앱의 합계만 가요.</p></div>`}
-  ${saidNotCard()}
-  <div class="card"><div class="ct" style="margin-bottom:8px"><h2>이렇게는 말하지 않아요</h2></div>${(typeof FORBIDDEN_F !== 'undefined' ? FORBIDDEN_F : []).map(f => `<div class="forbid"><div class="bad">${esc(f.bad)}</div><div class="why">${esc(f.why)}</div><div class="good">${esc(f.good)}</div></div>`).join('')}</div>
-  <div class="card" style="padding:4px 16px">${PARK.habits ? '' : `<div class="row"><div style="display:flex;align-items:center;gap:10px">${appIcon('youtube', 's30')}<div><div class="t">유튜브 · 인스타 이력 가져오기</div><div class="s">분기 1회, 내보낸 파일을 직접 올려요</div></div></div><span class="chev">${I.chev}</span></div>`}<button type="button" class="row" id="st-wipe" style="width:100%;text-align:left"><div><div class="t" style="color:var(--danger)">모든 기록 삭제</div><div class="s">서버와 기기에서 지워져요</div></div><span class="chev">${I.chev}</span></button></div></div>`; }
+  <div class="card" style="padding:4px 16px">${PARK.habits ? '' : `<div class="row"><div style="display:flex;align-items:center;gap:10px">${appIcon('youtube', 's30')}<div><div class="t">유튜브 · 인스타 이력 가져오기</div><div class="s">분기 1회, 내보낸 파일을 직접 올려요</div></div></div><span class="chev">${I.chev}</span></div>`}<button type="button" class="row" id="st-wipe" style="width:100%;text-align:left"><div><div class="t" style="color:var(--danger)">모든 기록 삭제</div><div class="s">서버와 기기에서 지워져요</div></div><span class="chev">${I.chev}</span></button></div>`; },
+  more: m => `<div class="card" style="padding:4px 16px">
+    <button type="button" class="row tap" id="st-sos" style="width:100%;text-align:left"><div><div class="t">${KE('위기 상담 109 · 1577-0199', 'Crisis line 988')}</div><div class="s">지금 많이 힘들다면 · 24시간</div></div><span class="chev">${I.chev}</span></button>
+    <button type="button" class="row tap" data-doc="terms" style="width:100%;text-align:left"><div><div class="t">이용약관 <span class="demo">시연</span></div></div><span class="chev">${I.chev}</span></button>
+    <button type="button" class="row tap" data-doc="privacy" style="width:100%;text-align:left"><div><div class="t">개인정보 처리방침 <span class="demo">시연</span></div></div><span class="chev">${I.chev}</span></button>
+    <div class="row"><div><div class="t">버전</div><div class="s">Fechner 시연판</div></div></div></div>
+  <p class="fine" style="padding:10px 4px 0">페치는 AI예요. 상담사나 의사가 아니고 진단하지 않아요. 판단은 선생님과 해요.</p>`
+};
+function pSettings(m, key) {
+  const pg = key && SET_PAGES[key];
+  if (pg) return `${subhdr(SET_ITEMS[key].t)}<div class="sec" style="padding-top:10px">${pg(m)}</div>`;
+  return `${subhdr('설정')}<div class="sec" style="padding-top:10px"><label class="st-q">${I.search}<input id="st-q" type="search" placeholder="설정 검색" aria-label="설정 검색" autocomplete="off" enterkeyhint="search"></label><div id="st-body">${setBody('')}</div></div>`;
+}
+/* 별명 — 페치가 부르는 이름 */
+function nickSheet() {
+  sheet(`<h2>별명 바꾸기</h2><p class="p">페치가 이 이름으로 불러요.</p><input id="nk-in" class="st-in" maxlength="12" value="${esc(nick())}" aria-label="별명" autocomplete="off"><button type="button" class="btn" id="nk-go" style="margin-top:12px">저장</button><button type="button" class="link" id="nk-no">취소</button>`,
+    bg => { const i = $('#nk-in', bg), go = () => { const v = i.value.trim(); if (!v) return; S.nick = v; save(); bg.remove(); renderAll(); toast('별명을 바꿨어요'); };
+      i.focus(); i.select(); i.onkeydown = e => { if (e.key === 'Enter') go(); }; $('#nk-go', bg).onclick = go; $('#nk-no', bg).onclick = () => bg.remove(); });
+}
 
 /* ── 진료 ─────────────────────────────────────────────────────────── */
 /* Summary rows the doctor reads. Keyed so the patient can remove a line before the visit;
@@ -13502,7 +13690,7 @@ function fxMenu(m) {
   const it = (k, ic, t) => `<button type="button" data-fxm="${k}">${ic}<span>${t}</span></button>`;
   return `<div class="fxm-bg" id="fxm-bg"></div><nav class="fxm" aria-label="페치 메뉴">
     ${it('journal', FX_SVG.book, '페치의 일기')}${it('choose', FX_SVG.compass, '한 걸음')}${it('ins', FX_SVG.star, '알아낸 것')}${coWent() ? it('plan', I.heart, '안전 계획') : ''}${it('fetch', FX_SVG.stone, '페치')}
-    <span class="fxm-sp"></span>${it('settings', FX_SVG.bell, '알림')}${it('settings', FX_SVG.gear, '설정')}
+    <span class="fxm-sp"></span>${it('notif', FX_SVG.bell, '알림')}${it('settings', FX_SVG.gear, '설정')}
     <div class="fxm-q"><i><b style="width:100%"></b></i><small>오늘 이야기 무제한 · ${subOrg() ? esc(subOrg().name.split(' ')[0]) + ' 지원' : '무료 · 털어놓기는 언제나'}</small></div></nav>`;
 }
 /* 채팅 — 장면은 흐리게 뒤에 두고, 기존 페치 대화(털어놓기 · 묻기 · 일)를 Tolan 모양 말풍선으로 */
@@ -13621,7 +13809,7 @@ function bindFx(m) {
   all('[data-fxm]', b => { const a = b.dataset.fxm; S.fxMenu = false; save();
     if (a === 'journal') fxGo('journal'); else if (a === 'choose') fxGo('choose', { fxPick: Math.max(0, STEPS(M0()).findIndex(x => x.id === S.stepId)) }); else if (a === 'ins') { renderP(); push('insights'); }
     
-    else if (a === 'fetch') { renderP(); fxFetchSheet(); } else if (a === 'plan') { renderP(); push('safety'); } else { renderP(); push('settings'); } });
+    else if (a === 'fetch') { renderP(); fxFetchSheet(); } else if (a === 'plan') { renderP(); push('safety'); } else if (a === 'notif') { renderP(); push('settings', 'notif'); } else { renderP(); push('settings'); } });
   const ct = $('#fxch-track');
   if (ct) { const cells = [...ct.children], i0 = Math.min(S.fxPick || 0, cells.length - 1); requestAnimationFrame(() => { ct.scrollLeft = cells[i0] ? cells[i0].offsetLeft - (ct.clientWidth - cells[i0].clientWidth) / 2 : 0; });
     ct.onscroll = () => { const c = ct.scrollLeft + ct.clientWidth / 2; let k = 0, best = 1e9; cells.forEach((el, j) => { const d = Math.abs(el.offsetLeft + el.clientWidth / 2 - c); if (d < best) { best = d; k = j; } });
@@ -13683,7 +13871,16 @@ function doNow(m, act) {
 function bindP(m) {
   const on = (id, fn) => { const e = $('#' + id); if (e) e.onclick = ev => { if (e.classList.contains('btn')) btnPop(e); fn(ev); }; };
   const all = (sel, fn) => document.querySelectorAll('#view ' + sel).forEach(b => b.onclick = ev => fn(b, ev));
-  on('back', pop); on('go-menu', hamMenu); ['go-settings', 'go-settings2', 'go-settings3'].forEach(id => on(id, () => push('settings')));
+  on('back', pop); on('go-menu', hamMenu); on('go-settings', () => push('settings')); on('go-settings2', () => push('settings', 'priv')); on('go-settings3', () => push('settings', 'data'));
+  /* 설정 — 항목을 누르면 그 화면으로, 검색은 목록만 다시 그린다 */
+  const setBind = () => document.querySelectorAll('#view [data-set]').forEach(b => b.onclick = () => { push('settings', b.dataset.set); $('#view').scrollTop = 0; });
+  setBind(); { const sq = $('#st-q'); if (sq) sq.oninput = () => { $('#st-body').innerHTML = setBody(sq.value); setBind(); }; }
+  on('st-nick', nickSheet); on('st-login', () => toast('로그인 방법을 바꿔요 · 시연'));
+  on('st-lock', () => { S.appLock = !S.appLock; save(); renderP(); toast(S.appLock ? '앱 잠금을 켰어요 · 시연' : '앱 잠금을 껐어요 · 시연'); });
+  on('st-big', () => { S.bigText = !S.bigText; save(); renderP(); }); on('st-still', () => { S.still = !S.still; save(); renderP(); });
+  all('[data-vs]', b => { S.voice = b.dataset.vs; save(); renderP(); VOX.say(I18N.tx('이렇게 이야기할게요.')); });
+  all('[data-lang]', b => { if (b.dataset.lang !== I18N.lang) I18N.flip(); });
+  on('st-sos', helpSheet); all('[data-doc]', b => toast(b.dataset.doc === 'terms' ? '이용약관을 열어요 · 시연' : '개인정보 처리방침을 열어요 · 시연'));
   on('go-visit', () => goTab('visit')); on('emo-go', moodSheet); on('add-self', addSelfSheet);
   on('go-fetch', fetchOpen); on('go-hard', hardSheet); on('go-prep', () => push('prep'));
   /* 치료 사이 — 선생님별 준비 · 리듬 입구 · 상태 흐름(우울/불안 전환, 점을 누르면 그날의 한 줄) */
@@ -13732,7 +13929,7 @@ function bindP(m) {
   on('st-wipe', () => sheet(`<h2>모든 기록을 지울까요?</h2><p class="p">기기와 서버의 기록이 모두 지워지고 되돌릴 수 없어요. 선생님 화면에서도 사라져요.</p><button type="button" class="btn" id="wipe-go" style="margin-top:14px;background:var(--danger)">지우기</button><button type="button" class="link" id="wipe-no">취소</button>`, bg => { $('#wipe-no', bg).onclick = () => bg.remove(); $('#wipe-go', bg).onclick = () => { bg.remove(); $('#reset').click(); toast('기록을 지웠어요'); }; }));
   on('c-voice', () => openCall(callMode())); on('c-chat', () => openCall('chat')); on('c-again', () => { S.call = null; S.med = null; save(); rebuild(); renderAll(); openCall(callMode()); }); on('c-snooze', () => toast('30분 뒤에 다시 걸게요')); on('c-rest', () => { S.skipToday = [...new Set([...(S.skipToday || []), 'call'])]; save(); rebuild(); renderAll(); toast('오늘은 쉬어 가요. 내일 다시 전화할게요'); earn('rest'); });
   on('c-unrest', () => { S.skipToday = (S.skipToday || []).filter(k => k !== 'call'); save(); rebuild(); renderAll(); });
-  on('c-hist', () => callHistSheet(m)); on('go-hist', () => openDrawer(m)); on('go-lang', () => I18N.flip());
+  on('c-hist', () => callHistSheet(m)); on('go-hist', () => openDrawer(m));
   on('c-preview', () => { setView('nudge'); playNudge('lockcall'); });
   on('go-wallet', walletSheet); on('gw-tk', walletSheet);
   on('go-plans', openPlans); on('pl-code', codeSheet); on('pl-unlink', () => { S.sub = { ...(S.sub || {}), org: null }; save(); renderAll(); toast('연결을 끊었어요 · 시연'); });
@@ -18490,7 +18687,8 @@ const PN = {
     d: [['진료 준비 · 기록 더하기 · 사진 보내기를 여기서 시작해요. 일 맡기기는 시트의 줄로 옮겨 바로 보여요.', 'Start visit prep, add a record or send a photo from here. Handing off a task moved into the sheet so it is always visible.']],
     w: [['자주 쓰는 것은 밖으로, 가끔 쓰는 것만 메뉴 안에 둬요.', 'Frequent actions stay out in the open; only occasional ones live in the menu.']] },
   's-settings': { t: ['설정', 'Settings'],
-    d: [['「선생님께 보이는 것」: 생활 데이터 · 복약 · 데일리콜 · 한 걸음 · 고정 일정을 따로 켜고 꺼요.', '"What my doctor sees": life data, medication, daily calls, steps and fixed schedule each switch on or off.'],
+    d: [['맨 위에서 설정을 검색하고, 아래 열네 항목(계정 · 개인정보와 안전 · 알림 · 데이터 등)을 누르면 그 화면으로 들어가요.', 'Search settings at the top, or tap one of the fourteen items below (Account, Privacy and safety, Notifications, Data and more) to open it.'],
+      ['「선생님께 보이는 것」: 생활 데이터 · 복약 · 데일리콜 · 한 걸음 · 고정 일정을 따로 켜고 꺼요.', '"What my doctor sees": life data, medication, daily calls, steps and fixed schedule each switch on or off.'],
       ['휴대폰을 떠나는 것과 받지 않는 것을 그대로 보여 줘요.', 'Shows exactly what leaves the phone and what is never collected.'],
       ['Android는 「기록이 끊기지 않게」에서 제조사 절전 예외를 안내해요.', 'On Android, "Keep records going" explains the maker\'s battery-saver exceptions.']],
     w: [['공유 범위를 환자가 정해야 안심하고 정직하게 기록해요.', 'When patients set what is shared, they record honestly.'],
@@ -18543,7 +18741,7 @@ const PN = {
       ['달라진 신호와 같은 축의 카드는 그 신호의 자세히 보기로 바로 이어져요.', "A card that shares an axis with a changed signal links straight to that signal's detail."]],
     w: [['원인이라고 말하지 않고, 진단하지 않아요. 먼저 움직인 신호의 이름으로만 불러요.', 'It never claims a cause or a diagnosis. Patterns are named only by the signal that moved first.']] },
   menu: { t: ['메뉴', 'Menu'],
-    d: [['오른쪽 위 버튼을 누르면 작은 메뉴가 열려요. 「리듬」과 「설정」이 있어요.', 'The top-right button opens a small menu with "Rhythm" and "Settings".'],
+    d: [['오른쪽 위 버튼을 누르면 오른쪽에서 서랍이 열려요. 맨 위는 나(요금제 · 함께한 날 · 다음 진료), 가운데는 리듬 · 알아낸 것 · 진료 준비 · 복약 · 고정 일정 · 지난 통화 · 지난 대화 · 요금제, 아래는 설정 · 도움말 · 위기 상담이에요.', 'The top-right button opens a drawer from the right. At the top is the person (plan, days together, next visit); in the middle Rhythm, What Fetch learned, Visit prep, Medication, Fixed schedule, Past calls, Past chats and Plans; at the bottom Settings, Help and crisis lines.'],
       ['「리듬」은 잰 지표를 평소 거리 하나와 여섯 영역(RDoC)으로 보여 주는 화면이에요.', '"Rhythm" shows the measured data as one distance-from-usual number and six domains (RDoC).']],
     w: [['매일 볼 것은 탭에 두고, 측정을 깊이 보는 화면은 한 번 더 들어가서 봐요. 치료 사이 탭 아래의 「내 리듬」으로도 들어가요.', 'Daily things stay in the tabs, and the deeper measurement view sits one step in. The "My rhythm" row at the bottom of Between care opens it too.']],
     x: ['「리듬」을 눌러 보세요.', 'Tap "Rhythm".'] },
